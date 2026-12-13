@@ -1,0 +1,4 @@
+RH SHA-256 baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1 names 1425892 levels 13100 terms 80683976 constants 222121
+Axioms in RH export: propext, Quot.sound, Classical.choice
+Additional constants 1508 terms 537136 of 8302911
+Zohre.identity 1435899 = Zohre.conclude 1435898 applied to riemannHypothesis 1425859 target term 81221091

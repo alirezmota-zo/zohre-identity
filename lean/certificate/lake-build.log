@@ -1,0 +1,246 @@
+⚠ [3847/3859] Built Zohre (4.6s)
+warning: Zohre.lean: imports `Mathlib.NumberTheory.EulerProduct.DirichletLSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.NumberTheory.LSeries.HurwitzZetaValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3850/3859] Built Zohre.Laurent (3.6s)
+warning: Zohre/Laurent.lean: imports `Mathlib.RingTheory.AlgebraicIndependent.Transcendental` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Laurent.lean: imports `Mathlib.FieldTheory.AlgebraicClosure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Laurent.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Laurent.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Laurent.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Laurent.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3852/3864] Built Zohre.Families (9.7s)
+warning: Zohre/Families.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Families.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Families.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Families.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Families.lean: imports `Mathlib.Data.Int.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3853/3864] Built Zohre.Analytic (3.3s)
+warning: Zohre/Analytic.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Analytic.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3854/3864] Built Zohre.Pairing (3.9s)
+✔ [3855/3864] Built Zohre.Fibres (2.6s)
+✔ [3856/3864] Built Zohre.Factorisation (2.0s)
+⚠ [3857/3864] Built Zohre.Products (3.4s)
+warning: Zohre/Products.lean: imports `Mathlib.Algebra.Field.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3858/3864] Built Zohre.Tails (3.9s)
+warning: Zohre/Tails.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zohre/Tails.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3859/3864] Built Zohre.Combine (2.2s)
+✔ [3860/3864] Built Zohre.Weights (3.3s)
+✔ [3861/3864] Built Zohre.Absolute (2.9s)
+✔ [3862/3864] Built Zohre.Corollary (2.9s)
+✔ [3863/3864] Built Zohre.Consequences (3.0s)
+ℹ [3864/3864] Built Audit (2.9s)
+info: Audit.lean:6:0: def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+info: Audit.lean:7:0: @[reducible] def Zohre.Zero : Type :=
+Complex.Hadamard.divisorZeroIndex₀ Complex.riemannXi Set.univ
+info: Audit.lean:8:0: @[reducible] def Zohre.Upper : Type :=
+{ p // 0 < (Zohre.point p).im }
+info: Audit.lean:9:0: def Zohre.rho : Zohre.Upper → ℂ :=
+fun i => Zohre.point ↑i
+info: Audit.lean:10:0: structure Zohre.ZeroList.{u_1} {ι : Type u_1} (ρ : ι → ℂ) : Prop
+number of parameters: 2
+fields:
+  Zohre.ZeroList.root : ∀ (i : ι), riemannZeta (ρ i) = 0
+  Zohre.ZeroList.upper : ∀ (i : ι), 0 < (ρ i).im
+  Zohre.ZeroList.strip : ∀ (i : ι), 0 < (ρ i).re ∧ (ρ i).re < 1
+  Zohre.ZeroList.covers : ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → ∃ i, s = ρ i ∨ s = 1 - ρ i
+constructor:
+  Zohre.ZeroList.mk.{u_1} {ι : Type u_1} {ρ : ι → ℂ} (root : ∀ (i : ι), riemannZeta (ρ i) = 0)
+    (upper : ∀ (i : ι), 0 < (ρ i).im) (strip : ∀ (i : ι), 0 < (ρ i).re ∧ (ρ i).re < 1)
+    (covers : ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → ∃ i, s = ρ i ∨ s = 1 - ρ i) :
+    Zohre.ZeroList ρ
+info: Audit.lean:11:0: structure Zohre.XiProducts.{u_1} {ι : Type u_1} (z : ι → ℂ) : Prop
+number of parameters: 2
+fields:
+  Zohre.XiProducts.atTwo : HasProd (fun i => ‖Zohre.shift (z i) 8‖) (Real.pi / 3)
+  Zohre.XiProducts.atThree : HasProd (fun i => ‖Zohre.shift (z i) 24‖) (3 * Zohre.A / Real.pi)
+  Zohre.XiProducts.atFour : HasProd (fun i => ‖Zohre.shift (z i) 48‖) (2 * Real.pi ^ 2 / 15)
+constructor:
+  Zohre.XiProducts.mk.{u_1} {ι : Type u_1} {z : ι → ℂ} (atTwo : HasProd (fun i => ‖Zohre.shift (z i) 8‖) (Real.pi / 3))
+    (atThree : HasProd (fun i => ‖Zohre.shift (z i) 24‖) (3 * Zohre.A / Real.pi))
+    (atFour : HasProd (fun i => ‖Zohre.shift (z i) 48‖) (2 * Real.pi ^ 2 / 15)) : Zohre.XiProducts z
+info: Audit.lean:12:0: def Zohre.X : ℂ → ℂ :=
+fun s => 2 * s.riemannXi
+info: Audit.lean:13:0: def Zohre.primeFactor : Nat.Primes → ℝ :=
+fun p => 1 - 1 / (↑↑p ^ 2 + ↑↑p + 1)
+info: Audit.lean:14:0: def Zohre.height : ℝ → ℝ :=
+fun x => 1 - 576 / (4 * x ^ 2 + 25) ^ 2
+info: Audit.lean:15:0: def Zohre.zohreProduct.{u_1} : {ι : Type u_1} → (ι → ℂ) → ℝ :=
+fun {ι} ρ =>
+  (∏' (p : Nat.Primes), (1 - 1 / (↑↑p ^ 2 + ↑↑p + 1)) ^ 2) * ∏' (i : ι), (1 - (24 / (4 * (ρ i).im ^ 2 + 25)) ^ 2)
+info: Audit.lean:16:0: def Zohre.pf : Nat.Primes → ℝ :=
+fun p => Zohre.primeFactor p ^ 2
+info: Audit.lean:17:0: def Zohre.hf : Zohre.Upper → ℝ :=
+fun i => Zohre.height (Zohre.rho i).im
+info: Audit.lean:18:0: structure Zohre.Families.Progression (a b c n : ℤ) : Prop
+number of parameters: 4
+fields:
+  Zohre.Families.Progression.start : 0 ≤ a
+  Zohre.Families.Progression.skip : a ≠ 1
+  Zohre.Families.Progression.mid : 2 ≤ b
+  Zohre.Families.Progression.ab : a < b
+  Zohre.Families.Progression.bc : b < c
+  Zohre.Families.Progression.index : 2 ≤ n
+  Zohre.Families.Progression.eqn : Zohre.Families.square a + Zohre.Families.square c = 2 * Zohre.Families.square b
+constructor:
+  Zohre.Families.Progression.mk {a b c n : ℤ} (start : 0 ≤ a) (skip : a ≠ 1) (mid : 2 ≤ b) (ab : a < b) (bc : b < c)
+    (index : 2 ≤ n) (eqn : Zohre.Families.square a + Zohre.Families.square c = 2 * Zohre.Families.square b) :
+    Zohre.Families.Progression a b c n
+info: Audit.lean:19:0: def Zohre.Families.Relation : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun a b c n u v =>
+  u * Zohre.Families.pw n + v * (a + c - 2 * b) = 0 ∧
+    ∀ (k : ℤ), u * Zohre.Families.po n k + v * Zohre.Families.wo a b c k = 0
+info: Audit.lean:20:0: def Zohre.Families.First : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun a b c n => ∃ r, 1 ≤ r ∧ a = 2 * r * (r - 1) ∧ b = 2 * r ^ 2 + 1 ∧ c = 2 * r * (r + 1) ∧ n = 2 * r ^ 2
+info: Audit.lean:21:0: def Zohre.Families.Second : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun a b c n =>
+  ∃ j, 1 ≤ j ∧ a = 3 * j ^ 2 - 1 ∧ b = 3 * j * (j + 1) + 2 ∧ c = 3 * (j + 1) ^ 2 - 1 ∧ (n = a ∨ n = c) ∧ n % 2 = 1
+info: Audit.lean:22:0: def Zohre.Families.pw : ℤ → ℤ :=
+fun n => if n % 2 = 0 then 1 else 3
+info: Audit.lean:23:0: def Zohre.Families.po : ℤ → ℤ → ℤ :=
+fun n k => Zohre.Families.symbol (n + 1) k - Zohre.Families.symbol n k
+info: Audit.lean:24:0: def Zohre.Families.wo : ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun a b c k => Zohre.Families.symbol a k + Zohre.Families.symbol c k - 2 * Zohre.Families.symbol b k
+info: Audit.lean:25:0: @[reducible] def Zohre.Laurent.K : IntermediateField ℚ ℂ :=
+algebraicClosure ℚ ℂ
+info: Audit.lean:26:0: def Zohre.Laurent.x : Zohre.Laurent.I → ℂ :=
+fun x =>
+  match x with
+  | none => ↑Real.pi
+  | some n => riemannZeta (2 * ↑n + 3)
+info: Audit.lean:27:0: def Zohre.primeTerm : ℕ → Nat.Primes → ℝ :=
+fun n p => 1 - 1 / ∑ k ∈ Finset.range (n + 1), ↑↑p ^ k
+info: Audit.lean:28:0: def Zohre.zeroTerm : ℕ → ℕ → Zohre.Upper → ℝ :=
+fun a b i => ‖1 - (Zohre.q b - Zohre.q a) ^ 2 / (4 * Zohre.rotate (Zohre.rho i) ^ 2 + Zohre.q b) ^ 2‖
+info: Audit.lean:29:0: def Zohre.pr : ℕ → ℝ :=
+fun n => ∏' (p : Nat.Primes), Zohre.primeTerm n p
+info: Audit.lean:30:0: def Zohre.wr : ℕ → ℕ → ℝ :=
+fun a b => ∏' (i : Zohre.Upper), Zohre.zeroTerm a b i
+info: Audit.lean:31:0: def Zohre.pval : ℕ → ℂ :=
+fun n => riemannZeta (↑n + 1) / riemannZeta ↑n
+info: Audit.lean:32:0: def Zohre.wval : ℕ → ℕ → ℕ → ℂ :=
+fun a b c => Zohre.X ↑a * Zohre.X ↑c / Zohre.X ↑b ^ 2
+info: Audit.lean:33:0: def Zohre.truncated : ℕ → ℝ → ℝ :=
+fun N T => (∏ p ∈ Zohre.primesTo N, Zohre.pf p) * ∏ i ∈ Zohre.heightsTo T, Zohre.hf i
+info: Audit.lean:36:0: Zohre.zeta_multiplicity (p : Zohre.Zero) : Zohre.mult (Zohre.point p) = analyticOrderNatAt riemannZeta (Zohre.point p)
+info: Audit.lean:37:0: 'Zohre.zeta_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:38:0: Zohre.upper_multiplicity (s : ℂ) (hs : 0 < s.im) (hz : riemannZeta s = 0) :
+  Nat.card { i // Zohre.rho i = s } = analyticOrderNatAt riemannZeta s
+info: Audit.lean:39:0: 'Zohre.upper_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40:0: Zohre.mult_reflect (s : ℂ) : Zohre.mult (1 - s) = Zohre.mult s
+info: Audit.lean:41:0: 'Zohre.mult_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42:0: Zohre.zeros : Zohre.ZeroList Zohre.rho
+info: Audit.lean:43:0: 'Zohre.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:44:0: Zohre.join_bijective : Function.Bijective Zohre.join
+info: Audit.lean:45:0: 'Zohre.join_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: Zohre.coeff_sum : Summable Zohre.coeff
+info: Audit.lean:49:0: 'Zohre.coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: Zohre.hadamard (s : ℂ) : HasProd (fun i => 1 + s * (s - 1) / (Zohre.rho i * (1 - Zohre.rho i))) (Zohre.X s)
+info: Audit.lean:51:0: 'Zohre.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: Zohre.X_two : Zohre.X 2 = ↑Real.pi / 3
+info: Audit.lean:55:0: 'Zohre.X_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: Zohre.X_three : Zohre.X 3 = 3 * riemannZeta 3 / ↑Real.pi
+info: Audit.lean:57:0: 'Zohre.X_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: Zohre.X_four : Zohre.X 4 = 2 * ↑Real.pi ^ 2 / 15
+info: Audit.lean:59:0: 'Zohre.X_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:60:0: Zohre.analytic_products : Zohre.XiProducts fun i => Zohre.rotate (Zohre.rho i)
+info: Audit.lean:61:0: 'Zohre.analytic_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: Zohre.primeProduct : HasProd Zohre.primeFactor (Zohre.A / (Real.pi ^ 2 / 6))
+info: Audit.lean:63:0: 'Zohre.primeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: Zohre.companion :
+  (∏' (p : Nat.Primes), (1 - 1 / (↑↑p ^ 2 + ↑↑p + 1)) ^ 2) *
+      ∏' (i : Zohre.Upper), ‖1 - 36 / (6 + Zohre.rho i * (1 - Zohre.rho i)) ^ 2‖ =
+    8 / 15
+info: Audit.lean:65:0: 'Zohre.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: Zohre.criterion_unconditional :
+  Zohre.zohreProduct Zohre.rho ≤ 8 / 15 ∧ (Zohre.zohreProduct Zohre.rho = 8 / 15 ↔ RiemannHypothesis)
+info: Audit.lean:67:0: 'Zohre.criterion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: Zohre.absolute_convergence : (Summable fun p => ‖Zohre.pf p - 1‖) ∧ Summable fun i => ‖Zohre.hf i - 1‖
+info: Audit.lean:71:0: 'Zohre.absolute_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: Zohre.positive : 0 < Zohre.zohreProduct Zohre.rho
+info: Audit.lean:73:0: 'Zohre.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: Zohre.primes_absolute (n : ℕ) (hn : 2 ≤ n) : Summable fun p => ‖Zohre.primeTerm n p - 1‖
+info: Audit.lean:75:0: 'Zohre.primes_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:76:0: Zohre.zeros_absolute (a b : ℕ) (hb : 2 ≤ b) : Summable fun i => ‖Zohre.zeroTerm a b i - 1‖
+info: Audit.lean:77:0: 'Zohre.zeros_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: Zohre.companion_absolute : Summable fun i => ‖‖1 - 36 / (6 + Zohre.rho i * (1 - Zohre.rho i)) ^ 2‖ - 1‖
+info: Audit.lean:79:0: 'Zohre.companion_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: Zohre.conclude (h : RiemannHypothesis) : Zohre.zohreProduct Zohre.rho = 8 / 15
+info: Audit.lean:83:0: 'Zohre.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: Zohre.prime_eval (n : ℕ) (hn : 2 ≤ n) : HasProd (Zohre.primeTerm n) ‖Zohre.pval n‖
+info: Audit.lean:87:0: 'Zohre.prime_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:88:0: Zohre.zero_eval (a b c n : ℕ) (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n) :
+  HasProd (Zohre.zeroTerm a b) ‖Zohre.wval a b c‖
+info: Audit.lean:89:0: 'Zohre.zero_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:90:0: Zohre.pr_eq (n : ℕ) (hn : 2 ≤ n) : ↑(Zohre.pr n) = Zohre.pval n
+info: Audit.lean:91:0: 'Zohre.pr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:92:0: Zohre.wr_eq {a b c n : ℕ} (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n) : ↑(Zohre.wr a b) = Zohre.wval a b c
+info: Audit.lean:93:0: 'Zohre.wr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:94:0: Zohre.Families.weight_neg {a b c n : ℤ} (h : Zohre.Families.Progression a b c n) : a + c - 2 * b < 0
+info: Audit.lean:95:0: 'Zohre.Families.weight_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:96:0: Zohre.Families.classify {a b c n : ℤ} (h : Zohre.Families.Progression a b c n) (e : ℤ) :
+  Zohre.Families.Relation a b c n e 1 ↔ e = 2 ∧ Zohre.Families.First a b c n ∨ e = 1 ∧ Zohre.Families.Second a b c n
+info: Audit.lean:97:0: 'Zohre.Families.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:98:0: Zohre.Families.positive_relation {a b c n u v : ℤ} (h : Zohre.Families.Progression a b c n)
+  (r : Zohre.Families.Relation a b c n u v) (hv : 0 < v) :
+  u = 2 * v ∧ Zohre.Families.First a b c n ∨ u = v ∧ Zohre.Families.Second a b c n
+info: Audit.lean:99:0: 'Zohre.Families.positive_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:100:0: Zohre.Families.independent {a b c n u v : ℤ} (h : Zohre.Families.Progression a b c n)
+  (f : ¬Zohre.Families.First a b c n) (g : ¬Zohre.Families.Second a b c n) (r : Zohre.Families.Relation a b c n u v) :
+  u = 0 ∧ v = 0
+info: Audit.lean:101:0: 'Zohre.Families.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:102:0: Zohre.Families.first_progression (r : ℤ) (hr : 1 ≤ r) :
+  Zohre.Families.Progression (2 * r * (r - 1)) (2 * r ^ 2 + 1) (2 * r * (r + 1)) (2 * r ^ 2)
+info: Audit.lean:103:0: 'Zohre.Families.first_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:104:0: Zohre.Families.second_progression (j : ℤ) (hj : 1 ≤ j) (e : ℤ) (he : e = 3 * j ^ 2 - 1 ∨ e = 3 * (j + 1) ^ 2 - 1) :
+  Zohre.Families.Progression (3 * j ^ 2 - 1) (3 * j * (j + 1) + 2) (3 * (j + 1) ^ 2 - 1) e
+info: Audit.lean:105:0: 'Zohre.Families.second_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:106:0: Zohre.Families.second_endpoints (j : ℤ) : (3 * j ^ 2 - 1) % 2 + (3 * (j + 1) ^ 2 - 1) % 2 = 1
+info: Audit.lean:107:0: 'Zohre.Families.second_endpoints' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:108:0: Zohre.weights_iff {a b c n : ℕ} (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n) (u v : ℤ) :
+  (∀ (g : Zohre.Laurent.Gr), u * Zohre.pg n g + v * Zohre.wg a b c g = 0) ↔
+    Zohre.Families.Relation (↑a) (↑b) (↑c) (↑n) u v
+info: Audit.lean:109:0: 'Zohre.weights_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:110:0: Zohre.rational_family {a b c n : ℕ} (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n) (e : ℕ)
+  (hc : e = 2 ∧ Zohre.Families.First ↑a ↑b ↑c ↑n ∨ e = 1 ∧ Zohre.Families.Second ↑a ↑b ↑c ↑n) :
+  ∃ r, 0 < r ∧ Zohre.pr n ^ e * Zohre.wr a b = ↑r
+info: Audit.lean:111:0: 'Zohre.rational_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:114:0: Zohre.Laurent.lift_independence.{u_1} {τ : Type u_1} [Fintype τ]
+  (hx : AlgebraicIndependent (↥Zohre.Laurent.K) Zohre.Laurent.x) (y : τ → ℂ) (G : τ → Zohre.Laurent.Gr → ℤ)
+  (hy : ∀ (i : τ), Zohre.Laurent.Grade (y i) (G i))
+  (inj : ∀ (d e : τ →₀ ℕ), (∀ (g : Zohre.Laurent.Gr), ∑ i, ↑(d i) * G i g = ∑ i, ↑(e i) * G i g) → d = e) :
+  AlgebraicIndependent (↥Zohre.Laurent.K) y
+info: Audit.lean:115:0: 'Zohre.Laurent.lift_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:116:0: Zohre.transcendence {a b c n : ℕ} (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n)
+  (hx : AlgebraicIndependent (↥Zohre.Laurent.K) Zohre.Laurent.x) :
+  Transcendental ↥Zohre.Laurent.K ↑(Zohre.pr n) ∧ Transcendental ↥Zohre.Laurent.K ↑(Zohre.wr a b)
+info: Audit.lean:117:0: 'Zohre.transcendence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:118:0: Zohre.pair_independence {a b c n : ℕ} (h : Zohre.Families.Progression ↑a ↑b ↑c ↑n)
+  (hx : AlgebraicIndependent (↥Zohre.Laurent.K) Zohre.Laurent.x) (hf : ¬Zohre.Families.First ↑a ↑b ↑c ↑n)
+  (hs : ¬Zohre.Families.Second ↑a ↑b ↑c ↑n) :
+  AlgebraicIndependent ↥Zohre.Laurent.K fun i => if i = true then ↑(Zohre.pr n) else ↑(Zohre.wr a b)
+info: Audit.lean:119:0: 'Zohre.pair_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:120:0: Zohre.individual_factors (hx : AlgebraicIndependent (↥Zohre.Laurent.K) Zohre.Laurent.x)
+  (hid : Zohre.zohreProduct Zohre.rho = 8 / 15) :
+  Transcendental (↥Zohre.Laurent.K) (↑Zohre.P ^ 2) ∧ Transcendental ↥Zohre.Laurent.K ↑(∏' (i : Zohre.Upper), Zohre.hf i)
+info: Audit.lean:121:0: 'Zohre.individual_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:124:0: Zohre.log_moment (t : Finset Zohre.Upper) : ∑ i ∈ t, 2 / ((Zohre.rho i).im ^ 2 + 3) ≤ Real.log (Real.pi / 3)
+info: Audit.lean:125:0: 'Zohre.log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:126:0: Zohre.truncation (N : ℕ) (T : ℝ) (hn : 0 < N) (ht : 0 < T) :
+  0 ≤ Zohre.truncated N T - Zohre.zohreProduct Zohre.rho ∧
+    Zohre.truncated N T - Zohre.zohreProduct Zohre.rho ≤ 2 / ↑N + 18 / T ^ 2 * Real.log (Real.pi / 3)
+info: Audit.lean:127:0: 'Zohre.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:128:0: Zohre.finite_bound_of_identity (hid : Zohre.zohreProduct Zohre.rho = 8 / 15) (N : ℕ) (T : ℝ) (hn : 0 < N) (ht : 0 < T) :
+  0 ≤ Zohre.truncated N T - 8 / 15 ∧ Zohre.truncated N T - 8 / 15 ≤ 2 / ↑N + 18 / T ^ 2 * Real.log (Real.pi / 3)
+info: Audit.lean:129:0: 'Zohre.finite_bound_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3864 jobs).

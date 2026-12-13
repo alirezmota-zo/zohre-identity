@@ -1,0 +1,6 @@
+c <= 2000: 1813 progressions, 55 matches
+e=2: 31 matches, e=1: 24 matches
+(a,b,c,n,e) = (0, 3, 4, 2, 2)  gives  8/15
+(a,b,c,n,e) = (2, 8, 11, 11, 1)  gives  86375/93184
+(a,b,c,n,e) = (4, 9, 12, 8, 2)  gives  707584/773955
+PASS: endpoint enumeration, both parametrisations and three constants.

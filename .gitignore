@@ -1,0 +1,13 @@
+lean/.lake/
+lean/certificate/grh-lean/
+lean/certificate/readable-solution.ndjson.zst*
+*.olean
+*.olean.*
+*.ilean
+*.aux
+*.log
+*.out
+__pycache__/
+.venv/
+lean/combined.ndjson
+!lean/certificate/*.log

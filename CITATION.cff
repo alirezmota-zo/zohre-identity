@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research note if you use the identity or the verification materials."
+title: "The Zohre Identity"
+type: software
+version: "1.1.0"
+authors:
+  - family-names: "Motavalli"
+    given-names: "Ali Reza"
+abstract: "Lean and Python verification materials for a prime–zero criterion for the Riemann hypothesis."
+keywords:
+  - "Riemann zeta function"
+  - "infinite products"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "The Zohre Identity — A prime–zero criterion for the Riemann hypothesis"
+  authors:
+    - family-names: "Motavalli"
+      given-names: "Ali Reza"
+  year: 2026
+  notes: "Research note, version 1.1.0"
