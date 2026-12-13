@@ -1,0 +1,431 @@
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 331776 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 266240 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 659456 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 528384 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 102400 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 1314816 KiB prot=3 flags=4022
+block 266240 KiB prot=3 flags=4022
+block 102400 KiB prot=3 flags=4022
+block 1052672 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 102400 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 2625536 KiB prot=3 flags=4022
+block 200704 KiB prot=3 flags=4022
+block 528384 KiB prot=3 flags=4022
+block 2101248 KiB prot=3 flags=4022
+block 102400 KiB prot=3 flags=4022
+con-ron: parse done: 218596 fold records — the file's 218596, 0 built-in prelude records synthesised; store 81310917 expression, 13105 level, 1437417 name nodes t=2019.009s (parse 2019.009s)
+con-ron: install 0/218596 inductive Eq t=2019.302s
+con-ron: install 5000/218596 theorem Function.Surjective.addMonoidWithOne._proof_2 t=2022.648s
+con-ron: install 10000/218596 theorem lt_mul_inv_iff₀ t=2023.611s
+con-ron: install 15000/218596 theorem Filter.principal_eq_iff_eq t=2024.447s
+con-ron: install 20000/218596 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=2025.206s
+con-ron: install 25000/218596 def _private.Init.Data.Sum.Lemmas.0.Sum.inl_ne_inr.match_1_1 t=2026.063s
+con-ron: install 30000/218596 theorem Set.ite_empty_right t=2026.873s
+con-ron: install 35000/218596 def SeparationQuotient.instZero t=2027.791s
+con-ron: install 40000/218596 theorem EMetric.mem_nhdsWithin_iff t=2028.859s
+con-ron: install 45000/218596 theorem MeasurableSet.of_mem_nhdsGT_aux t=2029.527s
+con-ron: install 50000/218596 theorem Lean.Grind.AC.Seq.union_k_eq_union t=2030.340s
+con-ron: install 55000/218596 theorem Subgroup.zpowers._proof_3 t=2030.825s
+con-ron: install 60000/218596 theorem AlgHom.coe_toRingHom t=2031.518s
+block 18432 KiB prot=3 flags=4022
+con-ron: install 65000/218596 theorem Finset.noncommProd_toFinset t=2032.319s
+con-ron: install 70000/218596 def MonoidHom.range t=2033.480s
+con-ron: install 75000/218596 theorem ValuativeRel.instLinearOrderValueGroupWithZero._proof_2 t=2034.092s
+con-ron: install 80000/218596 theorem Nat.card_eq_two_iff' t=2034.625s
+con-ron: install 85000/218596 theorem Matrix.isHermitian_conjTranspose_mul_mul t=2035.749s
+con-ron: install 90000/218596 theorem AddAut.instAddGroup._proof_6 t=2036.671s
+con-ron: install 95000/218596 theorem map_inv_le_iff t=2038.145s
+con-ron: install 100000/218596 theorem Nat.not_odd_iff t=2039.257s
+con-ron: install 105000/218596 theorem NumberField.InfinitePlace.instMonoidWithZeroHomClassReal t=2040.159s
+con-ron: install 110000/218596 def NonUnitalAlgHom.Lmul t=2040.880s
+con-ron: install 115000/218596 theorem PartialEquiv.EqOnSource.eq_1 t=2041.821s
+con-ron: install 120000/218596 theorem CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra._proof_14 t=2043.110s
+con-ron: install 125000/218596 theorem forall_and_index._simp_1 t=2044.601s
+block 40960 KiB prot=3 flags=4022
+con-ron: install 130000/218596 theorem New.Space.isCocompact_finitePart t=2046.460s
+con-ron: install 135000/218596 theorem orderOf_eq_one_iff t=2048.528s
+con-ron: install 140000/218596 theorem exists_isLocalExtr_Ioo t=2051.856s
+con-ron: install 145000/218596 theorem New.Floors.lintegral_congr_of_ae_imp t=2054.811s
+con-ron: install 150000/218596 theorem New.Data.movedDatum._proof_4 t=2058.522s
+con-ron: install 155000/218596 theorem _private.Mathlib.Data.Finset.Card.0.Finset.card_insert_le._proof_1_1 t=2062.551s
+con-ron: install 160000/218596 theorem New.Floors.HyperbolicBasis.measurePreserving_inclMatrix_flatChart._simp_1_1 t=2066.266s
+block 200704 KiB prot=3 flags=4022
+con-ron: install 165000/218596 theorem New.Lift.Chart.exists_eq_const_add_z_mul t=2073.313s
+con-ron: install 170000/218596 def AlgebraicGeometry.Scheme.Hom.stalkMap t=2086.185s
+con-ron: install 175000/218596 theorem RingHom.IsStableUnderBaseChange.localizationPreserves t=2094.097s
+con-ron: install 180000/218596 theorem DirectSum.gMulHom._proof_2 t=2101.110s
+con-ron: install 185000/218596 def New.ThetaTori.IsHermitianAction.divLattice t=2107.918s
+block 17408 KiB prot=3 flags=4022
+con-ron: install 190000/218596 theorem CategoryTheory.ComposableArrows.left._proof_2 t=2113.201s
+con-ron: install 195000/218596 theorem DerivedCategory.triangleOfSES.map._proof_3 t=2116.912s
+con-ron: install 200000/218596 theorem New.Variety.semilinearOfBasis_single t=2121.467s
+con-ron: install 205000/218596 theorem New.Exchange.IsPeriodIdentity._proof_12 t=2129.163s
+con-ron: install 210000/218596 theorem New.Lift.KummerChart.Letter.IsLongGap.shift_eq_zero t=2145.100s
+con-ron: install 215000/218596 theorem New.Exchange.tsum_div_norm_pow_le_of_separated t=2159.871s
+con-ron: install done: 218596/218596 declarations installed, 215901 checks pending; store 83391839 expression (83391839 persistent), 17298 level, 1442511 name nodes t=2164.828s (install 145.819s)
+con-ron: check 5000/215901 theorem Quotient.inductionOn t=2168.265s
+con-ron: check 10000/215901 theorem not_and_or t=2171.604s
+con-ron: check 15000/215901 theorem NNReal.exists_pos_sum_of_countable t=2173.928s
+con-ron: check 20000/215901 theorem LinearMap.applyₗ'._proof_2 t=2178.523s
+con-ron: check 25000/215901 theorem add_lt_of_le_of_neg t=2182.958s
+con-ron: check 30000/215901 theorem _private.Mathlib.Topology.Metrizable.Uniformity.0.UniformSpace.metrizable_uniformity._simp_1_1 t=2187.816s
+con-ron: check 35000/215901 theorem summable_norm_iff t=2193.014s
+con-ron: check 40000/215901 theorem _private.Mathlib.Analysis.Analytic.Basic.0.HasFPowerSeriesWithinAt.mono_of_mem_nhdsWithin._simp_1_5 t=2201.612s
+con-ron: check 45000/215901 theorem geometric_hahn_banach_open t=2209.421s
+con-ron: check 50000/215901 definition Homeomorph.image t=2215.670s
+con-ron: check 55000/215901 theorem MonoidWithZeroHom.map_one t=2220.707s
+con-ron: check 60000/215901 definition SubfieldClass.instNNRatCast t=2223.834s
+con-ron: check 65000/215901 theorem DFinsupp.coe_mk' t=2229.133s
+con-ron: check 70000/215901 theorem FormalMultilinearSeries.rightInv._proof_17 t=2232.648s
+con-ron: check 75000/215901 theorem Valued.continuous_extension t=2237.725s
+con-ron: check 80000/215901 theorem Subalgebra.mem_toSubsemiring t=2241.253s
+con-ron: check 85000/215901 definition DoubleQuot.quotQuotToQuotSup t=2247.611s
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 331776 KiB prot=3 flags=4022
+con-ron: check 90000/215901 theorem LinearMap.BilinForm.Nondegenerate.flip t=2265.695s
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+con-ron: check 95000/215901 definition CategoryTheory.instZeroHomFunctor t=2277.835s
+con-ron: check 100000/215901 theorem Module.rank_baseChange t=2297.930s
+con-ron: check 105000/215901 theorem Rat.HeightOneSpectrum.primesEquiv._proof_3 t=2317.071s
+con-ron: check 110000/215901 theorem New.Fock.realCoordSum._proof_10 t=2330.387s
+con-ron: check 115000/215901 theorem ContDiffOn.fun_inv t=2338.747s
+con-ron: check 120000/215901 definition AddCommGrpCat.FilteredColimits.colimitCoconeIsColimit t=2347.733s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 125000/215901 theorem PowerSeries.hasSubst_iff t=2361.145s
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+con-ron: check 130000/215901 theorem New.CMLattice.taylorVia_eq_of_eq_theta_pow_mul_eval t=2375.722s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+con-ron: check 135000/215901 theorem MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous t=2415.262s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 140000/215901 theorem LieModuleHom.instSMul._proof_1 t=2436.269s
+block 17408 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 145000/215901 theorem New.Data.filling._proof_72 t=2464.863s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+con-ron: check 150000/215901 theorem New.Data.hasLatticeBounds_of_unfoldStage_ne_zero._proof_1_5 t=2522.269s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+con-ron: check 155000/215901 theorem New.Filling.gram_linkMetric_eq_gram_toRows₁._simp_1_1 t=2550.319s
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+con-ron: check 160000/215901 theorem HurwitzZeta.completedCosZeta_neg t=2590.100s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 165000/215901 definition New.IsLocalMatching t=2615.680s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 170000/215901 theorem CategoryTheory.Sieve.bind_apply t=2655.822s
+block 21504 KiB prot=3 flags=4022
+con-ron: check 175000/215901 theorem _private.Mathlib.Algebra.Category.Ring.Epi.0.CommRingCat.epi_iff_epi._simp_1_2 t=2672.722s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 180000/215901 theorem CategoryTheory.Pairwise.coconeIsColimit._proof_2 t=2701.911s
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 185000/215901 theorem CategoryTheory.ShortComplex.Splitting.isSplitMono_f t=2751.207s
+con-ron: check 190000/215901 theorem CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv._proof_4 t=2765.817s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 195000/215901 definition _private.Mathlib.FieldTheory.PerfectClosure.0.PerfectClosure.add_aux_left.match_1_1 t=2790.739s
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+con-ron: check 200000/215901 theorem _private.Lib.GaloisRep.BaseChange.IwahoriEigenforms.0.New.heckeFun_iwahoriDoubleCoset_mul t=2855.601s
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+con-ron: check 205000/215901 theorem New.Selmer.gaussVal._proof_1 t=2942.591s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 53248 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 135168 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+con-ron: check 210000/215901 theorem New.Data.exists_isPeak_carrierForm._simp_1_7 t=3097.235s
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 69632 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 167936 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 25600 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 21504 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 45056 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+block 36864 KiB prot=3 flags=4022
+block 17408 KiB prot=3 flags=4022
+block 86016 KiB prot=3 flags=4022
+con-ron: check 215000/215901 theorem Complex.Hadamard.analyticOrderAt_partialProduct_eq_fiberCard_of_subset t=3213.074s
+con-ron: check done: 215901/215901 t=3218.682s (check 1053.854s)
+con-ron: done: parse 2019.009s, install 145.819s, check 1053.854s, 2 workers t=3218.682s
+con-ron: accepted 218596 declarations (--verified)

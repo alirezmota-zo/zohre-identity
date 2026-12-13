@@ -1,0 +1,6 @@
+RH SHA-256 baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1 names 1425892 levels 13100 terms 80683976 constants 222121
+Axioms in RH export: propext, Quot.sound, Classical.choice
+Additional constants 2053 terms 770649 of 8550825
+Zohre.Recover.reconstruction 1437410 = Zohre.Recover.both 1437409 applied to riemannHypothesis 1425859 target term 81454614
+Regenerated uncompressed extension SHA-256 7a4b75bc40b206165913806182e99d34f77c8c6055c34927525333cd4c5f98a5
+Match against both.ndjson.zst after decompression.

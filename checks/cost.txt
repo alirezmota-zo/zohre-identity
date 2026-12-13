@@ -1,0 +1,3 @@
+M 16 k 0 d 1/22316176 iterations 3984093690103808 degree digits 1199331706256845
+First sample n = 10658 and the integer part of c has 10168 digits
+Second sample n lies strictly between 2*10^20341 and 3*10^20341

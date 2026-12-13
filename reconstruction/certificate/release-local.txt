@@ -1,0 +1,2 @@
+Decompressed local SHA-256 836e866e8b50168d5002e4fbe8ec542c9f4c5e24fa26d83c62e2b1b023655dcb
+con-ron: accepted 63441 declarations (--verified)

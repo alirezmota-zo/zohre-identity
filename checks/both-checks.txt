@@ -1,0 +1,66 @@
+Working precision in bits 384
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH
+g2  20 products, numerator degree 38, all coefficients positive
+h2  20 products, numerator degree 38, all coefficients positive
+k2  19 products, numerator degree 36, all coefficients positive
+F(X) has degree 190 and all 191 coefficients positive on the unshifted basis
+g(L)-Gplus [4.091683878605991e-5 +/- 1.54e-22] > 409/10000000
+Kminus-k(U) [0.02164475433281293 +/- 1.02e-18] > 27/1250
+2k(U)-Kplus [0.09971846748054793 +/- 2.00e-18] > 997/10000
+k(U)+k(V)-Kplus [1.433000583803803e-7 +/- 3.20e-23] > 143/1000000000
+Hminus-h(U)-h(V) [2.109826554254066e-7 +/- 3.23e-23] > 21/100000000
+PASS   20.88 < gamma_2 < 21.15 under RH
+PASS   strictly separated ranks imply simplicity of the first zero under RH
+Working precision in bits 768
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH
+g2  20 products, numerator degree 38, all coefficients positive
+h2  20 products, numerator degree 38, all coefficients positive
+k2  19 products, numerator degree 36, all coefficients positive
+F(X) has degree 190 and all 191 coefficients positive on the unshifted basis
+g(L)-Gplus [4.091683878605991e-5 +/- 1.54e-22] > 409/10000000
+Kminus-k(U) [0.02164475433281293 +/- 1.02e-18] > 27/1250
+2k(U)-Kplus [0.09971846748054793 +/- 2.00e-18] > 997/10000
+k(U)+k(V)-Kplus [1.433000583803803e-7 +/- 3.20e-23] > 143/1000000000
+Hminus-h(U)-h(V) [2.109826554254066e-7 +/- 3.23e-23] > 21/100000000
+PASS   20.88 < gamma_2 < 21.15 under RH
+PASS   strictly separated ranks imply simplicity of the first zero under RH
+Working precision in bits 1408
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH
+g2  20 products, numerator degree 38, all coefficients positive
+h2  20 products, numerator degree 38, all coefficients positive
+k2  19 products, numerator degree 36, all coefficients positive
+F(X) has degree 190 and all 191 coefficients positive on the unshifted basis
+g(L)-Gplus [4.091683878605991e-5 +/- 1.54e-22] > 409/10000000
+Kminus-k(U) [0.02164475433281293 +/- 1.02e-18] > 27/1250
+2k(U)-Kplus [0.09971846748054793 +/- 2.00e-18] > 997/10000
+k(U)+k(V)-Kplus [1.433000583803803e-7 +/- 3.20e-23] > 143/1000000000
+Hminus-h(U)-h(V) [2.109826554254066e-7 +/- 3.23e-23] > 21/100000000
+PASS   20.88 < gamma_2 < 21.15 under RH
+PASS   strictly separated ranks imply simplicity of the first zero under RH

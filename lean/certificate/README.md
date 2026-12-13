@@ -1,4 +1,6 @@
-# Certificate for the Zohre Identity
+# Certificate for the height formula
+
+In v1.2.0 the Zohre Identity is the full complex-zero product, proved as `Zohre.companion` in [Factorisation.lean](../Zohre/Factorisation.lean). The historical identifier `Zohre.identity` below still names the height equality in Proposition 3.1.
 
 ## What is being proved
 

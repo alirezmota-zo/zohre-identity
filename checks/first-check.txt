@@ -1,0 +1,33 @@
+Working precision in bits 384
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH
+Working precision in bits 768
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH
+Working precision in bits 1408
+One-product threshold [12.7178881508656646 +/- 1.55e-17]
+h1  20 products, numerator degree 38, all coefficients positive
+k1  19 products, numerator degree 36, all coefficients positive
+Derivative ratio sign polynomial degree 190, all coefficients positive
+h1(L)-1 [0.0001332407190701921 +/- 1.68e-20] > 3331/25000000
+k1(U)-1/2 [0.4992183571208585 +/- 2.97e-18] > 49921/100000
+1-k1(U) [0.0007816428791415030 +/- 3.29e-20] > 19541/25000000
+k1(U)+k1(V)-1 [7.253708647617370e-8 +/- 1.51e-24] > 72537/1000000000000
+1-h1(U)-h1(V) [5.484812943598393e-8 +/- 3.66e-24] > 857/15625000000
+PASS   14.134 < gamma_1 < 14.135 under RH

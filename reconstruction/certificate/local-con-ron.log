@@ -1,0 +1,18 @@
+con-ron: parse done: 63441 fold records — the file's 63441, 0 built-in prelude records synthesised; store 8550825 expression, 2909 level, 403780 name nodes t=7.220s (parse 7.220s)
+con-ron: install 0/63441 inductive Eq t=7.257s
+con-ron: install 10000/63441 theorem lt_mul_inv_iff₀ t=7.962s
+con-ron: install 20000/63441 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=8.592s
+con-ron: install 30000/63441 theorem Set.ite_empty_right t=9.086s
+con-ron: install 40000/63441 theorem EMetric.mem_nhdsWithin_iff t=9.725s
+con-ron: install 50000/63441 theorem Lean.Grind.AC.Seq.union_k_eq_union t=10.542s
+con-ron: install 60000/63441 theorem _private.Mathlib.Topology.Algebra.Affine.0.AffineMap.linear_decomp t=11.201s
+con-ron: install done: 63441/63441 declarations installed, 62378 checks pending; store 9071104 expression (9071104 persistent), 3883 level, 405744 name nodes t=11.377s (install 4.157s)
+con-ron: check 10000/62378 theorem Set.prod_nonempty_iff._simp_1 t=13.988s
+con-ron: check 20000/62378 theorem LinearMap.smul_apply t=17.552s
+con-ron: check 30000/62378 theorem eventually_uniformity_iterate_comp_subset t=23.753s
+con-ron: check 40000/62378 theorem _private.Mathlib.Analysis.Analytic.Basic.0.HasFPowerSeriesWithinAt.mono_of_mem_nhdsWithin._simp_1_2 t=32.108s
+con-ron: check 50000/62378 theorem Homeomorph.image._proof_4 t=41.848s
+con-ron: check 60000/62378 theorem pathConnectedSpace_iff_eq t=56.637s
+con-ron: check done: 62378/62378 t=63.469s (check 52.092s)
+con-ron: done: parse 7.220s, install 4.157s, check 52.092s, 1 worker t=63.472s
+con-ron: accepted 63441 declarations (--verified)

@@ -1,0 +1,25 @@
+Combined proof check on Linux x86-64, 14 December 2026 in Melbourne
+Lean 4.35.0, release commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Checker binary SHA-256
+60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec  con-ron
+
+The checking process ran with --verified --jobs=2 --progress=5000 /dev/stdin.
+The input was the concatenation of the two decompressed inputs in digests.txt,
+in the listed order. The independent check script uses a wider log interval.
+
+Runtime environment specific to this low-memory machine
+MIMALLOC_PURGE_DELAY=0
+MIMALLOC_ALLOW_LARGE_OS_PAGES=0
+MIMALLOC_DISALLOW_ARENA_ALLOC=1
+LD_PRELOAD was scoped to the checker and loaded the temporary paging helper.
+Helper SHA-256 values
+0ad5ed9d68d92e00e7f6e72ec384b8c77a37b752d2f53889c342aef3f8f2ae9e  paging.c
+007e3caa2941e4c5600d41e29276b0e4938c509c2896b2af04a6f827976950d2  small.so
+
+The helper source is retained for inspection. It maps selected memory regions
+to unlinked temporary files and changes their paging advice. The source file
+was called small.c during this run. No shared library is distributed.
+For replication on a machine with sufficient memory, run the included
+certificate/check.sh from the package root. It uses the default allocator
+without a preload. Compare the final declaration count and checker verdict.
+This exported-stream check and a full source build are distinct operations.

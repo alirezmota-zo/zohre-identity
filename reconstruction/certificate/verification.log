@@ -1,0 +1,44 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+52720ebe1fd507f8c720e024d8ade1d313a7b07038513ed7cd04eb79dd88b2e5  Reconstruction.lean
+Sun Dec 13 22:00:14 UTC 2026
+def Zohre.Recover.Reconstruction : Prop :=
+Zohre.Recover.Claim ∧
+  Zohre.Recover.Result (Zohre.Recover.familyInput Zohre.Recover.family) ∧
+    Zohre.Recover.FiniteResult ∧
+      Zohre.Recover.ArbitraryPrecision ∧
+        ∀ (N : ℕ), 0 < N → ∀ (r : ℕ), |Zohre.Recover.finiteSample N r - Zohre.Recover.sample r| ≤ 4 / ↑N
+def Zohre.Recover.Result : (ℕ → ℝ) → Prop :=
+fun p =>
+  (∀ (k : ℕ), ∃ i, Zohre.Recover.Ranked k (Zohre.Recover.ht i)) ∧
+    (∀ (i : Zohre.Upper), ∃ k, Zohre.Recover.Ranked k (Zohre.Recover.ht i)) ∧
+      (∀ (k : ℕ) (t : ℝ),
+          Zohre.Recover.Ranked k t →
+            Filter.Tendsto (Zohre.Recover.recover p k) Filter.atTop (nhds t) ∧
+              ∀ (M : ℕ),
+                1 ≤ M →
+                  ∀ (v : ℕ → ℝ),
+                    (∀ j ≤ M ^ 2, |v j - Zohre.Recover.scan p k M j| ≤ 1 / 8) →
+                      (t + 1 ≤ ↑M → (Zohre.Recover.passes k M v).Nonempty) ∧
+                        ((Zohre.Recover.passes k M v).Nonempty → |Zohre.Recover.decode k M v - t| ≤ 2 / ↑M)) ∧
+        (∀ (i : Zohre.Upper), Zohre.rho i = 1 / 2 + ↑(Zohre.Recover.ht i) * Complex.I) ∧
+          ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → ∃ i, s = Zohre.rho i ∨ s = 1 - Zohre.rho i
+def Zohre.Recover.FiniteResult : Prop :=
+∀ (k : ℕ) (t : ℝ),
+  Zohre.Recover.Ranked k t →
+    ∀ (M : ℕ),
+      1 ≤ M →
+        ∀ (c : ℕ → ℕ) (v : ℕ → ℝ),
+          Zohre.Recover.Ready k M c v →
+            (t + 1 ≤ ↑M → (Zohre.Recover.passes k M v).Nonempty) ∧
+              ((Zohre.Recover.passes k M v).Nonempty → |Zohre.Recover.decode k M v - t| ≤ 2 / ↑M)
+def Zohre.Recover.ArbitraryPrecision : Prop :=
+∀ (k : ℕ),
+  ∃! t,
+    Zohre.Recover.Ranked k t ∧
+      Filter.Tendsto (Zohre.Recover.finiteHeight k) Filter.atTop (nhds t) ∧
+        ∀ (e : ℝ),
+          0 < e →
+            ∀ᶠ (M : ℕ) in Filter.atTop,
+              (Zohre.Recover.passes k M (Zohre.Recover.finiteValues k M)).Nonempty ∧
+                |Zohre.Recover.finiteHeight k M - t| ≤ 2 / ↑M ∧ 2 / ↑M < e
+'Zohre.Recover.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

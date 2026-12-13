@@ -11,3 +11,6 @@ __pycache__/
 .venv/
 lean/combined.ndjson
 !lean/certificate/*.log
+
+!reconstruction/certificate/*.log
+reconstruction/certificate/readable-solution.ndjson.zst*

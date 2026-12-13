@@ -1,0 +1,11 @@
+h1 19 equations, 20 weights, nullity 1, 1644 to 1652 digits, degree 38
+k1 18 equations, 19 weights, nullity 1, 1526 to 1533 digits, degree 36
+g2 19 equations, 20 weights, nullity 1, 1611 to 1618 digits, degree 38
+h2 19 equations, 20 weights, nullity 1, 1588 to 1596 digits, degree 38
+k2 18 equations, 19 weights, nullity 1, 1487 to 1494 digits, degree 36
+746fa3e480caf27675939d77568127fd5f51c5871e0545652c70131b70b48625  g2.txt
+4791452c1be51abc14784025d8bdd22930371d3911cbce22e512dde1df95774a  h1.txt
+dcd87ada7ce37efdb1bfe8501d12596599edcd2dbe8fc8e24fb0709f6c179836  h2.txt
+134be591ce9e834b376f6ed998fecab19faa54815abf614d48556be0337fcba8  k1.txt
+56c34d8c8a70db77c47cc7eb3e80ada90035753006d414cd612034cb28291747  k2.txt
+762d0aa725cbfa35d1c20b01d34e65bcc471bd76c31c321cfb6573cfb09bd950  rows.csv

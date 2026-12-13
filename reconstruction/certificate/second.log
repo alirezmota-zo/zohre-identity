@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+e0fae927f321533634ac5cb734e472577e1b69c3534e4a33898765b079f76845  Second.lean
+Sun Dec 13 22:05:08 UTC 2026
+def Zohre.Recover.Reconstruction₂ : Prop :=
+(∀ (N : ℕ), 0 < N → ∀ (r : ℕ), |Zohre.Recover.finiteSample₂ N r - Zohre.Recover.sample₂ r| ≤ 4 / ↑N) ∧
+  Zohre.Recover.familyInput₂ Zohre.Recover.family₂ = Zohre.Recover.sample₂ ∧
+    (∀ (k M j : ℕ),
+        |Zohre.Recover.values₂ Zohre.Recover.sample₂ k M j - Zohre.Recover.scan Zohre.Recover.sample k M j| ≤ 1 / 16) ∧
+      ∀ (k : ℕ) (t : ℝ),
+        Zohre.Recover.Ranked k t →
+          (∀ (M : ℕ),
+              1 ≤ M →
+                ∀ (c : ℕ → ℕ) (v : ℕ → ℝ),
+                  Zohre.Recover.Ready₂ k M c v →
+                    (t + 1 ≤ ↑M → (Zohre.Recover.passes k M v).Nonempty) ∧
+                      ((Zohre.Recover.passes k M v).Nonempty → |Zohre.Recover.decode k M v - t| ≤ 2 / ↑M)) ∧
+            ∀ (w : ℕ → ℕ → ℝ),
+              (∀ (M : ℕ),
+                  w M = Zohre.Recover.values₂ Zohre.Recover.sample₂ k M ∨ w M = Zohre.Recover.finiteValues₂ k M) →
+                Tendsto (fun M => Zohre.Recover.decode k M (w M)) atTop (𝓝 t) ∧
+                  ∀ (M : ℕ),
+                    1 ≤ M →
+                      (t + 1 ≤ ↑M → (Zohre.Recover.passes k M (w M)).Nonempty) ∧
+                        ((Zohre.Recover.passes k M (w M)).Nonempty → |Zohre.Recover.decode k M (w M) - t| ≤ 2 / ↑M)
+'Zohre.Recover.both' depends on axioms: [propext, Classical.choice, Quot.sound]
