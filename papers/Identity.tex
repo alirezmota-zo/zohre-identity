@@ -1,0 +1,315 @@
+% Compile twice with pdfLaTeX. Text and mathematics use Latin Modern.
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={The Zohre Identity},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{The Zohre Identity}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries\papertitle\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\U}{\mathcal U}
+\newcommand{\zp}{\prod_{\rho\in\U}}
+\newcommand{\zs}{\sum_{\rho\in\U}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\g}{\gamma_1}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\draft}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/e075d8fdaba09e4b8345a1b2930569652350c0e9}{\emph{The Zohre Identity}, v1.1.0}}
+\newcommand{\github}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/e075d8fdaba09e4b8345a1b2930569652350c0e9/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/1ba15a9d89e5756d106274ae5a6dee754339f9bb/#1}{#2}}
+\newcommand{\releaseZ}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/v1.2.0}{v1.2.0}}
+\newenvironment{zrefs}{%
+ \section*{References}
+ \begingroup\fontsize{9}{11}\selectfont
+ \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+}{\par\endgroup}
+\newcommand{\iv}[1]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}\ignorespaces}
+\begin{document}
+
+\frontmatterZ{We give an expository proof that a product over the primes and a product over the nontrivial zeros of the Riemann zeta function multiply to \(8/15\). The prime product supplies \(\zeta(3)^2/\pi^4\) up to a rational factor. The reciprocal arises by evaluating the completed zeta function at three integers whose associated odd squares are equally spaced.
+
+We classify all cancellations of this kind within a specified class of products. They form two infinite families. For the first example we also compare the factors at complex zeros with the factors obtained from their imaginary parts. At height \(\gamma\), the leading change in the logarithm has size \(360(\beta-\tfrac12)^2/\gamma^6\). This rapid decay makes the comparison insensitive to high zeros.}
+
+\section{Introduction}
+The squares \(1,25,49\) form an arithmetic progression. Hence
+\[
+ (x+1)(x+49)=(x+25)^2-24^2.
+\]
+Evaluate the completed zeta function at \(1,3,4\). Its product over zeros gives these three shifts. Taking a quotient turns each triple of factors into a difference of squares.
+
+\subsection{The identity} Let \(\U\) be the multiset of nontrivial zeros \(\rho=\beta+i\gamma\) with \(\gamma>0\), each repeated according to its order of vanishing. The letter \(p\) denotes a prime.
+
+\begin{theorem}[Zohre Identity]\label{thm:identity} Both products converge absolutely and
+\begin{equation}\label{eq:1}
+\prod_p\left(1-\frac{1}{p^2+p+1}\right)^{\!2}
+ \zp\left|1-\frac{36}{(6+\rho(1-\rho))^2}\right|
+ =\frac{8}{15}.
+\end{equation}
+\end{theorem}
+Theorem~\ref{thm:identity} uses no hypothesis on the real parts of the zeros. Here the name Zohre Identity refers to \eqref{eq:1}, proved in Lean as \(\mathsf{Zohre.companion}\). Version 1.1.0 and the Lean declaration \(\mathsf{Zohre.identity}\) use the name for the height equality \(M=8/15\) in \S~3.
+
+\subsection{The height formula} Write \(P\) for the positive square root of the prime product in \eqref{eq:1}. Replacing \(\rho\) by \(\tfrac12+i\gamma\) gives the quantity
+\begin{equation}\label{eq:2}
+M=P^2\zp\left[1-\left(\frac{24}{4\gamma^2+25}\right)^2\right].
+\end{equation}
+The two factors in \eqref{eq:1} can be evaluated separately. The rational answer comes from cancellation of their powers of \(\pi\) and \(\zeta(3)\). Section 3 describes what changes in \eqref{eq:2}, and \S~4 classifies the cancellations within this construction.
+
+\section{The product over complex zeros}
+\subsection{The prime factor} The local factor before squaring is the ratio of two Euler factors. In fact
+\begin{equation}\label{eq:3}
+1-\frac{1}{p^2+p+1}=\frac{1-p^{-2}}{1-p^{-3}},
+ \qquad
+ P^2=\frac{\zeta(3)^2}{\zeta(2)^2}
+     =\frac{36\zeta(3)^2}{\pi^4}.
+\end{equation}
+The product converges absolutely since the deviations from one are \(O(p^{-2})\).
+
+\subsection{Pairing the zeros} We normalize the completed function by
+\[
+ X(s)=2\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+ \qquad X(s)=X(1-s).
+\]
+It is entire of order one, with \(X(0)=X(1)=1\). The Euler product excludes zeros for \(\re s>1\). On the boundary we use the theorem of Hadamard and de la Vallée Poussin, \(\zeta(1+it)\ne0\) for real \(t\ne0\) [1]. Reflection now puts all zeros of \(X\) in \(0<\re s<1\). For real \(0<s<1\), the alternating series
+\[
+ (1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}
+\]
+is strictly positive by pairing consecutive terms. This rules out real zeros inside the strip.
+
+The zeros pair as \(\rho,1-\rho\) with equal multiplicities. Multiplying their two linear factors gives \(1+s(s-1)/(\rho(1-\rho))\). The count \(O(T\log T)\) through height \(T\) implies \(\sum_{\rho\in\U}|\rho(1-\rho)|^{-1}<\infty\), by summing over dyadic intervals. The paired product therefore converges locally uniformly. In Hadamard's factorization the paired exponentials combine with the prefactor to give \(e^{A+Bs}\). Reflection forces \(B=0\), since the paired product itself is invariant under \(s\mapsto 1-s\). Its value at zero gives \(e^A=1\). Thus, for \(z_\rho=\gamma-i(\beta-\tfrac12)\),
+\begin{equation}\label{eq:4}
+X(s)=\zp\left(1+\frac{s(s-1)}{\rho(1-\rho)}\right)
+     =\zp\frac{4z_\rho^2+(2s-1)^2}{4z_\rho^2+1}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:identity}} Put \(f(z)=1-576/(4z^2+25)^2\). Use \eqref{eq:4} at \(s=1,3,4\) and the progression in \S~1. Since \(\rho(1-\rho)=z_\rho^2+1/4\), the product of absolute values in \eqref{eq:1} is
+\begin{equation}\label{eq:5}
+W=\zp |f(z_\rho)|
+ =\frac{X(1)X(4)}{X(3)^2}
+ =\frac{2\pi^2/15}{(3\zeta(3)/\pi)^2}
+ =\frac{2\pi^4}{135\zeta(3)^2}.
+\end{equation}
+No factor vanishes since \(X(1),X(3),X(4)\) are nonzero. Also \(\big||f(z_\rho)|-1\big|=O(\gamma^{-4})\) as \(\gamma\to\infty\), uniformly in the strip. Multiplication by \eqref{eq:3} gives \(72/135=8/15\).\qed
+
+\subsection{A simpler example} Rational products over zeros arise readily from special values. Even the primes can be omitted. For example, \eqref{eq:4} gives
+\[
+ \zp\left|\frac{(4z_\rho^2+9)^2}{(4z_\rho^2+1)(4z_\rho^2+49)}\right|
+   =\frac{X(2)^2}{X(4)}
+   =\frac{(\pi/3)^2}{2\pi^2/15}=\frac56.
+\]
+In this example the factor differs from one at order \(\gamma^{-2}\). The shifts in \eqref{eq:1} remove that term.
+
+
+
+\section{Replacing zeros by their heights}
+\begin{proposition}\label{prop:heights} The height product in \eqref{eq:2} converges absolutely and satisfies
+\begin{equation}\label{eq:6}
+0<M\le\frac8{15},\qquad
+ M=\frac8{15}\ \Longleftrightarrow\ \re\rho=\frac12
+       \ \text{for every }\rho\in\U.
+\end{equation}
+\end{proposition}
+\begin{proof} Partial fractions give
+\[
+ \re\frac1{\rho(1-\rho)}
+ =\frac{\beta}{\beta^2+\gamma^2}
+  +\frac{1-\beta}{(1-\beta)^2+\gamma^2}
+ >\frac{1}{1+\gamma^2}.
+\]
+At \(s=2\) every factor of \eqref{eq:4} has modulus greater than \(1+2/(1+\gamma^2)\). Their product in modulus is \(X(2)=\pi/3<22/21\), so \(\gamma^2>41\).
+
+\newpage
+\noindent Write \(\delta=\beta-\tfrac12\). The identity
+\[
+ |4z_\rho^2+25|^2-(4\gamma^2+25)^2
+    =8\delta^2(4\gamma^2-25)+16\delta^4
+\]
+shows that the left side is nonnegative and vanishes exactly when \(\delta=0\). The reverse triangle inequality gives
+\[
+ |f(z_\rho)|\ge 1-\frac{576}{|4z_\rho^2+25|^2}
+       \ge 1-\frac{576}{(4\gamma^2+25)^2}=f(\gamma)>0.
+\]
+The second inequality is strict if \(\delta\ne0\). For \(\delta=0\) both are equalities. Absolute convergence follows as in \S~2.3, and positivity permits taking logarithms in \eqref{eq:1} and \eqref{eq:2}. Consequently
+\begin{equation}\label{eq:7}
+\log\frac{8}{15M}=\zs\log\frac{|f(z_\rho)|}{f(\gamma)}.
+\end{equation}
+Every term is nonnegative. A single positive term makes the sum positive, proving \eqref{eq:6}.\end{proof}
+
+By conjugation, \eqref{eq:6} identifies \(M=8/15\) with the Riemann hypothesis (RH). Section~6 describes the external proof used for this specialization.
+
+\subsection{Sensitivity at large heights} Let \(g(z)=\log f(z)\) be the branch tending to zero at infinity. The convergent Laurent series starts with \(-36z^{-4}+O(z^{-6})\). Hence \(g''(\gamma)=-720\gamma^{-6}+O(\gamma^{-8})\), and \(g^{(4)}(\gamma+iu)=O(\gamma^{-8})\) uniformly for \(|u|\le1/2\). Taylor expansion and the reality of the derivatives on the real axis give
+\[
+ \log\frac{|f(\gamma-i\delta)|}{f(\gamma)}
+  =-\frac{\delta^2}{2}g''(\gamma)+O(\delta^4\gamma^{-8})
+  =\frac{360\delta^2}{\gamma^6}+O\!\left(\frac{\delta^2}{\gamma^8}\right).
+\]
+Thus even a substantial displacement high in the strip would barely change \eqref{eq:2}. Evaluating it also requires all ordinates, including those of any off-line zeros.
+
+\subsection{Related work} As in \eqref{eq:7}, the comparisons of Gun, Murty and Rath [2] and Suman and Das [3] have a defect of one sign. In each line the sum on the left counts \emph{all} nontrivial zeros with multiplicity. Equality holds precisely under RH.
+\[
+\begin{aligned}
+ \sum_\rho\frac1{|\rho|^2}-(2+\gamma_{\rm E}-\log(4\pi))
+   &=4\zs\frac{\delta_\rho^2}{|\rho(1-\rho)|^2}\ge0,\\
+ \sum_\rho\frac1{|\tfrac12-\rho|^2}-\frac{\xi''(\tfrac12)}{\xi(\tfrac12)}
+   &=4\zs\frac{\delta_\rho^2}{|\tfrac12-\rho|^4}\ge0 .
+\end{aligned}
+\]
+Here \(\delta_\rho=\beta-\tfrac12\) and \(\gamma_{\rm E}\) is Euler's constant. By \eqref{eq:4} the first constant is \(2X'(1)/X(1)=\sum_\rho 1/(\rho(1-\rho))\). Average the first summand over \(\rho,1-\rho\) and subtract the real part of \(1/(\rho(1-\rho))\). The difference is \(2\delta_\rho^2/|\rho(1-\rho)|^2\). The central second derivative gives \(-\sum_\rho(\rho-\tfrac12)^{-2}\) for the second constant. Conjugation gives both displays. The first defect per upper zero is asymptotic to \(4\delta_\rho^2/\gamma^4\) off the line. The defect in \eqref{eq:7} decays two powers faster. See also [7].
+
+\newpage
+\section{Two families of rational products}
+For \(n\ge2\), write
+\[
+ P_n=\prod_p\left(1-\frac{1}{1+p+\cdots+p^n}\right)
+     =\frac{\zeta(n+1)}{\zeta(n)}.
+\]
+Put \(q_s=(2s-1)^2\) for \(s\in\{0,2,3,4,\ldots\}\). The index \(0\) represents the square 1 since \(q_0=q_1\) and \(X(0)=X(1)\). Suppose \(a<b<c\) belong to this set and \(q_b-q_a=q_c-q_b=D>0\). Equation \eqref{eq:4} gives
+\begin{equation}\label{eq:8}
+W_{a,b,c}=\zp\left|1-\frac{D^2}{(4z_\rho^2+q_b)^2}\right|
+   =\frac{X(a)X(c)}{X(b)^2}.
+\end{equation}
+For arbitrary fixed shifts, division gives
+\[
+ \frac{(x+q_a)(x+q_c)}{(x+q_b)^2}
+ =1+\frac{q_a+q_c-2q_b}{x}+O(x^{-2}).
+\]
+With \(x=4z_\rho^2\), equal spacing is exactly the condition that removes the term of order \(\gamma^{-2}\). The remaining deviation has order \(\gamma^{-4}\). Under RH, \(z_\rho=\gamma\) and \(D<q_b\) makes the factors positive.
+
+\subsection{Formal cancellation} Evaluate the even zeta values and the gamma factors at integers and half-integers. Record the exponents of \(\pi,\zeta(3),\zeta(5),\ldots\), treating these numbers as independent symbols. We say that the factors cancel formally if every recorded exponent of their product vanishes.
+
+\begin{theorem}\label{thm:family} For a positive integer \(e\), the product \(P_n^e W_{a,b,c}\) has formal cancellation exactly in the following two families. In either family the product is a positive rational number.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Index & \((a,b,c)\) & \(e\) & \(n\)\\
+\midrule
+\(r\ge1\) & \((2r(r-1),\,2r^2+1,\,2r(r+1))\) & \(2\) & \(2r^2\)\\
+\(j\ge1\) & \((3j^2-1,\,3j(j+1)+2,\,3(j+1)^2-1)\)&\(1\)&odd endpoint\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\end{theorem}
+In the second row, \(j=2r-1\) and \(j=2r\) both give \(n=12r^2-1\). The first three examples in order of increasing \(c\) are
+\[
+ P_2^2 W_{0,3,4}=\frac8{15},\qquad
+ P_{11} W_{2,8,11}=\frac{86375}{93184},\qquad
+ P_8^2 W_{4,9,12}=\frac{707584}{773955}.
+\]
+
+\subsection{Proof of Theorem~\ref{thm:family}} Write \(U\doteq V\) for equality up to a nonzero rational factor. The special values yield
+\[
+ X(s)\doteq\begin{cases}
+ \pi^{s/2} & s\ \text{even},\\
+ \pi^{-(s-1)/2}\zeta(s)&s\ \text{odd},
+ \end{cases}
+\quad
+ P_n\doteq\begin{cases}
+ \pi^{-n}\zeta(n+1)&n\ \text{even},\\
+ \pi^{n+1}/\zeta(n)&n\ \text{odd}.
+ \end{cases}
+\]
+Assign weight \(2\) to \(\pi\) and \(2s-1\) to each odd \(\zeta(s)\). The weight of a monomial is the sum of its exponents times the corresponding weights. Thus \(w(X(s))=s\), and
+\[
+ w(P_n)=\begin{cases}1&n\ \text{even},\\3&n\ \text{odd},\end{cases}
+ \qquad w(W_{a,b,c})=a+c-2b<0.
+\]
+Indeed, strict convexity gives \(q_{(a+c)/2}<(q_a+q_c)/2=q_b\), and \(q_x\) increases on \(x\ge1\). Since \((a+c)/2\ge1\), this proves the sign assertion.
+
+\smallskip
+\noindent\textit{Even \(n\).} The exponent of \(\zeta(n+1)\) in \(P_n\) is \(+1\). Only the middle index of \eqref{eq:8} can contribute a negative exponent. Thus \(b=n+1\), both endpoints are even and \(e=2\). Vanishing of the weight gives \(a+c=2n\). Writing \(a=n-d\) and \(c=n+d\) in \(q_a+q_c=2q_b\) gives \(d^2=2n\). Hence \(d=2r\) and \(n=2r^2\).
+
+\newpage
+\noindent\textit{Odd \(n\).} The term \(\zeta(n)^{-1}\) requires one endpoint equal to \(n\). The other two indices are even and \(e=1\). Now \(a+c=2b-3\), so the progression gives
+\[
+ (c-a)^2=12b-15.
+\]
+The positive difference \(c-a\) is odd and divisible by 3. Substitution of \(c-a=3(2j+1)\) yields \(b=3j(j+1)+2\), \(a=3j^2-1\) and \(c=3(j+1)^2-1\). The value \(j=0\) gives \(a=-1\).
+
+Conversely, direct substitution gives the progression and cancels every odd zeta exponent in each row. The vanishing weight then cancels the remaining power of \(\pi\). Positivity follows from the original products.\qed
+
+\begin{corollary}\label{cor:formal} Assume joint algebraic independence of \(\pi,\zeta(3),\zeta(5),\ldots\) over the algebraic numbers. Each of \(P_n,W_{a,b,c}\) is transcendental, and the pair is algebraically independent outside the two families.\end{corollary}
+\begin{proof} The opposite nonzero weights force any proportionality between the two exponent vectors to be negative. The odd zeta exponents then force the ratio found in one of the two cases above. For independent vectors, distinct terms of a polynomial in the pair yield distinct Laurent monomials. Clearing denominators contradicts the hypothesis. The same reasoning applies to each nonzero vector separately.\end{proof}
+
+\section{Finite products}
+Let \(H_{N,T}\) be \eqref{eq:2} restricted to \(p\le N\) and \(0<\gamma\le T\). For every integer \(N\ge1\) and every \(T>0\),
+\begin{equation}\label{eq:9}
+0\le H_{N,T}-M\le\frac{2}{N}+\frac{18}{T^2}\log\frac{\pi}{3}.
+\end{equation}
+The loss in a product of factors in \([0,1]\) is at most the sum of the individual losses. The prime loss is bounded by \(2\sum_{m>N}m^{-2}\le 2/N\). Applying \(\log(1+x)\ge x/(1+x)\) to the estimate at \(s=2\) in \S~3 gives
+\[
+ \zs\frac{2}{\gamma^2+3}\le\log\frac{\pi}{3}.
+\]
+For \(\gamma>T\) the loss is \(36/(\gamma^2+25/4)^2\le36/[T^2(\gamma^2+3)]\), as required.
+
+The following values were rounded from 128-bit Arb interval computations [4].
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(N\)&\(T\)&Primes&Zeros&\(H_{N,T}\)&\(H_{N,T}-8/15\)\\
+\midrule
+\(10^3\)&50&168&10&\(0.533486634792\)&\(1.5330\times10^{-4}\)\\
+\(10^5\)&250&9,592&108&\(0.533334449201\)&\(1.1159\times10^{-6}\)\\
+\(10^7\)&1,500&664,579&1,069&\(0.533333341338\)&\(8.0049\times10^{-9}\)\\
+\bottomrule
+\end{tabular*}\end{center}
+
+\newpage
+\section{Verification and provenance}
+\subsection{Local mathematics} This revision, \releaseZ, uses the proofs distributed with version 1.1.0 [4]. The Lean development constructs the multiset of zeros from the analytic divisor of \(X\) and proves the paired product, the special values, absolute convergence and positivity. It proves \eqref{eq:1}, \eqref{eq:6}, the two-family classification and \eqref{eq:9}. Corollary~\ref{cor:formal} retains its explicit independence hypothesis. The local proof of \(M=8/15\) takes RH as an input. The illustration in \S~2.4 and the comparisons in \S\S~3.1--3.2 are analytic additions to this revision.
+
+The local build used Lean 4.35.0 and Mathlib at commit \texttt{56a00585}. All 15 local modules passed Lean kernel replay. The audit reports 40 declarations using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The enumeration through \(c=2000\) found 1,813 progressions and 55 cancellations, split as 31 and 24. The accompanying rational calculation verifies the three fractions in \S~4.
+
+\subsection{The external RH proof} On 21 November 2026 the Lean FRO and the Mathlib Initiative certified the Lean proof of RH [5]. The certificate applies \(\mathsf{Zohre.conclude}\) to the theorem \(\mathsf{riemannHypothesis}\) in the shorter Lean export [5]. This last application was checked here only in the combined proof export. The independent checker \texttt{con-ron} in verified mode accepted all 218,065 declarations of that combined stream, including \(\mathsf{Zohre.identity}\), the height equality \(M=8/15\) of Proposition~\ref{prop:heights}.
+
+The full upstream source build exceeded the memory budget here. The source build through \texttt{Final.lean} and the separate standard Lean kernel replay of the full upstream export were not completed here. The original \github{lean/verification.txt}{\texttt{verification.txt}} records the exact scope and versions.
+
+\subsection{Scope} Only the height specialization uses the external RH proof. The algebraic independence assertion in [6] remains a hypothesis in Corollary~\ref{cor:formal}. No claim of priority or peer review is made.
+
+\subsection{Contributions} Ali Reza Motavalli conceived the project and asked for an identity linking primes and zeta zeros. OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. This revision used Codex (GPT-6) on 14 December 2026. Motavalli takes responsibility for this paper.
+
+\begin{zrefs}
+\iv{1} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chs. II, III and IX. See also NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.2}{\S~25.2}, \href{https://dlmf.nist.gov/25.4}{\S~25.4}, \href{https://dlmf.nist.gov/25.6}{\S~25.6} and \href{https://dlmf.nist.gov/25.10}{\S~25.10}.
+\iv{2} S. Gun, M. Ram Murty and P. Rath, \href{https://doi.org/10.1112/S0025579318000293}{\emph{Transcendental sums related to the zeros of zeta functions}}, Mathematika \textbf{64} (2018), 875–897. See \href{https://arxiv.org/pdf/1807.11201\#page=4}{arXiv:1807.11201, p. 4}, \S~1, between (2) and (3).
+\iv{3} S. Suman and R. K. Das, \href{https://doi.org/10.1007/s13226-022-00237-6}{\emph{A note on series equivalent of the Riemann hypothesis}}, Indian J. Pure Appl. Math. \textbf{54} (2023), 117–119.
+\iv{4} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/tree/e075d8fdaba09e4b8345a1b2930569652350c0e9}{\emph{The Zohre Identity}}, v1.1.0, commit \texttt{e075d8fd}. The Hadamard theorem comes from \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}{\emph{PrimeNumberTheoremAnd}}. See the \github{lean/certificate/con-ron.log}{certificate log} and \github{lean/Audit.lean}{declaration audit}.
+\iv{5} L. Alpöge, \href{https://alpo.ge/remark.pdf}{announcement}. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification statement}, the \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shorter proof}, commit \texttt{72fead10}, and A. Sutherland's \href{https://math.mit.edu/~drew/shortgrh/}{verification files and readable export}.
+\iv{6} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382} (algebraic independence) and \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{family 384} (RH), Lean statement documentation.
+\iv{7} D. Valianatos and Lucia, \href{https://mathoverflow.net/questions/285328/is-this-equivalent-to-rh-riemann-hypothesis}{MathOverflow 285328} (2017), on \(X(2)\). K. Mazhouda and L. Smajlović, \href{https://arxiv.org/abs/1511.04603}{arXiv:1511.04603}, Theorem 3(i), Eq.~(23), on the first Li coefficient. J. Guillera, \href{https://arxiv.org/abs/1307.5723}{arXiv:1307.5723}, on sums over zeros.
+\end{zrefs}
+\end{document}

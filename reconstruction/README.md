@@ -84,7 +84,7 @@ The script creates a temporary checkout, checks the exact base commit, fetches t
 bash build.sh certificate/readable-solution.ndjson.zst
 ```
 
-The optional path regenerates the extension and compares its uncompressed SHA-256. A byte mismatch requires investigation. The combined proof checker is a separate step. Compile the manuscript twice with `pdflatex -jobname=Zohre-Reconstruction manuscript.tex` using Latin Modern fonts.
+The optional path regenerates the extension and compares its uncompressed SHA-256. A byte mismatch requires investigation. The combined proof checker is a separate step. To typeset the [rank paper](../papers/Recovery.tex), run `pdflatex Recovery.tex` twice from the `papers` directory with Latin Modern fonts installed.
 
 ## Numerical scope
 

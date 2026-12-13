@@ -1,0 +1,41 @@
+name: Publish Zohre v1.2.0
+'on':
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.2.0.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Only the original transition from the v1.1.0 upload on this repository.
+    if: github.repository == 'alirezmota-zo/zohre-identity' && github.event.before == 'e075d8fdaba09e4b8345a1b2930569652350c0e9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the complete source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
+          test ! -e main.tex
+          test ! -e zohre-identity.pdf
+      - name: Tag the checked commit and publish the two editions and checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v1.2.0 Zohre-Papers-v1.2.0.pdf Zohre-Reader-v1.2.0.html SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'The Zohre Identity and companion papers · v1.2.0' \
+            --notes 'Ali Reza Motavalli · 14 December 2026
+
+          The full prime and zero identity is unconditional. The companion papers assume RH to recover ordinates by rank and to bound the first two ordinates using twenty products.
+
+          Download the collected PDF or save the HTML edition to read on a phone. The source archives include the three LaTeX sources, the Lean modules and certificate files, the interval scripts and all five integer weight vectors. Run sha256sum --check SHA256SUMS from the extracted directory.'

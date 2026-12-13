@@ -1,0 +1,259 @@
+% Compile twice with pdfLaTeX. Text and mathematics use Latin Modern.
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={The first two zeta zeros from twenty products},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{The first two zeta zeros from twenty products}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries\papertitle\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\U}{\mathcal U}
+\newcommand{\zp}{\prod_{\rho\in\U}}
+\newcommand{\zs}{\sum_{\rho\in\U}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\g}{\gamma_1}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\draft}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/e075d8fdaba09e4b8345a1b2930569652350c0e9}{\emph{The first two zeta zeros from twenty products}, v1.1.0}}
+\newcommand{\github}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/e075d8fdaba09e4b8345a1b2930569652350c0e9/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/1ba15a9d89e5756d106274ae5a6dee754339f9bb/#1}{#2}}
+\newcommand{\releaseZ}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/v1.2.0}{v1.2.0}}
+\newenvironment{zrefs}{%
+ \section*{References}
+ \begingroup\fontsize{9}{11}\selectfont
+ \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+}{\par\endgroup}
+\newcommand{\iv}[1]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}\ignorespaces}
+\begin{document}
+
+\frontmatterZ{Assume the Riemann hypothesis. We use twenty products over all the positive ordinates of the nontrivial zeta zeros to prove \(14.134<\gamma_1<14.135\) and \(20.88<\gamma_2<21.15\). The second bound uses the same products and the uncertainty interval for the first zero. The intervals are disjoint, so the first zero is simple under the stated hypothesis. Exact integer computations and real interval arithmetic certify all the finite inequalities. No zero table enters the calculation.}
+
+\section{Introduction}
+Let \(0<\gamma_1\le\gamma_2\le\cdots\) denote the positive ordinates of the nontrivial zeros of the Riemann zeta function, counted with their analytic multiplicities. We assume the Riemann hypothesis (RH) throughout. On 21 November 2026 the Lean FRO and the Mathlib Initiative certified the Lean proof of RH [2]. We rely on that machine verification and cite no refereed human proof.
+
+\begin{theorem}\label{thm:both} The first twenty products of the two families in [1, Theorem 4.1], taken together in order of increasing final index, imply
+\begin{equation}\label{eq:both}
+ 14.134<\gamma_1<14.135,\qquad 20.88<\gamma_2<21.15.
+\end{equation}
+In particular, the first zero is simple.\end{theorem}
+
+These heights are known far more precisely [3]. The point of \eqref{eq:both} is to isolate two individual ordinates using only a finite list of products in which every zero occurs. Miller [4] uses positivity in the explicit formula to study the lowest zeros of \(L\)-functions. Here the available functions come from logarithms of rational factors in a paired Hadamard product.
+
+\subsection{What one product gives}
+The first product of [1] yields
+\[
+ Z=\prod_{i\ge1} f(\gamma_i)=\frac{2\pi^4}{135\zeta(3)^2},\qquad
+ f(t)=1-\frac{36}{(t^2+25/4)^2}.
+\]
+The factors lie strictly between zero and one, so \(Z<f(\gamma_1)\). Solving this inequality gives
+\[
+ \gamma_1>\sqrt{\frac6{\sqrt{1-Z}}-\frac{25}4}>12.71788815.
+\]
+All higher zeros reduce \(Z\). A sharper estimate needs control over their combined contribution.
+
+\subsection{What additional products give}
+We construct positive decreasing functions with known sum one over the ordinates. A single function bounds a zero from below. For an upper bound we use two functions at once. If the smallest ordinate were too large, the first function could not reach its required sum, even under the most concentrated distribution of the second. For the second ordinate we repeat the argument after removing one occurrence from each sum. The double root near \(4\gamma_1^2\) in \S~4 limits the uncertainty introduced by that removal.
+
+\newpage
+\section{The common construction}
+\subsection{The twenty rows}
+Let \(X=2\xi\) as in [1]. Use both families in [1, Theorem 4.1] with \(c\le299\). They give eleven rows of the first family and nine of the second. For the row \((a_i,b_i,c_i,n_i,e_i)\), put
+\[
+ A_i=(2a_i-1)^2,\quad B_i=(2b_i-1)^2,\quad C_i=(2c_i-1)^2,\quad
+ d_i=B_i-A_i=C_i-B_i .
+\]
+For \(\ell_i(x)=-\log(1-d_i^2/(x+B_i)^2)\), the product formula under RH gives
+\begin{equation}\label{eq:rows}
+ \sum_{j\ge1}\ell_i(4\gamma_j^2)=-\log W_i,\qquad
+ W_i=\frac{X(a_i)X(c_i)}{X(b_i)^2}
+     =R_i\left(\frac{\zeta(n_i)}{\zeta(n_i+1)}\right)^{e_i}.
+\end{equation}
+Here \(R_i=P_{n_i}^{e_i}W_i\) is the positive rational value in [1, Theorem 4.1]. The \prooflink{checks/weights/rows.csv}{ordered table} has sixteen distinct \(n_i\). Each of \(11,47,107,191\) occurs twice, in different rows. The checks evaluate \(R_i\) exactly using Bernoulli numbers and compare both formulas for \(W_i\). Absolute convergence permits finite linear combinations.
+
+\subsection{Integer weights}
+Take the first \(m=20\) or \(19\) rows and a set \(\mathcal B\) of eight positive integers. Choose a primitive integer vector \(w\) satisfying
+\[
+\begin{aligned}
+ \sum_{i=1}^m w_i(A_i^j+C_i^j-2B_i^j)&=0 && (2\le j\le m-16),\\
+ \sum_{i=1}^m w_i\left(\frac1{(u+A_i)^j}+\frac1{(u+C_i)^j}
+              -\frac2{(u+B_i)^j}\right)&=0 && (u\in\mathcal B,\ j=1,2).
+\end{aligned}
+\]
+There are 19 equations for 20 unknowns or 18 for 19. Each of the five systems below has nullity one, as checked by exact elimination. Write
+\[
+ G(x)=\sum_{i=1}^m w_i\ell_i(x),\qquad
+ S=-\sum_{i=1}^m w_i\log W_i,\qquad f_w(t)=G(4t^2)/S.
+\]
+Let \(D(x)=\prod_{i\le m}(x+A_i)(x+B_i)(x+C_i)\) and \(Q(x)=\prod_{u\in\mathcal B}(x-u)^2\).
+Differentiating gives
+\begin{equation}\label{eq:sign}
+ -\tfrac12G'(x)=\sum_{i=1}^m\frac{w_i d_i^2}{(x+A_i)(x+B_i)(x+C_i)}
+                 =\frac{Q(x)N(x)}{D(x)} .
+\end{equation}
+In the expansion of \(G'\) at infinity the terms of orders \(x^{-1},x^{-2}\) vanish by equal spacing. The first equations cancel through \(x^{-(m-15)}\), so the numerator over \(D\) has degree at most \(2m+14\). The remaining equations force divisibility by \(Q\), of degree 16.
+
+Orient \(w\) by \(N(0)>0\). In every case \(N\) has degree \(2m-2\) and all its coefficients are positive. Thus \(G\) decreases strictly to zero, with only isolated stationary points. By \eqref{eq:rows}, \(S>0\) and \(\sum_j f_w(\gamma_j)=1\).
+
+\newpage
+\section{Convexity and the first ordinate}
+\subsection{The comparison for a pair}
+For functions \(h,k\) built with the same \(\mathcal B\), set \(P=N_hD_k\), \(R=N_kD_h\) and \(F=PR'-P'R\). Equation \eqref{eq:sign} gives
+\[
+ \frac{h'(t)}{k'(t)}=\frac{S_k}{S_h}\frac{P(4t^2)}{R(4t^2)} .
+\]
+Both pairs used in this paper have \(\deg F=190\), with all 191 coefficients strictly positive. Since \((P/R)'=-F/R^2\), the slope ratio decreases for all \(t>0\). It extends continuously through the common stationary points after cancellation. Consequently \(\Phi=h\circ k^{-1}\) is increasing and convex on the full range of \(k\), extended at zero by \(\Phi(0)=0\). Indeed, \(k\) decreases, so the slope increases with \(k(t)\). At a stationary point the two one-sided limiting slopes agree by the Cauchy mean value theorem on adjacent intervals.
+
+\begin{lemma}\label{lem:cap} Suppose \(0\le y_i\le b\) with \(b<Y=\sum_i y_i<2b\). If \(\Phi\) is convex on \([0,b]\) and \(\Phi(0)=0\), then
+\begin{equation}\label{eq:cap}
+ \sum_i\Phi(y_i)\le\Phi(b)+\Phi(Y-b)
+\end{equation}
+whenever \(\Phi\) is nonnegative and continuous there.\end{lemma}
+\begin{proof} A tail of total mass \(r<b\) contributes at most \(\Phi(r)\), since \(\Phi(y_i)\le y_i\Phi(r)/r\) if \(r>0\). Merge this tail into one entry. In the finite list, transfer mass from a smaller positive entry to a larger one below \(b\) until one reaches \(0\) or \(b\). Convexity makes the sum nondecreasing. Repetition leaves \(b,Y-b\) as the only positive entries.\end{proof}
+
+\subsection{Bounding the first ordinate}
+For \(h_1,k_1\) use respectively 20 and 19 rows, with
+\[
+ \mathcal B_1=\{4s^2:s=24,32,46,67,100,150,225,330\}.
+\]
+Take \(L_1=14.134\), \(U_1=14.135\), \(V_1=20.70445\). The last two inequalities alone constrain the auxiliary choice \(V_1>0\). The right column gives strict lower bounds.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Lower bound\\
+\midrule
+\(h_1(L_1)-1\) & \(1.3324\cdot10^{-4}\)\\
+\(k_1(U_1)-1/2\) & \(4.9921\cdot10^{-1}\)\\
+\(1-k_1(U_1)\) & \(7.8164\cdot10^{-4}\)\\
+\(k_1(U_1)+k_1(V_1)-1\) & \(7.2537\cdot10^{-8}\)\\
+\(1-h_1(U_1)-h_1(V_1)\) & \(5.4848\cdot10^{-8}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since \(h_1(\gamma_1)\le1<h_1(L_1)\), we have \(\gamma_1>L_1\). If \(\gamma_1\ge U_1\), apply Lemma~\ref{lem:cap} to \(y_i=k_1(\gamma_i)\) with \(b=k_1(U_1)\), \(Y=1\) and \(\Phi_1=h_1\circ k_1^{-1}\). Then \(1-b<k_1(V_1)\), giving the contradiction
+\[
+ 1=\sum_i\Phi_1(y_i)\le\Phi_1(b)+\Phi_1(1-b)<h_1(U_1)+h_1(V_1)<1.
+\]
+
+\newpage
+\section{The second ordinate}
+\subsection{Removing the first summand}
+For each function \(f\) constructed below, the first interval gives
+\begin{equation}\label{eq:subtract}
+ 1-f(L_1)<\sum_{i\ge2}f(\gamma_i)<1-f(U_1).
+\end{equation}
+This removes exactly one occurrence, without assuming that the first zero is simple. Choose two new sets of double roots in \(x=4t^2\). Each set contains 799 and the seven values \(4s^2\) in the last column.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Function & Rows & Values of \(s\)\\
+\midrule
+\(g_2\) & \(1\)--\(20\) & \(30,\ 44,\ 64,\ 96,\ 160,\ 240,\ 346\)\\
+\(h_2\) & \(1\)--\(20\) & \(32,\ 48,\ 72,\ 109,\ 182,\ 269,\ 443\)\\
+\(k_2\) & \(1\)--\(19\) & \(32,\ 48,\ 72,\ 109,\ 182,\ 269,\ 443\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The root at 799 lies close to the interval of possible \(4\gamma_1^2\). By \eqref{eq:sign} its squared factor suppresses the variation across that interval. The functions \(h_2,k_2\) differ from \(h_1,k_1\) even though they use the same rows.
+
+\subsection{The residual inequalities}
+Set \(G_+=1-g_2(U_1)\), \(H_-=1-h_2(L_1)\), \(K_-=1-k_2(L_1)\) and \(K_+=1-k_2(U_1)\). For \(L_2=20.88\), \(U_2=21.15\) and \(V_2=24.22413\) the interval certificate gives the following strict bounds.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Lower bound\\
+\midrule
+\(g_2(L_2)-G_+\) & \(4.09\cdot10^{-5}\)\\
+\(K_--k_2(U_2)\) & \(2.16\cdot10^{-2}\)\\
+\(2k_2(U_2)-K_+\) & \(9.97\cdot10^{-2}\)\\
+\(k_2(U_2)+k_2(V_2)-K_+\) & \(1.43\cdot10^{-7}\)\\
+\(H_--h_2(U_2)-h_2(V_2)\) & \(2.10\cdot10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:both}]
+From \eqref{eq:subtract}, \(g_2(\gamma_2)<G_+<g_2(L_2)\), so \(\gamma_2>L_2\). Suppose \(\gamma_2\ge U_2\). Put \(y_i=k_2(\gamma_i)\) for \(i\ge2\), \(b=k_2(U_2)\) and \(Y=\sum_{i\ge2}y_i\). The second and third inequalities show
+\[
+ b<K_-<Y<K_+<2b.
+\]
+The fourth gives \(Y-b<k_2(V_2)\). All \(y_i\) are at most \(b\). For \(\Phi_2=h_2\circ k_2^{-1}\), Lemma~\ref{lem:cap} and the fifth inequality give
+\[
+ H_-<\sum_{i\ge2}\Phi_2(y_i)
+ \le\Phi_2(b)+\Phi_2(Y-b)<h_2(U_2)+h_2(V_2)<H_-,
+\]
+a contradiction. Finally \(\gamma_1<U_1<L_2<\gamma_2\). A multiple first zero would occupy at least the first two ranks and force \(\gamma_1=\gamma_2\). This proves simplicity under RH.\end{proof}
+
+\newpage
+\section{Reproducing the certificates}
+The inputs are the formulas for \(W_i\), the root sets, and the rational test points printed above. The numerical checks require Python 3.10 or later and \texttt{python-flint} 0.9.0. All files are in the \href{https://github.com/alirezmota-zo/zohre-identity/tree/1ba15a9d89e5756d106274ae5a6dee754339f9bb/checks}{\texttt{checks} directory}, commit \texttt{1ba15a9d89}, included in \releaseZ.
+
+\subsection{Exact arithmetic}
+The \prooflink{checks/weights.py}{weight script} clears the denominators in each row of the five linear systems in \S~2.2, computes the integer nullspace, divides out the greatest common divisor and checks the equations. Exact division in \eqref{eq:sign} verifies all the imposed roots. The signs of the reduced numerator coefficients and of both polynomials \(F\) are checked in the original variable \(x\). The following files contain signed integers in row order, one per line. Digit counts exclude the sign.
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Vector & Equations & Entries & Digits & \(\deg N\)& SHA-256 prefix\\
+\midrule
+\prooflink{checks/weights/h1.txt}{\(h_1\)} &19&20&1644--1652&38&\texttt{4791452c1be5}\\
+\prooflink{checks/weights/k1.txt}{\(k_1\)} &18&19&1526--1533&36&\texttt{134be591ce9e}\\
+\prooflink{checks/weights/g2.txt}{\(g_2\)} &19&20&1611--1618&38&\texttt{746fa3e480ca}\\
+\prooflink{checks/weights/h2.txt}{\(h_2\)} &19&20&1588--1596&38&\texttt{dcd87ada7ce3}\\
+\prooflink{checks/weights/k2.txt}{\(k_2\)} &18&19&1487--1494&36&\texttt{56c34d8c8a70}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \prooflink{checks/weights/SHA256SUMS}{full SHA-256 manifest} covers all five vectors and the ordered table. Running \texttt{python3 weights.py} compares the regenerated bytes with the published files.
+
+\subsection{Interval arithmetic}
+For the first interval run \prooflink{checks/zohre_zero_bound.py}{\texttt{python3 zohre\_zero\_bound.py}}. To check both intervals together run \prooflink{checks/second_zero.py}{\texttt{python3 second\_zero.py}}. The latter rechecks the first bound before using it. The scripts evaluate the two expressions for every \(W_i\) using Arb and test that the enclosures overlap. The rational and prime-product expression supplies the logarithms in \(S\). The positive normalizations and all ten strict bounds passed at 384, 768 and 1,408 bits. An inconclusive comparison raises an error. The \prooflink{checks/both-checks.txt}{output record} includes each margin.
+
+These checks establish the finite inequalities using interval arithmetic. They take the analytical identities and RH as inputs. The numerical proof is separate from the Lean proof for general ranks [5].
+
+\subsection{Contributions}
+Ali Reza Motavalli posed the question of extracting individual zeros from these products and takes responsibility for this paper. OpenAI's ChatGPT constructed the first pair of functions and the convexity proof. For the second interval it developed the subtraction argument and the three new weight systems. It wrote the certificate scripts for both bounds. This revision used Codex (GPT-6) on 14 December 2026.
+
+\begin{zrefs}
+\iv{1} A. R. Motavalli, \emph{The Zohre Identity}, \releaseZ, Theorem 4.1, 2026.
+\iv{2} Lean FRO and Mathlib Initiative, \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{\emph{Lean verification of the Riemann hypothesis}}, 21 November 2026. See also A. Sutherland's \href{https://math.mit.edu/~drew/shortgrh/}{verification files}.
+\iv{3} E. W. Weisstein, \href{https://mathworld.wolfram.com/RiemannZetaFunctionZeros.html}{\emph{Riemann Zeta Function Zeros}}, MathWorld.
+\iv{4} S. D. Miller, \href{https://arxiv.org/abs/math/0112196}{\emph{The highest-lowest zero and other applications of positivity}}, arXiv:math/0112196.
+\iv{5} A. R. Motavalli, \emph{Computability of zeta zeros from sparse ratios of zeta values}, \releaseZ, 2026.
+\end{zrefs}
+\end{document}

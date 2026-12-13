@@ -1,0 +1,395 @@
+% Compile twice with pdfLaTeX. Text and mathematics use Latin Modern.
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={Computability of zeta zeros from sparse ratios of zeta values},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{Computability of zeta zeros from sparse ratios of zeta values}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries\papertitle\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\U}{\mathcal U}
+\newcommand{\zp}{\prod_{\rho\in\U}}
+\newcommand{\zs}{\sum_{\rho\in\U}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\g}{\gamma_1}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\draft}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/e075d8fdaba09e4b8345a1b2930569652350c0e9}{\emph{The Zohre Identity}, v1.1.0}}
+\newcommand{\github}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/e075d8fdaba09e4b8345a1b2930569652350c0e9/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/alirezmota-zo/zohre-identity/blob/1ba15a9d89e5756d106274ae5a6dee754339f9bb/#1}{#2}}
+\newcommand{\releaseZ}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/v1.2.0}{v1.2.0}}
+\newenvironment{zrefs}{%
+ \section*{References}
+ \begingroup\fontsize{9}{11}\selectfont
+ \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+}{\par\endgroup}
+\newcommand{\iv}[1]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}\ignorespaces}
+\begin{document}
+
+\frontmatterZ{Assume the Riemann hypothesis. The ordinate of any nontrivial zeta zero can be approximated from its rank and the ratios \(\zeta(n+1)/\zeta(n)\) on an effectively enumerable unbounded set of integers \(n\ge2\). No previous ordinate or separation estimate is needed. At integer scale \(M\) every successful test has error at most \(2/M\). We formalize two quadratic sequences in Lean. The construction proves computability in principle. Even at the first scale giving the stated success bound for the lowest zero, the degree of the counting polynomial has more than \(10^{15}\) decimal digits.}
+
+\section{Introduction}
+The two families in [1, Theorem 4.1] supply sparse samples of a Dirichlet series. How can one extract a particular zero from them without already knowing the lower zeros?
+
+\subsection{The result}
+We assume the Riemann hypothesis (RH) throughout. On 21 November 2026 the Lean FRO and the Mathlib Initiative certified the Lean proof of RH [8]. We rely on that machine verification and cite no refereed human proof. Write \(0<\gamma_1\le\gamma_2\le\cdots\) for the positive ordinates, counted with analytic multiplicity.
+\begin{theorem}[Reconstruction by rank]\label{thm:rank} Fix either sequence in \S~2. For integers \(k\ge0\) and \(M\ge1\) one can determine a finite list of indices, a prime cutoff and a positive tolerance from \(k,M\) alone. Given rational approximations to the truncated log samples at these indices within that tolerance, the test of \S~6 reports failure or returns a rational \(y\) with
+\begin{equation}\label{eq:rank}
+ |y-\gamma_{k+1}|\le2/M.
+\end{equation}
+It returns such a \(y\) whenever \(M\ge\gamma_{k+1}+1\).\end{theorem}
+For error below \(\varepsilon\), begin with an integer \(M>2/\varepsilon\) and increment until success. Under RH, \(1/2\pm iy\) approximate the two conjugate zeros with the same error.
+
+\subsection{What the data contain}
+The inputs are individual ratios or their equivalent zero products, before cancellation. The resulting rational constants alone are insufficient for this proof. Any unbounded set of integer indices works for interpolation (\S~3.1). To implement the search one needs effective access to such indices. Uniqueness of Dirichlet coefficients from values tending to the right is classical [9].
+
+\subsection{How the rank enters}
+Interpolation supplies \(\log\zeta(s)\) for \(s\ge3\). A quotient of completed values then gives moments of the ordinates. A polynomial threshold tests the count against \(k+1/2\), with room for rounding. Ties between ordinates require no special treatment.
+
+\subsection{The cost}
+For \(k=0\) the first scale covered by the success bound is \(M=16\) [10]. Then \(d=1/22{,}316{,}176\) and \(l=3{,}984{,}093{,}690{,}103{,}808\) in \S~5.2. The degrees obey \(D_0=1\), \(D_{j+1}=2D_j+1\), so \(D_l=2^{l+1}-1\). Its decimal length is \(1{,}199{,}331{,}706{,}256{,}845\). The procedure is computationally infeasible.
+
+\newpage
+\section{The two sample sequences}
+Set \(X(s)=2\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\), continued with \(X(0)=X(1)=1\). Write \(C(s)=\log|s(s-1)\pi^{-s/2}\Gamma(s/2)|\) for \(s>1\). For \(n\ge2\), define
+\begin{equation}\label{eq:prime}
+P_n=\prod_{p\ {\rm prime}}\left(1-\frac1{1+p+\cdots+p^n}\right)
+   =\frac{\zeta(n+1)}{\zeta(n)},\qquad A(n)=-\log P_n.
+\end{equation}
+Use \(m=r+1\), \(r=0,1,\ldots\). A subsequence of the second family suffices.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+&\textsf{Family I}&\textsf{Family II, even index \(2m\)}\\
+\midrule
+\(n\)&\(2m^2\)&\(12m^2-1\)\\
+\(a\)&\(2m(m-1)\)&\(n\)\\
+\(b\)&\(n+1\)&\(6m(2m+1)+2\)\\
+\(c\)&\(2m(m+1)\)&\(3(2m+1)^2-1\)\\
+First three \(n\)&\(2,8,18\)&\(11,47,107\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection{Converting a zero product into a sample}
+For \(q_s=(2s-1)^2\) and \(D=q_b-q_a=q_c-q_b\), the paired Hadamard product gives, under RH,
+\[
+ W=\prod_{\gamma>0}\left[1-\frac{D^2}{(4\gamma^2+q_b)^2}\right]
+    =\frac{X(a)X(c)}{X(b)^2}.
+\]
+The formal definition uses the modulus of the complex factor with \(z_\rho=(\rho-\tfrac12)/i\) in place of \(\gamma\). RH identifies those two forms. Write \(E(s)=\log X(s)\) at the even arguments, including \(E(0)=0\). Substituting \(X\) gives
+\[
+\begin{aligned}
+ {\rm I}\qquad A(n)&=\tfrac12(\log W-E(a)-E(c))+C(b)+\log\zeta(n),\\
+ {\rm II}\qquad A(n)&=\log W+2E(b)-E(c)-C(n)-\log\zeta(n+1).
+\end{aligned}
+\]
+Every auxiliary zeta value on the right has a positive even index. For \(v\ge1\),
+\[
+ \zeta(2v)=(-1)^{v+1}2^{2v-1}\pi^{2v}\frac{B_{2v}}{(2v)!}.
+\]
+Consequently both formulas need only their respective sequence of \(W\)'s and known constants. For example, \(P_2^2 W=8/15\) at the first index of family I, so \(A(2)=\tfrac12\log(15W/8)\).
+
+\subsection{What multiplication removes}
+The rational cancellation removes the odd zeta value. Retaining either \(P_n\) or \(W\) separately preserves that information. In the second row, for instance, \(n=11\) gives \((a,b,c)=(11,20,26)\), so the only odd zeta value in the quotient is \(\zeta(11)\).
+
+\textit{Formalization.} The conversions are \(\mathsf{family\_input}\) and \(\mathsf{family\_input}_2\). A second proof for family I uses the positive rational constants \(P_n^2 W\) in the original classification.
+
+\subsection{The size of the interpolation coefficients}
+Large numbers occur before any moments are formed. For the first family, take \(s=3\) and \(\varepsilon=1/2\) in Lemma~\ref{lem:interp}. The first pivot is \(\ell=9\), \(r=72\), \(n=10{,}658\). The integer part of \(9^{10656}/8\) has \(10{,}168\) digits. With \(r'=128(1+9^{10656})\), the next index \(2(r'+1)^2\) lies between \(2\cdot10^{20341}\) and \(3\cdot10^{20341}\). The script \prooflink{checks/cost.py}{\texttt{cost.py}} checks these sizes and the degree in \S~1.4.
+
+\newpage
+\section{Interpolation on the integers}
+For integers \(\ell\ge2\), let \(\Lambda\) denote the von Mangoldt function and set
+\[
+ \mu_\ell=\frac{\Lambda(\ell)(1-1/\ell)}{\ell^2\log\ell},
+ \qquad d_r=n_r-2,\qquad A_r=A(n_r).
+\]
+The logarithmic Euler expansion gives nonnegative masses with
+\begin{equation}\label{eq:sample}
+\sum_{\ell\ge2}\mu_\ell=\log\zeta(2)-\log\zeta(3)\le1,\qquad
+ A_r=\sum_{\ell\ge2}\mu_\ell\ell^{-d_r}.
+\end{equation}
+Both sequences in \S~2 satisfy \(d_r\ge r\). For \(s\ge3\),
+\[
+ \log\zeta(s)=\sum_{\ell\ge2}\mu_\ell K_s(\ell),\qquad
+ K_s(\ell)=\frac{\ell}{\ell-1}\ell^{2-s},\qquad 0<K_s(\ell)\le\frac2\ell .
+\]
+
+\begin{lemma}[Finite interpolation]\label{lem:interp}
+For each real \(s\ge3\) and every \(\varepsilon>0\) one can approximate \(\log\zeta(s)\) within \(\varepsilon\) by a finite linear combination of the chosen samples. The coefficients are independent of the sample values.\end{lemma}
+
+\begin{proof} Put \(N=\lceil4/\varepsilon\rceil\). Retain \(K_s\) on \(2,\ldots,N+1\) and set the target to zero beyond this range. The uniform error is at most \(\varepsilon/2\). Start with residual \(f=K_s\), bound \(B=1\) and remaining error \(e=\varepsilon/2\).
+
+For \(\ell=N+1,N,\ldots,2\), choose
+\[
+ r=\left\lceil\frac{2\ell B}{e}\right\rceil,\qquad d=d_r,\qquad c=f(\ell)\ell^d.
+\]
+Add \(cA_r\) to the answer. Replace the residual on \(i<\ell\) by \(f(i)-c\,i^{-d}\), then replace \(B\) by \(B+B\ell^d\) and halve \(e\).
+
+The new term matches \(f\) at \(\ell\). At \(i>\ell\) it contributes in absolute value at most
+\[
+ B\left(\frac{\ell}{\ell+1}\right)^d
+ \le\frac B{1+d/\ell}\le\frac e2
+\]
+using the budget before this step. The updated \(B\) bounds the new residual. Induction on the remaining prefix, with zero target outside it, bounds the total interpolation error by the starting budget. Adding the truncation error gives \(\varepsilon\) uniformly. Integration against \(\mu\) preserves this bound because the total mass is at most one.\end{proof}
+
+\subsection{Why unbounded exponents help}
+At a pivot \(\ell\), the rescaled function is \(f(\ell)(\ell/i)^d\). Its values at larger integers decay uniformly as \(d\) grows. Values at smaller integers can grow, but there are only finitely many and they are handled in subsequent steps. This explains the poor numerical conditioning.
+
+In fact, any unbounded set of integer indices \(n\ge2\) suffices for the interpolation. At each pivot choose an available \(n\) with \(n-2\ge 2\ell B/e\). The same estimate applies. An effective enumeration makes this search finite. The same proof then recovers the moments in \S~4 and the rank test in \S~6 directly.
+
+For comparison, the positive exponents in family I have \(\sum_{m\ge2}(2m^2-2)^{-1}<\infty\). By the M\"untz--Sz\'asz theorem [11], even with the constant function, their powers are not dense in \(C[0,1]\). The interpolation here takes place on the discrete nodes \(1/\ell\) accumulating at zero. The adjacent nodes are separated at each finite pivot.
+
+\textit{Formalization.} The two instances of \(\mathsf{predict\_error}\) cover the explicit quadratic sequences. The general observation above is a consequence on paper.
+
+\newpage
+\section{From the samples to zero moments}
+For each occurrence of an upper zero let \(x_i=u(\gamma_i)\), where
+\[
+ u(y)=\frac{1}{y^2+25/4}, \qquad
+ s(t)=\frac{1+\sqrt{25+4t}}2,\qquad t\ge0.
+\]
+We have \(0<x_i<1\) and \(\sum_i x_i\le1\). Indeed the estimate at \(X(2)\) in the original note gives \(\sum_i 2/(\gamma_i^2+3)\le\log(\pi/3)<1\), which suffices term by term.
+
+\subsection{A generating function on the positive real axis}
+Under RH, \(\rho_i(1-\rho_i)=\gamma_i^2+1/4\). In the paired product take the quotient at \(s(t)\) and \(3\). Since \(s(t)(s(t)-1)=6+t\), taking logarithms gives
+\begin{equation}\label{eq:spectral}
+L(t)=\log X(s(t))-\log X(3)=\sum_i\log(1+t x_i).
+\end{equation}
+This series converges since \(0\le\log(1+t x_i)\le t x_i\). To approximate \(L(t)\) with budget \(e>0\), use \(C(s(t))-C(3)\) and approximate the two log zeta terms within \(e/4\) each. This leaves \(e/2\) for the difference from all sufficiently large finite partial sums.
+
+\subsection{Recovering powers with finite differences}
+Let \(p_j=\sum_i x_i^j\). Expanding the logarithm gives the Taylor series
+\[
+ L(t)=\sum_{j\ge1}\frac{(-1)^{j-1}}{j}p_jt^j,\qquad |t|<1 .
+\]
+The formula uses the analytic continuation near zero of \eqref{eq:spectral}. The absolute sum is bounded by \(\sum_i x_i\sum_{j\ge1}|t|^j/j\). The following finite differences recover these same moments with explicit errors.
+Put \(R_j(t,x)=x^{j+1}/(1+t x)\). For \(0\le x\le1\) and \(h>0\),
+\[
+ 0\le R_j(t,x)-R_j(t+h,x)
+   =\frac{h x^{j+2}}{(1+t x)(1+(t+h)x)}\le h x.
+\]
+The inequalities \(1-y^{-1}\le\log y\le y-1\) for \(y>0\) show that
+\[
+ R_0(t+h,x)\le\frac{\log(1+(t+h)x)-\log(1+t x)}h\le R_0(t,x).
+\]
+For each subsequent order the exact identity
+\[
+ R_{j+1}(t+h,x)=\frac{R_j(0,x)-R_j(t+h,x)}{t+h}
+\]
+reduces the problem to two lower orders. For a requested error \(e\) use \(h=e/2\) and approximate the quotient within \(e/2\). The total shift error is at most \(h\sum_i x_i\le e/2\). Split an addition budget in half and pass \(e/(1+|c|)\) to a term scaled by \(c\).
+
+This finite recursion at \(t=0\) supplies every positive power sum. It therefore approximates \(\sum_i Q(x_i)\) for every polynomial \(Q\) with \(Q(0)=0\). The absence of a constant term matters because there are infinitely many zeros. For instance, a sum of \(x_i(1-x_i)\) is obtained from the first moment minus the second, with half the error assigned to each.
+
+\textit{Formalization.} The predicate \(\mathsf{Good}\) compares a finite affine expression with every sufficiently large finite subsum. The proof combines finitely many such bounds. It requires no differentiation of an infinite sum.
+
+\newpage
+\section{Counting through a polynomial}
+A height \(t>0\) has rank \(k+1\) when at most \(k\) occurrences of zeros have height strictly below \(t\) and at least \(k+1\) have height at most \(t\). Two different heights cannot both obey these conditions. A multiple zero occupies consecutive ranks at the same height.
+
+\subsection{Every rank exists}
+Bounded height ranges have finitely many occurrences by discreteness of the analytic divisor. To see infinitude, let \(s\ge3\). The gamma recurrence and \(0\le\log\zeta(s)\le1\) imply
+\[
+ \log X(s+2)-\log X(s)
+ =\log\!\left(\frac{(s+2)(s+1)}{s(s-1)}\frac{s}{2\pi}\right)
+    +\log\frac{\zeta(s+2)}{\zeta(s)}
+ \ge\log\frac{s}{2\pi}-1 .
+\]
+Each zero contributes \(\log(1+(4s+2)/(\gamma_i^2+(s-1/2)^2))\le\log16\). Finitely many zeros would give a bounded difference, a contradiction. Choose any \(k+1\) occurrences and take the ordered list through their maximum. Its \((k+1)\)-st member gives the required rank. Conversely, each occurrence appears in such a list.
+
+\subsection{An approximation to a counting function}
+For \(a,x\in[0,1]\), start at \(Q_0(x)=x\) and iterate
+\begin{equation}\label{eq:count}
+Q_{l+1}=Q_l+(x-a)Q_l(1-Q_l).
+\end{equation}
+The interval \([0,1]\) is invariant since \(q-q(1-q)\ge0\) and \(q+q(1-q)\le1\). The sequence decreases for \(x<a\) and increases for \(x>a\). For \(0<d\le1\) this gives
+\[
+ \begin{array}{lll}
+ x\le a-d&\Longrightarrow& Q_l(x)\le x(1-d^2)^l,\\
+ x\ge a+d&\Longrightarrow& 1-Q_l(x)\le (1-x)(1-d^2)^l.
+ \end{array}
+\]
+In the first case \(1-Q_l\ge1-x\ge d\). In the second \(Q_l\ge x\ge d\). Substitution gives the stated geometric bounds by induction.
+
+Take \(l=\lceil8(k+1)/d^2\rceil\). Then \(w=(1-d^2)^l\le1/(1+ld^2)\) and \((k+1)w\le1/8\). Since \(u\) decreases on the nonnegative axis, the rank conditions give
+\[
+\begin{aligned}
+ u(t)\ge a+d &\ \Longrightarrow\ \sum_i Q_l(x_i)\ge (k+1)(1-w)\ge k+7/8,\\
+ u(t)\le a-d &\ \Longrightarrow\ \sum_i Q_l(x_i)\le k+w\sum_i x_i\le k+1/8 .
+\end{aligned}
+\]
+The factor \(x\) in the first geometric bound controls the entire infinite tail. A constant pointwise error alone would not suffice.
+
+\newpage
+\section{A finite certificate at scale \texorpdfstring{\(M\)}{M}}
+Approximate the polynomial sum in \S~5 by a family I affine expression \(F\) with error \(1/8\), using \S~4. Allow another \(1/8\) for data and evaluation errors. A value \(v\) passes when \(v>k+1/2\). The two bounds in \S~5 imply a pass for \(u(t)\ge a+d\) and a failure for \(u(t)\le a-d\). Inside the intervening band either response is allowed.
+
+\subsection{From a decision to an ordinate}
+For \(M\ge1\) put \(h=1/M\). Test the grid \(y=j/M\), \(0\le j\le M^2\), with
+\begin{equation}\label{eq:band}
+a=u(y),\qquad d=\frac{h^2}{((M+1)^2+25/4)^2}.
+\end{equation}
+Subtracting fractions gives \(u(y)-u(y+h)\ge d\) for \(0\le y\le M\). Thus \(t+h\le y\) forces a pass and \(y+h\le t\) forces failure. At the first passing point \(y\), we have \(y>t-h\). If \(y>0\), failure at \(y-h\) gives \(y<t+2h\). The upper bound is automatic at zero. Therefore \(|y-t|\le2/M\). At \(M\ge t+1\) the endpoint passes. This proves eventual success and convergence. It remains to check the error budget for finite input data.
+
+\subsection{Replacing all data by finite prime sums}
+Write \(A_r^{(N)}\) for the sum of the negative logarithms of the local factors over \(p\le N\). Each local factor \(b\) has \(1/2\le b\le1\) and \(b\ge b_2^2\), where \(b_2=1-1/(p^2+p+1)\). For \(1/2\le b\le1\), integration of \(1/x\le2\) from \(b\) to 1 gives \(-\log b\le2(1-b)\le2(1-b_2^2)\le4/p^2\). Hence
+\begin{equation}\label{eq:tail}
+|A_r^{(N)}-A_r|\le4/N \qquad (N\ge1)
+\end{equation}
+in either family. Let \(C_F\) be a bound for the sum of absolute input coefficients. Assign zero to a constant, one to a sample, add at a sum and multiply by \(|c|\) at a scaling by \(c\). Thus input error \(\eta\) changes the answer by at most \(C_F\eta\).
+
+\textbf{Family I.} Choose \(N\ge\max(1,64C_F)\). The prime error is at most \(1/16\). Evaluate the resulting finite expression within \(1/16\).
+
+\textbf{Family II.} Translate \(F\) to \(G\) with error \(1/16\) by replacing each family I sample by \(\log\zeta(n)-\log\zeta(n+1)\) from family II via Lemma~\ref{lem:interp}. Use the even formula at \(n=2\) and the budget splitting in \S~4. Choose \(N\ge\max(1,128C_G)\) and evaluate \(G\) within \(1/32\). The extra errors total at most \(1/16+1/32+1/32=1/8\).
+
+To use one cutoff over the grid, take a rational upper bound \(B\ge1\) for all coefficient costs and let \(N=\lceil128B\rceil\). Use the union of the trial indices. Input tolerance \(1/(64B)\) costs at most \(1/64\) in each trial. Allow another \(1/64\) for evaluating coefficients, constants and arithmetic, as in \S~7.2. This meets both evaluation budgets. This proves Theorem~\ref{thm:rank}.\qed
+
+\subsection{Enclosing the normalizing factors}
+The elementary product for \(\Gamma\) [4] gives, with \(v=s/2-1\ge0\),
+\[
+ \log\Gamma(1+v)=-\gamma_{\rm E}v+
+ \sum_{j=1}^{J}\left(\frac vj-\log(1+v/j)\right)+R_J,
+ \qquad 0\le R_J\le\frac{v^2}{2J}.
+\]
+Indeed \(0\le z-\log(1+z)\le z^2/2\) for \(z\ge0\). Replacing Euler's constant by \(H_J-\log J\) costs at most \(v/J\) by integral comparison. This illustrates how to enclose normalizing constants. These implementation details are separate from the Lean theorem.
+
+\newpage
+\section{Scope of the verification}
+\subsection{The formal result}
+The Lean 4.35.0 modules \prooflink{reconstruction/Reconstruction.lean}{\texttt{Reconstruction.lean}} and \prooflink{reconstruction/Second.lean}{\texttt{Second.lean}} at commit \href{https://github.com/alirezmota-zo/zohre-identity/tree/1ba15a9d89e5756d106274ae5a6dee754339f9bb/reconstruction}{\texttt{1ba15a9d89}} use the base formalization of [1]. In the namespace \(\mathsf{Zohre.Recover}\) they prove
+\[
+ \mathsf{both}\;:\;\mathsf{RiemannHypothesis}\ \longrightarrow\
+ \mathsf{Reconstruction}\ \land\ \mathsf{Reconstruction}_2 .
+\]
+Appendix A prints both definitions. The first includes existence and coverage of ranks, convergence and certified finite trials. The second uses the same ranks and translates every measurement to family II. The general unbounded-set assertion in \S~3.1 is a paper argument.
+
+The local axiom reports list only \(\mathsf{propext}\), \(\mathsf{Classical.choice}\) and \(\mathsf{Quot.sound}\). The independent checker \texttt{con-ron} in verified mode accepted \prooflink{reconstruction/certificate/release-local.txt}{63,441 local declarations}. The combined export [2, 3] applies \(\mathsf{both}\) to the external RH theorem. Its \prooflink{reconstruction/certificate/combined-con-ron.log}{218,596 declarations} were accepted using a disk-backed allocation helper, documented in the package. The full upstream source build and separate standard Lean kernel replay were not completed here.
+
+\subsection{Numerical implementation}
+The definitions use mathematical real numbers. Lean proves the error bounds for rounded trial values meeting the stated tolerances. The formalization supplies no executable interval evaluator. No zero was computed by executing this full construction.
+
+For an implementation, compare a rational approximation of each trial with \(k+1/2\). If it ties, record a failure. Either answer in the undecided band is safe. Use rational upper bounds on costs. For family II one can use a common positive rational error \(\delta\) with \(C_F\delta\le1/16\) on all family I inputs, by the stability estimate in \S~6. This avoids computing ceilings at exact, potentially irrational, recursive error budgets. In Lemma~\ref{lem:interp}, \(B,e\) and the pivot indices use only rational arithmetic for rational initial budgets. The coefficients at real \(s\) can be enclosed separately.
+
+\subsection{Relation to existing work}
+Choulli [5] studies coefficient recovery for Dirichlet series in a heat equation problem. Voros [6] studies shifted sums over the zeros. Kawalec's recurrences [7] use previous ordinates to find the next one. Here the rank enters a polynomial threshold directly. The size estimates in \S\S~1.4 and 2.3 explain the cost of doing so.
+
+
+\subsection{Contributions} Ali Reza Motavalli posed the problem of recovering a zero from its rank and takes responsibility for this paper. OpenAI's ChatGPT devised the interpolation and rank test, proved the bounds and wrote the two Lean modules. This revision used Codex (GPT-6) on 14 December 2026.
+
+\begin{zrefs}
+\iv{1} A. R. Motavalli, \emph{The Zohre Identity}, \releaseZ, Theorem 4.1, 2026.
+\iv{2} A. Sutherland, \href{https://math.mit.edu/~drew/shortgrh/}{\emph{Verification files for the shorter Lean proof of RH and of GRH for Dirichlet L-functions}}, 2026.
+\iv{3} \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{\texttt{lsernau/grh-lean}}, readable edition, commit \texttt{72fead10}, 2026.
+\iv{4} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.8.E2}{formula 5.8.2}.
+\iv{5} M. Choulli, \href{https://www.rivmat.unipr.it/vols/2016-7-2/choulli.html}{\emph{Various stability estimates for the problem of determining an initial heat distribution from a single measurement}}, Riv. Mat. Univ. Parma \textbf{7} (2016), 279--307.
+\iv{6} A. Voros, \href{https://www.numdam.org/article/AIF_2003__53_3_665_0.pdf}{\emph{Zeta functions for the Riemann zeros}}, Ann. Inst. Fourier \textbf{53} (2003), 665--699.
+\iv{7} A. Kawalec, \href{https://arxiv.org/abs/2012.06581}{\emph{Analytical recurrence formulas for non-trivial zeros of the Riemann zeta function}}, arXiv:2012.06581.
+\iv{8} Lean FRO and Mathlib Initiative, \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{\emph{Lean verification of the Riemann hypothesis}}, 21 November 2026.
+\iv{9} T. M. Apostol, \emph{Introduction to Analytic Number Theory}, Springer, 1976, Theorem 11.3.
+\iv{10} A. R. Motavalli, \emph{The first two zeta zeros from twenty products}, \releaseZ, Theorem 1.1, 2026.
+\iv{11} A. Ferré Moragues, \href{https://math.osu.edu/sites/math.osu.edu/files/What\%20is\%202018\%20Muntz\%20Szasz\%20Theorem.pdf}{\emph{What is the M\"untz--Sz\'asz theorem?}}
+\end{zrefs}
+\newpage
+\section*{Appendix A. The Lean statements}
+The definitions below are taken from \prooflink{reconstruction/Reconstruction.lean}{\texttt{Reconstruction.lean}} and \prooflink{reconstruction/Second.lean}{\texttt{Second.lean}}. Here \texttt{Upper} counts multiplicities, \texttt{ht} is the ordinate and \texttt{cut} can vary over the trial grid. The two principal statements appear last.
+\par\smallskip
+\begingroup\ttfamily\fontsize{8.7}{10.25}\selectfont\parindent0pt\relax
+\noindent\hspace*{0.0em}\mbox{structure Ranked (k : \ensuremath{\mathbb{N}}) (t : \ensuremath{\mathbb{R}}) : Prop where}\par
+\noindent\hspace*{1.06em}\mbox{pos : 0 < t}\par
+\noindent\hspace*{1.06em}\mbox{below : \ensuremath{\exists} s : Finset Upper, s.card \ensuremath{\le} k \ensuremath{\land} \ensuremath{\forall} i, i \ensuremath{\notin} s \ensuremath{\to} t \ensuremath{\le} ht i}\par
+\noindent\hspace*{1.06em}\mbox{through : \ensuremath{\exists} s : Finset Upper, s.card = k+1 \ensuremath{\land} \ensuremath{\forall} i \ensuremath{\in} s, ht i \ensuremath{\le} t}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Result (p : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{R}}) : Prop :=}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} k, \ensuremath{\exists} i : Upper, Ranked k (ht i)) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} i : Upper, \ensuremath{\exists} k, Ranked k (ht i)) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} (k : \ensuremath{\mathbb{N}}) (t : \ensuremath{\mathbb{R}}), Ranked k t \ensuremath{\to}}\par
+\noindent\hspace*{3.18em}\mbox{Tendsto (recover p k) atTop (\ensuremath{\mathcal{N}} t) \ensuremath{\land}}\par
+\noindent\hspace*{3.18em}\mbox{\ensuremath{\forall} M : \ensuremath{\mathbb{N}}, 1 \ensuremath{\le} M \ensuremath{\to} \ensuremath{\forall} v : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{R}},}\par
+\noindent\hspace*{4.24em}\mbox{(\ensuremath{\forall} j, j \ensuremath{\le} M\textasciicircum{}2 \ensuremath{\to} |v j - scan p k M j| \ensuremath{\le} 1/8) \ensuremath{\to}}\par
+\noindent\hspace*{4.24em}\mbox{(t+1 \ensuremath{\le} M \ensuremath{\to} (passes k M v).Nonempty) \ensuremath{\land}}\par
+\noindent\hspace*{4.24em}\mbox{((passes k M v).Nonempty \ensuremath{\to} |decode k M v - t| \ensuremath{\le} 2 / (M:\ensuremath{\mathbb{R}}))) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} i : Upper, rho i = (1:\ensuremath{\mathbb{C}})/2 + (ht i:\ensuremath{\mathbb{C}})*Complex.I) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} s : \ensuremath{\mathbb{C}}, riemannZeta s = 0 \ensuremath{\to} (\ensuremath{\neg} \ensuremath{\exists} n : \ensuremath{\mathbb{N}}, s = -2 * (n+1)) \ensuremath{\to} s \ensuremath{\ne} 1 \ensuremath{\to}}\par
+\noindent\hspace*{2.12em}\mbox{\ensuremath{\exists} i : Upper, s = rho i \ensuremath{\lor} s = 1 - rho i)}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Claim : Prop := Result sample \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\exists} r : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{Q}}, (\ensuremath{\forall} i, 0 < r i) \ensuremath{\land} Calibrated (fun i => r i)) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} rc, Calibrated rc \ensuremath{\to} Result (fromZero rc family))}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Ready (k M : \ensuremath{\mathbb{N}}) (cut : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{N}}) (v : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{R}}) :=}\par
+\noindent\hspace*{1.06em}\mbox{\ensuremath{\forall} j, j \ensuremath{\le} M\textasciicircum{}2 \ensuremath{\to} 0 < cut j \ensuremath{\land} 64*(readout k M j).cost \ensuremath{\le} (cut j:\ensuremath{\mathbb{R}}) \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{|v j - scan (finiteSample (cut j)) k M j| \ensuremath{\le} 1/16}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Ready\ensuremath{{}_{2}} (k M : \ensuremath{\mathbb{N}}) (cut : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{N}}) (v : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{R}}) :=}\par
+\noindent\hspace*{1.06em}\mbox{\ensuremath{\forall} j, j \ensuremath{\le} M\textasciicircum{}2 \ensuremath{\to} 0 < cut j \ensuremath{\land} 128*(readout\ensuremath{{}_{2}} k M j).cost \ensuremath{\le} (cut j:\ensuremath{\mathbb{R}}) \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{|v j - values\ensuremath{{}_{2}} (finiteSample\ensuremath{{}_{2}} (cut j)) k M j| \ensuremath{\le} 1/32}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def FiniteResult : Prop :=}\par
+\noindent\hspace*{1.06em}\mbox{\ensuremath{\forall} k t, Ranked k t \ensuremath{\to} \ensuremath{\forall} M : \ensuremath{\mathbb{N}}, 1 \ensuremath{\le} M \ensuremath{\to} \ensuremath{\forall} c v, Ready k M c v \ensuremath{\to}}\par
+\noindent\hspace*{2.12em}\mbox{(t+1 \ensuremath{\le} M \ensuremath{\to} (passes k M v).Nonempty) \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{((passes k M v).Nonempty \ensuremath{\to} |decode k M v - t| \ensuremath{\le} 2 / (M:\ensuremath{\mathbb{R}}))}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def ArbitraryPrecision : Prop :=}\par
+\noindent\hspace*{1.06em}\mbox{\ensuremath{\forall} k, \ensuremath{\exists}! t : \ensuremath{\mathbb{R}}, Ranked k t \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{Tendsto (finiteHeight k) atTop (\ensuremath{\mathcal{N}} t) \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{\ensuremath{\forall} e : \ensuremath{\mathbb{R}}, 0 < e \ensuremath{\to} \ensuremath{\forall}\ensuremath{{}^{\mathrm f}} M : \ensuremath{\mathbb{N}} in atTop,}\par
+\noindent\hspace*{3.18em}\mbox{(passes k M (finiteValues k M)).Nonempty \ensuremath{\land}}\par
+\noindent\hspace*{3.18em}\mbox{|finiteHeight k M - t| \ensuremath{\le} 2 / (M:\ensuremath{\mathbb{R}}) \ensuremath{\land} 2 / (M:\ensuremath{\mathbb{R}}) < e}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Reconstruction : Prop :=}\par
+\noindent\hspace*{1.06em}\mbox{Claim \ensuremath{\land} Result (familyInput family) \ensuremath{\land} FiniteResult \ensuremath{\land} ArbitraryPrecision \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} N : \ensuremath{\mathbb{N}}, 0 < N \ensuremath{\to} \ensuremath{\forall} r, |finiteSample N r - sample r| \ensuremath{\le} 4/(N:\ensuremath{\mathbb{R}}))}\par
+\vspace{3.5pt}
+\noindent\hspace*{0.0em}\mbox{def Reconstruction\ensuremath{{}_{2}} : Prop :=}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} N : \ensuremath{\mathbb{N}}, 0 < N \ensuremath{\to} \ensuremath{\forall} r, |finiteSample\ensuremath{{}_{2}} N r - sample\ensuremath{{}_{2}} r| \ensuremath{\le} 4/(N:\ensuremath{\mathbb{R}})) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{familyInput\ensuremath{{}_{2}} family\ensuremath{{}_{2}} = sample\ensuremath{{}_{2}} \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{(\ensuremath{\forall} k M j, |values\ensuremath{{}_{2}} sample\ensuremath{{}_{2}} k M j - scan sample k M j| \ensuremath{\le} 1/16) \ensuremath{\land}}\par
+\noindent\hspace*{1.06em}\mbox{\ensuremath{\forall} k t, Ranked k t \ensuremath{\to}}\par
+\noindent\hspace*{2.12em}\mbox{(\ensuremath{\forall} M : \ensuremath{\mathbb{N}}, 1 \ensuremath{\le} M \ensuremath{\to} \ensuremath{\forall} c v, Ready\ensuremath{{}_{2}} k M c v \ensuremath{\to}}\par
+\noindent\hspace*{3.18em}\mbox{(t+1 \ensuremath{\le} M \ensuremath{\to} (passes k M v).Nonempty) \ensuremath{\land}}\par
+\noindent\hspace*{3.18em}\mbox{((passes k M v).Nonempty \ensuremath{\to} |decode k M v - t| \ensuremath{\le} 2 / (M:\ensuremath{\mathbb{R}}))) \ensuremath{\land}}\par
+\noindent\hspace*{2.12em}\mbox{\ensuremath{\forall} w : \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{N}} \ensuremath{\to} \ensuremath{\mathbb{R}}, (\ensuremath{\forall} M, w M = values\ensuremath{{}_{2}} sample\ensuremath{{}_{2}} k M \ensuremath{\lor} w M = finiteValues\ensuremath{{}_{2}} k M) \ensuremath{\to}}\par
+\noindent\hspace*{3.18em}\mbox{Tendsto (fun M => decode k M (w M)) atTop (\ensuremath{\mathcal{N}} t) \ensuremath{\land}}\par
+\noindent\hspace*{3.18em}\mbox{\ensuremath{\forall} M : \ensuremath{\mathbb{N}}, 1 \ensuremath{\le} M \ensuremath{\to}}\par
+\noindent\hspace*{4.24em}\mbox{(t+1 \ensuremath{\le} M \ensuremath{\to} (passes k M (w M)).Nonempty) \ensuremath{\land}}\par
+\noindent\hspace*{4.24em}\mbox{((passes k M (w M)).Nonempty \ensuremath{\to} |decode k M (w M) - t| \ensuremath{\le} 2 / (M:\ensuremath{\mathbb{R}}))}\par
+\endgroup
+\end{document}

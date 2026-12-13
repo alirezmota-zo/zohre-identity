@@ -1,21 +1,25 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying research note if you use the identity or the verification materials."
-title: "The Zohre Identity"
+message: "Please cite the relevant paper from CITATION.bib and identify the version of the code used."
+title: "The Zohre Identity and companion papers"
 type: software
-version: "1.1.0"
+version: "1.2.0"
+date-released: "2026-12-14"
 authors:
   - family-names: "Motavalli"
     given-names: "Ali Reza"
-abstract: "Lean and Python verification materials for a prime–zero criterion for the Riemann hypothesis."
+repository-code: "https://github.com/alirezmota-zo/zohre-identity"
+abstract: "A prime and zero product identity, a rank reconstruction theorem and finite bounds on the first two positive ordinates under the Riemann hypothesis. Includes Lean proofs and separate interval certificates."
 keywords:
   - "Riemann zeta function"
   - "infinite products"
   - "Lean 4"
+  - "interval arithmetic"
 preferred-citation:
   type: unpublished
-  title: "The Zohre Identity — A prime–zero criterion for the Riemann hypothesis"
+  title: "The Zohre Identity"
   authors:
     - family-names: "Motavalli"
       given-names: "Ali Reza"
   year: 2026
-  notes: "Research note, version 1.1.0"
+  notes: "Expository note, version 1.2.0"
+  url: "https://github.com/alirezmota-zo/zohre-identity"

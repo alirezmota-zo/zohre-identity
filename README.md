@@ -1,64 +1,71 @@
 # The Zohre Identity
 
-**A prime–zero criterion for the Riemann hypothesis**  
-Ali Reza Motavalli · Research draft · 14 December 2026 · v1.1.0
+**Ali Reza Motavalli** · 14 December 2026 · v1.2.0
 
-[Paper](zohre-identity.pdf) · [LaTeX](main.tex) · [Lean source](lean/Audit.lean) · [Verification record](lean/verification.txt) · [Cite](CITATION.cff)
+[Read all three papers (PDF)](Zohre-Papers-v1.2.0.pdf) · [Download the offline phone edition](https://raw.githubusercontent.com/alirezmota-zo/zohre-identity/main/Zohre-Reader-v1.2.0.html) · [Checksums](SHA256SUMS) · [Cite](CITATION.bib)
 
-Let $\mathcal U$ contain every nontrivial zero $\rho=\beta+i\gamma$ of the Riemann zeta function with $\gamma>0$, counted with multiplicity. Let $p$ run over primes.
-
-$$
-M=\prod_p\left(1-\frac{1}{p^2+p+1}\right)^2
-\prod_{\rho\in\mathcal U}\left[1-\left(\frac{24}{4\gamma^2+25}\right)^2\right].
-$$
-
-**Theorem 1.** Both products converge absolutely. The criterion is
+For the nontrivial zeros $\rho$ of the Riemann zeta function in the upper half-plane, counted with multiplicity, the following equality holds **without assuming the Riemann hypothesis**.
 
 $$
-0 < M \le \frac8{15},
-\qquad
-M=\frac8{15}\quad\Longleftrightarrow\quad\mathrm{RH}.
+\prod_{p\ \mathrm{prime}}\left(1-\frac{1}{p^2+p+1}\right)^2
+\prod_{\Im\rho>0}\left|1-\frac{36}{(6+\rho(1-\rho))^2}\right|
+=\frac{8}{15}.
 $$
 
-The name *Zohre Identity* refers to the equality. The equivalence uses classical results. Deducing the equality for heights uses the Riemann hypothesis (RH) as a separate result. See the [Lean FRO and Mathlib Initiative statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and [OpenAI's scope statement](https://github.com/openai/math/blob/main/lean/docs/384.md).
+The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$, the factorization $(x+1)(x+49)=(x+25)^2-24^2$ turns the product over zeros into $X(1)X(4)/X(3)^2$. Its factors of $\pi$ and $\zeta(3)$ cancel those of the Euler product. This is an expository application of classical formulas. No claim of priority is made.
 
-## How the cancellation works
+## The papers
 
-The odd squares $1,25,49$ are equally spaced. The polynomial identity $(x+1)(x+49)=(x+25)^2-24^2$ converts the paired Hadamard product into a quotient of completed zeta values. The prime part contributes $36\zeta(3)^2/\pi^4$. Its powers of $\pi$ and $\zeta(3)$ cancel those of the zero part.
+| Paper | Statement and scope | Materials |
+| --- | --- | --- |
+| [The Zohre Identity](papers/Identity.pdf) | The full identity, the one-sided comparison using heights, two families of rational cancellations and a truncation bound. The independence corollary has a separate hypothesis. | [LaTeX](papers/Identity.tex) · [Lean](lean/Audit.lean) · [Calculations](anc) |
+| [Computability of zeta zeros from sparse ratios of zeta values](papers/Recovery.pdf) | Under RH, a finite test returns a certified approximation of the ordinate of any given rank at sufficiently large scales. The general construction is computationally infeasible. | [LaTeX](papers/Recovery.tex) · [Lean and replay instructions](reconstruction/README.md) · [Cost check](checks/cost.py) |
+| [The first two zeta zeros from twenty products](papers/Two-Zeros.pdf) | Under RH, $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The intervals separate the first two ranks, so the first zero is simple under this assumption. | [LaTeX](papers/Two-Zeros.tex) · [Scripts](checks/README.md) · [Integer weights](checks/weights) |
 
-Keeping the full complex zero gives an unconditional companion formula.
+For a phone, save the [HTML file](Zohre-Reader-v1.2.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
 
-$$
-\prod_p\left(1-\frac{1}{p^2+p+1}\right)^2
-\prod_{\rho\in\mathcal U}
-\left|1-\frac{36}{(6+\rho(1-\rho))^2}\right|
-=\frac8{15}.
-$$
+### What changed in v1.2.0
 
-Every height factor is at most the corresponding full-zero factor. A single zero away from the critical line gives a strict inequality that persists in the limit. Pages 2 and 3 prove both claims.
+**Terminology.** Equation (1.1) of the first paper gives the identity above. Version 1.1.0 and the Lean declaration `Zohre.identity` used the name for the height equality. Replacing $\rho(1-\rho)$ by $(\Im\rho)^2+1/4$ gives the product $M$ of Proposition 3.1. It satisfies $0<M\le8/15$, with equality precisely under RH. The local theorem for the full identity is `Zohre.companion`. The revision places the height comparison alongside the results of Gun, Murty and Rath and of Suman and Das.
 
-**Theorem 2** classifies the two families of formal cancellations for equally spaced odd squares. Their rational evaluations for full zeros hold without RH. The separate algebraic-independence corollary on page 5 takes the joint independence of $\pi,\zeta(3),\zeta(5),\ldots$ as its premise, as stated in [OpenAI's family 382](https://github.com/openai/math/blob/main/lean/docs/382.md).
+**Sparse data.** The input is a stream of ratios $\zeta(n+1)/\zeta(n)$, or corresponding separate zero products. The rational values of the combined products alone are insufficient as inputs to this construction. Any effectively enumerable unbounded set of integers $n\ge2$ works in the paper. The [two Lean modules](https://github.com/alirezmota-zo/zohre-identity/tree/1ba15a9d89e5756d106274ae5a6dee754339f9bb/reconstruction) treat $n=2m^2$ and $n=12m^2-1$. For rank $k+1$, a success at scale $M$ gives error at most $2/M$, and success follows once $M\ge\gamma_{k+1}+1$. At $M=16$ and $k=0$, the polynomial degree alone has over a quadrillion decimal digits.
 
-## Formal verification
+**The first two zeros.** A single paper now presents both calculations. The [twenty rows](checks/weights/rows.csv) use sixteen distinct indices. The two bounds use a direct convexity argument independent of the general rank procedure. Each of the two polynomials that certify convexity has 191 positive coefficients in the original variable. The [five vectors and their hashes](checks/weights/SHA256SUMS) let readers reproduce the certificates. The numerical bounds use exact polynomial arithmetic and Arb intervals and have no Lean certificate.
 
-The principal equality has a Lean proof term. The proof uses two inputs shared across the same Lean 4.35.0 and Mathlib revision. The first is a local theorem, `Zohre.conclude : RiemannHypothesis → Zohre.zohreProduct Zohre.rho = 8 / 15`. The second is the theorem `riemannHypothesis` in the [readable GRH proof](https://math.mit.edu/~drew/shortgrh/). Their application is the last declaration of the [combined certificate](lean/certificate/README.md). The checker accepts that declaration with no remaining RH hypothesis.
+## Reproduction
 
-The following table maps each proof obligation to the principal Lean declarations. The [audit](lean/audit_out.txt) prints definitions, types and axiom dependencies. [Dependencies](lean/DEPENDENCIES.md) gives the exact revisions and provenance.
+In a clean checkout run these commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
+
+```sh
+sha256sum --check SHA256SUMS
+python3 -m venv .venv
+.venv/bin/python -m pip install -r checks/requirements.txt
+.venv/bin/python checks/weights.py
+.venv/bin/python checks/zohre_zero_bound.py
+.venv/bin/python checks/second_zero.py
+.venv/bin/python checks/cost.py
+```
+
+### Formal verification and limits
+
+The [identity verification record](lean/verification.txt) explains the local Lean 4.35.0 build. The rank paper prints the definitions of `Reconstruction` and `Reconstruction₂`. The [rank proof guide](reconstruction/README.md) links the two modules, checker logs, export extension and scripts. The local theorem `Zohre.Recover.both` explicitly assumes RH.
+
+The recorded combined exports apply an [external proof of RH](https://math.mit.edu/~drew/shortgrh/) to the local theorems. The [height check](lean/certificate/con-ron.log) accepted 218,065 declarations. The [combined rank check](reconstruction/certificate/combined-con-ron.log) accepted 218,596. The [standalone rank check](reconstruction/certificate/release-local.txt) covers 63,441 declarations. The full upstream source build and separate standard Lean kernel replay of the upstream proof were not completed here. The closing applications of RH were checked in the combined exports. The numerical interval calculations are separate.
+
+The following table maps each proof obligation for the identity paper to the principal Lean declarations. The [audit](lean/audit_out.txt) prints definitions, types and axiom dependencies. [Dependencies](lean/DEPENDENCIES.md) gives the exact revisions and provenance.
 
 | # | Obligation | Where to inspect it |
 |---|---|---|
 | 1 | Index the upper zeros by their true analytic multiplicities and pair them with the lower zeros | [Analytic](lean/Zohre/Analytic.lean), [Pairing](lean/Zohre/Pairing.lean) and [Fibres](lean/Zohre/Fibres.lean) · `upper_multiplicity`, `mult_reflect`, `zeros`, `join_bijective` |
 | 2 | Prove the paired Hadamard product at every complex argument | [Factorisation](lean/Zohre/Factorisation.lean) · `coeff_sum`, `hadamard` |
-| 3 | Evaluate the three products and prove the criterion and companion formula | [Factorisation](lean/Zohre/Factorisation.lean) · `analytic_products`, `criterion_unconditional`, `companion` |
+| 3 | Evaluate the three products and prove Proposition 3.1 and the full identity | [Factorisation](lean/Zohre/Factorisation.lean) · `analytic_products`, `criterion_unconditional`, `companion` |
 | 4 | Prove absolute convergence and strict positivity | [Tails](lean/Zohre/Tails.lean) · `absolute_convergence`, `positive`. [Absolute](lean/Zohre/Absolute.lean) covers the generalised products |
 | 5 | Apply a proof of RH to obtain the height identity | [Combine](lean/Zohre/Combine.lean), [Final](lean/Final.lean) and [verified proof export](lean/certificate/README.md) · `Zohre.identity` |
 | 6 | Classify both families for all admissible indices and prove positive rationality | [Families](lean/Zohre/Families.lean), [Products](lean/Zohre/Products.lean), [Weights](lean/Zohre/Weights.lean) and [Corollary](lean/Zohre/Corollary.lean) · `Families.classify`, `weights_iff`, `rational_family` |
 | 7 | Prove the stated conditional transcendence and independence corollary | [Laurent](lean/Zohre/Laurent.lean), [Corollary](lean/Zohre/Corollary.lean) and [Consequences](lean/Zohre/Consequences.lean) · `transcendence`, `pair_independence`, `individual_factors` |
 | 8 | Bound the error for every positive integer prime cutoff and positive real height cutoff | [Tails](lean/Zohre/Tails.lean) and [Consequences](lean/Zohre/Consequences.lean) · `truncation`, `finite_bound_of_identity` |
 
-The family classification is exact. Joint vanishing under all integer weights is equivalent to the arithmetic relation in the classification. The proof turns that vanishing into a positive rational value for the actual products. The independence result on page 5 is conditional on the stated joint algebraic independence of π and the odd zeta values over the algebraic numbers. That theorem is separate from the proof of the equality.
-
-### Run the checks
+### Reproducing the identity checks
 
 With [Elan](https://github.com/leanprover/elan), Git, curl, Bash, Python 3 and Zstandard installed, run these commands from the repository root. The initial setup downloads the pinned toolchain, Mathlib dependencies and cache.
 
@@ -73,7 +80,7 @@ bash certificate/check.sh
 
 The last command downloads a 574 MB compressed proof once and checks the combined result. It runs independently of the source build. The [certificate instructions](lean/certificate/README.md) cover regeneration and an optional full upstream source build. The [recorded log](lean/certificate/con-ron.log) documents the verification performed for this draft. Compiling the local project alone ends with the implication from RH.
 
-## Reproduce the computations
+## The original computations
 
 Run each block below from the repository root.
 
@@ -89,7 +96,7 @@ python3 anc/verify.py
 
 ### Interval arithmetic
 
-[intervals.py](anc/intervals.py) multiplies the finite factors using 128-bit [Arb arithmetic](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html) via Python-FLINT. It checks zero counts, disjoint intervals, prime counts, the rounded values and consistency with the tail bound on page 6.
+[intervals.py](anc/intervals.py) multiplies the finite factors using 128-bit [Arb arithmetic](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html) via Python-FLINT. It checks zero counts, disjoint intervals, prime counts, the rounded values and consistency with the tail bound in the identity paper.
 
 ```sh
 python3 -m venv .venv
@@ -105,19 +112,21 @@ python3 -m venv .venv
 
 [Interval output](anc/intervals_out.txt) gives the enclosures. The last finite product exceeds $8/15$ by about $8.00489114\times10^{-9}$. A finite computation alone cannot establish equality of infinite products.
 
-### Typeset the note
+### Typesetting
 
-With XeLaTeX and Latin Modern fonts, run
+Run pdfLaTeX twice for each source with Latin Modern fonts and the packages listed in its preamble.
 
 ```sh
-xelatex -jobname=zohre-identity main.tex
-xelatex -jobname=zohre-identity main.tex
+cd papers
+for paper in Identity Recovery Two-Zeros
+do
+  pdflatex -halt-on-error "$paper.tex"
+  pdflatex -halt-on-error "$paper.tex"
+done
 ```
 
-## References and attribution
+## Contributions and citation
 
-The [paper](zohre-identity.pdf) gives sources on page 6. Classical starting points include the NIST DLMF entries on [infinite products](https://dlmf.nist.gov/25.2#iv), [the functional equation](https://dlmf.nist.gov/25.4), [special values](https://dlmf.nist.gov/25.6) and [zeros](https://dlmf.nist.gov/25.10). Related work includes [Mazhouda and Smajlović](https://arxiv.org/abs/1511.04603) on criteria involving Li coefficients and [Guillera](https://arxiv.org/abs/1307.5723) on sums over zeros.
+Ali Reza Motavalli conceived the identity project, posed the question of recovering individual zeros and takes responsibility for all three papers. OpenAI's ChatGPT found and proved the identity, devised the reconstruction and numerical arguments, and wrote the local Lean code and scripts. This revision used Codex (GPT-6) on 14 December 2026. Each paper describes its own contributions. These are working papers. The AI-assisted review was not journal peer review.
 
-OpenAI ChatGPT generated the proposed formula and assisted with the derivations, manuscript, verification scripts and Lean development. The repository layout was inspired by [anotb/collatz-density](https://github.com/anotb/collatz-density). No claim of historical priority is made.
-
-Suggested citation — Ali Reza Motavalli (2026). *The Zohre Identity. A prime–zero criterion for the Riemann hypothesis.* Research note, v1.1.0. [CFF](CITATION.cff) · [BibTeX](CITATION.bib)
+Cite the relevant paper by title, author, year and version using the [three BibTeX entries](CITATION.bib). The [citation metadata](CITATION.cff) also identifies the software collection.
