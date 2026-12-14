@@ -277,3 +277,428 @@ TensorLimits.Lifts.tendsto_root {α : Type} [Fintype α] (S : TensorLimits.Lifts
 TensorLimits.Tails.record_bound {α : Type} [Fintype α] [DecidableEq α] (C : Finset (α → Bool)) {L R : ℕ} {η : ℝ}
   (hη : 0 ≤ η) (hhalf : η ≤ 1 / 2) (hcodes : C.card ≤ 2 ^ L) (hbudget : ↑L + ↑R ≤ 2 * η ^ 2 * ↑(Fintype.card α)) :
   ↑(TensorLimits.Tails.covered C η).card * 2 ^ R ≤ 2 ^ Fintype.card α
+TensorLimits.Lifts.border_descent {α : Type} {r : ℕ} [Fintype α] {T : TensorLimits.Lifts.Cube α}
+  (h : TensorLimits.Lifts.HasBorder T r) (v : ℕ) :
+  ∃ s ≤ 4 * (v + 1) ^ Fintype.card α ^ 3 * r ^ v, TensorLimits.Lifts.CP (TensorLimits.Lifts.power T v) s
+TensorLimits.Lifts.finite_degree_power {α ι K : Type} [Field K] [CharZero K] [FiniteDimensional ℚ K] [Fintype ι]
+  (T : TensorLimits.Lifts.Cube α) (a b c : ι → α → K) (h : ∀ (x y z : α), ↑(T x y z) = ∑ i, a i x * b i y * c i z)
+  (v : ℕ) : TensorLimits.Lifts.CP (TensorLimits.Lifts.power T v) (Fintype.card ι ^ v * Module.finrank ℚ K ^ 2)
+TensorLimits.Lifts.tendsto_borderRoot {α : Type} [Fintype α] (S : TensorLimits.Lifts.Cube α) (w : ℤ) :
+  Filter.Tendsto (TensorLimits.Lifts.borderRoot S w) Filter.atTop (nhds (TensorLimits.Lifts.rate S w))
+TensorLimits.Lifts.borderRoot_pow {α : Type} [Fintype α] (S : TensorLimits.Lifts.Cube α) (w : ℤ) {q : ℕ} (hq : 0 < q) :
+  Filter.Tendsto (TensorLimits.Lifts.borderRoot S (w ^ q)) Filter.atTop (nhds (TensorLimits.Lifts.rate S w))
+TensorLimits.Lifts.border_minimum_nonzero {α : Type} {T : TensorLimits.Lifts.Cube α} {q : ℕ} [Fintype α] (n : ℕ)
+  (hq : 0 < q) (ht : ∃ x y z, T x y z = 1) :
+  IsLeast (TensorLimits.Lifts.borderCosts T n q) ↑(TensorLimits.Lifts.borderTable T (2 ^ q))
+TensorLimits.Lifts.BorderCoupled.block_lower {α β : Type} {T : TensorLimits.Lifts.Cube α} {b r n q m : ℕ} [Fintype β]
+  {S : TensorLimits.Lifts.Cube β} (h : TensorLimits.Lifts.BorderCoupled T n q b r) (hb : b < q + 3 * n) (hm : 0 < m)
+  (f g k : TensorLimits.Lifts.Axis β m → α)
+  (he : ∀ (x y z : TensorLimits.Lifts.Axis β m), T (f x) (g y) (k z) = TensorLimits.Lifts.power S m x y z) :
+  TensorLimits.Lifts.rate S 2 ^ m ≤ TensorLimits.Lifts.budget (q + 3 * n) b r
+TensorLimits.Extremal.extremal_bounds
+  (test : TensorLimits.Persistence.FiniteTest TensorLimits.Persistence.Mode.ordinary)
+  (upper : TensorLimits.Extremal.UniversalUpper) :
+  2 / √3 ≤ TensorLimits.Extremal.alpha ∧ TensorLimits.Extremal.alpha ≤ 10161 / 8503
+TensorLimits.Lifts.padded_border_witness {g a : ℝ} (hg : 0 < g) (ha : g < a) (he : a ≤ TensorLimits.Extremal.alpha) :
+  ∃ m P,
+    2 ≤ m ∧
+      TensorLimits.Lifts.IsBinary P ∧
+        (∃ r, TensorLimits.Lifts.HasLift P 2 r ∧ ↑r < ↑m ^ a) ∧
+          ∀ (t : ℕ),
+            0 < t →
+              ∀ (w : ℤ) (r : ℕ),
+                2 ∣ w → TensorLimits.Lifts.BorderLift (TensorLimits.Lifts.power P t) w r → (↑m ^ g) ^ t < ↑r
+TensorLimits.Lifts.certified_lower {T : (n : ℕ) → TensorLimits.Lifts.Cube (Fin (2 ^ n))} {a g : ℝ}
+  (h : TensorLimits.Lifts.ContainsCertificates T a) (hg : 0 < g) (ha : g < a) (he : a ≤ TensorLimits.Extremal.alpha) :
+  ∃ n₀,
+    ∀ n ≥ n₀,
+      ∀ (w : ℤ),
+        2 ∣ w → ∀ (b r : ℕ) (K : ℚ), 2 ^ b < K → TensorLimits.Lifts.BorderReading (T n) w K b r → (2 ^ n) ^ g < ↑r
+TensorLimits.Lifts.certified_coupled {T : (n : ℕ) → TensorLimits.Lifts.Cube (Fin (2 ^ n))} {a g : ℝ}
+  (h : TensorLimits.Lifts.ContainsCertificates T a) (hg : 0 < g) (ha : g < a) (he : a ≤ TensorLimits.Extremal.alpha) :
+  ∃ n₀,
+    ∀ n ≥ n₀,
+      ∀ (q b r : ℕ),
+        b < q + 3 * n →
+          TensorLimits.Lifts.BorderCoupled (T n) n q b r → (2 ^ n) ^ g < TensorLimits.Lifts.budget (q + 3 * n) b r
+TensorLimits.Selection.short_kernel {J I : Type} [Fintype J] [Fintype I] (A : I → J → ℤ)
+  (ha : TensorLimits.Selection.imageSize A < 2 ^ Fintype.card J) :
+  ∃ c V, c V = 1 ∧ (∀ (j : J), (c j).natAbs ≤ 1) ∧ TensorLimits.Selection.kernel A c
+TensorLimits.Selection.project_short {m d s : ℕ} {f : TensorLimits.Obstruction.Form} {z : TensorLimits.Obstruction.Vec}
+  (hf : TensorLimits.Obstruction.hom d f) (hs : TensorLimits.Obstruction.sf m f)
+  (hl : TensorLimits.Obstruction.lowDegree f z s) (hw : TensorLimits.Obstruction.mass f ≤ 2 ^ m) (h : ℕ)
+  {P : TensorLimits.Obstruction.Form → Prop} (x : TensorLimits.Obstruction.Vec)
+  (hP :
+    ∀ (u : TensorLimits.Obstruction.Form),
+      TensorLimits.Obstruction.hom (d - h) u →
+        TensorLimits.Obstruction.sf m u →
+          TensorLimits.Obstruction.lowDegree u z s → TensorLimits.Obstruction.mass u ≤ 2 ^ m → P u) :
+  TensorLimits.Obstruction.projected P m x h f
+TensorLimits.Selection.lowDegree_add {m : ℕ} {f : TensorLimits.Obstruction.Form} {s t : ℕ}
+  {u v : TensorLimits.Obstruction.Vec} (h : TensorLimits.Obstruction.sf m f)
+  (hu : TensorLimits.Obstruction.lowDegree f u s) (hv : TensorLimits.Obstruction.lowDegree f v t) :
+  TensorLimits.Obstruction.lowDegree f (TensorLimits.Obstruction.plus u v) (s + t)
+TensorLimits.Selection.combined_volume {m d N k : ℕ} {ι : Type} [Fintype ι] (a : ι → TensorLimits.Selection.Addresses N)
+  (hd : 4 * d = m) (hk : k ≤ d) (hc : Fintype.card ι * (m + 1) * 2 ^ (9 * N) < 2 ^ k) :
+  TensorLimits.Selection.imageSize (TensorLimits.Selection.combined a hk) < 2 ^ m.choose d
+TensorLimits.Selection.blocks_injective {n : ℕ} (hn : 0 < n) (π : TensorLimits.Selection.BitOrder n) {i j : ℕ}
+  (hi : i < (2 ^ n) ^ 3) (hj : j < (2 ^ n) ^ 3)
+  (h : ∀ (l : Fin 3), TensorLimits.Selection.blocks π l i = TensorLimits.Selection.blocks π l j) : i = j
+TensorLimits.Selection.hardSupport_size {n : ℕ} (hn : 8 ≤ n) :
+  TensorLimits.Selection.hardSupport n hn ⊆ Finset.range ((2 ^ n) ^ 3) ∧
+    (TensorLimits.Selection.hardSupport n hn).card = (2 ^ n) ^ 3 / 4
+TensorLimits.Selection.hard_coupled_window {q n : ℕ} (hn : 8 ≤ n) (π : TensorLimits.Selection.BitOrder n) (hq : 0 < q) :
+  TensorLimits.Selection.RationalReading (TensorLimits.Selection.blocks π)
+      (TensorLimits.Selection.indicator (TensorLimits.Selection.hardSupport n hn)) (2 ^ (q + 3 * n)) (2 ^ q) 0
+      ((2 ^ n) ^ 2) ∧
+    ∀ (b r : ℕ),
+      TensorLimits.Selection.RationalReading (TensorLimits.Selection.blocks π)
+          (TensorLimits.Selection.indicator (TensorLimits.Selection.hardSupport n hn)) (2 ^ (q + 3 * n)) (2 ^ q) b r →
+        (2 ^ n) ^ 2 * (q + 3 * n) < 2048 * r * (b + (q + 3 * n))
+TensorLimits.Selection.hard_independent {b q L r n : ℕ} (hn : 8 ≤ n) (π : TensorLimits.Selection.BitOrder n) {K : ℚ}
+  {w : ℤ} (hL : 8 ≤ L) (hk : 2 ^ L ≤ K) (hw : 2 ≤ w) (hq : 2 ^ q ≤ w.natAbs)
+  (hr :
+    TensorLimits.Selection.RationalReading (TensorLimits.Selection.blocks π)
+      (TensorLimits.Selection.indicator (TensorLimits.Selection.hardSupport n hn)) K w b r) :
+  (2 ^ n) ^ 2 * max L q < 2048 * r * (b + max L q)
+TensorLimits.Projection.lemma_5_3.{u_1, u_3} {F : Type u_1} {W : Type u_3} [Field F] [AddCommGroup W] [Module F W]
+  {p t r Δ : ℕ} [Fintype F] (hp : 2 ≤ p) (ht : 2 ≤ t) (he : Even t) (hΔ : Δ ≤ p ^ (t / 2 - 1))
+  (V : Submodule F (TensorLimits.Projection.Tensor F (Fin p → F) W t)) [FiniteDimensional F ↥V]
+  (hV : Module.finrank F ↥V ≤ r) :
+  Nat.card { B // TensorLimits.Projection.bad V r Δ ⟨0, ⋯⟩ ⟨p - 1, ⋯⟩ B } * Fintype.card F ^ (t / 2) ≤
+    2 ^ t * Nat.card (TensorLimits.Projection.Frames F (Fin p → F) p t)
+TensorLimits.Projection.sampling_bound.{u_1, u_3, u_4} {F : Type u_1} {W : Type u_3} [Field F] [AddCommGroup W]
+  [Module F W] {p t r Δ : ℕ} {M : Type u_4} [AddCommGroup M] [Module F M] [Fintype F] [Fintype M] (hp : 2 ≤ p)
+  (ht : 2 ≤ t) (he : Even t) (hΔ : Δ ≤ p ^ (t / 2 - 1)) {top zero : Fin p} (hne : top ≠ zero)
+  (V : Submodule F (TensorLimits.Projection.Row F M W t)) [FiniteDimensional F ↥V] (hV : Module.finrank F ↥V ≤ r) :
+  {x | TensorLimits.Projection.missing (Submodule.map (TensorLimits.Projection.entries x) V) r Δ zero top}.card *
+      Fintype.card F ^ (t / 2) ≤
+    2 ^ (t - 1) * Fintype.card (TensorLimits.Projection.Vectors M p t)
+TensorLimits.Projection.stage.{u_1, u_3, u_4, u_5, u_6} {F : Type u_1} {W : Type u_3} [Field F] [AddCommGroup W]
+  [Module F W] {p t r : ℕ} {M : Type u_4} [AddCommGroup M] [Module F M] {Ω : Type u_5} {C : Type u_6} [Fintype Ω]
+  [Fintype C] [Fintype F] [Fintype M] (hp : 2 ≤ p) (j : ℕ) (ht : t = 8 * (j + 2)) {top zero : Fin p} (hne : top ≠ zero)
+  (split : Ω ≃ C × TensorLimits.Projection.Vectors M p t) (V : C → Submodule F (TensorLimits.Projection.Row F M W t))
+  [∀ (c : C), FiniteDimensional F ↥(V c)] (hV : ∀ (c : C), Module.finrank F ↥(V c) ≤ r) (y : Ω → Fin r → W)
+  (occurs : ℕ → Finset (Fin r)) (hc : ∀ i ∈ Finset.range (8 * t), (occurs i).card ≤ p ^ j)
+  (hm :
+    ∀ (ω : Ω),
+      ∀ i ∈ TensorLimits.Projection.retained t occurs,
+        ∃ a ∈ Submodule.map (TensorLimits.Projection.entries (split ω).2) (V (split ω).1), (a fun x => zero) = y ω i) :
+  {ω |
+          LinearIndependent F (y ω) ∧
+            TensorLimits.Projection.lost (Submodule.map (TensorLimits.Projection.entries (split ω).2) (V (split ω).1))
+              top}.card *
+      Fintype.card F ^ (t / 2) ≤
+    2 ^ (t - 1) * Fintype.card Ω
+TensorLimits.Projection.simultaneous.{u_5, u_6} {Ω : Type u_5} {J : Type u_6} [Fintype Ω] [Fintype J] {Q D : ℕ}
+  (fails : J → Ω → Prop) (t : J → ℕ) (ht : ∀ (i : J), t i / 2 ≤ D)
+  (h : ∀ (i : J), (Finset.filter (fails i) Finset.univ).card * Q ^ (t i / 2) ≤ 2 ^ (t i - 1) * Fintype.card Ω) :
+  {ω | ∃ i, fails i ω}.card * Q ^ D ≤ (∑ i, 2 ^ (t i - 1) * Q ^ (D - t i / 2)) * Fintype.card Ω
+TensorLimits.Projection.intersection_rank.{u_1, u_5, u_6, u_7, u_8} {F : Type u_1} [Field F] {I : Type u_5}
+  {J : Type u_6} {I' : Type u_7} {J' : Type u_8} [Fintype J] (A : I → J → F) (a : I' → I) (b : J' → J)
+  (ha : TensorLimits.Projection.preserves (TensorLimits.Projection.cols A) a)
+  (hb : TensorLimits.Projection.preserves (TensorLimits.Projection.rows A) b) :
+  Module.finrank F ↥(TensorLimits.Projection.rows fun i j => A (a i) (b j)) =
+    Module.finrank F ↥(TensorLimits.Projection.rows A)
+TensorLimits.Projection.corner_unique.{u_1, u_5, u_6, u_7, u_8} {F : Type u_1} [Field F] {I : Type u_5} {J : Type u_6}
+  {I' : Type u_7} {J' : Type u_8} [Fintype J] (A B : I → J → F) (a : I' → I) (b : J' → J)
+  (ha : TensorLimits.Projection.preserves (TensorLimits.Projection.cols A) a)
+  (hb : TensorLimits.Projection.preserves (TensorLimits.Projection.rows A) b)
+  (hr : Module.finrank F ↥(TensorLimits.Projection.rows B) ≤ Module.finrank F ↥(TensorLimits.Projection.rows A))
+  (sameRows : ∀ (i : I'), A (a i) = B (a i)) (sameCols : ∀ (i : I) (j : J'), A i (b j) = B i (b j)) : A = B
+TensorLimits.Mixed.mixed_bound {I A X : Type} {is : List I} {d L v : ℕ} {P : A → TensorLimits.Mixed.Raw I}
+  {f : A → X → Bool} {s : List X} {cs : List A} (hi : ∀ (i : I), i ∈ is) (hL : 1 ≤ L)
+  (hp : ∀ (a : A), TensorLimits.Mixed.Poly is d L (P a)) (h : TensorLimits.Mixed.Admissible P f s)
+  (hd : (List.map (TensorLimits.Signatures.word f cs) s).Nodup) (hv : s.length < 2 ^ v) :
+  2 ^ s.length ≤
+    (2 * (s.length * (2 ^ (cs.length * (cs.length + 1)) * L ^ v)) + 1) ^
+      TensorLimits.Signatures.simplexCard is.length (d * v)
+TensorLimits.Mixed.locus_count {A I : Type} [Fintype A] [Fintype I] {d L : ℕ} {P : A → TensorLimits.Mixed.Raw I}
+  (hd : 1 ≤ d) (hL : 1 ≤ L) (hp : ∀ (a : A), TensorLimits.Mixed.Poly (TensorLimits.Weights.allIndices I) d L (P a)) :
+  (TensorLimits.Mixed.locus P).ncard ≤ (TensorLimits.Entropy.cost (Fintype.card A) L * (1 + 8 * d) ^ Fintype.card I) ^ 2
+TensorLimits.Mixed.lemma_6_2 {A I : Type} [Fintype A] [Fintype I] {d L : ℕ} {P : A → TensorLimits.Mixed.Raw I}
+  (hd : 1 ≤ d) (hL : 1 ≤ L) (hp : ∀ (a : A), TensorLimits.Mixed.Poly (TensorLimits.Weights.allIndices I) d L (P a))
+  (hn : 0 < (TensorLimits.Mixed.locus P).ncard) :
+  TensorLimits.Entropy.lg ↑(TensorLimits.Mixed.locus P).ncard ≤
+    6 *
+      (↑(Fintype.card I) * TensorLimits.Entropy.lg (2 + ↑d) + TensorLimits.Entropy.lg (2 + ↑(Fintype.card A)) +
+        TensorLimits.Entropy.lg (2 + TensorLimits.Entropy.lg ↑L))
+TensorLimits.Observations.realized_bound {k N s : ℕ} (c : TensorLimits.Observations.Centres k N s) (hs : 1 ≤ s) :
+  (TensorLimits.Observations.realized c).ncard ≤ 2 ^ (42 * (k * N * s + s ^ 3))
+TensorLimits.Observations.all_centres (k N s : ℕ) (hs : 1 ≤ s) :
+  {b | ∃ c, b ∈ TensorLimits.Observations.realized c}.ncard ≤ 2 ^ (43 * (k * N * s + s ^ 3))
+TensorLimits.Records.profile_exists {V E I : Type} {g : TensorLimits.Records.Graph V E I}
+  (G : TensorLimits.Records.DAG g) (l : V → Prop) (b : V → ℤ) :
+  ∃ P, P.live = l ∧ ∀ (i : I), P.m (g.leaf i) = b (g.leaf i)
+TensorLimits.Records.expansions_iff {V E I : Type} {g : TensorLimits.Records.Graph V E I}
+  (G : TensorLimits.Records.DAG g) (s : TensorLimits.Records.Tree E I) :
+  s ∈ TensorLimits.Records.expansions G ↔ TensorLimits.Records.Good g g.root s
+TensorLimits.Records.charge_spec {V E I : Type} {g : TensorLimits.Records.Graph V E I}
+  (P : TensorLimits.Records.Profile g) (k : E → ℚ) (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0)
+  (x z : I → ℚ) (h : TensorLimits.Records.Represents P x z) (hz : ∀ (i : I), TensorLimits.Depth.Local (z i)) (v : V) :
+  -1 ≤ P.t v ∧
+    (∀ (s : TensorLimits.Records.Tree E I),
+        TensorLimits.Records.Good g g.root s →
+          (∃ a ∈ s, TensorLimits.Records.node g a = v) →
+            ∀ (n : ℤ),
+              TensorLimits.Records.Valuation (TensorLimits.Depth.product (TensorLimits.Records.atomValue g k x) s) n →
+                -P.t v ≤ n) ∧
+      (0 ≤ P.t v →
+        ∃ s,
+          TensorLimits.Records.Good g g.root s ∧
+            (∃ a ∈ s, TensorLimits.Records.node g a = v) ∧
+              TensorLimits.Records.Valuation (TensorLimits.Depth.product (TensorLimits.Records.atomValue g k x) s)
+                (-P.t v))
+TensorLimits.Records.coefficient_data {E : Type} (c : E → ℚ) (h : ∀ (e : E), c e ≠ 0) :
+  ∃ m k, (∀ (e : E), TensorLimits.Records.Valuation (k e) 0) ∧ ∀ (e : E), c e = k e * 2 ^ m e
+TensorLimits.Records.masked_family {V E I : Type} {g : TensorLimits.Records.Graph V E I}
+  (G : TensorLimits.Records.DAG g) (k : E → ℚ) (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (x : I → ℚ) :
+  ∃ P z,
+    (∀ (i : I), TensorLimits.Depth.Local (z i)) ∧
+      TensorLimits.Records.Represents P x z ∧
+        ∀ (Q : TensorLimits.Records.Profile g),
+          TensorLimits.Records.SameRecord Q P →
+            ∀ (mask : E → Bool),
+              have u := fun e => if mask e = true then k e else 0;
+              ∀ (f : V → ℚ),
+                TensorLimits.Records.Circuit G u x f →
+                  TensorLimits.Depth.Agree
+                    (TensorLimits.Depth.Poly.eval z
+                      (TensorLimits.Records.compile Q (TensorLimits.Records.expansions G)
+                        (TensorLimits.Depth.product (TensorLimits.Records.atomUnit u))))
+                    (f g.root)
+TensorLimits.GraphCount.within_iff {E I : Type} {d S : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I}
+  (P : TensorLimits.Records.Profile g) (k : E → ℚ) (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0)
+  (x z : I → ℚ) (hr : TensorLimits.Records.Represents P x z) (hz : ∀ (i : I), TensorLimits.Depth.Local (z i)) :
+  TensorLimits.GraphCount.Within g k x S ↔ ∑ v, TensorLimits.Charge.bits (P.t v) ≤ S
+TensorLimits.GraphCount.theorem_9_1 {A E I : Type} [Fintype A] [Fintype I] [Fintype E] {d : ℕ}
+  {g : TensorLimits.Records.Graph (Fin d) E I} (G : TensorLimits.Records.DAG g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (mask : A → E → Bool) (S : ℕ) :
+  (TensorLimits.GraphCount.readings G k mask S).ncard ≤ 2 ^ (6 * d + 8 * Fintype.card I + 5 * S)
+TensorLimits.GraphCount.internal_degree {E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I} [Fintype I]
+  (G : TensorLimits.Records.DAG g) (k : E → ℚ) :
+  TensorLimits.GraphCount.deg (TensorLimits.GraphCount.polynomial G k) ≤ 2 ^ (d - Fintype.card I)
+TensorLimits.GraphCount.corollary_9_6_upper {A E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I}
+  [Fintype A] [Fintype E] [Fintype I] (G : TensorLimits.Records.DAG g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (mask : A → E → Bool) (r : ℕ) :
+  (TensorLimits.GraphCount.family G k mask r).ncard ≤ 2 ^ min (Fintype.card A) (24 * d * min d (2 + r).log2)
+TensorLimits.GraphCount.shattering_bound {A E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I} [Fintype A]
+  [Fintype E] [Fintype I] (G : TensorLimits.Records.DAG g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (mask : A → E → Bool) (r m : ℕ) (v : Fin m → A)
+  (h : ∀ (b : Fin m → Bool), ∃ F ∈ TensorLimits.GraphCount.family G k mask r, ∀ (i : Fin m), F (v i) = b i) :
+  m ≤ min (Fintype.card A) (24 * d * min d (2 + r).log2)
+TensorLimits.Construction.expansion_exact {p : List TensorLimits.Division.Step} (h : TensorLimits.Construction.Code p)
+  (u : TensorLimits.Division.Reg ℚ) (i : ℕ) :
+  TensorLimits.Depth.sum id (TensorLimits.Construction.expandReg p u i) = TensorLimits.Division.run p u i
+TensorLimits.Construction.theorem_9_5_expanded (n d : ℕ) (hn : 2 ≤ n) (T : ℕ → Bool) :
+  ∃ B p i,
+    B.a + B.b = n ∧
+      TensorLimits.Construction.Code p ∧
+        TensorLimits.Construction.free p i ∧
+          p.length * TensorLimits.Seeds.tradeoff n d ≤ 120 * 2 ^ n ∧
+            (∀ t ∈ TensorLimits.Construction.expandReg p (TensorLimits.Construction.unmasked B) i,
+                ∀ (j : ℤ), TensorLimits.Records.Valuation t j → -↑d ≤ j) ∧
+              ∀ x < 2 ^ n,
+                ∃ z,
+                  TensorLimits.Division.run p (TensorLimits.Construction.init B x) i = ↑z ∧
+                    z % 2 = TensorLimits.Seeds.bit (T x)
+TensorLimits.Shapes.count (n s r : ℕ) (hn : 2 ≤ n) (hs : s ≤ 2 ^ n) :
+  (TensorLimits.Shapes.classAt n s r).ncard ≤ 2 ^ (600 * s * (n + min s (2 + r).log2))
+TensorLimits.Shapes.theorem_9_5_lower (n : ℕ) (hn : 5 ≤ n) :
+  ∃ bad,
+    bad.ncard ≤ 2 ^ (3 * 2 ^ n / 4) ∧
+      ∀ T ∉ bad, ∀ (s r : ℕ), T ∈ TensorLimits.Shapes.classAt n s r → 2 ^ n ≤ 3600 * s * TensorLimits.Seeds.tradeoff n r
+TensorLimits.Rounding.binary_digit (e : ℕ) (n : ℤ) (z : ℚ) (hz : TensorLimits.Depth.Local z) :
+  TensorLimits.Depth.Agree (TensorLimits.Rounding.binom (↑n + 2 ^ (e + 1) * z) (2 ^ e)) ↑(n / 2 ^ e)
+TensorLimits.Rounding.H_parity {q x : ℚ} {e : ℕ} (hg : TensorLimits.Depth.Grid e q)
+  (ha : TensorLimits.Depth.Agree x q) :
+  TensorLimits.Depth.Local (TensorLimits.Rounding.H e x) ∧
+    TensorLimits.Signatures.Parity (TensorLimits.Rounding.H e x) (TensorLimits.Depth.roundedParity q)
+TensorLimits.Rounding.masked_extension {I V E : Type} {g : TensorLimits.Records.Graph V E I}
+  (G : TensorLimits.Records.DAG g) (Q : TensorLimits.Records.Profile g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (x z : I → ℚ) (h : TensorLimits.Records.Represents Q x z)
+  (hz : ∀ (i : I), TensorLimits.Depth.Local (z i)) (b r : ℕ)
+  (hr :
+    ∀ (s : TensorLimits.Records.Tree E I),
+      TensorLimits.Records.Good g g.root s →
+        ∀ (j : ℤ),
+          TensorLimits.Records.Valuation (TensorLimits.Depth.product (TensorLimits.Records.atomValue g k x) s) j →
+            -↑r ≤ j)
+  (P : TensorLimits.Records.Profile g) (hs : TensorLimits.Records.SameRecord P Q) (mask : E → Bool) (f : V → ℚ)
+  (hf : TensorLimits.Records.Circuit G (fun e => if mask e = true then k e else 0) x f)
+  (hg : TensorLimits.Depth.Grid b (f g.root)) :
+  have e := min b r;
+  have u := fun e => if mask e = true then k e else 0;
+  have F :=
+    TensorLimits.Rounding.rounding e
+      (TensorLimits.Records.compile P (TensorLimits.Records.expansions G)
+        (TensorLimits.Depth.product (TensorLimits.Records.atomUnit u)));
+  TensorLimits.Depth.Grid e (f g.root) ∧
+    TensorLimits.Depth.Poly.wdeg (fun x => 1) F ≤ 2 ^ e * r ∧
+      TensorLimits.Signatures.Parity (TensorLimits.Depth.Poly.eval z F)
+          (if TensorLimits.Rounding.extension (f g.root) = true then 1 else 0) ∧
+        ∀ (i : Bool) (w : ℤ) (K : ℚ),
+          w % 2 = 0 →
+            2 < K → TensorLimits.Rounding.Reads (f g.root) i w K → TensorLimits.Rounding.extension (f g.root) = i
+TensorLimits.Records.propagate {V E I : Type} {g : TensorLimits.Records.Graph V E I} (G : TensorLimits.Records.DAG g)
+  (P Q : TensorLimits.Records.Profile g) (B : ℤ) (h : TensorLimits.Records.Shared P Q)
+  (hm :
+    ∀ (e : E),
+      TensorLimits.Records.Enabled P e →
+        (TensorLimits.Records.edgeSlack P e = 0 ↔ TensorLimits.Records.edgeSlack Q e = 0))
+  (hl : ∀ (i : I), P.m (g.leaf i) % B = Q.m (g.leaf i) % B) (v : V) (hv : 0 ≤ P.t v) : P.m v % B = Q.m v % B
+TensorLimits.Records.stable_expansions {V E I : Type} {g : TensorLimits.Records.Graph V E I}
+  (G : TensorLimits.Records.DAG g) (P Q : TensorLimits.Records.Profile g) (r : ℕ)
+  (hp : TensorLimits.Rounding.Bounded P (TensorLimits.Records.expansions G) r)
+  (hq : TensorLimits.Rounding.Bounded Q (TensorLimits.Records.expansions G) r) (hs : TensorLimits.Records.Shared P Q)
+  (hm : ∀ (v : V), 0 ≤ P.t v → P.m v % (↑r + 1) = Q.m v % (↑r + 1))
+  (he :
+    ∀ (e : E),
+      TensorLimits.Records.Enabled P e →
+        TensorLimits.Records.edgeSlack P e ≤ ↑r →
+          TensorLimits.Records.edgeSlack P e = TensorLimits.Records.edgeSlack Q e)
+  (hf :
+    ∀ (e : E),
+      TensorLimits.Records.Enabled Q e →
+        TensorLimits.Records.edgeSlack Q e ≤ ↑r →
+          TensorLimits.Records.edgeSlack Q e = TensorLimits.Records.edgeSlack P e)
+  (u : TensorLimits.Records.Tree E I → ℚ) :
+  TensorLimits.Records.compile P (TensorLimits.Records.expansions G) u =
+    TensorLimits.Records.compile Q (TensorLimits.Records.expansions G) u
+TensorLimits.GraphCount.compress {E I X : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I} [Fintype E]
+  [Fintype I] {A : Type} [Fintype A] (G : TensorLimits.Records.DAG g) (r : ℕ) (P : X → TensorLimits.Records.Profile g)
+  (hp : ∀ (x : X), TensorLimits.Rounding.Bounded (P x) (TensorLimits.Records.expansions G) r) (F : X → A) (C : ℕ)
+  (hf :
+    ∀ (Y : Type) [Nonempty Y] (f : Y → X),
+      (∀ (i j : Y) (u : TensorLimits.Records.Tree E I → ℚ),
+          TensorLimits.Records.compile (P (f i)) (TensorLimits.Records.expansions G) u =
+            TensorLimits.Records.compile (P (f j)) (TensorLimits.Records.expansions G) u) →
+        (Set.range fun i => F (f i)).ncard ≤ 2 ^ C) :
+  (Set.range F).ncard ≤ 2 ^ (11 * d + TensorLimits.Charge.bits ↑r * Fintype.card I + C)
+TensorLimits.GraphCount.covers {A E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I}
+  (G : TensorLimits.Records.DAG g) (k : E → ℚ) (mask : A → E → Bool) (b r : ℕ) (x : I → ℚ)
+  (hr : TensorLimits.GraphCount.AtDepth g k x r) (f : A → Fin d → ℚ)
+  (hf : ∀ (a : A), TensorLimits.Records.Circuit G (TensorLimits.GraphCount.masked k mask a) x (f a))
+  (hg : ∀ (a : A), TensorLimits.Depth.Grid b (f a g.root)) :
+  ∃ F ∈ TensorLimits.GraphCount.extensions G k mask b r,
+    ∀ (a : A) (i : Bool) (w : ℤ) (K : ℚ), w % 2 = 0 → 2 < K → TensorLimits.Rounding.Reads (f a g.root) i w K → F a = i
+TensorLimits.GraphCount.extension_bound {A E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I} [Fintype A]
+  [Fintype E] [Fintype I] (G : TensorLimits.Records.DAG g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (mask : A → E → Bool) (b r : ℕ) :
+  (TensorLimits.GraphCount.extensions G k mask b r).ncard ≤
+    2 ^ TensorLimits.GraphCount.listBits (Fintype.card I) d (min b r) (TensorLimits.Charge.bits ↑r)
+TensorLimits.GraphCount.listBits_le (p g e L : ℕ) :
+  TensorLimits.GraphCount.listBits p (p + g) e L ≤ 19 * (g + p * (1 + e + min g L))
+TensorLimits.GraphCount.partial_shattering {A E I : Type} {d : ℕ} {g : TensorLimits.Records.Graph (Fin d) E I}
+  [Fintype A] [Fintype E] [Fintype I] (G : TensorLimits.Records.DAG g) (k : E → ℚ)
+  (hk : ∀ (e : E), TensorLimits.Records.Valuation (k e) 0) (mask : A → E → Bool) (b r m : ℕ) (v : Fin m → A)
+  (h :
+    ∀ (t : Fin m → Bool),
+      ∃ x f,
+        TensorLimits.GraphCount.AtDepth g k x r ∧
+          (∀ (a : A), TensorLimits.Records.Circuit G (TensorLimits.GraphCount.masked k mask a) x (f a)) ∧
+            (∀ (a : A), TensorLimits.Depth.Grid b (f a g.root)) ∧
+              ∀ (i : Fin m), ∃ w K, w % 2 = 0 ∧ 2 < K ∧ TensorLimits.Rounding.Reads (f (v i) g.root) (t i) w K) :
+  m ≤ TensorLimits.GraphCount.listBits (Fintype.card I) d (min b r) (TensorLimits.Charge.bits ↑r)
+TensorLimits.Precision.precision_cells {w : ℤ} {h : ℕ} {K : ℚ} (hw : 2 ≤ w) (hh : 0 < h) (hk : 0 < K)
+  (hs : ↑w * K ≤ 2 ^ h) (R C b r : ℕ) (hc : h * C ≤ min b r) (f : ℕ → Bool) :
+  ∃ a,
+    (∀ (i j : ℕ), TensorLimits.Depth.Grid r (↑w * (2 ^ h) ^ j * a i)) ∧
+      (∀ (x : ℕ), TensorLimits.Depth.Grid b (TensorLimits.Precision.readout w h R C a x)) ∧
+        ∀ x < R * C, TensorLimits.Rounding.Reads (TensorLimits.Precision.readout w h R C a x) (f x) w K
+TensorLimits.Precision.seed_cells {w : ℤ} {K : ℚ} (hw : 2 ≤ w) (hk : 0 < K) (d r R C : ℕ) (hc : 0 < C)
+  (hr : d * (2 ^ (C - 1) - 1) ≤ r) (f : ℕ → Bool) :
+  (∀ j < C, ∀ (p : TensorLimits.Seeds.Tree j), d * p.den ≤ r) ∧
+    ∃ a, ∀ x < R * C, TensorLimits.Rounding.Reads (↑(TensorLimits.Seeds.output w R C a x)) (f x) w K
+TensorLimits.Precision.combined_cells (D S b r d h : ℕ) (hs : 4 ≤ S) (hh : 0 < h) :
+  ∃ R C J,
+    0 < C ∧
+      R + C + 1 ≤ S ∧
+        R + 2 ≤ S ∧
+          d * (2 ^ (C - 1) - 1) ≤ r ∧
+            h * J ≤ min b r ∧
+              min D (S * (min b r + min S (2 + r / d).log2)) ≤ (21 + 6 * h) * min D (max (R * C) (R * J))
+TensorLimits.Walsh.hereditary_rank (n : ℕ) (hn : 200 ≤ n) :
+  ∃ q a,
+    0 < q ∧
+      a + q = n ∧
+        100 * 2 ^ q ≤ n ∧
+          n < 200 * 2 ^ q ∧
+            ∃ u,
+              (∀ (i : Fin q), 0 < u i) ∧
+                ∑ i, u i ≤ 2 ^ a ∧
+                  ∀ (t : ℤ),
+                    0 ≤ t →
+                      t < 2 ^ (a + 1) →
+                        ∀ (S : Finset (TensorLimits.Walsh.Tag q)),
+                          S.card ≤ 64 * Module.finrank ℚ ↥(TensorLimits.Walsh.digitSpace S a u t)
+TensorLimits.Isolation.isolate_exchanges {s q : ℕ} (bases : Finset (Finset (TensorLimits.Walsh.Tag q)))
+  (hne : bases.Nonempty) (hsize : ∀ J ∈ bases, J.card = s) (cost : Finset (TensorLimits.Walsh.Tag q) → ℤ) (d : ℕ) :
+  ∃ w,
+    ∃ J ∈ bases,
+      (∀ K ∈ bases,
+          TensorLimits.Isolation.value cost TensorLimits.Isolation.slope w J ≤
+            TensorLimits.Isolation.value cost TensorLimits.Isolation.slope w K) ∧
+        ∀ x ∈ J,
+          ∀ y ∉ J,
+            insert y (J.erase x) ∈ bases →
+              TensorLimits.Isolation.value cost TensorLimits.Isolation.slope w J + ↑d <
+                TensorLimits.Isolation.value cost TensorLimits.Isolation.slope w (insert y (J.erase x))
+TensorLimits.Interpolation.simultaneous {B q d : ℕ} {ι : Type} [Fintype ι] (F : ι → (Fin q → ℤ) → ℚ) (e A : ι → ℕ)
+  (hF : ∀ (i : ι), TensorLimits.Interpolation.Individual (F i) (e i)) (he : ∀ (i : ι), e i ≤ d)
+  (hv : ∀ (i : ι), ∃ v, ¬TensorLimits.Interpolation.Deep (A i) (F i v)) (hvol : Fintype.card ι * (q * d) < 2 ^ B) :
+  ∃ w, ∀ (i : ι), ¬TensorLimits.Interpolation.Deep (A i + B * e i * q) (F i (TensorLimits.Interpolation.point w))
+TensorLimits.Interpolation.pivot_witness {ι κ : Type} {d E s r : ℕ} [Fintype ι] [Fintype κ] (N : Matrix (Fin s) ι ℚ)
+  (V : Matrix ι κ ℚ) (hV : TensorLimits.Interpolation.MatLocal V) (p : Fin s → ι) (pinj : Function.Injective p)
+  (hdet : IsUnit (N.submatrix id p).det)
+  (he :
+    ∀ (i : Fin s),
+      ∀ j ∉ Set.range p,
+        TensorLimits.Interpolation.Deep (d + 1)
+          (((N.submatrix id p).updateCol i fun k => N k j).det / (N.submatrix id p).det))
+  (Z : Matrix ι (Fin s) ℚ) (hz : TensorLimits.Interpolation.MatLocal Z) (hN : N * Z = 2 ^ E • 1)
+  (W : Matrix (Fin r) (Fin s) ℚ) (R : Matrix κ (Fin r) ℚ) (hw : TensorLimits.Interpolation.MatLocal W)
+  (hr : TensorLimits.Interpolation.MatLocal R)
+  (hblock : W * (TensorLimits.Interpolation.rowPicker p * V) * R = 2 ^ d • 1) :
+  ∃ f g, ¬TensorLimits.Interpolation.Deep ((E + d) * r + 1) ((N * V).submatrix f g).det
+TensorLimits.Interpolation.simultaneous_projected {q : ℕ} {ι : Type} [Fintype ι] {n : ℕ} (hn : 2 ≤ n) (hq : q ≤ n)
+  (hs : Fintype.card ι ≤ 2 ^ (n + 1)) (s t r d R : ι → ℕ) (hr : ∀ (i : ι), r i ≤ n)
+  (M : (i : ι) → Matrix (Fin (s i)) (TensorLimits.Walsh.Tag q) ℚ)
+  (V : (i : ι) → Matrix (TensorLimits.Walsh.Tag q) (Fin (t i)) ℚ)
+  (hV : ∀ (i : ι), TensorLimits.Interpolation.MatLocal (V i))
+  (C : (i : ι) → Matrix (TensorLimits.Walsh.Tag q) (Fin (s i)) ℚ)
+  (hc : ∀ (i : ι), TensorLimits.Interpolation.MatLocal (C i)) (he : ∀ (i : ι), M i * C i = 1)
+  (hblock :
+    ∀ (i : ι) (p : Fin (s i) → TensorLimits.Walsh.Tag q),
+      Function.Injective p →
+        ((M i).submatrix id p).det ≠ 0 →
+          ∃ L U,
+            TensorLimits.Interpolation.MatLocal L ∧
+              TensorLimits.Interpolation.MatLocal U ∧
+                L * (TensorLimits.Interpolation.rowPicker p * V i) * U = 2 ^ d i • 1)
+  (hR : ∀ (i : ι), q * (2 * s i * (d i + 1)) < R i) :
+  ∃ w,
+    ∀ (i : ι),
+      ∃ f g,
+        ¬TensorLimits.Interpolation.Deep ((q * R i + d i) * r i + 1 + 4 * n * r i * q)
+            (TensorLimits.Interpolation.projected Finset.univ (fun j z => M i (f j) z) (fun z k => V i z (g k))
+                (TensorLimits.Interpolation.point w)).det
+TensorLimits.Precision.lower_9_7 {w : ℤ} {h : ℕ} {K : ℚ} (D S b r d : ℕ) (hs : 4 ≤ S) (hd : 1 ≤ d) (hw : 2 ≤ w)
+  (hh : 0 < h) (hk : 0 < K) (hK : ↑w * K ≤ 2 ^ h) :
+  ∃ J ≤ D,
+    min D (S * (min b r + min S (2 + r).log2)) ≤ (d + 2) * (21 + 6 * h) * J ∧
+      ((∃ R C,
+          R + 2 ≤ S ∧
+            ∀ (f : ℕ → Bool),
+              ∃ a,
+                (∀ (i j : ℕ), TensorLimits.Depth.Grid r (↑w * (2 ^ h) ^ j * a i)) ∧
+                  (∀ (x : ℕ), TensorLimits.Depth.Grid b (TensorLimits.Precision.readout w h R C a x)) ∧
+                    ∀ x < J, TensorLimits.Rounding.Reads (TensorLimits.Precision.readout w h R C a x) (f x) w K) ∨
+        ∃ R C,
+          R + C + 1 ≤ S ∧
+            0 < C ∧
+              (∀ j < C, ∀ (p : TensorLimits.Seeds.Tree j), d * p.den ≤ r) ∧
+                ∀ (f : ℕ → Bool),
+                  ∃ a, ∀ x < J, TensorLimits.Rounding.Reads (↑(TensorLimits.Seeds.output w R C a x)) (f x) w K)
+TensorLimits.Precision.seed_local {w u : ℤ} {d r j : ℕ} (hw : w = 2 ^ d * u) (hu : u % 2 = 1)
+  (p : TensorLimits.Seeds.Tree j) (hd : d * p.den ≤ r) (t : ℤ) : TensorLimits.Depth.Local (2 ^ r * (↑t / ↑w ^ p.den))

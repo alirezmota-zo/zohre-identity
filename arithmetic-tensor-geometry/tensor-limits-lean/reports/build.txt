@@ -1,21 +1,54 @@
 Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
-Build completed successfully (15 jobs).
-Checking Geometry.Lifts
-Checking Geometry.Rates
-Checking Geometry.Limit
-Checking Geometry.Grid
-Checking Geometry.Faces
-Checking Geometry.Border
-Checking Geometry.Histories
-Checking Geometry.Weights
-Checking Geometry.Compression
-Checking Geometry.Profiles
-Checking Geometry.Normalize
-Checking Geometry.Product
-Checking Geometry.Tails
-Checking Geometry.Cancellation
-Checking Geometry.Exact
-Checking Geometry.Binomial
-stdlib: 470 public theorems checked
-geometry: 138 public theorems checked
+✔ [20/23] Built TensorLimits.Stable (856ms)
+✔ [21/23] Built TensorLimits.Precision (2.8s)
+✔ [22/23] Built TensorLimits (491ms)
+Build completed successfully (23 jobs).
+Checked Geometry.Faces
+Checked Geometry.Binomial
+Checked Geometry.Border
+Checked Geometry.Tails
+Checked Geometry.Normalize
+Checked Geometry.Weights
+Checked Geometry.Histories
+Checked Geometry.Lifts
+Checked Geometry.Selection
+Checked Geometry.Compression
+Checked Geometry.Entropy
+Checked Geometry.Profiles
+Checked Geometry.Projection
+Checked Geometry.Walsh
+Checked Geometry.Rates
+Checked Geometry.Product
+Checked Geometry.Characteristics
+Checked Geometry.Charge
+Checked Geometry.Simultaneous
+Checked Geometry.Isolation
+Checked Geometry.Limit
+Checked Geometry.Cancellation
+Checked Geometry.Observations
+Checked Geometry.ActiveRecords
+Checked Geometry.WeightedEval
+Checked Geometry.Interpolation
+Checked Geometry.Grid
+Checked Geometry.PowerCost
+Checked Geometry.RefinedFaces
+Checked Geometry.GraphBound
+Checked Geometry.MinorDepth
+Checked Geometry.MinorDraw
+Checked Geometry.Exact
+Checked Geometry.Descent
+Checked Geometry.DegreeCount
+Checked Geometry.PivotDepth
+Checked Geometry.BorderGrid
+Checked Geometry.Exponent
+Checked Geometry.FixedGraph
+Checked Geometry.PivotGap
+Checked Geometry.PowerPadding
+Checked Geometry.CompressionRecords
+Checked Geometry.Shapes
+Checked Geometry.CertifiedFamily
+Checked Geometry.Extensions
+Checked Geometry.Typical
+stdlib: 640 public theorems checked
+geometry: 533 public theorems checked
 Lean checks complete

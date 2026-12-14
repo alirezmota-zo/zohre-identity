@@ -8,28 +8,49 @@ Lean 4 sources accompanying the manuscript dated 15 December 2026
 The input is the 39-page file `Tensor-Limits.pdf` with SHA-256
 `2b6f0001e319a0c677f17c4f0927fea6bc269f1853845274a41a97e70c941718`.
 
-## Main entry points
+## Results in this revision
 
-| Mathematical statement | Lean source |
+The following are finite Lean statements. Each linked file contains the definitions or proofs, and [the statement report](reports/statements.txt) prints the types of 100 selected declarations. The [coverage table](COVERAGE.md) lists the missing parts of the manuscript separately.
+
+### A single cubic tensor for every bit order
+
+For n ≥ 8 set N = 2^n. The support `Selection.hardSupport` has exactly N³/4 positions. Permute the 3n input bits in any order and split them into three blocks of n bits each. For every positive q set h = q + 3n. A sum of M rational products on the 2^−b output grid, read modulo 2^q to accuracy 2^−h, satisfies
+
+$$
+N^2 h < 2048 M (b+h).
+$$
+
+The same tensor has an exact representation using N² products at b = 0. The [selection proof](geometry/Geometry/Selection.lean) also treats independent moduli and tolerances. See `hardSupport_size`, `hard_independent` and `hard_coupled_window`. The proof searches a finite space of coefficient vectors. Its search can take doubly exponential time in N³. No efficient entry algorithm or complex border version is claimed.
+
+### Arithmetic circuits
+
+For d vertices, p parameter leaves and total charge at most S, the [graph bound](geometry/Geometry/GraphBound.lean) gives at most 2^(6d+8p+5S) parity words. The [circuit equations](TensorLimits/Expansion.lean) allow repeated inputs and shared subexpressions. The [sparse face bound](geometry/Geometry/Faces.lean) uses at most 5d bits per active set. It encodes the sum of independent tight normals by a signed unary code.
+
+For n ≥ 5 and D = 2^n, put
+
+$$
+t(n,r) = \min\{2^{\lfloor n/2\rfloor}, n+\lfloor\log_2(2+r)\rfloor\}.
+$$
+
+[The lower bound](geometry/Geometry/Typical.lean) excludes at most 2^⌊3D/4⌋ tables. Outside that set, D ≤ 3600 s t(n,r) holds simultaneously for all gate counts s and depths r in [the binary shape model](geometry/Geometry/Shapes.lean). [The construction](TensorLimits/Construction.lean) gives a register program of length s satisfying s t(n,r) ≤ 120 D for every table. The two circuit encodings lack a formal translation.
+
+For rounded readings write g = d − p, e = min(b,r) and L = 1 + ⌊log₂(1+r)⌋. [The extension theorem](geometry/Geometry/Extensions.lean) gives one list with at most 19(g + p(1 + e + min(g,L))) bits of logarithmic size. It covers every partial reading with even modulus and K > 2. The list uses [signed binomial parity](TensorLimits/Rounding.lean), leaf residues modulo r+1 and [two families of faces](geometry/Geometry/RefinedFaces.lean). [The lower construction](TensorLimits/Precision.lean) gives the corresponding estimate for explicit cell arrays.
+
+### Other entry points
+
+| Statement | Source |
 | --- | --- |
-| Rational CP rank for integral lifts, the exact binomial expansion and the limit invariant under positive powers of the modulus | [Lifts](geometry/Geometry/Lifts.lean), [Rates](geometry/Geometry/Rates.lean), [Limit](geometry/Geometry/Limit.lean), [Grid](geometry/Geometry/Grid.lean) |
-| The finite projection and deletion estimate with explicit slice hypotheses | [Histories](geometry/Geometry/Histories.lean) |
-| Rational polynomial parity compression | [Signatures](TensorLimits/Signatures.lean), [Weights](geometry/Geometry/Weights.lean), [Compression](geometry/Geometry/Compression.lean) |
-| Active sets of sparse inequalities | [Faces](geometry/Geometry/Faces.lean) |
-| Cancellation cost of exact tensor readings | [Normalize](geometry/Geometry/Normalize.lean), [Product](geometry/Geometry/Product.lean), [Profiles](geometry/Geometry/Profiles.lean), [Cancellation](geometry/Geometry/Cancellation.lean), [Exact](geometry/Geometry/Exact.lean) |
-| Rational circuits with division, effective grids and local quotient polynomials | [Division](TensorLimits/Division.lean), [Binomial](geometry/Geometry/Binomial.lean) |
-
-[Selected statements](reports/statements.txt) gives the Lean types, including the hypotheses, of 37 central declarations. The corresponding queries are in [Statements.lean](geometry/Statements.lean).
-
-### Two proof details
-
-For Lemma 9.3, take an independent spanning subset of the tight normals. Their sum exposes the same active set at feasible points and has integral ℓ¹ norm at most sd in dimension d when each normal has norm at most s. The signed unary encoding uses at most (s + 2)d bits. At s = 3 the resulting bound is 2^(5d), which implies the paper's 2^(8d).
-
-For Corollary 9.4 the proof treats the products directly. It absorbs their local denominators into row pivots, truncates after separating the residue masks, and counts the remaining precision profiles with the telescoping weights 1/(1+j) − 1/(2+j). At integer budget U, the number of binary tables is at most 2^(14kNU) across all numbers of products. The declaration `TensorLimits.Products.exactClass` includes the grid, modular shifts and tolerance. The hypothesis is an even modulus and 2^b < K. The condition on the product of the (2 + rⱼ) is the integer form of the logarithmic charge bound. The proof does not require the general masked graph counting theorem.
+| The same asymptotic rate for rational rank and complex border rank | [Descent](geometry/Geometry/Descent.lean), [BorderGrid](geometry/Geometry/BorderGrid.lean), [PowerPadding](geometry/Geometry/PowerPadding.lean) |
+| Projection and deletion with uniform dual bases, including the joint bound with numerator 2^(t−1) | [Projection](geometry/Geometry/Projection.lean) |
+| Binary words on an integral polynomial image across varying characteristics, with constant 6 | [Mixed](TensorLimits/Mixed.lean), [Entropy](geometry/Geometry/Entropy.lean), [Characteristics](geometry/Geometry/Characteristics.lean) |
+| One-site observations in positive-characteristic algebras | [Observations](geometry/Geometry/Observations.lean) |
+| Local denominator cost of exact product readings | [Product](geometry/Geometry/Product.lean), [Cancellation](geometry/Geometry/Cancellation.lean), [Exact](geometry/Geometry/Exact.lean) |
+| Arithmetic with division and quotient monomial counts | [Division](TensorLimits/Division.lean), [Binomial](geometry/Geometry/Binomial.lean) |
+| Hereditary rank for n ≥ 200 and one conditional specialization step | [Walsh](geometry/Geometry/Walsh.lean), [PivotGap](geometry/Geometry/PivotGap.lean) |
 
 ## Reproduce
 
-Use Lean 4.28.0, Lake, Bash, Python 3 and Git. The first package uses the Lean standard library. The second imports that package by relative path and pins Mathlib to [8f9d9cff6bd728b17a24e163c9402775d9e6a365](https://github.com/leanprover-community/mathlib4/commit/8f9d9cff6bd728b17a24e163c9402775d9e6a365).
+Use Lean 4.28.0, Lake, Bash, Python 3.9 or newer and Git. The first package uses the Lean standard library. The second imports that package by relative path and pins Mathlib to [8f9d9cff6bd728b17a24e163c9402775d9e6a365](https://github.com/leanprover-community/mathlib4/commit/8f9d9cff6bd728b17a24e163c9402775d9e6a365).
 
 From this directory run
 

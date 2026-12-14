@@ -15,10 +15,27 @@ if [ "${1:-}" = "--offline" ]; then
     out="$PWD/.lake/build/lib/lean"
     export LEAN_PATH="$out:$PWD/../.lake/build/lib/lean:$LEAN_PATH"
     mkdir -p "$out/Geometry"
-    for m in Lifts Rates Limit Grid Faces Border Histories Weights Compression Profiles Normalize Product Tails Cancellation Exact Binomial; do
-        echo "Checking Geometry.$m"
-        lean -j1 -o "$out/Geometry/$m.olean" "Geometry/$m.lean"
-    done
+    python3 -u - "$out" <<'PYTHON'
+import concurrent.futures, graphlib, re, subprocess, sys
+from pathlib import Path
+
+graph = {}
+for path in sorted(Path('Geometry').glob('*.lean')):
+    graph[path.stem] = re.findall(r'^import Geometry\.(\w+)', path.read_text(), re.M)
+out = Path(sys.argv[1])
+results = {}
+def build(m):
+    for dep in graph[m]:
+        results[dep].result()
+    subprocess.run(['lean', '-j1', '-o', out / f'Geometry/{m}.olean',
+                    f'Geometry/{m}.lean'], check=True)
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    for m in graphlib.TopologicalSorter(graph).static_order():
+        results[m] = pool.submit(build, m)
+    for m, task in results.items():
+        task.result()
+        print('Checked Geometry.' + m)
+PYTHON
     lean -j1 -o "$out/Geometry.olean" Geometry.lean
     lean -j1 Audit.lean >../reports/geometry-axioms.txt
     lean -j1 Statements.lean >../reports/statements.txt
