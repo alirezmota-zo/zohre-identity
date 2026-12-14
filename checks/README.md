@@ -13,9 +13,14 @@ python3 weights.py
 python3 zohre_zero_bound.py
 python3 second_zero.py
 python3 cost.py
+python3 check_two_zeros.py weights
 ```
 
 The first script reconstructs all five integer vectors and compares every byte with the published files. The second checks the first ordinate. The third checks both ordinates, including all 191 coefficients of each convexity polynomial in the original variable. Each numerical script tests all the strict lower bounds printed in the note at 384, 768 and 1408 bits with Arb. The cost check is a separate verification of the two size examples in Section 1.4 of the rank paper. The expected output is in [weights.txt](weights.txt), [first-check.txt](first-check.txt), [both-checks.txt](both-checks.txt) and [cost.txt](cost.txt).
+
+### Independent rational calculation
+
+[check_two_zeros.py](check_two_zeros.py) comes from the 14 December 2026 mathematical audit. With standard Python and the optional weights directory it reconstructs all five vectors, compares the integers and certifies the ten strict inequalities with rational enclosures. The [recorded margins](rational-check.txt) are rounded for display. The smallest exceeds the stated bound of 5.4848 × 10⁻⁸. The two convexity polynomials each have 191 positive coefficients. The inference from these finite checks to the ordinates still assumes RH.
 
 ## Vector format and orientation
 

@@ -1,12 +1,12 @@
 # A sharp projection bound for compensated products
 
-**Ali Reza Motavalli** · 14 December 2026 · v1.3.0 · Mathematical physics and analytic number theory
+**Ali Reza Motavalli** · Revised 15 December 2026 · Mathematical physics and analytic number theory
 
-[Paper](../papers/Photon.pdf) · [Supplement](../papers/Photon-Supplement.pdf) · [Download code and proofs](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip) · [All four papers](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0)
+[Paper](../papers/Photon.pdf) · [Supplement](../papers/Photon-Supplement.pdf) · [Archived v1.3.0 code and proofs](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip) · [Original publication](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0)
 
-## TL;DR
+## The projection bound
 
-A thermal calculation between ideal conductors gives an exact product over the complex zeros of Dirichlet beta. A separate sharp inequality bounds the change in that product when each point is moved horizontally to the centre line. It works for arbitrary point multisets satisfying the stated height and convergence conditions.
+A thermal calculation between ideal conductors gives an exact product over the complex zeros of Dirichlet beta. A separate sharp inequality bounds the change in that product when each point is moved horizontally to the centre line. The core multiset has $t\ge H\ge 3/2$ and summable inverse squared heights. The optional extension in Theorem 2 permits finitely many centre-line points with $0<t<H$. Their common positive factors cancel and their weights vanish. The refined estimate and the variable shift are written proofs.
 
 ## Abstract
 
@@ -111,7 +111,7 @@ The only theorem application needed is `Zohre.Beta.reduce LFunction_eq_zero_re`.
 
 ## 5. Rebuild the PDFs and the ZIP
 
-Use XeLaTeX with Latin Modern Roman, Latin Modern Math, Latin Modern Mono and DejaVu Sans. The sources list the required packages. To rebuild the exact ZIP from the distributed files, run the first command before retypesetting. A new TeX build can change PDF metadata and therefore the digests.
+Use XeLaTeX with Latin Modern Roman, Latin Modern Math, Latin Modern Mono and DejaVu Sans. The sources list the required packages. Run the first command before retypesetting to build the working archive, `Photon-Verification-revised.zip`. Use a checkout of the v1.3.0 tag to reproduce the historical ZIP. A new TeX build can change PDF metadata and therefore the digests.
 
 ```bash
 python3 package.py

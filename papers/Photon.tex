@@ -1,10 +1,11 @@
 % Compile twice with XeLaTeX. Text and mathematics use Latin Modern.
 \documentclass[11pt,letterpaper,twoside,leqno]{amsart}
 \usepackage{fontspec,unicode-math,booktabs,xcolor}
-\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
-\setmathfont{Latin Modern Math}
-\setmonofont{Latin Modern Mono}
-\newfontfamily\sigfont{DejaVu Sans}
+% Load TeX Live font files even when the fonts are absent from the OS.
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]{lmroman10-regular.otf}
+\setmathfont{latinmodern-math.otf}
+\setmonofont{lmmono10-regular.otf}
 \colorlet{marine}{black}
 \usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
 \usepackage[unicode,pdfencoding=auto]{hyperref}
@@ -33,7 +34,7 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.3.0\par
+ \fontsize{10.95}{17}\selectfont Revised December 15, 2026\par
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -185,7 +186,7 @@ c_\lambda(H)=4H^6\left[\frac{12\lambda}{(Y+1)(Y+4)}+
 \frac12\log\frac{(Y+1)^2[(Y+4\lambda)^2+4Y]}
 {(Y+1+4\lambda)^2Y(Y+4)}\right]>0.
 \]
-The constants are best possible on this class, even for reflection-symmetric pairs. Additional points below $H$ on the centre line may be included whenever the products converge, since they contribute zero discrepancy.
+The constants are best possible on this class, even for reflection-symmetric pairs. One may add finitely many centre-line points with $0<t<H$. Their common positive factors cancel from the ratio, and their contribution to $W$ is zero.
 
 \end{theorem}
 
@@ -294,7 +295,7 @@ At $\tc$, $d\log S/d\log T=C/S=2.2842982280\ldots$ at fixed gap. A gap of $1\,\m
 
 \section*{Contributions and reproducibility}
 Ali Reza Motavalli posed the question of relating an identity over zeros to a physical quantity. OpenAI's ChatGPT assisted with the derivations, drafting, verification programs and computational checks. No priority claim is made.
-The \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Supplement.pdf}{supplement} gives the detailed proofs and the formal hypotheses. The \href{https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0}{version 1.3.0 release} includes the source files, proof records and reproduction instructions. The external all-height theorem enters in Corollary 4.
+The \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Supplement.pdf}{supplement} gives the detailed proofs and the formal hypotheses. The \href{https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0}{version 1.3.0 release} includes the original source files, proof records and reproduction instructions. The external all-height theorem enters in Corollary 4.
 
 \clearpage\section*{References}
 \begingroup\fontsize{9.5}{12.5}\selectfont\setlength{\parskip}{3.5pt}
