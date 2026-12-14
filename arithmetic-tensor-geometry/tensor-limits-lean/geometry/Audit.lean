@@ -616,6 +616,84 @@ import Geometry
 #print axioms TensorLimits.LocalSelection.abs_dvd
 #print axioms TensorLimits.LocalSelection.simultaneous
 
+-- Geometry/MaskBinary.lean
+#print axioms TensorLimits.MaskBinary.pack_succ
+#print axioms TensorLimits.MaskBinary.pack_linear
+#print axioms TensorLimits.MaskBinary.radix
+#print axioms TensorLimits.MaskBinary.small
+#print axioms TensorLimits.MaskBinary.bits
+#print axioms TensorLimits.MaskBinary.binary
+#print axioms TensorLimits.MaskBinary.pack_bound
+#print axioms TensorLimits.MaskBinary.geom_binary
+#print axioms TensorLimits.MaskBinary.geom_w
+#print axioms TensorLimits.MaskBinary.error
+#print axioms TensorLimits.MaskBinary.inject
+
+-- Geometry/MaskCRT.lean
+#print axioms TensorLimits.MaskCRT.count
+
+-- Geometry/MaskClear.lean
+#print axioms TensorLimits.ErrorMinor.denominator_det
+
+-- Geometry/MaskCode.lean
+#print axioms TensorLimits.MaskCode.prime_count
+#print axioms TensorLimits.MaskCode.local_width
+#print axioms TensorLimits.MaskCode.encode
+
+-- Geometry/MaskColumns.lean
+#print axioms TensorLimits.MaskColumns.single
+#print axioms TensorLimits.MaskColumns.array
+
+-- Geometry/MaskDenominator.lean
+#print axioms TensorLimits.MaskDenominator.clear
+
+-- Geometry/MaskEstimate.lean
+#print axioms TensorLimits.MaskColumns.permitted
+#print axioms TensorLimits.MaskColumns.modular_columns
+
+-- Geometry/MaskGap.lean
+#print axioms TensorLimits.ErrorMinor.large_gap
+
+-- Geometry/MaskGrowth.lean
+#print axioms TensorLimits.MaskGrowth.strip
+
+-- Geometry/MaskLengths.lean
+#print axioms TensorLimits.MaskLengths.pos
+#print axioms TensorLimits.MaskLengths.ternary
+#print axioms TensorLimits.MaskLengths.binary
+#print axioms TensorLimits.MaskLengths.packed
+
+-- Geometry/MaskPacking.lean
+#print axioms TensorLimits.MaskPacking.closed_sum
+#print axioms TensorLimits.MaskPacking.ternary_count
+#print axioms TensorLimits.MaskPacking.binary_count
+
+-- Geometry/MaskPrime.lean
+#print axioms TensorLimits.MaskPrime.integer_cong
+#print axioms TensorLimits.MaskPrime.encode
+
+-- Geometry/MaskRational.lean
+#print axioms TensorLimits.MaskRational.exact_member
+#print axioms TensorLimits.MaskRational.scaled
+#print axioms TensorLimits.MaskRational.packing
+
+-- Geometry/MaskReal.lean
+#print axioms TensorLimits.ErrorMinor.scale_rows
+#print axioms TensorLimits.ErrorMinor.large_cut
+#print axioms TensorLimits.ErrorMinor.real_case
+
+-- Geometry/MaskSmall.lean
+#print axioms TensorLimits.ErrorMinor.small_det_two
+#print axioms TensorLimits.ErrorMinor.small_vanish
+
+-- Geometry/MaskSum.lean
+#print axioms TensorLimits.MaskSum.weighted
+#print axioms TensorLimits.MaskSum.specialize
+
+-- Geometry/MaskTernary.lean
+#print axioms TensorLimits.MaskTernary.inject_eighth
+#print axioms TensorLimits.MaskTernary.inject
+
 -- Geometry/MinorDepth.lean
 #print axioms TensorLimits.Interpolation.odd_det
 #print axioms TensorLimits.Interpolation.shallow_scaled
@@ -808,6 +886,53 @@ import Geometry
 #print axioms TensorLimits.Lifts.cost_rate
 #print axioms TensorLimits.Lifts.axis_fintype
 #print axioms TensorLimits.Lifts.below_pow
+
+-- Geometry/RatioBits.lean
+#print axioms TensorLimits.RatioBits.card_le
+
+-- Geometry/RatioEncoding.lean
+#print axioms TensorLimits.RatioEncoding.local_prime
+#print axioms TensorLimits.RatioEncoding.encoding
+#print axioms TensorLimits.RatioEncoding.split_count
+
+-- Geometry/RatioFamily.lean
+#print axioms TensorLimits.RatioFamily.separate
+
+-- Geometry/RatioMinor.lean
+#print axioms TensorLimits.RatioMinor.poly_eval
+#print axioms TensorLimits.RatioMinor.poly_degree
+#print axioms TensorLimits.RatioMinor.index_card
+
+-- Geometry/RatioModules.lean
+#print axioms TensorLimits.RatioModules.within_pattern
+#print axioms TensorLimits.RatioModules.count
+#print axioms TensorLimits.RatioModules.lemma_7_2
+
+-- Geometry/RatioPivot.lean
+#print axioms TensorLimits.RatioPivot.dominating
+#print axioms TensorLimits.RatioPivot.size_bound
+#print axioms TensorLimits.RatioPivot.select
+#print axioms TensorLimits.RatioPivot.extend_row
+#print axioms TensorLimits.RatioPivot.border_zero
+#print axioms TensorLimits.RatioPivot.coeff_eq
+#print axioms TensorLimits.RatioPivot.expand
+#print axioms TensorLimits.RatioPivot.free
+#print axioms TensorLimits.RatioPivot.linear_univ
+#print axioms TensorLimits.RatioPivot.pivots
+#print axioms TensorLimits.RatioPivot.module_eq
+
+-- Geometry/RatioRank.lean
+#print axioms TensorLimits.RatioRank.pivot
+#print axioms TensorLimits.RatioRank.sum_cong
+#print axioms TensorLimits.RatioRank.independent
+#print axioms TensorLimits.RatioRank.card_bound
+
+-- Geometry/RatioSupport.lean
+#print axioms TensorLimits.RatioSupport.card_le
+#print axioms TensorLimits.RatioSupport.support_bound
+
+-- Geometry/RatioTest.lean
+#print axioms TensorLimits.RatioTest.separate
 
 -- Geometry/RealCharge.lean
 #print axioms TensorLimits.Products.rounded_le

@@ -3,14 +3,34 @@
 **Ali Reza Motavalli MBBS MA MSc MHPE**  
 Lean 4 sources accompanying the manuscript dated 15 December 2026
 
-**Partial formalisation.** [Coverage](COVERAGE.md) lists all 35 numbered results. Twelve have proofs of the indicated formulations. The other 23 include conditional results, partial proofs and one open statement. The 1,637 public theorems and lemmas include intermediate steps.
+**Partial formalisation.** [Coverage](COVERAGE.md) lists all 35 numbered results. Thirteen have proofs of the indicated formulations. The other 22 are conditional or partial. The 1,710 public theorems and lemmas include intermediate steps.
 
 The input is the 39-page file `Tensor-Limits.pdf` with SHA-256
 `2b6f0001e319a0c677f17c4f0927fea6bc269f1853845274a41a97e70c941718`.
 
 ## Results in this revision
 
-The following are finite Lean statements. Each linked file contains the definitions or proofs, and [the statement report](reports/statements.txt) prints the types of 172 selected declarations. The [coverage table](COVERAGE.md) lists the missing parts of the manuscript separately.
+The following are finite Lean statements. Each linked file contains the definitions or proofs, and [the statement report](reports/statements.txt) prints the types of 191 selected declarations. The [coverage table](COVERAGE.md) lists the missing parts of the manuscript separately.
+
+### One description for every row subset
+
+[Lemma 7.2](geometry/Geometry/RatioModules.lean) works for an arbitrary rational matrix $V$ of size $r$ by $s$, prime $p$ and exponent $a$. A single bit string determines, for every subset $I$ of rows, the reduction modulo $p^a$ of the vectors in the rational column space of $V_I$ that are integral at $p$. The length is at most
+
+$$
+rs\left(3(r+s+1)^2+2r+a+(\lfloor\log_2 p\rfloor+1)(a+1)+4\right).
+$$
+
+The input entries can have arbitrarily large numerators and denominators. The encoder and decoder in `RatioModules.lemma_7_2` are existential. The proof uses [products of nonvanishing minors](geometry/Geometry/RatioSupport.lean) to distinguish zero patterns. On each pattern, [polynomial tests](geometry/Geometry/RatioFamily.lean) share a denominator at each evaluation point. This permits the [linear independence argument](geometry/Geometry/RatioRank.lean) after division by a coefficient of least local valuation. [Pivot selection](geometry/Geometry/RatioPivot.lean) converts these data into the claimed modules.
+
+The [packing bound](geometry/Geometry/MaskRational.lean) for one row set also improves the estimate used in the manuscript. For a fixed rational matrix with $s$ columns, at most $3^s$ distinct binary words on a fixed row set can have rational witnesses within $1/8$ in the sup norm. The manuscript uses $4^s$ at $1/128$. To see why the denominator disappears, take a common positive denominator $Q$ for a finite collection of witnesses. Pack ordered lists of $j$ words in base three modulo $Q3^j$. The projected module bound gives $n^j\le (Q3^j)^s$ for every $j$, where $n$ is the number of words. This forces $n\le 3^s$. The statement does not bound the number of lists as the matrix varies.
+
+For Theorem 7.1, [the real case](geometry/Geometry/MaskReal.lean) gives a single rational approximant with all cut ranks at most $s$ when $4\log_2(2+s)\le\log_2 w$ and $2M(1+b/\log_2 w)\le s$. For the modular case, [the column count](geometry/Geometry/MaskEstimate.lean) allows the matrix and the perturbation polynomials to vary with the table. Fix the masks of $n$ columns, an integer accuracy exponent $d\ge 8$, a grid exponent $b$ and a modulus $w\ge 2$. Put $D=\max(d,\lfloor\log_2 w\rfloor)$. With the [auxiliary modulus](geometry/Geometry/MaskLengths.lean) $m$ and the [joint code length](geometry/Geometry/MaskCode.lean) $W$, the base-two logarithm of the number of distinct arrays satisfying `Observable` is at most
+
+$$
+W(r,s,m)+\left\lfloor\frac{12(b+D)sn}{D}\right\rfloor+1.
+$$
+
+This is a count for a prescribed collection of masks. The full capacity theorem still needs the structural and reconstruction steps listed in [Coverage](COVERAGE.md).
 
 ### A single cubic tensor for every bit order
 

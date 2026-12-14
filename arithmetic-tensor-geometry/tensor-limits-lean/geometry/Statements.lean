@@ -172,3 +172,24 @@ import Geometry
 #check TensorLimits.WalshDecode.theorem_12_1
 #check TensorLimits.Products.corollary_9_4_real
 #check TensorLimits.Products.real_hard_label
+set_option pp.funBinderTypes true
+set_option pp.piBinderTypes true
+#check TensorLimits.RatioMinor.poly_eval
+#check TensorLimits.RatioPivot.module_eq
+#check TensorLimits.RatioTest.separate
+#check TensorLimits.RatioSupport.support_bound
+#check TensorLimits.RatioRank.card_bound
+#check TensorLimits.RatioModules.count
+#check TensorLimits.RatioModules.lemma_7_2
+#check TensorLimits.MaskPrime.encode
+#check TensorLimits.MaskCRT.count
+#check TensorLimits.MaskCode.encode
+#check TensorLimits.MaskSum.specialize
+#check TensorLimits.MaskPacking.ternary_count
+#check TensorLimits.MaskPacking.binary_count
+#check TensorLimits.MaskColumns.single
+#check TensorLimits.MaskColumns.array
+#check TensorLimits.MaskColumns.modular_columns
+#check TensorLimits.ErrorMinor.denominator_det
+#check TensorLimits.ErrorMinor.real_case
+#check TensorLimits.MaskRational.packing

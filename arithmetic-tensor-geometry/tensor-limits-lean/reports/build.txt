@@ -127,7 +127,33 @@ Checked Geometry.RowBudget
 Checked Geometry.WalshFamily
 Checked Geometry.WalshTheorem
 Checked Geometry.RealCharge
-Offline build in a fresh tree. Geometry module checks and axiom queries ran in batches.
+Checked Geometry.RatioMinor
+Checked Geometry.MaskBinary
+Checked Geometry.MaskTernary
+Checked Geometry.MaskGrowth
+Checked Geometry.MaskDenominator
+Checked Geometry.RatioSupport
+Checked Geometry.RatioTest
+Checked Geometry.MaskLengths
+Checked Geometry.RatioBits
+Checked Geometry.RatioEncoding
+Checked Geometry.MaskSmall
+Checked Geometry.MaskClear
+Checked Geometry.RatioPivot
+Checked Geometry.RatioRank
+Checked Geometry.RatioFamily
+Checked Geometry.MaskGap
+Checked Geometry.RatioModules
+Checked Geometry.MaskReal
+Checked Geometry.MaskPrime
+Checked Geometry.MaskSum
+Checked Geometry.MaskCRT
+Checked Geometry.MaskCode
+Checked Geometry.MaskPacking
+Checked Geometry.MaskRational
+Checked Geometry.MaskColumns
+Checked Geometry.MaskEstimate
+Offline builds in fresh trees. The 26 added modules used the unchanged compiled dependencies. Axiom queries ran in batches.
 stdlib: 654 public theorems checked
-geometry: 983 public theorems checked
+geometry: 1056 public theorems checked
 Lean checks complete

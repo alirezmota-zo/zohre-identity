@@ -1213,3 +1213,119 @@ TensorLimits.Products.corollary_9_4_real {k N : ℕ} {U : ℝ} (hk : 0 < k) (hn 
 TensorLimits.Products.real_hard_label {k N : ℕ} {U : ℝ} (hk : 0 < k) (hn : 0 < N) (hu : 0 ≤ U) {s : ℕ}
   (h : 28 * ↑k * ↑N * U < ↑s) (pos : Fin s → TensorLimits.Products.Address k N) :
   ∃ a, ∀ f ∈ TensorLimits.Products.parityClass k N U, ¬∀ (i : Fin s), f (pos i) = a i
+TensorLimits.RatioMinor.poly_eval {r s : ℕ} (A : Matrix (Fin r) (Fin s) ℚ) (j : TensorLimits.RatioMinor.Index r s) :
+  TensorLimits.Depth.Poly.eval (TensorLimits.RatioMinor.point A) (TensorLimits.RatioMinor.poly j) =
+    (A.submatrix j.snd.1 j.snd.2).det
+TensorLimits.RatioPivot.module_eq {r s a : ℕ} {p : ℤ} (hp : TensorLimits.LocalRatios.Prime p)
+  (A B : Matrix (Fin r) (Fin s) ℚ)
+  (hz : ∀ k ≤ r, ∀ (u : Fin k → Fin r) (v : Fin k → Fin s), (A.submatrix u v).det = 0 ↔ (B.submatrix u v).det = 0)
+  (hr :
+    ∀ k ≤ r,
+      ∀ (u t : Fin k → Fin r) (v : Fin k → Fin s),
+        (A.submatrix u v).det ≠ 0 →
+          TensorLimits.LocalRatios.Integral p ((A.submatrix t v).det / (A.submatrix u v).det) →
+            TensorLimits.LocalRatios.Integral p ((B.submatrix t v).det / (B.submatrix u v).det) ∧
+              TensorLimits.LocalRatios.Cong p a ((A.submatrix t v).det / (A.submatrix u v).det)
+                ((B.submatrix t v).det / (B.submatrix u v).det))
+  (I : Finset (Fin r)) :
+  TensorLimits.LocalRatios.InModule p a (TensorLimits.RatioPivot.proj A I) =
+    TensorLimits.LocalRatios.InModule p a (TensorLimits.RatioPivot.proj B I)
+TensorLimits.RatioTest.separate {I : Type} {p d : ℕ} {f : TensorLimits.RatioDegree.Pair I}
+  (hp : TensorLimits.LocalRatios.Prime ↑p) (hf : f.Bound d) (a : ℕ) :
+  ∃ (den : TensorLimits.Depth.Poly I),
+    ∀ (x : ℚ),
+      ∃ (num : TensorLimits.Depth.Poly I),
+        have q := { num := num, den := den };
+        q.Bound ((a + 1) * (2 * d * p ^ a) * p) ∧
+          ∀ (z : I → ℚ) (y : ℚ),
+            f.At z y →
+              ∃ (t : ℚ),
+                q.At z t ∧
+                  TensorLimits.LocalRatios.Integral (↑p) t ∧
+                    (y = x → TensorLimits.LocalRatios.Cong (↑p) 1 t 1) ∧
+                      (¬(TensorLimits.LocalRatios.Integral (↑p) x →
+                            TensorLimits.LocalRatios.Integral (↑p) y ∧ TensorLimits.LocalRatios.Cong (↑p) a x y) →
+                        TensorLimits.LocalRatios.Cong (↑p) 1 t 0)
+TensorLimits.RatioSupport.support_bound {I J X : Type} [Fintype I] [Fintype J] [Fintype X] {d : ℕ}
+  (f : J → TensorLimits.Depth.Poly I) (hf : ∀ (j : J), TensorLimits.Depth.Poly.wdeg (fun (x : I) => 1) (f j) ≤ d)
+  (z : X → I → ℚ)
+  (h :
+    ∀ (x y : X),
+      (∀ (j : J), TensorLimits.Depth.Poly.eval (z x) (f j) = 0 ↔ TensorLimits.Depth.Poly.eval (z y) (f j) = 0) →
+        x = y) :
+  Fintype.card X ≤ (Fintype.card J * d + 1) ^ Fintype.card I
+TensorLimits.RatioRank.card_bound {X I : Type} [Fintype X] [Fintype I] [DecidableEq X] {p d : ℕ}
+  (hp : TensorLimits.LocalRatios.Prime ↑p) (f : X → TensorLimits.Depth.Poly I) (z : X → I → ℚ)
+  (hd : ∀ (x : X), TensorLimits.Depth.Poly.wdeg (fun (x : I) => 1) (f x) ≤ d)
+  (hm :
+    ∀ (y : X),
+      ∃ (c : ℚ),
+        c ≠ 0 ∧
+          ∀ (x : X),
+            TensorLimits.LocalRatios.Integral (↑p) (TensorLimits.Depth.Poly.eval (z y) (f x) / c) ∧
+              TensorLimits.LocalRatios.Cong (↑p) 1 (TensorLimits.Depth.Poly.eval (z y) (f x) / c)
+                (if x = y then 1 else 0)) :
+  Fintype.card X ≤ (d + 1) ^ Fintype.card I
+TensorLimits.RatioModules.count {r s a p : ℕ} {X : Type} [Fintype X] (hp : Nat.Prime p)
+  (A : X → Matrix (Fin r) (Fin s) ℚ)
+  (hi : Function.Injective fun (x : X) => TensorLimits.RatioModules.projected p a (A x)) :
+  Fintype.card X ≤ 2 ^ TensorLimits.RatioBits.width r s a p
+TensorLimits.RatioModules.lemma_7_2 (r s a : ℕ) {p : ℕ} (hp : Nat.Prime p) :
+  ∃ (write : Matrix (Fin r) (Fin s) ℚ → Fin (TensorLimits.RatioBits.width r s a p) → Bool) (read :
+    (Fin (TensorLimits.RatioBits.width r s a p) → Bool) → (I : Finset (Fin r)) → (↥I → ℚ) → Prop),
+    ∀ (A : Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r)),
+      read (write A) I = TensorLimits.LocalRatios.InModule (↑p) a (TensorLimits.RatioPivot.proj A I)
+TensorLimits.MaskPrime.encode {r s p a : ℕ} {X : Type} (hp : Nat.Prime p) (A : Matrix (Fin r) (Fin s) ℚ)
+  (I : Finset (Fin r)) (v : X → ↥I → ℤ)
+  (hv : ∀ (x : X), TensorLimits.RatioModules.projected p a A I fun (i : ↥I) => ↑(v x i)) :
+  ∃ (code : X → Fin ((p ^ a) ^ s)), ∀ (x y : X), code x = code y → ∀ (i : ↥I), ↑(p ^ a) ∣ v x i - v y i
+TensorLimits.MaskCRT.count {r s m : ℕ} {X : Type} [Fintype X] (hm : 0 < m) (A : ℕ → Matrix (Fin r) (Fin s) ℚ)
+  (I : Finset (Fin r)) (v : X → ↥I → ℤ) (hv : ∀ (x : X), TensorLimits.MaskCRT.member m A I (v x))
+  (h : ∀ (x y : X), (∀ (i : ↥I), ↑m ∣ v x i - v y i) → x = y) : Fintype.card X ≤ m ^ s
+TensorLimits.MaskCode.encode {m : ℕ} (r s : ℕ) (hm : 0 < m) :
+  ∃ (write : (ℕ → Matrix (Fin r) (Fin s) ℚ) → Fin (TensorLimits.MaskCode.width r s m) → Bool) (read :
+    (Fin (TensorLimits.MaskCode.width r s m) → Bool) → (I : Finset (Fin r)) → (↥I → ℤ) → Prop),
+    ∀ (A : ℕ → Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r)), read (write A) I = TensorLimits.MaskCRT.member m A I
+TensorLimits.MaskSum.specialize {r s p a : ℕ} {J : Type} [Fintype J] (hp : Nat.Prime p)
+  (A : ℚ → Matrix (Fin r) (Fin s) ℚ) (I : J → Finset (Fin r)) (v : (j : J) → ↥(I j) → ℤ)
+  (f : (j : J) → ↥(I j) → Polynomial ℚ) (h0 : ∀ (j : J) (i : ↥(I j)), Polynomial.eval 0 (f j i) = ↑(v j i))
+  (bad : Finset ℚ)
+  (h : ∀ z ∉ bad, ∀ (j : J), TensorLimits.RatioPivot.proj (A z) (I j) fun (i : ↥(I j)) => Polynomial.eval z (f j i)) :
+  ∃ z ∉ bad, ∀ (j : J), TensorLimits.RatioModules.projected p a (A z) (I j) fun (i : ↥(I j)) => ↑(v j i)
+TensorLimits.MaskPacking.ternary_count {r s w Q h : ℕ} {X : Type} [Fintype X] (hQ : 0 < Q) (hw : 3 ^ h ≤ w)
+  (A : ℕ → Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r)) (b v g e : X → ↥I → ℤ)
+  (hb : ∀ (x : X) (i : ↥I), b x i = 0 ∨ b x i = 1) (hi : Function.Injective b)
+  (he : ∀ (x : X) (i : ↥I), 256 * |e x i| ≤ ↑Q) (hv : ∀ (x : X) (i : ↥I), v x i = ↑Q * (b x i + ↑w * g x i) + e x i)
+  (hm : ∀ (x : X), TensorLimits.MaskCRT.member (Q * w) A I (v x)) : Fintype.card X ^ h ≤ (Q * w) ^ s
+TensorLimits.MaskPacking.binary_count {r s w Q h a : ℕ} {X : Type} [Fintype X] (hQ : 0 < Q) (hw : 2 ^ h ≤ w)
+  (hw' : 2 ≤ w) (A : ℕ → Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r)) (b v g e : X → ↥I → ℤ)
+  (hb : ∀ (x : X) (i : ↥I), b x i = 0 ∨ b x i = 1) (hi : Function.Injective b)
+  (he : ∀ (x : X) (i : ↥I), 4 * ↑(w ^ (a - 1) * 2 ^ h) * |e x i| ≤ ↑Q)
+  (hv : ∀ (x : X) (i : ↥I), v x i = ↑Q * (b x i + ↑w * g x i) + e x i)
+  (hm : ∀ (x : X), TensorLimits.MaskCRT.member (Q * w ^ a) A I (v x)) : Fintype.card X ^ (h * a) ≤ (Q * w ^ a) ^ s
+TensorLimits.MaskColumns.single {r s w b d : ℕ} {X : Type} [Fintype X] (hw : 2 ≤ w) (hd : 8 ≤ d)
+  (A : ℕ → Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r)) (u : X → ↥I → ℤ) (hi : Function.Injective u)
+  (ha : ∀ (x : X), TensorLimits.MaskColumns.allowed w b d A I (u x)) :
+  Fintype.card X ^ max w.log2 d ≤ 2 ^ (12 * (b + max w.log2 d) * s)
+TensorLimits.MaskColumns.array {r s w b d : ℕ} {X J : Type} [Fintype J] [Fintype X] (hw : 2 ≤ w) (hd : 8 ≤ d)
+  (A : ℕ → Matrix (Fin r) (Fin s) ℚ) (I : J → Finset (Fin r)) (u : X → (j : J) → ↥(I j) → ℤ) (hi : Function.Injective u)
+  (ha : ∀ (x : X) (j : J), TensorLimits.MaskColumns.allowed w b d A (I j) (u x j)) :
+  Fintype.card X ^ max w.log2 d ≤ 2 ^ (12 * (b + max w.log2 d) * s * Fintype.card J)
+TensorLimits.MaskColumns.modular_columns {r s w b d : ℕ} {X J : Type} [Fintype J] [Fintype X] (hw : 2 ≤ w) (hd : 8 ≤ d)
+  (I : J → Finset (Fin r)) (u : X → (j : J) → ↥(I j) → ℤ) (hi : Function.Injective u)
+  (ho : ∀ (x : X), TensorLimits.MaskColumns.Observable s w b d I (u x)) :
+  Fintype.card X ≤ 2 ^ TensorLimits.MaskColumns.bits r s w b d (Fintype.card J)
+TensorLimits.ErrorMinor.denominator_det {D M j : ℕ} (A : Matrix (Fin j) (Fin j) ℤ) (Z : Matrix (Fin j) (Fin j) ℚ)
+  (hz : ∀ (i k : Fin j), ∃ (z : ℤ), ↑D * Z i k = ↑z) (hr : TensorLimits.ErrorMinor.rowRank Z ≤ M) :
+  ∃ (z : ℤ), ↑D ^ M * (TensorLimits.ErrorMinor.embed A - Z).det = ↑z
+TensorLimits.ErrorMinor.real_case {ι α : Type} {b M s : ℕ} {w : ℤ} {K : ℝ} [Fintype ι] [Fintype α] {T : (ι → α) → ℤ}
+  (h : TensorLimits.ErrorMinor.Reading T w K b M) (ht : ∀ (x : ι → α), T x = 0 ∨ T x = 1) (hw : 2 ≤ w) (hk : 1 ≤ K)
+  (hl : 4 * TensorLimits.ErrorMinor.lg (2 + ↑s) ≤ TensorLimits.ErrorMinor.lg ↑w)
+  (hc : 2 * (↑M * (1 + ↑b / TensorLimits.ErrorMinor.lg ↑w)) ≤ ↑s) :
+  ∃ (X : (ι → α) → ℚ),
+    (∀ (x : ι → α), |↑(T x) - ↑(X x)| ≤ 1 / K) ∧
+      ∀ (S : ι → Prop), TensorLimits.ErrorMinor.rowRank (TensorLimits.ErrorMinor.flatten S X) ≤ s
+TensorLimits.MaskRational.packing {r s : ℕ} {X : Type} [Fintype X] (A : Matrix (Fin r) (Fin s) ℚ) (I : Finset (Fin r))
+  (b : X → ↥I → ℤ) (hb : ∀ (x : X) (i : ↥I), b x i = 0 ∨ b x i = 1) (hi : Function.Injective b)
+  (h : ∀ (x : X), ∃ (u : ↥I → ℚ), TensorLimits.RatioPivot.proj A I u ∧ ∀ (i : ↥I), |u i - ↑(b x i)| ≤ 1 / 8) :
+  Fintype.card X ≤ 3 ^ s
