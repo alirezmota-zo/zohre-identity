@@ -1,0 +1,73 @@
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tikz,microtype}
+\usepackage[letterpaper,left=1.125in,right=1.125in,top=1.075in,bottom=1.075in,headheight=9pt,headsep=16pt,footskip=12pt]{geometry}
+\usepackage[hypertexnames=false,hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\definecolor{ink}{gray}{0}
+\definecolor{jade}{gray}{0.10}
+\definecolor{copper}{gray}{0.37}
+\definecolor{muted}{gray}{0.18}
+\definecolor{rulegrey}{gray}{0.71}
+\definecolor{fog}{gray}{0.95}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Zed}{\textup{(Z)}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\VV}{V_n}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\coef}[2]{[#1^{#2}]}
+\newcommand{\PR}{\operatorname{PR}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\rv}{\mathbf 1}
+\newcommand{\rnk}{\operatorname{rank}}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\byline}{Ali Reza Motavalli}
+\newcommand{\subjectline}{Arithmetic tensor geometry}
+\newcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Lean 4.28}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{10pt}
+\raggedbottom
+\emergencystretch=1.3em
+\makeatletter
+\def\ps@paperheads{%
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot
+  \def\@evenhead{\normalfont\scriptsize\rlap{\thepage}\hfil\papertitle\hfil}%
+  \def\@oddhead{\normalfont\scriptsize\hfil\papertitle\hfil\llap{\thepage}}}
+\def\ps@paperfirst{%
+  \def\@oddhead{}\let\@evenhead\@oddhead
+  \def\@oddfoot{\normalfont\scriptsize\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\pagestyle{paperheads}
+\long\def\paper#1#2{%
+  \gdef\papertitle{#1}\hypersetup{pdftitle={#1},pdfauthor={\byline},pdfsubject={\subjectline}}%
+  \thispagestyle{paperfirst}%
+  \vspace*{-.22pt}%
+  {\centering\large\bfseries #1\par}%
+  \vspace{2.3pt}%
+  {\centering\large\byline\par}%
+  \vspace{4pt}%
+  {\centering\versionline\par}%
+  \vspace{17.15pt}%
+  \begingroup\footnotesize\leftskip=3pc\rightskip=3pc\parindent=12pt
+  \noindent\textsc{Abstract.}\enspace #2\par\endgroup
+  \vspace{14.7pt}%
+}
+\makeatother

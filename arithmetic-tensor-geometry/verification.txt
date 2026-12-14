@@ -1,0 +1,76 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Passed Discovery.ArithmeticBlock
+Passed Discovery.Rate
+Passed Discovery.Alphabet
+Passed Discovery.Wireless
+Passed Discovery.Integral
+Passed Discovery.Breakpoint
+Passed Discovery.Boundary
+Passed Review.Gram
+Passed Review.Size
+Passed Review.Slice
+Passed Review.Minor
+Passed Review.MatrixSchedule
+Passed Review.Converse
+Passed Upper.Primes
+Passed Upper.Labels
+Passed Upper.Round
+Passed Upper.Constants
+Passed Upper.Budget
+Passed Upper.Construction
+Passed Upper.Theorem51
+def Discovery.Alphabet.Wireless : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n d M b q =>
+  ∃ u v G E,
+    (∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)),
+        have Z := ∑ t, (∏ i, u t (x i)) * v t y;
+        (if ∀ (i : Fin d), x i = y then 1 else 0) = Z + G x y + E x y ∧
+          Discovery.ArithmeticBlock.OnGrid b Z ∧
+            Discovery.ArithmeticBlock.Divisible q (G x y) ∧ |E x y| ≤ (2 ^ (q + (d + 1) * n))⁻¹) ∧
+      (∑ x, ∑ y, E x y ^ 2) * 2 ^ ((d + 2) * n) ≤ 2 ^ n
+def Discovery.Upper.feasibleBits : ℕ → ℕ → ℕ → ℕ → Set ℕ :=
+fun k n q M => {b | Discovery.Alphabet.Wireless n (k - 1) M b q}
+def Discovery.Upper.bMin : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun k n q M => sInf (Discovery.Upper.feasibleBits k n q M)
+def Discovery.Upper.minBudget : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun k n q M => Discovery.Rate.bits ↑M + Discovery.Rate.discount (Discovery.Upper.bMin k n q M) q
+def Discovery.Upper.precision : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n d q M =>
+  have h := q + (d + 1) * n;
+  have t := h + q + 2;
+  h + 1 + (2 * t + 1) * Discovery.Upper.blockLength n M * d
+def Discovery.Upper.safeConstant : ℕ → ℕ :=
+fun d => d + 1 + 2 * (2 * (d + 1) + 4) * d
+def Discovery.Upper.paperConstant : ℕ → ℕ :=
+fun d =>
+  have C := 5 * d ^ 2 * (d + 1) + d + 1;
+  2 * C * (d + 1) * (2 + Nat.clog 2 C)
+Discovery.Upper.construction {n d q M : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (hq : 1 ≤ q) (hm : 1 ≤ M) (hm' : M ≤ 2 ^ n) :
+  Discovery.Alphabet.Wireless n d M (Discovery.Upper.precision n d q M) q ∧
+    Discovery.Upper.precision n d q M * M ≤ Discovery.Upper.safeConstant d * 2 ^ n * (q + n)
+Discovery.Upper.minimum_upper {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M ≤ 2 ^ n) :
+  IsLeast (Discovery.Upper.feasibleBits k n q M) (Discovery.Upper.bMin k n q M) ∧
+    Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * 2 ^ n * (q + n)
+Discovery.Upper.geometric_upper_bound {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M)
+  (hM : M < 2 ^ n) :
+  Discovery.Alphabet.Wireless n (k - 1) M (Discovery.Upper.bMin k n q M) q ∧
+    Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.paperConstant (k - 1) * 2 ^ n * (q + n)
+Discovery.Upper.theorem_5_1 {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < 2 ^ n) :
+  IsLeast (Discovery.Upper.feasibleBits k n q M) (Discovery.Upper.bMin k n q M) ∧
+    2 ^ n * (q + n) ≤ 2 * (Discovery.Upper.bMin k n q M * M) ∧
+      Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * 2 ^ n * (q + n) ∧
+        ↑n + Discovery.Rate.bits (1 + ↑n / ↑q) - 1 ≤ Discovery.Upper.minBudget k n q M ∧
+          Discovery.Upper.minBudget k n q M ≤
+            ↑n + Discovery.Rate.bits (1 + ↑n / ↑q) + Discovery.Rate.bits (↑(Discovery.Upper.safeConstant (k - 1)) + 1)
+Discovery.Upper.real_window {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < 2 ^ n) :
+  2 ^ n / (2 * ↑M) * (↑q + ↑n) ≤ ↑(Discovery.Upper.bMin k n q M) ∧
+    ↑(Discovery.Upper.bMin k n q M) ≤ ↑(Discovery.Upper.paperConstant (k - 1)) * (2 ^ n / ↑M) * (↑q + ↑n)
+Discovery.Upper.endpoint (k n q : ℕ) :
+  IsLeast (Discovery.Upper.feasibleBits k n q (2 ^ n)) 0 ∧
+    Discovery.Upper.bMin k n q (2 ^ n) = 0 ∧ Discovery.Upper.minBudget k n q (2 ^ n) = ↑n
+'Discovery.Upper.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.geometric_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 97 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].

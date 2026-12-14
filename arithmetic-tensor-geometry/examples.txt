@@ -1,0 +1,6 @@
+n=2 k=2 q=2 M=1 L=4 pad=0 b=91 entries=16
+n=2 k=3 q=1 M=2 L=2 pad=0 b=92 entries=64
+n=3 k=4 q=2 M=2 L=4 pad=0 b=459 entries=4096
+n=3 k=4 q=2 M=3 L=3 pad=1 b=348 entries=4096
+n=3 k=3 q=1 M=5 L=2 pad=2 b=119 entries=512
+Passed 5 cases and 8784 exact entry checks.

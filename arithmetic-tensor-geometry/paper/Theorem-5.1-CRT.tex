@@ -1,0 +1,117 @@
+\input{common.tex}
+\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Lean 4.28.0}
+\newcommand{\bmin}{b_{\min}}
+\newcommand{\Bmin}{\mathcal B_{\min}}
+\begin{document}
+\paper{A Chinese remainder proof of the diagonal precision bound}{A product of local integer labels can test equality modulo a prime chosen by its final input. A single rounded rational converts this test into the simultaneous real and divisibility errors of the zero-wire model. This gives an elementary proof of Theorem 5.1 of \emph{The precision cost of a diagonal tensor}, with a smaller explicit constant. The proof includes the minimum over all feasible precisions and a uniform bound on the logarithmic remainder.}
+
+\section{The precision window}
+Fix integers $k\ge2$, $n,q\ge1$, $N=2^n$, $d=k-1$ and $1\le M\le N$. Put $h=q+kn$. For $x=(x_1,\ldots,x_d)$ and $y$ with labels in $\{1,\ldots,N\}$, let $\delta(x,y)$ be one if every $x_i=y$ and zero otherwise. We call a nonnegative integer $b$ feasible if there are rational local tables and error tensors such that
+\begin{align}
+ \delta(x,y)&= Z(x,y)+G(x,y)+E(x,y),&
+ Z(x,y)&=\sum_{t=1}^M v_t(y)\prod_{i=1}^d u_t(x_i),\\
+ 2^b Z&\in\ZZ,\qquad G\in2^q\ZZ,&
+ |E|&\le 2^{-h},\qquad \|E\|_F^2/N\le2^{-(k+1)n}.
+\end{align}
+The grid, divisibility and absolute error conditions are entrywise. Summing the squared entry bound over $N^k$ entries gives the norm condition. The first $d$ sites share a table within a summand. Each summand is a product without a shared wire.
+
+Let $\bmin$ be the least feasible $b$. All logarithms are binary. Put
+\[
+ \Bmin=\log M+\log(1+\bmin/q),\qquad A_k=k+2(2k+4)(k-1).
+\]
+\begin{theorem}[Theorem 5.1, explicit version]\label{th:main}
+For $1\le M<N$ the minimum exists and satisfies
+\begin{align}
+  \frac{N}{2M}(q+n)&\le\bmin\le A_k\,\frac NM(q+n),\label{eq:window}\\
+ -1&\le\Bmin-n-\log(1+n/q)\le\log(A_k+1).\label{eq:log}
+\end{align}
+At $M=N$ one has $\bmin=0$ and $\Bmin=n$.
+\end{theorem}
+
+\subsection{The lower bound}
+On the slice $x_1=\cdots=x_d=i$, $y=j$, the integral matrix $I-G$ has odd determinant. Since $Z$ has rank at most $M$, the matrix $E=I-G-Z$ has rank $r\ge N-M$. Take a nonsingular $r$-minor $F$ of $E$. Expanding by rows, any term with more than $M$ rows from $Z$ vanishes. Thus $2^{bM}\det F$ is a nonzero integer. Hadamard's inequality gives
+\[
+ 2^{-bM}\le|\det F|\le(\sqrt r\,2^{-h})^r\le2^{-(q+(k-1/2)n)r}.
+\]
+Consequently $bM\ge(N-M)(q+n)$. Also $b<h$ would make the integral tensor $2^bE$ strictly smaller than one in magnitude, so $E=0$ and $M\ge N$. Therefore $bM\ge M(q+n)$ for $M<N$. Adding the bounds gives the left side of \eqref{eq:window}.
+
+\newpage
+\section{Encoding equality by residues}
+Choose the following integers, keeping the last-site precision independent of the labels.
+\begin{equation}\label{eq:choice}
+ L=\left\lceil N/M\right\rceil,\quad t=h+q+2,\quad s=2t+1,\quad
+ w=sLd,\quad b=h+1+w.
+\end{equation}
+Within a block of $L$ labels, we associate one prime with each possible value of $y$.
+
+\begin{lemma}\label{lem:primes}
+There are at least $L$ distinct primes $p$ with $2^{t-1}\le p\le2^s$.
+\end{lemma}
+\begin{proof}
+Let $m=2^{2t}$ and let $r$ count the prime divisors of $\binom{2m}{m}$. Each prime contributes a power at most $2m$, since in the factorial valuation formula each power contributes zero or one. Also $\binom{2m}{m}\ge2^m$ by the product formula. Hence $m\le (2t+1)r$. Since $2t+1\le 2^t$ for $t\ge4$, we have $r\ge2^t$. Discard the primes less than $2^{t-1}$. At least $2^{t-1}\ge N\ge L$ remain.
+\end{proof}
+
+\subsection{The first sites}
+Choose distinct primes $p_1,\ldots,p_L$ as above. Write $P=\prod_j p_j$. By the Chinese remainder theorem choose the unique $0\le u_i<P$ with
+\[
+ u_i\equiv 1\pmod{p_i},\qquad u_i\equiv0\pmod{p_j}\quad (j\ne i).
+\]
+For each tuple $x$ the same integer $U=\prod_i u_{x_i}$ simultaneously answers all $L$ equality tests. Specifically, for any $y$, writing $a=\delta(x,y)$ gives
+\begin{equation}\label{eq:residue}
+ 0\le U\le 2^w,\qquad U=a+p_y m\quad\text{for some }m\in\mathbb N.
+\end{equation}
+Indeed $P\le2^{sL}$. Any mismatched input makes the product zero modulo $p_y$.
+
+\subsection{The last site}
+For $p=p_y$ define
+\begin{equation}
+ T=\left\lfloor p/2^q\right\rfloor,\qquad c=\frac{2^qT}{p},\qquad
+ v_y=2^{-b}\left\lfloor 2^b c\right\rfloor .
+\end{equation}
+Then $pc=2^qT$, $0\le1-c\le2^q/p\le2^{-h-1}$ and $0\le c-v_y\le2^{-b}$. Substitute \eqref{eq:residue} to obtain the exact decomposition
+\begin{equation}\label{eq:key}
+ a=\underbrace{Uv_y}_{Z}\;\underbrace{-\,2^qTm}_{G}
+       +\underbrace{a(1-c)+U(c-v_y)}_{E}.
+\end{equation}
+The two terms in $E$ are nonnegative and each costs at most $2^{-h-1}$, since $U\le2^w$ and $b=h+1+w$. Thus $E\le2^{-h}$. The integer $U$ preserves the dyadic grid. The same $v_y$ works for every tuple of first-site inputs.
+
+\newpage
+\section{From a block to the minimum}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Inject the $N$ labels into $M$ groups with $L$ slots each. Use the construction of \S2 on the slot indices, multiplying each local table by the indicator of the group of its summand. If all inputs occupy the same group, a single term remains and equality of slots is equality of labels. If the groups differ, all terms and the target vanish. This produces a feasible $b$ for every permitted choice of parameters.
+
+Since $M\le N$ and $LM\le 2N$, the choice \eqref{eq:choice} gives
+\begin{align}
+ bM &=(h+1)M+(2t+1)(LM)(k-1)\\
+    &\le k(q+n)N+(2k+4)(q+n)\,2N(k-1)=A_k N(q+n).
+\end{align}
+Here $h+1\le k(q+n)$ and $2t+1=4q+2kn+5\le(2k+4)(q+n)$. The feasible set is nonempty and has a least natural number, which satisfies the same upper bound. For $M<N$ the lower bound from \S1 now gives
+\[
+ \tfrac12 N(1+n/q)\le M(1+\bmin/q)\le(A_k+1)N(1+n/q).
+\]
+Taking logarithms proves \eqref{eq:log}. At $M=N$ one indicator product per label represents $\delta$ exactly and uses no fractional bits.
+\end{proof}
+
+\subsection{An exact check}
+For $n=2$, $k=3$, $q=1$ and $M=2$, each group has two slots. We have $h=7$, $t=10$, $s=21$, $w=84$ and $b=92$. The example program checks \eqref{eq:key} at every entry using integers scaled by $2^b$. The value $92$ is a sufficient precision for this construction. The simpler two-letter construction already gives $b=14$. The purpose of the present construction is the uniform dependence on block size.
+
+\subsection{Formal statement}
+The Lean namespace is \code{Discovery.Upper}. The model \code{Discovery.Alphabet.Wireless} is unchanged. Denominator inequalities over natural numbers are written with the positive factor $M$ cleared.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration\\
+\midrule
+Enough primes, product residues & \code{prime\_supply}, \code{labels}\\
+Last-site rounding and disjoint groups & \code{round\_entry}, \code{assemble}\\
+Feasible precision and cost & \code{construction}\\
+Minimum and explicit upper bound & \code{minimum\_upper}, \code{geometric\_upper\_bound}\\
+Both inequalities and logarithmic remainder & \code{theorem\_5\_1}, \code{real\_window}\\
+Exact endpoint & \code{endpoint}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $C=5(k-1)^2k+k$, the lemma \code{safe\_le\_paper} compares $A_k$ with $2Ck(2+\lceil\log C\rceil)$ from the addendum. This proof establishes the same numerical theorem by different means. The earlier argument using curves, lifting and local expansions is outside the formalization.
+\end{document}
