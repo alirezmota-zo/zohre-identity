@@ -2,7 +2,9 @@
 
 **Ali Reza Motavalli** · 14 December 2026 · v1.2.0
 
-[Read all three papers (PDF)](Zohre-Papers-v1.2.0.pdf) · [Download the offline phone edition](https://raw.githubusercontent.com/alirezmota-zo/zohre-identity/main/Zohre-Reader-v1.2.0.html) · [Checksums](SHA256SUMS) · [Cite](CITATION.bib)
+[Tagged release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.2.0) · [Download the 19-page PDF](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/Zohre-Papers-v1.2.0.pdf) · [Phone edition](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/Zohre-Reader-v1.2.0.html) · [Cite](CITATION.bib)
+
+The [v1.2.0 release commit](https://github.com/alirezmota-zo/zohre-identity/tree/c845b197f06219908fea986ae9863e561fa7606a) contains all three papers, the proofs and the numerical certificates. The short build correction below explains how to resolve the PDF bookmarks from a clean checkout. [Software Heritage visit history](https://archive.softwareheritage.org/browse/origin/visits/?origin_url=https://github.com/alirezmota-zo/zohre-identity) lists captures of this repository.
 
 For the nontrivial zeros $\rho$ of the Riemann zeta function in the upper half-plane, counted with multiplicity, the following equality holds **without assuming the Riemann hypothesis**.
 
@@ -34,7 +36,7 @@ For a phone, save the [HTML file](Zohre-Reader-v1.2.0.html) and open it in a bro
 
 ## Reproduction
 
-In a clean checkout run these commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
+Verify a checkout or an extracted source archive against its own [SHA-256 manifest](SHA256SUMS). The [release manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/SHA256SUMS) covers the tagged source. Run the following commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
 
 ```sh
 sha256sum --check SHA256SUMS
@@ -114,7 +116,7 @@ python3 -m venv .venv
 
 ### Typesetting
 
-Run pdfLaTeX twice for each source with Latin Modern fonts and the packages listed in its preamble.
+Use pdfLaTeX with Latin Modern fonts and the packages listed in each preamble. On a clean build the first paper needs a third pass to resolve the theorem numbers in its PDF bookmarks. Two passes suffice for the other papers. The published files include the resolved bookmarks.
 
 ```sh
 cd papers
@@ -123,6 +125,7 @@ do
   pdflatex -halt-on-error "$paper.tex"
   pdflatex -halt-on-error "$paper.tex"
 done
+pdflatex -halt-on-error Identity.tex
 ```
 
 ## Contributions and citation
