@@ -13,9 +13,11 @@ cd "$work"
 export LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 lean --version
+modules=()
 build_module() {
   local file="$1"
   lean -DwarningAsError=true -o "$file.olean" "$file.lean"
+  modules+=("${file//\//.}")
   printf 'Passed %s\n' "${file//\//.}"
 }
 for f in ArithmeticBlock Rate Alphabet Wireless Integral Breakpoint Boundary Wires Grid Contraction Copies Selection Bound Transfer Interpolation Main; do
@@ -32,5 +34,9 @@ for f in Model Tools Endpoint Order Construction Converse Budget Precision Norma
 done
 lean -DwarningAsError=true Audit.lean
 if [[ "${REPLAY:-0}" = 1 ]]; then
-  leanchecker --verbose Binary Upper Review Discovery
+  # Each replay uses the pinned imports and the objects just built.
+  # Separate invocations keep peak memory bounded by a single module.
+  for module in "${modules[@]}"; do
+    leanchecker --verbose "$module"
+  done
 fi

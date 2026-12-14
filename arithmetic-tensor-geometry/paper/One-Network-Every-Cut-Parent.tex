@@ -1,8 +1,9 @@
 \input{common.tex}
+\renewcommand{\versionline}{Revised December 15, 2026\quad\textperiodcentered\quad Lean 4.28.0}
 \begin{document}
 \paper{One network must carry every cut}{We study the cost of sharing a single label among the vertices of a weighted graph by a sum of tensor networks. We allow two simultaneous errors, one small in Euclidean norm and one divisible by a power of two. A partition-rank estimate forces a single summand to carry a prescribed capacity across every nontrivial cut.
 
-For an $n$-bit label we determine the minimum possible maximum cost up to an additive $O_H(\sqrt{n+1})$, uniformly in the number of summands, the denominator and the modulus. On an even $h\times h$ grid, the leading cost per bit in the high-precision regime is $h^2/2$ when the number of summands is subexponential.}
+For an $n$-bit label and relative tolerance $2^{-n}\le\ep_n\le100^{-k}$, we determine the minimum possible maximum cost up to an additive $O_H(\sqrt{n+1})$, uniformly in the number of summands, the denominator and the modulus. On an even $h\times h$ grid, the leading cost per bit is $h^2/2$ when the number of summands is subexponential and $b/q\to0$.}
 
 \section{Introduction}
 Place a terminal at each point of a $6\times6$ square grid with unit spacing. All 36 terminals must receive the same $n$-bit label. A wire pays its length times the number of bits it carries. We may sum different tensor networks, with a separate linear map at each terminal. We allow both a small Euclidean error and an arbitrarily large error divisible by a power of two.
@@ -62,7 +63,7 @@ Suppose $2^{-n}\le\ep_n\le100^{-k}$ eventually. Then
 The implied constant depends only on the fixed graph and its prices. The estimate is uniform in $M,b,q$.
 \end{theorem}
 
-The lower bound uses only $\ep_n\le100^{-k}$. The construction gives relative error at most $2^{-(k+1)n/2}$. The same limiting cost holds if the only accuracy condition is that the relative error tends to zero.
+If we optimise over sequences of constructions whose relative errors tend to zero, we obtain the same asymptotic cost. Every such sequence eventually satisfies the lower bound, which uses only $\ep_n\le100^{-k}$. Our construction achieves the upper bound with relative error at most $2^{-(k+1)n/2}$. Prescribing a faster decay can change the cost, as shown in \S\ref{sec:tolerance}.
 
 \begin{theorem}[Simultaneous cuts]\label{thm:simul}
 For every feasible decomposition with $\ep_n\le100^{-k}$ there exists one $\nu$ such that
@@ -252,7 +253,7 @@ Applying Lemma~\ref{lem:copy} to each summand gives the upper bound in~\eqref{eq
 \section{Consequences}
 
 \begin{corollary}[The two budgets]
-Suppose $\log M/n\to\rho$ and $\log(1+b/q)/n\to\sigma$, with $H$ fixed. Then
+Under the tolerance hypothesis of Theorem~\ref{thm:main}, suppose $\log M/n\to\rho$ and $\log(1+b/q)/n\to\sigma$, with $H$ fixed. Then
 \begin{equation}\label{eq:rate}
  \lim_{n\to\infty}\frac{\cost_n}{n}=\tau(1-\rho-\sigma)_+.
 \end{equation}
@@ -265,6 +266,9 @@ If $G=0$, we may take $q$ arbitrarily large in~\eqref{eq:simul}. If $E=0$, then 
 \end{proof}
 
 Thus ordinary polynomial growth in $b/q$ saves no positive fraction of the wire cost. If $\rho+\sigma>1$, then $P=1$ eventually or $\min(2,\sigma)>[1-\rho]_+$. The size bound~\eqref{eq:size} gives $g\ge P$ eventually. Hence $r=1$ and no wires are needed. At equality the theorem gives only a zero \emph{rate}. The conclusion depends on allowing arbitrarily large local coefficients.
+
+\subsection{Prescribed tolerances}\label{sec:tolerance}
+Take $M=q=1$, $b=2^{2n}$ and $\ep_n=2^{-(b+n)}$. Each error entry is a multiple of $2^{-b}$ by~\eqref{eq:model}, yet has magnitude at most $\ep_n\sqrt N<2^{-b}$. Hence $E=0$ and $Z=D_N-G$ is integral. Across every nontrivial cut, the rows and columns with constant labels give an $N\times N$ minor of $Z$ equal to the identity modulo two. Its determinant is odd, so the complex rank is at least $N$. The single network must carry at least $n$ bits across every cut, at cost at least $\tau n$. Extending~\eqref{eq:cost} to this tolerance would give only $O_H(\sqrt{n+1})$.
 
 \subsection{Interior terminals}
 For even $h$ on the unit $h\times h$ grid, give any pair a wire priced at Euclidean distance. Adding the $h^2$ singleton cut constraints counts every edge twice. Every edge costs at least one, so $\tau\ge h^2/2$. A unit-edge Hamiltonian cycle gives the reverse inequality by assigning $1/2$ to every edge on the cycle. Traverse rows alternately, reserving the first column for the return. This also works if only grid neighbours are allowed.
@@ -286,7 +290,9 @@ Each grid is fixed before $n$ tends to infinity, with $\rho=\sigma=0$. Ratios ar
 \subsection{Scope and proof status}
 The theorem permits arbitrary local linear maps. Its cost measures the largest wire network in an algebraic sum. Physical broadcast, finite-precision implementation and running time lie outside this model. A product of labels with different terminal sets is a separate problem.
 
-The accompanying Lean formalisation verifies the grid optima, selection from a locally distinguished fibre, and the arithmetic blocks. The combined theorems \code{Discovery.Main.bounds} and \code{Discovery.Main.rate} remain conditional on four inputs. They require the matrix minor bounds, the conditional sampling and tensor restriction step, the specialisation to a simple finite extension of $\Q$, and the cost comparison with the assembled exact-copy network. The written argument above covers those steps. Historical priority remains unverified.
+The Lean formalisation verifies the grid optima, selection from a locally distinguished fibre and the arithmetic blocks. The theorems \code{Discovery.Main.bounds} and \code{Discovery.Main.rate} depend on four inputs. \code{MinorInput} supplies the matrix estimates. \code{ContractionInput} supplies the conditional sampling and tensor restriction step. In \code{Step.restrict}, the bound $N\le4N'$ from \code{choose\_pair} permits the energy rescaling. \code{Specialize} supplies descent to a simple finite extension of $\Q$.
+
+Finally, \code{CopyComparison} assumes that a supplied feasible cost $C$ satisfies $C\le\tau\log r+D\sqrt{1+\log r}$ for each admissible alphabet and its required copy size $r$, with $D$ fixed. The written proof gives this comparison for the minimum by constructing networks. Lean does not derive the comparison from feasibility alone.
 
 \begin{thebibliography}{9}
 \bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}{\emph{Arithmetic tensor geometry}}, 11 December 2026 edition, released 12 December. See \emph{A rank bound with two errors} and \emph{Lower bound at high precision}.

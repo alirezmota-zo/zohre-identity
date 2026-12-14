@@ -27,7 +27,7 @@ bits. The modulus, precision, and number of terms may vary across targets. -/
 def TensorReads (idx : Fin D → Fin k → Fin N) (f : Fin v → Fin D)
     (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
   ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
-    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    1 ≤ M ∧ 1 ≤ q ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
     (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
     (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
     (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
@@ -107,6 +107,62 @@ theorem tensor_combined_bound (idx : Fin (N^k) → Fin k → Fin N)
   exact tensor_shattering_bound idx hk hN f true B hB hsh
 
 
+/-- The paper's budget has no auxiliary dyadic exponent. Modulus and
+accuracy may be chosen independently for each labelling. -/
+def DecoupledReads (idx : Fin D → Fin k → Fin N) (f : Fin v → Fin D)
+    (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 2 ≤ w ∧ 2^8 ≤ K ∧
+    (M:ℝ)*(1+(b:ℝ)/max (Real.log w / Real.log 2) (Real.log K / Real.log 2)) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, |bit z i - (Z (f i) + (w:ℝ) * (g i : ℝ))| ≤ K⁻¹)
+
+/-- Rounding down the modulus exponent loses at most one. The internal
+scale is at least 16, so the resulting budget increases by at most 17/16. -/
+private theorem decoupled_to_combined {idx : Fin D → Fin k → Fin N} {f : Fin v → Fin D}
+    {z : Fin v → Bool} {B : ℝ} (h : DecoupledReads idx f z B) :
+    TensorReads idx f z true (17/16 * B) := by
+  obtain ⟨M,b,w,K,Z,g,hM,hw,hK,hbudget,hborder,hgrid,herr⟩ := h
+  let q := Nat.log 2 w
+  have hq : 1 ≤ q := Nat.le_log_of_pow_le (by decide) (by simpa using hw)
+  have hqle : 2^q ≤ w := Nat.pow_log_le_self 2 (by omega)
+  refine ⟨M,b,q,w,K,Z,g,hM,hq,hqle,hK,?_,hborder,hgrid,herr⟩
+  let S := scale true q K
+  let H := max (Real.log w / Real.log 2) (Real.log K / Real.log 2)
+  have ht := log_lower hK
+  have hqS : (q:ℝ) ≤ S := le_max_left _ _
+  have htS : 2*(Real.log K / Real.log 2) ≤ S := le_max_right _ _
+  have hS : 0 < S := by linarith
+  have hH : 0 < H := lt_of_lt_of_le (by linarith : 0 < Real.log K / Real.log 2)
+    (le_max_right _ _)
+  have hHS : H ≤ 17/16*S := by
+    have hup : (w:ℝ) < 2^(q+1) := by
+      exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1 < 2) w)
+    have hlog := Real.log_le_log (by positivity) hup.le
+    rw [Real.log_pow, Nat.cast_add, Nat.cast_one] at hlog
+    have hwq := (div_le_iff₀ (Real.log_pos (by norm_num : (1:ℝ) < 2))).mpr hlog
+    exact max_le (by linarith) (by linarith)
+  have hcost : (b:ℝ)/S ≤ 17/16*((b:ℝ)/H) := by
+    field_simp
+    linarith only [mul_le_mul_of_nonneg_left hHS (Nat.cast_nonneg (α := ℝ) b)]
+  calc
+    _ ≤ M * (17/16 * (1+(b:ℝ)/H)) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hcost]) (Nat.cast_nonneg M)
+    _ = 17/16 * (M * (1+(b:ℝ)/H)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left hbudget (by norm_num)
+
+/-- Theorem 1.1, upper estimate for all integer moduli w ≥ 2 and K ≥ 256.
+The cardinality bound v ≤ N^k also follows directly from the embedding f. -/
+theorem decoupled_shattering_bound (idx : Fin (N^k) → Fin k → Fin N)
+    (hk : 2 ≤ k) (hN : 2 ≤ N) (f : Fin v ↪ Fin (N^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, DecoupledReads idx f z B) :
+    (v:ℝ) ≤ 1088*k*N*Nat.clog 2 (k+1)*B := by
+  have h := tensor_combined_bound idx hk hN f (17/16 * B) (by linarith)
+    (fun z => decoupled_to_combined (hsh z))
+  convert h using 1
+  ring
+
 variable {n : ℕ}
 
 /-- In the canonical model the smallest possible h is kn+1. If this can
@@ -172,13 +228,48 @@ theorem canonical_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
   intro z
   obtain ⟨M,b,q,Z,g,hM,hq,hbudget,hborder,hgrid,herr⟩ := hsh z
   have hlarge : 16 ≤ q+k*n := by omega
-  refine ⟨M,b,q,2^q,Real.sqrt ((2:ℝ)^(q+k*n)),Z,g,hM,hq,even_two.pow_of_ne_zero
-    (by omega),le_rfl,?_,?_,hborder,hgrid,?_⟩
+  refine ⟨M,b,q,2^q,Real.sqrt ((2:ℝ)^(q+k*n)),Z,g,hM,hq,le_rfl,?_,?_,hborder,hgrid,?_⟩
   · rw [Real.le_sqrt (by positivity) (by positivity), ← pow_mul]
     exact pow_le_pow_right₀ (by norm_num) hlarge
   · have hscale : scale false q (Real.sqrt ((2:ℝ)^(q+k*n))) = ((q+k*n : ℕ) : ℝ) := by
       simp only [scale, Bool.false_eq_true, if_false, Real.log_sqrt (by positivity : 0 ≤
         (2:ℝ)^(q+k*n)), Real.log_pow]
+      have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+      field_simp
+    rw [hscale]
+    exact hbudget
+  · simpa only [Nat.cast_pow, Nat.cast_ofNat] using herr
+
+/-- The smaller budget for entrywise accuracy 2^(-h), h = q+kn. -/
+def PointwiseReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (f : Fin v → Fin ((2^n)^k)) (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b q : ℕ) (Z : Fin ((2^n)^k) → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧
+    (M:ℝ)*(1+(b:ℝ)/(2*((q+k*n : ℕ) : ℝ))) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, |bit z i - (Z (f i) + (2:ℝ)^q * (g i : ℝ))| ≤ ((2:ℝ)^(q+k*n))⁻¹)
+
+/-- Theorem 1.2, pointwise estimate including small exponents. -/
+theorem pointwise_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (hk : 2 ≤ k) (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2^n)^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, PointwiseReads idx f z B) :
+    (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B := by
+  by_cases hs : k*n ≤ 14
+  · have hv : v ≤ (2^n)^k := by simpa using Fintype.card_le_of_injective f f.injective
+    refine le_trans ?_ (le_mul_of_one_le_right (by positivity) hB)
+    exact_mod_cast (hv.trans (short_tensor_bound hk hn hs))
+  have hN : 2 ≤ 2^n := by
+    simpa using (Nat.pow_le_pow_right (by decide : 0 < 2) hn)
+  suffices hh : ∀ z, TensorReads idx f z false B by
+    simpa only [Nat.cast_pow, Nat.cast_ofNat] using tensor_tolerance_bound idx hk hN f B hB hh
+  intro z
+  obtain ⟨M,b,q,Z,g,hM,hq,hbudget,hborder,hgrid,herr⟩ := hsh z
+  have hlarge : 8 ≤ q+k*n := by omega
+  refine ⟨M,b,q,2^q,(2:ℝ)^(q+k*n),Z,g,hM,hq,le_rfl,?_,?_,hborder,hgrid,?_⟩
+  · exact pow_le_pow_right₀ (by norm_num) hlarge
+  · have hscale : scale false q ((2:ℝ)^(q+k*n)) = 2*((q+k*n : ℕ) : ℝ) := by
+      simp only [scale, Bool.false_eq_true, if_false, Real.log_pow]
       have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
       field_simp
     rw [hscale]

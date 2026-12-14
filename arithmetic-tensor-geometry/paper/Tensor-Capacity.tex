@@ -29,7 +29,7 @@
 \setlength{\emergencystretch}{2em}
 \title[How many bits can a low-rank tensor carry?]{\large How many bits can a low-rank tensor carry?}
 \author{Ali Reza Motavalli MBBS MA MSc MHPE}
-\date{December 14, 2026}
+\date{Revised December 15, 2026}
 \hypersetup{pdfauthor={Ali Reza Motavalli MBBS MA MSc MHPE}}
 %
 \makeatletter
@@ -121,7 +121,7 @@ Let $K\ge256$, $H=\max\{\log_2 w,\log_2 K\}$, $B_H=M(1+b/H)$ and $\ellk=\ceil{\l
 \end{align}
 The upper estimate permits complex border rank at most $M$ for the grid output. It holds for the union over $w,K,M,b$ at any common upper bound on $B_H$. At $M=1,b=0$ the rational class has VC dimension exactly $k(N-1)$.
 \end{theorem}
-For fixed $k$, the initial capacity is of order $NM$ before saturation. Once the requested capacity is much larger than $NM$, each further block of $NM$ independent bits costs order $H$ fractional places. The ratio of the two bounds is at most $\min(6528k,1088\cdot 2^{20})\ellk$. These are estimates of information capacity. The local coefficients can require much longer representations.
+For fixed $k$, the initial capacity is of order $NM$ before saturation. For a target of $v$ independent bits with $NM\ll v\le D/6$ and $v/(NM)$ sufficiently large in terms of $k$, the least precision is of order $Hv/(NM)$. Thus the average cost per block of $NM$ bits is of order $H$ in this range. The estimates leave the cost of any individual additional block undetermined. The ratio of the two bounds is at most $\min(6528k,1088\cdot 2^{20})\ellk$. These are estimates of information capacity. The local coefficients can require much longer representations.
 
 Two consequences concern complete and approximate recovery. Corollary~\ref{cor:twelve} represents \emph{every} target using twelve products at precision at most $12288 HN^{k-1}/k$. Theorem~\ref{th:agreement} concerns a uniform random target. To agree on a fraction $1/2+\eta$, a predictor with integral output already attains the optimal cost up to the logarithmic factor and absolute constants. A failed reading counts as a miss.
 
@@ -365,6 +365,7 @@ Use $p=kN$, $a=k$ and $S=\max\{q,2\lambda\}\ge16$. Since $q=\floor{\log_2 w}$,
  H\le S+1\le(17/16)S,\qquad M(1+b/S)\le(17/16)B_H .
 \]
 Theorem~\ref{th:combined} gives the upper bound since $1024\cdot17/16=1088$.
+The Lean theorem \texttt{Capacity.decoupled\_shattering\_bound} proves this estimate for every integer $w\ge2$, including odd moduli, with $K\ge256$. Interpolation, the lower bounds and the random-target theorem are proved in the text.
 
 For the lower bound choose the integer radix
 \[
@@ -599,7 +600,7 @@ The address maps can be fixed independently of the tensor.
 \begin{proof}
 Use $K'=12K$ in the construction, with $f'=\ceil{\log_2(48wK)}\le3H$. For $k<2048$ use the ordinary address of Corollary~\ref{cor:copies}, padding with zeros. Otherwise take $s=k$, $m=\ceil{k/2}$ there. For each choice of the coefficients $h_i$ in Lemma~\ref{lem:circuit}, call a residue bad if the augmented rows in $S_g$ are dependent, with no condition on size.
 
-For any fixed word $z$ the chance that $g=\sum h_i z_i\bmod A$ is bad is the same. Indeed, flipping any subset of bits changes the corresponding coefficient signs and translates the residue. This permutes the uniform coefficient choices and acts invertibly on augmented binary rows. Thus for a uniformly sampled residue independent of the coefficients the common failure probability equals
+For any fixed word $z$ the chance that $g=\sum h_i z_i\bmod A$ is bad is the same. Indeed, flipping any subset of bits changes the corresponding coefficient signs and translates the residue. This permutes the uniform coefficient choices and acts invertibly on augmented binary rows. Average this common probability over a uniform word $z$ independent of $h$. Given $h$, the induced residue has probability $|S_g|/2^v$ at $g$. Since $2^v=Ar$, we can instead sample $g$ uniformly and independently of $h$ and weight by $|S_g|/r$. The failure probability is therefore
 \[
  \frac{\E[|S_g|\,\mathbf1_{\{g\text{ bad}\}}]}{r}
  \le \sqrt{(1+1/r)\delta_m}

@@ -103,8 +103,7 @@ def generators(masks, N, factors, q):
 
 
 @lru_cache(None)
-def prime_list(t, L):
-    s = (3*t+1)//2 + 1
+def prime_list(t, s, L):
     assert t >= 7 and 2**(s-1) >= (1 << t)*s
     primes = []
     for p in range((1 << (t-1))+1, 1 << s, 2):
@@ -121,15 +120,16 @@ def crt(rows, d, q, F, idx, coeffs, M):
     h = q+k*n
     H = h+q+n
     t, L = H+q+2, (mu+M-1)//M
-    s = (3*t+1)//2+1
+    # Section 4 uses the same s for prime selection and grid precision.
+    s = 2*t+1
     b = H+1+s*L*d
-    assert 2*s <= 9*h and H+1 <= 2*h and L*M <= 2*mu
-    assert M*(h+b) <= (9*k-6)*mu*h
-    assert 2*k*M*(h+b) >= (2*k-1)*mu*h
+    assert s <= 6*h and H+1 <= 2*h and L*M <= 2*mu
+    assert M*(h+b) <= (12*k-9)*mu*h
+    assert 2*k*M*(h+b) >= ((2*k-1)*mu+M)*h
     if M < mu:
         assert b >= h and 2*b*M >= (mu-M)*(2*h-n)
     scale = 1 << b
-    ps = prime_list(t, L)
+    ps = prime_list(t, s, L)
     P = prod(ps)
     selectors = [(P//p) * pow(P//p, -1, p) for p in ps]
     U = [[sum(selectors[j % L] * (row >> idx[j] & 1)

@@ -18,6 +18,11 @@ variable {m d p a r M b s q w L : ℕ} {K : ℝ}
 /-- The underlying bit as a real number. -/
 def bit (z : Fin m → Bool) (i : Fin m) : ℝ := if z i then 1 else 0
 
+/-- A witness against every integral shift modulo w. -/
+def UnitAt (c : Finset (Fin m) → ℤ) (z : Fin m → Bool) (w : ℕ) : Prop :=
+  ∀ G : Fin m → ℤ, 1 ≤ |jet (fun A => (c A : ℝ)) ∅
+    (fun i => bit z i + (w:ℝ) * (G i : ℝ))|
+
 /-- The simultaneous even-shift witness. -/
 def OddAt (c : Finset (Fin m) → ℤ) (z : Fin m → Bool) : Prop :=
   ∀ G : Fin m → ℤ, 1 ≤ |jet (fun A => (c A : ℝ)) ∅
@@ -34,18 +39,18 @@ private theorem gap_zero {x : ℝ} {u : ℕ} {V : ℝ} (hp : 0 < V) (h : ∃ n :
   rw [hz, Int.cast_zero, mul_zero] at hn
   exact (mul_eq_zero.mp hn).resolve_left (by positivity)
 
-/-- The original Liouville bound works for any even shift. -/
+/-- The Liouville bound needs only an integral shift and a nonvanishing witness. -/
 theorem precision_obstruction (c : Finset (Fin m) → ℤ) (z : Fin m → Bool)
     (hm : m = 4*d) (hc : ∀ A, A.card ≠ d → c A=0)
-    (hn : ∀ A, (c A).natAbs ≤ 1) (ho : OddAt c z)
+    (hn : ∀ A, (c A).natAbs ≤ 1) (ho : UnitAt c z w)
     (Z : Fin m → ℝ) (hz : ∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n)
     (hd : ∀ I : Finset (Fin m), I.card + s < d → jet (fun A => (c A : ℝ)) I Z = 0)
     (g : Fin m → ℤ) (hK : 2^8 ≤ K)
-    (he : ∀ i, |bit z i - (Z i + 2 * (g i : ℝ))| ≤ K⁻¹)
+    (he : ∀ i, |bit z i - (Z i + (w:ℝ) * (g i : ℝ))| ≤ K⁻¹)
     (hb : 16*(1+(b:ℝ)/(2*(Real.log K / Real.log 2)))*s < m) : False := by
-  let y : Fin m → ℤ := fun i => (if z i then 1 else 0) - 2*g i
+  let y : Fin m → ℤ := fun i => (if z i then 1 else 0) - (w:ℤ)*g i
   let e : Fin m → ℝ := -Z + fun i => ((1:ℕ):ℝ) * (y i : ℝ)
-  have hye (i : Fin m) : e i = bit z i - (Z i + 2*(g i : ℝ)) := by
+  have hye (i : Fin m) : e i = bit z i - (Z i + (w:ℝ)*(g i : ℝ)) := by
     simp [e, y, bit]; ring
   have hge (i : Fin m) : |e i| ≤ K⁻¹ := (hye i).symm ▸ he i
   have hnz (i : Fin m) : ∃ n : ℤ, (2:ℝ)^b * (-Z) i = n := by
@@ -58,7 +63,7 @@ theorem precision_obstruction (c : Finset (Fin m) → ℤ) (z : Fin m → Bool)
       intro I hi
       apply gap_zero (by positivity) (jet_grid c hc (-Z) hnz hdn y 1 I)
       simpa only [e, Nat.cast_one, one_pow] using jet_small c I e K hm hc hn hi hge hK hb)
-  have hsum : (fun i => bit z i + 2 * ((-g) i : ℝ)) = Z + e := by
+  have hsum : (fun i => bit z i + (w:ℝ) * ((-g) i : ℝ)) = Z + e := by
     funext i
     rw [Pi.add_apply, hye]
     simp only [Pi.neg_apply, Int.cast_neg]

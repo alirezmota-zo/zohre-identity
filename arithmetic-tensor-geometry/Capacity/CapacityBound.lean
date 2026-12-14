@@ -22,7 +22,7 @@ def scale (both : Bool) (q : ℕ) (K : ℝ) : ℝ :=
 def Reads (Φ : Fin D → MvPolynomial (Fin p) ℤ) (f : Fin v → Fin D)
     (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
   ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
-    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    1 ≤ M ∧ 1 ≤ q ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
     (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
     (fun i => (Z i : ℂ)) ∈ border Φ M ∧
     (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
@@ -44,19 +44,16 @@ private theorem fails {both : Bool} {B : ℝ}
     (hlarge : (if both then 64 else 16 : ℝ)*r*B < m) :
     ∃ z, ¬ Reads Φ id z both B := by
   obtain ⟨c, hne, hn, hc, hj⟩ := small Φ hdeg hnorm hd (count_lt hm hr hL ha hmp hp hd)
-  obtain ⟨z, ho⟩ := jet_odd c hc hn hne
+  obtain ⟨z, ho⟩ := jet_modulus c hc hn hne
   refine ⟨z, ?_⟩
-  rintro ⟨M,b,q,w,K,Z,g,_,_,hev,hw,hK,hb,hZ,hgrid,he⟩
+  rintro ⟨M,b,q,w,K,Z,g,_,hq,hw,hK,hb,hZ,hgrid,he⟩
   have hr1 : 1 ≤ r := by rw [hr]; exact Nat.succ_le_of_lt (by positivity)
   have drop := border_drop Φ c hc hr1 hd hj Z hZ
+  have hw2 : 2 ≤ w := le_trans
+    (by simpa using Nat.pow_le_pow_right (by decide : 0 < 2) hq) hw
   have forward (hs : 16*(1+(b:ℝ)/(2*(Real.log K / Real.log 2)))*
       (↑(M*(r-1) : ℕ) : ℝ) < m) : False := by
-    obtain ⟨l,hl⟩ := hev
-    refine precision_obstruction c z hm hc hn ho Z hgrid drop
-      (fun i => (l:ℤ) * g i) hK ?_ hs
-    intro i
-    have hpow : (w:ℝ) = 2 * l := by rw [hl, Nat.cast_add, two_mul]
-    simpa only [id_eq, hpow, mul_assoc, Int.cast_mul, Int.cast_natCast] using he i
+    exact precision_obstruction c z hm hc hn (ho w hw2) Z hgrid drop g hK he hs
   cases both with
   | false =>
     simp only [scale, Bool.false_eq_true, if_false] at hb hlarge
@@ -75,7 +72,10 @@ private theorem fails {both : Bool} {B : ℝ}
     simp only [scale, if_true] at hb hlarge
     rcases budget_cases (m:=m) (r:=r) (b:=b) (q:=q) (M:=M) (log_lower hK)
       (lt_of_le_of_lt (mul_le_mul_of_nonneg_left hb (by positivity)) hlarge) with h|h
-    · exact modulus_obstruction c z hm hc hn ho Z hgrid drop g hK hw he h.2 h.1
+    · -- The reverse bound only uses the value at the unshifted target.
+      -- Its original parity witness works here regardless of w.
+      have hodd : OddAt c z := by simpa only [OddAt, bit, Nat.cast_ofNat] using ho 2 le_rfl
+      exact modulus_obstruction c z hm hc hn hodd Z hgrid drop g hK hw he h.2 h.1
     · exact forward h
 
 /-- A prescribed vector on an initial segment can be extracted from the
@@ -126,8 +126,8 @@ theorem shattering_bound (Φ : Fin D → MvPolynomial (Fin p) ℤ)
     (d:=d) rfl (r:=r) rfl hl (Nat.le_pow_clog (by decide : 1 < 2) (a+1))
     (hmv.trans (hvD.trans hD)) hp hd (both:=both) hlarge
   let z' := Function.extend e z (fun _ => false)
-  obtain ⟨M,b,q,w,K,Z,g,hM,hq,hev,hw,hK,hb,hZ,hgrid,he⟩ := hsh z'
-  refine hn ⟨M,b,q,w,K,Z ∘ u,g ∘ e,hM,hq,hev,hw,hK,hb,restrict_border Φ u _ hZ,
+  obtain ⟨M,b,q,w,K,Z,g,hM,hq,hw,hK,hb,hZ,hgrid,he⟩ := hsh z'
+  refine hn ⟨M,b,q,w,K,Z ∘ u,g ∘ e,hM,hq,hw,hK,hb,restrict_border Φ u _ hZ,
     fun i => hgrid (u i),?_⟩
   intro i
   have hi : z' (e i) = z i := (Fin.castLE_injective hmv).extend_apply z _ i

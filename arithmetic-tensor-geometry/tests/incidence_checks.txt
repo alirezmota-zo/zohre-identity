@@ -1,0 +1,6 @@
+65536 binary 4x4 matrices, d,q=1..4, 1048576 bounds checked
+Rank 0 simultaneous witness (row masks): (0, 0, 0, 0)
+Rank 1 simultaneous witness (row masks): (15, 15, 15, 15)
+Rank 2 simultaneous witness (row masks): (14, 14, 13, 3)
+Rank 3 simultaneous witness (row masks): (15, 12, 10, 9)
+Rank 4 simultaneous witness (row masks): (15, 14, 13, 11)

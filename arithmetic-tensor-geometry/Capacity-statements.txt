@@ -25,6 +25,18 @@ theorem lemma_3_1 (Φ : Fin m → MvPolynomial (Fin p) ℤ)
       (∀ (x : Fin m → ℂ) (u : Fin p → ℂ), (along c Φ x u).coeff r = 0) ∧
       ∃ z : Fin m → Bool, |jet c ∅ (fun i => if z i then 1 else 0)| = 1
 
+--- Capacity/Parity.lean ---
+
+theorem jet_modulus {m d : ℕ} (c : Finset (Fin m) → ℤ)
+    (hc : ∀ A, A.card ≠ d → c A = 0)
+    (hn : ∀ A, (c A).natAbs ≤ 1) (hne : ∃ A, c A ≠ 0) :
+    ∃ z : Fin m → Bool, ∀ w : ℕ, 2 ≤ w → ∀ G : Fin m → ℤ,
+      1 ≤ |jet (fun A => (c A : ℝ)) ∅ (fun i => (if z i then 1 else 0) + (w : ℝ) * (G i : ℝ))|
+
+--- Capacity/Obstruction.lean ---
+
+def bit (z : Fin m → Bool) (i : Fin m) : ℝ := if z i then 1 else 0
+
 --- Capacity/Witness.lean ---
 
 def value (Φ : Fin m → MvPolynomial (Fin p) ℤ) (u : Fin p → ℂ) : Fin m → ℂ :=
@@ -42,7 +54,7 @@ def scale (both : Bool) (q : ℕ) (K : ℝ) : ℝ :=
 def Reads (Φ : Fin D → MvPolynomial (Fin p) ℤ) (f : Fin v → Fin D)
     (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
   ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
-    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    1 ≤ M ∧ 1 ≤ q ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
     (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
     (fun i => (Z i : ℂ)) ∈ border Φ M ∧
     (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
@@ -65,7 +77,7 @@ def tensorBorder (idx : Fin D → Fin k → Fin N) (M : ℕ) : Set (Fin D → �
 def TensorReads (idx : Fin D → Fin k → Fin N) (f : Fin v → Fin D)
     (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
   ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
-    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    1 ≤ M ∧ 1 ≤ q ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
     (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
     (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
     (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
@@ -75,6 +87,20 @@ theorem tensor_combined_bound (idx : Fin (N^k) → Fin k → Fin N)
     (hk : 2 ≤ k) (hN : 2 ≤ N) (f : Fin v ↪ Fin (N^k))
     (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, TensorReads idx f z true B) :
     (v:ℝ) ≤ 1024*k*N*Nat.clog 2 (k+1)*B
+
+def DecoupledReads (idx : Fin D → Fin k → Fin N) (f : Fin v → Fin D)
+    (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 2 ≤ w ∧ 2^8 ≤ K ∧
+    (M:ℝ)*(1+(b:ℝ)/max (Real.log w / Real.log 2) (Real.log K / Real.log 2)) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, |bit z i - (Z (f i) + (w:ℝ) * (g i : ℝ))| ≤ K⁻¹)
+
+theorem decoupled_shattering_bound (idx : Fin (N^k) → Fin k → Fin N)
+    (hk : 2 ≤ k) (hN : 2 ≤ N) (f : Fin v ↪ Fin (N^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, DecoupledReads idx f z B) :
+    (v:ℝ) ≤ 1088*k*N*Nat.clog 2 (k+1)*B
 
 def CanonicalReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
     (f : Fin v → Fin ((2^n)^k)) (z : Fin v → Bool) (B : ℝ) : Prop :=
@@ -89,6 +115,20 @@ def CanonicalReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
 theorem canonical_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
     (hk : 2 ≤ k) (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2^n)^k))
     (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, CanonicalReads idx f z B) :
+    (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B
+
+def PointwiseReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (f : Fin v → Fin ((2^n)^k)) (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b q : ℕ) (Z : Fin ((2^n)^k) → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧
+    (M:ℝ)*(1+(b:ℝ)/(2*((q+k*n : ℕ) : ℝ))) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, |bit z i - (Z (f i) + (2:ℝ)^q * (g i : ℝ))| ≤ ((2:ℝ)^(q+k*n))⁻¹)
+
+theorem pointwise_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (hk : 2 ≤ k) (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2^n)^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, PointwiseReads idx f z B) :
     (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B
 
 --- Capacity/RMS.lean ---
@@ -109,4 +149,3 @@ theorem rms_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
     (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B :=
   canonical_shattering_bound idx hk hn f B hB
     (fun z => rms_to_canonical idx f z B (hsh z))
-

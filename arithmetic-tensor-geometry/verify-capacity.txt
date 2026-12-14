@@ -1,4 +1,4 @@
-Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
 Passed Capacity.Base
 Passed Capacity.Count
 Passed Capacity.Weights
@@ -25,6 +25,10 @@ fun {m p} c Φ x u =>
   Capacity.jet (fun A => Polynomial.C ↑(c A)) ∅
     ((fun i => Polynomial.C (x i)) + fun i =>
       Polynomial.X * Polynomial.C ((MvPolynomial.eval₂Hom (Int.castRingHom ℂ) u) (Φ i)))
+def Capacity.bit : {m : ℕ} → (Fin m → Bool) → Fin m → ℝ :=
+fun {m} z i => if z i = true then 1 else 0
+def Capacity.value : {m p : ℕ} → (Fin m → MvPolynomial (Fin p) ℤ) → (Fin p → ℂ) → Fin m → ℂ :=
+fun {m p} Φ u i => (MvPolynomial.eval₂Hom (Int.castRingHom ℂ) u) (Φ i)
 def Capacity.border : {m p : ℕ} → (Fin m → MvPolynomial (Fin p) ℤ) → ℕ → Set (Fin m → ℂ) :=
 fun {m p} Φ M => closure (Set.range fun u => ∑ j, Capacity.value Φ (u j))
 def Capacity.Reads : {v D p : ℕ} →
@@ -33,13 +37,12 @@ fun {v D p} Φ f z both B =>
   ∃ M b q w K Z g,
     1 ≤ M ∧
       1 ≤ q ∧
-        Even w ∧
-          2 ^ q ≤ w ∧
-            2 ^ 8 ≤ K ∧
-              ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
-                (fun i => ↑(Z i)) ∈ Capacity.border Φ M ∧
-                  (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
-                    ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
+        2 ^ q ≤ w ∧
+          2 ^ 8 ≤ K ∧
+            ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
+              (fun i => ↑(Z i)) ∈ Capacity.border Φ M ∧
+                (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
+                  ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
 def Capacity.scale : Bool → ℕ → ℝ → ℝ :=
 fun both q K =>
   have t := 2 * (Real.log K / Real.log 2);
@@ -52,13 +55,12 @@ fun {k N D v} idx f z both B =>
   ∃ M b q w K Z g,
     1 ≤ M ∧
       1 ≤ q ∧
-        Even w ∧
-          2 ^ q ≤ w ∧
-            2 ^ 8 ≤ K ∧
-              ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
-                (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
-                  (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
-                    ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
+        2 ^ q ≤ w ∧
+          2 ^ 8 ≤ K ∧
+            ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
+              (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+                (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
+                  ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
 def Capacity.CanonicalReads : {k v n : ℕ} →
   (Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) → (Fin v → Fin ((2 ^ n) ^ k)) → (Fin v → Bool) → ℝ → Prop :=
 fun {k v n} idx f z B =>
@@ -80,6 +82,25 @@ fun {n k v} idx f z B =>
             (∀ (i : Fin ((2 ^ n) ^ k)), ∃ u, 2 ^ b * Z i = ↑u) ∧
               (∀ (i : Fin v), e (f i) = Capacity.bit z i - (Z (f i) + 2 ^ q * ↑(g i))) ∧
                 ∑ i, e i ^ 2 ≤ ↑((2 ^ n) ^ k) / (2 ^ (q + k * n)) ^ 2
+def Capacity.PointwiseReads : {k v n : ℕ} →
+  (Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) → (Fin v → Fin ((2 ^ n) ^ k)) → (Fin v → Bool) → ℝ → Prop :=
+fun {k v n} idx f z B =>
+  ∃ M b q Z g,
+    1 ≤ M ∧
+      1 ≤ q ∧
+        ↑M * (1 + ↑b / (2 * ↑(q + k * n))) ≤ B ∧
+          (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+            (∀ (i : Fin ((2 ^ n) ^ k)), ∃ u, 2 ^ b * Z i = ↑u) ∧
+              ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + 2 ^ q * ↑(g i))| ≤ (2 ^ (q + k * n))⁻¹
+def Capacity.DecoupledReads : {k N D v : ℕ} → (Fin D → Fin k → Fin N) → (Fin v → Fin D) → (Fin v → Bool) → ℝ → Prop :=
+fun {k N D v} idx f z B =>
+  ∃ M b w K Z g,
+    1 ≤ M ∧
+      2 ≤ w ∧
+        2 ^ 8 ≤ K ∧
+          ↑M * (1 + ↑b / max (Real.log ↑w / Real.log 2) (Real.log K / Real.log 2)) ≤ B ∧
+            (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+              (∀ (i : Fin D), ∃ u, 2 ^ b * Z i = ↑u) ∧ ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
 Capacity.lemma_3_1 {m d p a r L : ℕ} (Φ : Fin m → MvPolynomial (Fin p) ℤ) (hdeg : ∀ (i : Fin m), (Φ i).totalDegree ≤ a)
   (hnorm : ∀ (i : Fin m), ∑ v ∈ (Φ i).support, (MvPolynomial.coeff v (Φ i)).natAbs ≤ 2 ^ p) (hm : m = 4 * d)
   (hr : r = 8 * p * L) (hL : 1 ≤ L) (ha : a + 1 ≤ 2 ^ L) (hmp : m ≤ 2 ^ p) (hp : 2 ≤ p) (hd : r ≤ d) :
@@ -107,26 +128,19 @@ Capacity.canonical_shattering_bound {k v n : ℕ} (idx : Fin ((2 ^ n) ^ k) → F
 Capacity.rms_shattering_bound {n k v : ℕ} (idx : Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) (hk : 2 ≤ k) (hn : 1 ≤ n)
   (f : Fin v ↪ Fin ((2 ^ n) ^ k)) (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ (z : Fin v → Bool), Capacity.RMSReads idx (⇑f) z B) :
   ↑v ≤ 256 * ↑k * 2 ^ n * ↑(Nat.clog 2 (k + 1)) * B
+Capacity.pointwise_shattering_bound {k v n : ℕ} (idx : Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) (hk : 2 ≤ k)
+  (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2 ^ n) ^ k)) (B : ℝ) (hB : 1 ≤ B)
+  (hsh : ∀ (z : Fin v → Bool), Capacity.PointwiseReads idx (⇑f) z B) : ↑v ≤ 256 * ↑k * 2 ^ n * ↑(Nat.clog 2 (k + 1)) * B
+Capacity.decoupled_shattering_bound {k N v : ℕ} (idx : Fin (N ^ k) → Fin k → Fin N) (hk : 2 ≤ k) (hN : 2 ≤ N)
+  (f : Fin v ↪ Fin (N ^ k)) (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ (z : Fin v → Bool), Capacity.DecoupledReads idx (⇑f) z B) :
+  ↑v ≤ 1088 * ↑k * ↑N * ↑(Nat.clog 2 (k + 1)) * B
+'Capacity.jet_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Capacity.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Capacity.shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Capacity.tensor_combined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Capacity.canonical_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Capacity.rms_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 42 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].
-replaying Capacity.Base
-replaying Capacity.Count
-replaying Capacity.Weights
-replaying Capacity.Expand
-replaying Capacity.Small
-replaying Capacity.Line
-replaying Capacity.Parity
-replaying Capacity.Propagate
-replaying Capacity.Gap
-replaying Capacity.Grid
-replaying Capacity.Tail
-replaying Capacity.Large
-replaying Capacity.Witness
-replaying Capacity.Obstruction
-replaying Capacity.CapacityBound
-replaying Capacity.Tensors
-replaying Capacity.RMS
+'Capacity.pointwise_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.decoupled_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 44 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].
+Passed odd modulus regression (w = 3, shift = 1)

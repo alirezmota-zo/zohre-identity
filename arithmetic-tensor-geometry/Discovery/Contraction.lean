@@ -306,7 +306,8 @@ theorem energy_rescale {k N N' : ℕ} (hN : N ≤ 4*N') {a v : ℝ}
   linarith
 
 /-- The tensor-specific interface: probabilistic identities for the
-resampling, and the algebraic contraction at a chosen good outcome. -/
+resampling, and the algebraic contraction at a chosen good outcome.
+The size bound on the surviving set is needed by energy_rescale. -/
 structure Step (P : ℕ → ℕ → ℕ → ℕ → ℕ → Prop) (k N b q r : ℕ) where
   loss : Fin (planes q) → ℝ
   chain : (∑ j, loss j) ≤ ((b:ℝ)+q) * r
@@ -316,6 +317,7 @@ structure Step (P : ℕ → ℕ → ℕ → ℕ → ℕ → Prop) (k N b q r : �
   loss_bound : ∀ j, (∑ w, (trials j).prob w *
     ∑ i, coinLoss ((trials j).bias w i)) ≤ loss j
   restrict : ∀ (j : Fin (planes q)) (w : Fin (trials j).size),
+    N ≤ 4 * mismatch (trials j) w →
     (trials j).energy w ≤ 16 →
     (∀ i, |word ((trials j).digit w i) (j.val+1)| ≤ (2:ℤ)^shift j.val) →
     (∀ i ∈ good (trials j) w,
@@ -342,7 +344,7 @@ theorem rational_bound (P : ℕ → ℕ → ℕ → ℕ → ℕ → Prop)
     obtain ⟨w,hN,he⟩ := choose_pair (D.trials j) (D.pairing j)
       (lt_of_le_of_lt hb hj)
     have hd (i : Fin N) := digit_separation _ ((D.trials j).binary w i) j.val
-    have hp' := D.restrict j w he (fun i => (hd i).1)
+    have hp' := D.restrict j w hN he (fun i => (hd i).1)
       (fun i hi => (hd i).2 (mem_filter.mp hi).2)
     obtain ⟨hs,hq'⟩ := precision hq j.isLt
     have hl := ih (Nat.sub_pos_of_lt hs) hp'

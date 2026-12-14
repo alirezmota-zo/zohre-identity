@@ -1,29 +1,65 @@
 # Arithmetic tensor geometry
 
-**Ali Reza Motavalli MBBS MA MSc MHPE** · 14 December 2026
+**Ali Reza Motavalli MBBS MA MSc MHPE** · Working revision of 15 December 2026
 
-## Final papers
+## A Chinese remainder proof of the diagonal precision bound
 
-### [How many bits can a low-rank tensor carry?](paper/Tensor-Capacity.pdf)
+[Paper](paper/Theorem-5.1-CRT.pdf) · [LaTeX](paper/Theorem-5.1-CRT.tex) · [Lean](Upper/Theorem51.lean)
 
-A sum of products of local tables can encode binary labels through both its rank and its fractional precision. Theorem 1.1 bounds how many labels can be chosen independently for any integer modulus and an independently chosen tolerance. Theorem 12.1 gives the cost of partial agreement with a uniformly random target. The construction that uses every tensor site appears in Sections 5–9.
+For an order-$k$ diagonal tensor on $N=2^n$ labels, with $1\le M<N$ products and entrywise error at most $2^{-(q+kn)}$, the minimum grid precision satisfies
 
-[PDF](paper/Tensor-Capacity.pdf) · [LaTeX](paper/Tensor-Capacity.tex)
+$$
+\frac{N}{2M}(q+n)\le b_{\min}\le A_k\frac{N}{M}(q+n),
+\qquad A_k=k+2(2k+4)(k-1).
+$$
 
-### [The precision cost of binary incidence tensors](paper/Binary-Incidence-Tensors.pdf)
+This is a constant-factor window for fixed $k$. At $M=N$ the minimum is exactly zero. The Lean theorem `Discovery.Upper.theorem_5_1` proves attainment, both estimates with denominators cleared and the associated budget bounds. The endpoint is `Discovery.Upper.endpoint`. The declaration `real_window` uses the larger constant of the curve argument.
 
-A column of a binary matrix selects a set. The tensor tests whether every input belongs to that set. Theorem 4.1 identifies the exact product count below the rounding threshold from the Smith factors of a flattening. Sections 6–8 give extremal examples and describe the connection with Reed–Muller codes.
+## Other papers
 
-[PDF](paper/Binary-Incidence-Tensors.pdf) · [LaTeX](paper/Binary-Incidence-Tensors.tex)
+### How many bits can a low-rank tensor carry?
 
-[BibTeX citations](paper/Papers.bib) · Each LaTeX source is self-contained and can be compiled with two passes of pdfLaTeX.
+[Paper](paper/Tensor-Capacity.pdf) · [LaTeX](paper/Tensor-Capacity.tex) · [Lean](Capacity/Tensors.lean) · [Statements](Capacity-statements.txt)
+
+Theorem 1.1 bounds the number of independently prescribed binary labels. The upper bound in `Capacity.decoupled_shattering_bound` allows every integer modulus $w\ge2$ and every $K\ge256$. The proof uses a coefficient of absolute value one modulo $w$ and converts the internal coefficient 1024 to 1088 by the scale factor $17/16$. The interpolation, lower bounds and random-target theorem are written proofs. The cost per block in the unsaturated range is an average. Corollary 9.1 weights each residue by the size of its fibre.
+
+### The precision cost of binary incidence tensors
+
+[Paper](paper/Binary-Incidence-Tensors.pdf) · [LaTeX](paper/Binary-Incidence-Tensors.tex) · [Lean](Binary/Normalized.lean) · [Statements](Binary-statements.txt)
+
+Theorem 4.1 selects actual generating columns so that the products retain their required form. The full dot-product table is related to the affine incidence lattice of [Chandler, Sin and Xiang](https://arxiv.org/pdf/math/0312506#page=22). The simultaneous extremisers for truncated tables need a separate argument. In Lean, `Discovery.Binary.normalized_window` assumes invertibility over the binary field. The upper estimate `normalized_upper` applies to any binary table. The full Smith theorem is proved in the manuscript.
+
+### One network must carry every cut
+
+[Paper](paper/One-Network-Every-Cut-Parent.pdf) · [LaTeX](paper/One-Network-Every-Cut-Parent.tex) · [Comparison](Discovery/Main.lean) · [Restriction](Discovery/Contraction.lean)
+
+The paper bounds the Frobenius norm of the error relative to the norm of the diagonal tensor. Theorem 1.1 assumes $2^{-n}\le\varepsilon_n\le100^{-k}$ eventually. An optimised sequence of constructions can achieve vanishing error. A prescribed sequence decaying faster can have a larger cost. The four inputs of the Lean comparison are `MinorInput`, `ContractionInput`, `Specialize` and `CopyComparison`. The last supplies a comparison for a feasible cost. Feasibility alone does not give it. The restriction step now receives $N\le4N'$ from `choose_pair` for energy rescaling.
+
+### The precision cost of a diagonal tensor
+
+[Addendum](paper/Precision-Cost-Addendum.pdf) · [LaTeX](paper/Precision-Cost-Addendum.tex)
+
+The addendum uses an entrywise model, gives its two-label construction directly and derives the feasible boundary sequence from the Chinese remainder paper. Its interpolation and curve constructions remain written proofs. Section 6 maps each formal result to the current source.
+
+## Reproduction
+
+Use Lean 4.28.0 and the Mathlib revision in [lake-manifest.json](lake-manifest.json). From this directory, with the pinned toolchain, Git, curl, Bash, Zstandard and Python 3.10+ installed, run
+
+```sh
+shasum -a 256 -c SHA256SUMS
+lake exe cache get $(awk '$1=="import" && $2 ~ /^Mathlib/ {print $2}' */*.lean | sort -u)
+REPLAY=1 lake env bash verify.sh
+bash test-numbers.sh
+```
+
+The scripts build into temporary directories with warnings treated as errors. They check [44 capacity declarations](AuditCapacity.lean) and [192 companion declarations](Audit.lean) for unexpected axioms. With `REPLAY=1` each of the 57 modules runs through leanchecker separately against its compiled imports. This limits memory use. These are local kernel checks with pinned imports. The axiom lists leave hypotheses inside theorem statements intact.
+
+- [Capacity log](verify-capacity.txt) includes a [modulus-three regression](tests/OddWitness.lean) with nonzero shift. The all-moduli extension was reconstructed from the argument and the audit's declaration record. It is not a byte copy of the separately archived package.
+- [Companion log](verify-binary.txt) covers the network, review, Chinese remainder and binary projects. [Replay record](replay.txt) lists the modules. [Combined transcript](verification.txt) combines these checks. The odd-modulus example ran in a second build whose theorem output matched the replay build.
+- [Smith test](tests/smith_checks.py) uses $s=2t+1$ and $12k-9$ as printed. It checks 13,570 constructions and 738,386 entries. [Exhaustive test](tests/incidence_checks.py) checks all 65,536 four-by-four tables for $1\le d,q\le4$, with simultaneous witnesses for each rank. Finite tests do not establish the general theorem.
+
+Compile from `paper/` with pdfLaTeX, repeating until references resolve. The network paper, addendum and Chinese remainder proof share [common.tex](paper/common.tex). [BibTeX](paper/Papers.bib) covers all five papers.
 
 ## Contributions
 
 Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscripts.
-
-## Related papers
-
-- [One network must carry every cut](paper/One-Network-Every-Cut-Parent.pdf)
-- [The precision cost of a diagonal tensor](paper/Precision-Cost-Addendum.pdf)
-- [A Chinese remainder proof of the diagonal precision bound](paper/Theorem-5.1-CRT.pdf)

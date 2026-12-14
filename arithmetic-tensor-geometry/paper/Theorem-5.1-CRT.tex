@@ -1,9 +1,9 @@
 \input{common.tex}
-\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Lean 4.28.0}
+\renewcommand{\versionline}{Revised December 15, 2026\quad\textperiodcentered\quad Lean 4.28.0}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
 \begin{document}
-\paper{A Chinese remainder proof of the diagonal precision bound}{A product of local integer labels can test equality modulo a prime chosen by its final input. A single rounded rational converts this test into the simultaneous real and divisibility errors of the zero-wire model. This gives an elementary proof of Theorem 5.1 of \emph{The precision cost of a diagonal tensor}, with a smaller explicit constant. The proof includes the minimum over all feasible precisions and a uniform bound on the logarithmic remainder.}
+\paper{A Chinese remainder proof of the diagonal precision bound}{With $M<2^n$ products and an entrywise error bound, the least feasible precision for an order-$k$ diagonal tensor is $\Theta_k((2^n/M)(q+n))$ bits. At $M=2^n$ the minimum is zero. A product of local integers tests equality modulo a prime chosen by the final input. Rounding one rational converts the test into the required real and divisibility errors. This proves Theorem 5.1 of \emph{The precision cost of a diagonal tensor} with a smaller explicit constant.}
 
 \section{The precision window}
 Fix integers $k\ge2$, $n,q\ge1$, $N=2^n$, $d=k-1$ and $1\le M\le N$. Put $h=q+kn$. For $x=(x_1,\ldots,x_d)$ and $y$ with labels in $\{1,\ldots,N\}$, let $\delta(x,y)$ be one if every $x_i=y$ and zero otherwise. We call a nonnegative integer $b$ feasible if there are rational local tables and error tensors such that
@@ -93,10 +93,10 @@ Taking logarithms proves \eqref{eq:log}. At $M=N$ one indicator product per labe
 \end{proof}
 
 \subsection{An exact check}
-For $n=2$, $k=3$, $q=1$ and $M=2$, each group has two slots. We have $h=7$, $t=10$, $s=21$, $w=84$ and $b=92$. The example program checks \eqref{eq:key} at every entry using integers scaled by $2^b$. The value $92$ is a sufficient precision for this construction. The simpler two-letter construction already gives $b=14$. The purpose of the present construction is the uniform dependence on block size.
+For $n=2$, $k=3$, $q=1$ and $M=2$, each group has two slots. We have $h=7$, $t=10$, $s=21$, $w=84$ and $b=92$. The program \code{examples.py} checks \eqref{eq:key} at every entry using integers scaled by $2^b$. This precision suffices but need not be optimal. Indeed, numbering each pair by $0,1$, the product $2^{7(x_1+x_2-2y)}$ already works at $b=14$. Within a pair only equal labels give exponent zero. Every other entry is divisible by two or at most $2^{-7}$. Extend each factor by zero outside the pair.
 
 \subsection{Formal statement}
-The Lean namespace is \code{Discovery.Upper}. The model \code{Discovery.Alphabet.Wireless} is unchanged. Denominator inequalities over natural numbers are written with the positive factor $M$ cleared.
+In Lean, \mbox{\code{Discovery.Alphabet.Wireless}} imposes the entrywise bound and its squared norm consequence. The table lists declarations in \code{Discovery.Upper}. Inequalities over natural numbers are written with the positive factor $M$ cleared.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -106,8 +106,9 @@ Result & Declaration\\
 Enough primes, product residues & \code{prime\_supply}, \code{labels}\\
 Last-site rounding and disjoint groups & \code{round\_entry}, \code{assemble}\\
 Feasible precision and cost & \code{construction}\\
-Minimum and explicit upper bound & \code{minimum\_upper}, \code{geometric\_upper\_bound}\\
-Both inequalities and logarithmic remainder & \code{theorem\_5\_1}, \code{real\_window}\\
+Attainment and upper bound with $A_k$ & \code{minimum\_upper}\\
+Both inequalities and logarithmic remainder & \code{theorem\_5\_1}\\
+Window with the curve constant & \code{geometric\_upper\_bound}, \code{real\_window}\\
 Exact endpoint & \code{endpoint}\\
 \bottomrule
 \end{tabular}

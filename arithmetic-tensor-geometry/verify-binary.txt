@@ -1,4 +1,4 @@
-Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
 Passed Discovery.ArithmeticBlock
 Passed Discovery.Rate
 Passed Discovery.Alphabet
@@ -210,43 +210,3 @@ Discovery.Upper.endpoint (k n q : ℕ) :
 'Discovery.Upper.real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Discovery.Upper.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked 192 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].
-replaying Discovery.ArithmeticBlock
-replaying Discovery.Rate
-replaying Discovery.Alphabet
-replaying Discovery.Wireless
-replaying Discovery.Integral
-replaying Discovery.Breakpoint
-replaying Discovery.Boundary
-replaying Discovery.Wires
-replaying Discovery.Grid
-replaying Discovery.Contraction
-replaying Discovery.Copies
-replaying Discovery.Selection
-replaying Discovery.Bound
-replaying Discovery.Transfer
-replaying Discovery.Interpolation
-replaying Discovery.Main
-replaying Review.Gram
-replaying Review.Size
-replaying Review.Slice
-replaying Review.Minor
-replaying Review.MatrixSchedule
-replaying Review.Converse
-replaying Review.Packing
-replaying Review.Bridge
-replaying Upper.Primes
-replaying Upper.Labels
-replaying Upper.Round
-replaying Upper.Constants
-replaying Upper.Budget
-replaying Upper.Construction
-replaying Upper.Theorem51
-replaying Binary.Model
-replaying Binary.Tools
-replaying Binary.Endpoint
-replaying Binary.Order
-replaying Binary.Construction
-replaying Binary.Converse
-replaying Binary.Budget
-replaying Binary.Precision
-replaying Binary.Normalized

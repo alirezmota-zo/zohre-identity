@@ -29,7 +29,7 @@
 \setlength{\emergencystretch}{2em}
 \title[The precision cost of binary incidence tensors]{\large The precision cost of binary incidence tensors}
 \author{Ali Reza Motavalli MBBS MA MSc MHPE}
-\date{December 14, 2026}
+\date{Revised December 15, 2026}
 \hypersetup{pdfauthor={Ali Reza Motavalli MBBS MA MSc MHPE}}
 %
 \makeatletter
@@ -85,7 +85,7 @@
 \begin{abstract}
 A binary matrix specifies a family of sets. We study the tensor that records whether the first $k-1$ inputs all belong to the set selected by the last input. We approximate this tensor modulo $2^q$ by a sum of products whose first $k-1$ factors share one table.
 
-Below the rounding threshold, the least number of products equals the number of Smith factors of the incidence flattening that are nonzero modulo $2^q$. The same count controls the tradeoff between the number of products and the fractional precision of their sum, up to constants depending only on $k$. For the full binary dot-product table, the row module is an effective-degree Reed--Muller code with zero constant term.
+Below the rounding threshold, the least number of products equals the number of Smith factors of the incidence flattening that are nonzero modulo $2^q$. Choosing generators among the original columns realises this count with shared tables. The same count controls the tradeoff between the number of products and the fractional precision of their sum, up to constants depending only on $k$. At each size and binary rank, one truncated or padded dot-product table attains the maximum count for all orders and moduli simultaneously.
 \end{abstract}
 \makeatletter
 \begingroup
@@ -271,6 +271,9 @@ For $1\le M\le\mu$, the ratio of the upper and lower estimates in \eqref{eq:smit
 \]
 This upper bound for the ratio depends only on the order $k$.
 
+\subsection{Scope of verification}
+In the Lean namespace \texttt{Discovery.Binary}, the theorem \texttt{normalized\_window} proves \eqref{eq:window} under the hypothesis $\det_{\F_2}A\ne0$. For arbitrary $A$, \texttt{normalized\_upper} proves the upper estimate. Theorem~\ref{th:smith} rests on the written proof above. The script \texttt{smith\_checks.py} tests the column selection and the construction with $s=2t+1$ and upper factor $12k-9$ on finite examples.
+
 \section{How binary rank controls integral constructions}\label{sec:singular}
 
 Let $\rho=\rnk_{\F_2}A$ and let $C$ be the number of distinct nonzero columns of $A$. Write $d=k-1\ge1$ and define
@@ -304,6 +307,8 @@ Thus $\Delta_J$ receives precisely the terms with union $J$ of the $d$ nonempty 
 
 For $\rho\ge1$ consider the square binary table $A_{u,v}=u\cdot v$ indexed by all $u,v\in\F_2^\rho$. It has $N=2^\rho$ labels, binary rank $\rho$ and $2^\rho-1$ nonzero columns. A small binary rank can therefore coexist with a large cost at integral precision.
 
+The Smith factors for this full table also follow from the affine incidence results of Chandler, Sin and Xiang~\cite{csx}, as explained in Section~\ref{sec:affine}. We give a direct proof of the product count.
+
 \begin{theorem}\label{th:dot}
 For this table and every $0\le b<h$, the minimum number of products is exactly $S(\rho,d,q)$. The same minimum holds for independent site tables and for complex border rank of the grid tensor.
 \end{theorem}
@@ -326,7 +331,7 @@ For $d=2$ and $q=1$ the exact count is $\rho(\rho+1)/2$. At $\rho=4$, the minimu
 At $q=1$, the relevant rows are products of $d$ linear forms on $\F_2^\rho$. They vanish at the origin and have multilinear degree at most $d$. Conversely a monomial of degree $j$ with $1\le j\le d$ is a product of $j$ coordinate functions. Repeating one coordinate fills the remaining sites without changing its value. Thus the binary row space is the subcode of the Reed--Muller code $\operatorname{RM}(\min(d,\rho),\rho)$ vanishing at the origin. Its dimension is the code dimension minus one, namely $S(\rho,d,1)$. The coefficient divisibilities in the preceding proof describe what persists over higher powers of two.
 
 \section{The largest possible cost at fixed size and rank}
-The binary rank can be varied at fixed table size. The resulting family of tables has invariant factors that explain the successive thresholds in $q$.
+At a prescribed size we may have to truncate both the row and column labels of the full table. We determine the resulting lattice directly and obtain simultaneous extremisers. For $1\le d,q\le4$, the script \texttt{incidence\_checks.py} computes gcds of minors to test the bound on every binary $4\times4$ table and find a simultaneous extremiser at each rank.
 
 \begin{theorem}\label{th:fixed}
 For $0\le\rho\le N$, $d\ge1$ and $q\ge1$,
@@ -357,6 +362,17 @@ For example, take $N=12$, $\rho=4$, $d=2$. The selected sets have sizes $1,2,3$ 
 
 \subsection{Arithmetic precision}
 OpenAI~\cite{oai} studies products of shared labels. Its high-precision theorem bounds a spectral cost with a logarithmic term for a denominator exponent. The example following the theorem uses a rank-one matrix with entries $L^{i-j}$ to approximate the identity. Here one column selects an arbitrary subset of labels. The budget $M(1+b/h)$ counts products and limits precision on their sum. The symbol $h$ denotes our accuracy exponent, while the denominator exponent in that theorem corresponds to $b$.
+
+\subsection{Affine incidence and the full table}\label{sec:affine}
+Put $c=\min(d,\rho)$. Let $\mathcal L$ be the integral row span of the full flattening in Section~\ref{sec:dot}, and let $\mathcal I_c$ be the lattice spanned by indicators of affine flats of codimension $c$ in $\F_2^\rho$. Then
+\[
+ \mathcal I_c=\ZZ\mathbf1\oplus\mathcal L .
+\]
+Indeed, each row is a product of $d$ parity bits. It indicates the solutions of $d$ linear equations with right hand side one. The solution set is empty or a flat of codimension at most $c$. Such a flat, and likewise the whole space, partitions into parallel flats of codimension $c$.
+
+Conversely, write the indicator of any such codimension-$c$ flat as a product of $c$ factors, each a linear bit $\ell$ or its complement $1-\ell$. Expanding over $\ZZ$ gives a constant and products of at most $d$ bits. In each nonconstant term, repeat a factor to reach $d$ without changing its value. Each resulting product is a row. Evaluation at zero splits off the constant since every row vanishes there.
+
+Thus the affine Smith list has one extra unit factor. Chandler, Sin and Xiang~\cite[Theorems~8.1 and~8.2]{csx} determine that list for flats of dimension $\rho-c$ over $\F_2$ (for dimension zero the matrix is the identity). Removing one unit recovers the full-table invariant. To attain the corresponding count by shared products, Section~4 selects actual generating columns. The truncated tables of Section~7 require the separate subset argument given there.
 
 \subsection{Integer incidence matrices}
 Smith forms separate the prime-power contributions to incidence problems~\cite{sin}. For a comparison with a fixed layer, let $W_{a,c}$ record inclusion of $a$-subsets in $c$-subsets of a $v$-element ground set. If $a\le\min(c,v-c)$, Wilson's diagonal form~\cite[Theorem~2]{wilson} has entries
@@ -390,6 +406,7 @@ In particular the count in Theorem~\ref{th:dot} is the minimum number of module 
 Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript.
 
 \begin{thebibliography}{9}
+\bibitem{csx} D.~B. Chandler, P. Sin and Q. Xiang, \href{https://arxiv.org/pdf/math/0312506\#page=22}{\emph{The invariant factors of the incidence matrices of points and subspaces in $\mathrm{PG}(n,q)$ and $\mathrm{AG}(n,q)$}}, Trans. Amer. Math. Soc. \textbf{358} (2006), 3537--3559. See arXiv:math/0312506, Section~8.
 \bibitem{hlw} L.-P. Huang, B. Lv and K. Wang, \href{https://arxiv.org/pdf/1705.04610\#page=3}{\emph{Vector spaces and Grassmann graphs over residue class rings}}, arXiv:1705.04610, Lemmas~2.1--2.2.
 \bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L1483-L1511}{\emph{Arithmetic tensor geometry}}, source dated 9 December 2026, lines 1483--1511 of the 11 December directory.
 \bibitem{schmidt} K.-U. Schmidt, \href{https://arxiv.org/pdf/cs/0611160\#page=8}{\emph{Complementary sets, generalized Reed--Muller codes, and power control for OFDM}}, IEEE Trans. Inform. Theory \textbf{53} (2007), 808--814. See arXiv:cs/0611160, pp.~8--9.

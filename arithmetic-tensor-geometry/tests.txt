@@ -33,3 +33,71 @@ n=4 k=3 q=2 M=3 L=6 s=2 J=3 inner_degree<=2 max_degree=34 D=34 H=33 b=1122 teste
 n=8 k=4 q=3 M=43 L=6 s=2 J=3 inner_degree<=3 max_degree=153 D=153 H=69 b=10557 tested=1296 same_block=54688 both=37104
 n=15 k=3 q=3 M=2979 L=11 s=3 J=4 inner_degree<=14 max_degree=202 D=202 H=77 b=15554 tested=1331 same_block=3964718 both=2963837
 Passed 3 cases and 2843 exact representative block tuples.
+Running tests/incidence_checks.py
+65536 binary 4x4 matrices, d,q=1..4, 1048576 bounds checked
+Rank 0 simultaneous witness (row masks): (0, 0, 0, 0)
+Rank 1 simultaneous witness (row masks): (15, 15, 15, 15)
+Rank 2 simultaneous witness (row masks): (14, 14, 13, 3)
+Rank 3 simultaneous witness (row masks): (15, 12, 10, 9)
+Rank 4 simultaneous witness (row masks): (15, 14, 13, 11)
+Running tests/radix_checks.py
+Checked 4,170 digit words and 31,830 slot readings exactly.
+K = 256, 257, 8192. w = 2, 6, 258, 65538, 2^90+6. L = 1, 2, 4, 8.
+Running tests/singular_checks.py
+All binary square matrices through size 3. Matrices 530 instances 4770 entries 181074
+rho=4 d=2 q=1 sharp product count=10
+rho=4 d=2 q=2 sharp product count=14
+rho=4 d=2 q=3 sharp product count=15
+rho=4 d=2 q=4 sharp product count=15
+Full binary dot-product tables, ranks 1 through 4. Instances 60 entries 434992 normalised minors 240
+Total instances 4830 total entries 616066
+Running tests/smith_checks.py
+Exhaustive N=1 matrices=2 d=1,2,3 q=1,2,3
+Exhaustive N=2 matrices=16 d=1,2,3 q=1,2,3
+Exhaustive N=3 matrices=512 d=1,2,3 q=1,2,3
+Sample N=4 matrices=96 d=1,2,3 q=1,2,3
+Binary dot product N=3 d=1 Smith=(1, 1, 2) q=(1, 2, 3) mu=(2, 3, 3)
+Binary dot product N=3 d=2 Smith=(1, 1, 1) q=(1, 2, 3) mu=(3, 3, 3)
+Binary dot product N=7 d=1 Smith=(1, 1, 1, 2, 2, 2, 4) q=(1, 2, 3) mu=(3, 6, 7)
+Binary dot product N=7 d=2 Smith=(1, 1, 1, 1, 1, 1, 2) q=(1, 2) mu=(6, 7)
+Initial subset families through rank 4: 140 Smith lists, 700 extremal counts
+Exact checks passed.
+crt_entries=738386
+crt_instances=13570
+fewer_than_columns=160
+flattenings=1882
+integral_entries=278783
+largest_span=65536
+modules=5645
+nonunit_visible=23
+zero_modules=27
+Running tests/star_checks.py
+Boxes N=2 k=2 exact VC=2 distinct boxes=10
+Boxes N=2 k=3 exact VC=3 distinct boxes=28
+Boxes N=2 k=4 exact VC=4 distinct boxes=82
+Boxes N=4 k=2 exact VC=6 distinct boxes=226
+Star N=2 k=3 t=1 L=2 M=1 q=1 positions=4 entry checks=128
+Star N=2 k=4 t=2 L=4 M=1 q=3 positions=8 entry checks=4096
+Star N=2 k=4 t=1 L=2 M=3 q=1 positions=6 entry checks=1024
+Star N=4 k=3 t=1 L=2 M=5 q=2 positions=14 entry checks=512
+Star N=4 k=4 t=1 L=4 M=17 q=3 positions=172 entry checks=2048
+Star N=4 k=5 t=2 L=8 M=14 q=2 positions=176 entry checks=8192
+Star N=8 k=3 t=1 L=4 M=6 q=1 positions=108 entry checks=4096
+Star N=2 k=5 t=0 L=1 M=32 q=3 positions=31 entry checks=256
+Interpolation N=2 k=4 q=2 independent positions=10 total=16 entry checks=96
+Interpolation N=2 k=6 q=3 independent positions=64 total=64 entry checks=384
+Interpolation N=2 k=8 q=2 independent positions=256 total=256 entry checks=1536
+Interpolation N=4 k=3 q=1 independent positions=64 total=64 entry checks=384
+Total exact modular entry checks=22752
+Unique digit-address pairs checked= 188512
+Running tests/universal_checks.py
+Exhaustive N=2 k=2 tensors=16 q=1,3 all M entries=256
+Exhaustive N=2 k=3 tensors=256 q=1,3 all M entries=16384
+Sample N=2 k=4 tensors=7 q=2 M=[1, 2, 3, 4, 5, 7, 8] entries=784
+Sample N=4 k=3 tensors=7 q=2 M=[1, 2, 3, 5, 8, 9, 15, 16] entries=3584
+Sample N=4 k=4 tensors=7 q=1 M=[1, 2, 3, 5, 32, 33, 63, 64] entries=14336
+Sample N=8 k=3 tensors=7 q=3 M=[1, 2, 3, 5, 32, 33, 63, 64] entries=28672
+Tensor checks passed for 2329 parameter instances and 64016 entries.
+det4 Z=X M=1 b=4 partials=209 max_degree=1 clearing_exponent=4
+det4 Z=Y M=1 b=4 partials=209 max_degree=1 clearing_exponent=4
+det4 Z=X+Y M=2 b=2 partials=209 max_degree=2 clearing_exponent=4

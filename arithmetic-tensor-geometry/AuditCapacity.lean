@@ -5,6 +5,8 @@ import Lean.Util.CollectAxioms
 open Lean
 #print Capacity.jet
 #print Capacity.along
+#print Capacity.bit
+#print Capacity.value
 #print Capacity.border
 #print Capacity.Reads
 #print Capacity.scale
@@ -12,17 +14,24 @@ open Lean
 #print Capacity.TensorReads
 #print Capacity.CanonicalReads
 #print Capacity.RMSReads
+#print Capacity.PointwiseReads
+#print Capacity.DecoupledReads
 #check Capacity.lemma_3_1
 #check Capacity.shattering_bound
 #check Capacity.tensor_tolerance_bound
 #check Capacity.tensor_combined_bound
 #check Capacity.canonical_shattering_bound
 #check Capacity.rms_shattering_bound
+#check Capacity.pointwise_shattering_bound
+#check Capacity.decoupled_shattering_bound
+#print axioms Capacity.jet_modulus
 #print axioms Capacity.lemma_3_1
 #print axioms Capacity.shattering_bound
 #print axioms Capacity.tensor_combined_bound
 #print axioms Capacity.canonical_shattering_bound
 #print axioms Capacity.rms_shattering_bound
+#print axioms Capacity.pointwise_shattering_bound
+#print axioms Capacity.decoupled_shattering_bound
 
 run_cmd do
   let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
@@ -38,7 +47,7 @@ run_cmd do
     `Capacity.coeff_along_zero,
     `Capacity.binary_unit,
     `Capacity.lemma_3_1,
-    `Capacity.jet_odd,
+    `Capacity.jet_modulus,
     `Capacity.jet_kill,
     `Capacity.jet_drop_add,
     `Capacity.jet_drop,
@@ -68,7 +77,9 @@ run_cmd do
     `Capacity.canonical_shattering_bound,
     `Capacity.rms_pointwise,
     `Capacity.rms_to_canonical,
-    `Capacity.rms_shattering_bound]
+    `Capacity.rms_shattering_bound,
+    `Capacity.pointwise_shattering_bound,
+    `Capacity.decoupled_shattering_bound]
   let env ← getEnv
   for nm in names do
     unless env.contains nm do
