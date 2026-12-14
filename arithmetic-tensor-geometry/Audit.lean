@@ -1,8 +1,46 @@
+import Binary.Precision
+import Discovery.Selection
+import Discovery.Main
+import Review.Bridge
 import Upper.Theorem51
 import Lean.Util.CollectAxioms
 
 /-! Inspect the model, the conclusions and their axiom dependencies. -/
 open Lean
+
+#print Discovery.Binary.Table
+#print Discovery.Binary.target
+#print Discovery.Binary.Wireless
+#print Discovery.Binary.feasibleBits
+#print Discovery.Binary.bMin
+#print Discovery.Binary.minBudget
+#print Discovery.Binary.precision
+#check Discovery.Binary.target_product
+#check Discovery.Binary.identity_iff
+#check Discovery.Binary.construction
+#check Discovery.Binary.finite_converse
+#check Discovery.Binary.below
+#check Discovery.Binary.strict_budget
+#check Discovery.Binary.minimum_upper
+#check Discovery.Binary.precision_window
+#check Discovery.Binary.arbitrary_size
+#check Discovery.Binary.real_window
+#check Discovery.Binary.integral_iff
+#check Discovery.Binary.endpoint
+#check Discovery.Binary.order_target
+#check Discovery.Binary.order_window
+#print axioms Discovery.Binary.construction
+#print axioms Discovery.Binary.finite_converse
+#print axioms Discovery.Binary.precision_window
+#print axioms Discovery.Binary.arbitrary_size
+#print axioms Discovery.Binary.endpoint
+#print axioms Discovery.Binary.order_window
+
+-- The following graph statements have explicit mathematical hypotheses.
+#check Discovery.Main.bounds
+#check Discovery.Main.rate
+#check Discovery.Review.packed_wireless
+
 #print Discovery.Alphabet.Wireless
 #print Discovery.Upper.feasibleBits
 #print Discovery.Upper.bMin
@@ -57,6 +95,12 @@ run_cmd do
     `Discovery.ArithmeticBlock.large_alphabet,
     `Discovery.ArithmeticBlock.alphabet_rate,
     `Discovery.ArithmeticBlock.arithmetic_construction,
+    `Discovery.Bound.log_dimension,
+    `Discovery.Bound.cut_pos,
+    `Discovery.Bound.all_cuts,
+    `Discovery.Bound.caps_nonneg,
+    `Discovery.Bound.cut_identity,
+    `Discovery.Bound.cost_lower,
     `Discovery.Boundary.overhead_nonneg,
     `Discovery.Boundary.finite_zero,
     `Discovery.Boundary.discount_places,
@@ -69,9 +113,49 @@ run_cmd do
     `Discovery.Breakpoint.pairs,
     `Discovery.Breakpoint.below,
     `Discovery.Breakpoint.matrix_iff,
+    `Discovery.Contraction.precision,
+    `Discovery.Contraction.tail_bound,
+    `Discovery.Contraction.digit_separation,
+    `Discovery.Contraction.low_loss,
+    `Discovery.Contraction.disagreement_identity,
+    `Discovery.Contraction.mismatch_mean,
+    `Discovery.Contraction.choose_pair,
+    `Discovery.Contraction.binary_entropy_bound,
+    `Discovery.Contraction.kernel_lift,
+    `Discovery.Contraction.modular_transfer,
+    `Discovery.Contraction.matrix_bound,
+    `Discovery.Contraction.energy_rescale,
+    `Discovery.Contraction.rational_bound,
+    `Discovery.Contraction.resampling_variance,
+    `Discovery.Contraction.variance_budget,
+    `Discovery.Contraction.split_product,
+    `Discovery.Contraction.complex_bound,
+    `Discovery.Copies.same_iff,
+    `Discovery.Copies.energy,
+    `Discovery.Grid.scale_lower,
+    `Discovery.Grid.singleton_lower,
+    `Discovery.Grid.cycle_feasible,
+    `Discovery.Grid.cycle_optimum,
+    `Discovery.Grid.snake_neighbour,
+    `Discovery.Grid.snake_injective,
+    `Discovery.Grid.snake_singleCycle,
+    `Discovery.Grid.even_grid_optimum,
+    `Discovery.Grid.nearest_grid,
+    `Discovery.Grid.six_by_six,
+    `Discovery.Grid.euclidean_lower,
+    `Discovery.Grid.neighbour_price,
+    `Discovery.Grid.euclidean_grid,
     `Discovery.Integral.integral_wireless,
     `Discovery.Integral.exact_wireless,
     `Discovery.Integral.integral_wireless_iff,
+    `Discovery.Interpolation.degree_bound,
+    `Discovery.Interpolation.evaluate,
+    `Discovery.Interpolation.short_polynomial,
+    `Discovery.Interpolation.test,
+    `Discovery.Interpolation.field_input,
+    `Discovery.Interpolation.matrix_input,
+    `Discovery.Main.bounds,
+    `Discovery.Main.rate,
     `Discovery.Rate.sqrt_sublinear,
     `Discovery.Rate.cost_term_limit,
     `Discovery.Rate.limit_of_finite_bounds,
@@ -89,10 +173,28 @@ run_cmd do
     `Discovery.Rate.eventual_one_copy,
     `Discovery.Rate.polynomial_discount,
     `Discovery.Rate.network_rate_of_construction,
+    `Discovery.Selection.unique_assignment,
+    `Discovery.Selection.select_diagonal,
+    `Discovery.Selection.zero_scores_iff,
+    `Discovery.Selection.large_pattern,
+    `Discovery.Selection.select_by_scores,
+    `Discovery.Selection.localize_squares,
+    `Discovery.Transfer.scaled_uses,
+    `Discovery.Transfer.scale_product,
+    `Discovery.Transfer.arithmetic_lower,
+    `Discovery.Transfer.finite_cost,
     `Discovery.Alphabet.gated_product,
     `Discovery.Alphabet.wireless_of_capacity,
     `Discovery.Alphabet.capacity_of_one,
     `Discovery.Alphabet.eventual_wireless,
+    `Discovery.Wires.internal_side,
+    `Discovery.Wires.factor,
+    `Discovery.Wires.left_uses,
+    `Discovery.Wires.right_uses,
+    `Discovery.Wires.expand,
+    `Discovery.Wires.size_eq,
+    `Discovery.Wires.one_network,
+    `Discovery.Review.packed_wireless,
     `Discovery.Review.finite_converse,
     `Discovery.Review.strict_budget,
     `Discovery.Review.exact_budget_fails,
@@ -103,6 +205,7 @@ run_cmd do
     `Discovery.Review.gram_bound,
     `Discovery.Review.matrix_schedule,
     `Discovery.Review.minor_grid,
+    `Discovery.Review.pack,
     `Discovery.Review.size_bound,
     `Discovery.Review.sharp_exponent,
     `Discovery.Review.strict_exponent,
@@ -121,7 +224,32 @@ run_cmd do
     `Discovery.Upper.geometric_upper_bound,
     `Discovery.Upper.theorem_5_1,
     `Discovery.Upper.real_window,
-    `Discovery.Upper.endpoint]
+    `Discovery.Upper.endpoint,
+    `Discovery.Binary.budget_window,
+    `Discovery.Binary.row_pattern,
+    `Discovery.Binary.block_rows,
+    `Discovery.Binary.construction,
+    `Discovery.Binary.slice,
+    `Discovery.Binary.below,
+    `Discovery.Binary.finite_converse,
+    `Discovery.Binary.strict_budget,
+    `Discovery.Binary.uniform_lower,
+    `Discovery.Binary.target_product,
+    `Discovery.Binary.identity_target,
+    `Discovery.Binary.identity_iff,
+    `Discovery.Binary.exact_wireless,
+    `Discovery.Binary.order_det,
+    `Discovery.Binary.order_target,
+    `Discovery.Binary.minimum_upper,
+    `Discovery.Binary.precision_window,
+    `Discovery.Binary.real_window,
+    `Discovery.Binary.arbitrary_size,
+    `Discovery.Binary.integral_iff,
+    `Discovery.Binary.endpoint,
+    `Discovery.Binary.order_window,
+    `Discovery.Binary.block_bounds,
+    `Discovery.Binary.schedule_cost,
+    `Discovery.Binary.energy]
   let env ← getEnv
   for nm in names do
     unless env.contains nm do

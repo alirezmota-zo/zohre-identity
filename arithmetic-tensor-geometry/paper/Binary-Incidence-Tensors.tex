@@ -1,0 +1,112 @@
+\input{common.tex}
+\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Lean 4.28.0}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bmin}{b_{\min}}
+\newcommand{\Bmin}{B_{\min}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{document}
+\paper{The precision cost of binary incidence tensors}{A binary matrix describes a family of sets. A final input selects one of these sets, and the other inputs must all belong to it. We determine the precision needed to represent the resulting tensor by a sum of local products, up to constants depending only on its order, whenever the matrix is invertible over $\F_2$. The upper bound holds even for singular matrices. A Chinese remainder construction stores a row of membership tests in one integer. A determinant of the error gives the converse.}
+
+\section{From equality to membership}
+Write $[N]=\{0,\ldots,N-1\}$. Let $k=d+1\ge2$, $n,q\ge1$ and $1\le N\le2^n$. For $A\in\F_2^{N\times N}$ let $\bar A$ denote its lift to zeros and ones in $\Q$. Define
+\begin{equation}
+ T_A(x_1,\ldots,x_d,y)=\prod_{i=1}^d\bar A_{x_i y}.
+\end{equation}
+For the identity matrix this tests equality of all $k$ labels. Taking $A_{iy}=1$ precisely when $i\le y$ instead gives $T_A(x,y)=\mathbf 1\{\max_i x_i\le y\}$. This upper triangular matrix has determinant one.
+
+A nonnegative integer $b$ is feasible for $M$ products if there are rational tables $u_t,v_t$ and rational errors $G,E$ with
+\begin{align}
+ T_A&=Z+G+E, &
+ Z(x,y)&=\sum_{t=1}^M v_t(y)\prod_{i=1}^d u_t(x_i),\\
+ 2^b Z&\in\ZZ,\quad G\in 2^q\ZZ, &
+ |E|&\le 2^{-h},\qquad h=q+kn .
+\end{align}
+These conditions are entrywise. The formal model also requires $2^{(k+1)n}\|E\|_F^2\le N$, which follows by summing over $N^k$ entries. Each product uses the same table at the first $d$ sites. There is no height bound on the rational factors.
+
+Write $\bmin$ for the least feasible $b$, and $\Bmin=\log M+\log(1+\bmin/q)$ with binary logarithms. Put $C_k=k+2(2k+4)(k-1)$.
+\begin{theorem}\label{th:main}
+If $\det_{\F_2}A\ne0$ and $1\le M<N$, the minimum exists and
+\begin{align}
+  \frac{N}{2M}(q+n)&\le\bmin\le C_k\frac NM(q+n),\label{eq:window}\\
+ -1&\le \Bmin-\log N-\log(1+n/q)\le\log(C_k+1).\label{eq:budget}
+\end{align}
+At $M=N$ the minimum is zero and the budget equals $\log N$. The upper bound in \eqref{eq:window} and the exact construction at $M=N$ hold for every binary matrix.
+\end{theorem}
+For arbitrary $N\ge2$ we can take $n=\ceil{\log N}$. The factor $N/M$ uses the true number of labels. A real invertibility hypothesis alone would not justify the reduction modulo two in the proof.
+
+\newpage
+\section{One integer per row and group}
+Let $1\le M\le N$ and put
+\begin{equation}
+ L=\ceil{N/M},\quad t=h+q+2,\quad s=2t+1,\quad
+ w=sLd,\quad b=h+1+w.
+\end{equation}
+Inject the columns into $M$ groups with $L$ slots each, padding empty slots by zeros. Write $(g(y),j(y))$ for the position of column $y$. A row can have ones in several groups. Only the last input chooses which summand is active.
+
+\subsection{Primes}
+Choose $L$ distinct primes $2^{t-1}\le p_j\le2^s$. To see that there are enough, set $m=2^{2t}$. The central binomial coefficient is at least $2^m$, and each prime contributes a power at most $2m$ by the factorial valuation formula. Thus the number of distinct prime divisors is at least $m/(2t+1)\ge2^t$, since $t\ge4$. Removing primes less than $2^{t-1}$ leaves at least $2^{t-1}\ge N$.
+
+\subsection{Residues}
+Fix a group $g$ and a row $a$. Form $P_1$ from the product of the slot primes where this row has a one, and $P_0$ from the remaining primes. Empty products equal one. As these products are coprime, choose
+\[
+  0\le u_g(a)<P_1P_0,\qquad u_g(a)\equiv1\pmod{P_1},
+  \qquad u_g(a)\equiv0\pmod{P_0}.
+\]
+In group $g(y)$ let $p=p_{j(y)}$, $a=T_A(x,y)$ and $U=\prod_i u_{g(y)}(x_i)$. Multiplication of the residues gives
+\begin{equation}\label{eq:encode}
+  0\le U\le 2^w,\qquad U=a+p m'\qquad(m'\in\mathbb N).
+\end{equation}
+A single zero in the chosen column makes the residue zero. If all inputs belong to the selected set, every factor has residue one.
+
+\subsection{Decoding}
+For the final input $y$, take $J=\lfloor p/2^q\rfloor$, $c=2^qJ/p$, $v=2^{-b}\lfloor 2^b c\rfloor$. Put $v_{g(y)}(y)=v$ and set the other $v_g(y)$ to zero. By \eqref{eq:encode},
+\begin{equation}
+ a=\underbrace{Uv}_{Z}\;\underbrace{-\,2^q Jm'}_{G}
+  +\underbrace{a(1-c)+U(c-v)}_{E}.
+\end{equation}
+Here $0\le1-c\le2^q/p\le2^{-h-1}$ and $0\le U(c-v)\le2^{w-b}=2^{-h-1}$. Since $U$ is an integer, the grid condition also holds. Thus the stated precision is feasible. Finally $LM\le2N$, $h+1\le k(q+n)$ and $2t+1\le(2k+4)(q+n)$, whence
+\[
+ bM=(h+1)M+(2t+1)(LM)d\le C_kN(q+n).
+\]
+Taking the least feasible integer gives the upper estimate.
+
+\newpage
+\section{The converse and its verification}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Restrict $x_1=\cdots=x_d=i$ and $y=j$. As $d\ge1$ the target on this slice is $\bar A$. Denote the restricted arrays by the same letters. The matrix $Z+E=\bar A-G$ is integral and reduces to $A$ modulo two. Its determinant is odd, so its rational rank is $N$. Since $Z$ factors through $M$ columns, the rank $r$ of $E$ is at least $N-M$.
+
+For $M<N$ take a nonsingular $r\times r$ minor $F$ of $E$. Expand its determinant in rows using $E=(\bar A-G)-Z$. Any term taking more than $M$ rows from $Z$ vanishes. Thus $2^{bM}\det F$ is a nonzero integer. Hadamard's inequality gives
+\[
+ 2^{-bM}\le |\det F|\le(\sqrt{r}\,2^{-h})^r\le2^{-(h-n/2)r}.
+\]
+Moreover, if $b<h$, every entry of $2^bE$ is integral of magnitude less than one, contradicting $r>0$. We obtain the stronger pair of bounds
+\begin{equation}\label{eq:strong}
+ b\ge q+kn,\qquad bM\ge (N-M)\bigl(q+(k-\tfrac12)n\bigr).
+\end{equation}
+Consequently $bM\ge M(q+n)$ and $bM\ge(N-M)(q+n)$. Adding yields the lower half of \eqref{eq:window}. Now
+\[
+ \tfrac12N(1+n/q)\le M(1+\bmin/q)\le(C_k+1)N(1+n/q),
+\]
+which proves \eqref{eq:budget}. At $M=N$ take $u_t(i)=\bar A_{it}$, $v_t(y)=\mathbf1\{t=y\}$ and both errors zero.
+\end{proof}
+
+\subsection{Proof map}
+The declarations below belong to \code{Discovery.Binary}. The definition \code{Wireless} quantifies the rational factors and both errors. The determinant hypothesis is stated over \code{ZMod 2}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Product formula and diagonal case & \code{target\_product}, \code{identity\_iff}\\
+Threshold example & \code{order\_det}, \code{order\_target}, \code{order\_window}\\
+Row encoding and feasibility & \code{row\_pattern}, \code{block\_rows}, \code{construction}\\
+Obstructions in \eqref{eq:strong} & \code{below}, \code{finite\_converse}\\
+Minimum and logarithmic interval & \code{minimum\_upper}, \code{precision\_window}\\
+Real inequalities and arbitrary sizes & \code{real\_window}, \code{arbitrary\_size}\\
+Integral threshold and exact endpoint & \code{integral\_iff}, \code{endpoint}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion program checks 3,903,938 entries in exact arithmetic, including all invertible binary matrices of sizes two, three and four at the stated test parameters. The general proof uses no numerical tests as hypotheses. This work extends the companion Chinese remainder proof of Theorem~5.1 of \emph{The precision cost of a diagonal tensor}. No priority claim is made.
+\end{document}

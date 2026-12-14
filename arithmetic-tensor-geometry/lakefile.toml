@@ -1,6 +1,6 @@
 name = "tensor-precision"
-version = "1.0.0"
-defaultTargets = ["Upper"]
+version = "1.1.0"
+defaultTargets = ["Upper", "Binary", "Discovery", "Review"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,7 @@ globs = ["Review.+"]
 [[lean_lib]]
 name = "Upper"
 globs = ["Upper.+"]
+
+[[lean_lib]]
+name = "Binary"
+globs = ["Binary.+"]

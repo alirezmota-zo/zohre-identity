@@ -1,0 +1,214 @@
+\input{common.tex}
+\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Addendum}
+\newcommand{\bmin}{b_{\min}}
+\newcommand{\Bmin}{\mathcal B_{\min}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\paper{The precision cost of a diagonal tensor}{How much precision can replace shared wires? In the pointwise model of \emph{When shared labels need no wires}, a nonzero minor of the small error gives a finite lower bound for every order. For the upper bound we encode each label by a polynomial. One coefficient of the product detects equality modulo a power of two.
+\par With $2^n$ labels and fewer products than labels, the minimum combined budget is $n+\log_2(1+n/q)+O_k(1)$ for modulus $2^q$. Lean checks the lower bound and the conversion of a supplied coefficient expansion. The upper bound uses a written proof by interpolation on curves. An elementary construction comes within $O_k(\log\log n)$ bits.}
+
+\section{The finite obstruction}
+Let $k=d+1\ge2$, $n,q\ge1$, $N=2^n$, $h=q+kn$ and $M\ge1$ be integers. Write $\delta(x,y)=1$ when $x_1=\cdots=x_d=y$ and zero otherwise, with labels in $\{1,\ldots,N\}$. We seek the least integer $\bmin\ge0$ for which rational tables give
+\begin{equation}\label{eq:model}
+ \delta=Z+G+E,\qquad Z(x,y)=\sum_{t=1}^M v_t(y)\prod_{i=1}^d u_t(x_i),
+\end{equation}
+where $2^bZ$ is integral, $G$ is a multiple of $2^q$ and $|E|\le2^{-h}$ entrywise. These conditions imply $\|E\|_F^2/N\le2^{-(k+1)n}$ by summing over $N^k$ entries. Coefficient heights are unrestricted. Write $\log=\log_2$ and $\Bmin=\log M+\log(1+\bmin/q)$.
+
+\begin{theorem}[Finite converse]\label{t:lower}
+For every feasible representation with $M<N$,
+\begin{equation}\label{eq:lower}
+ bM\ \ge\ (N-M)\bigl(q+(k-\tfrac12)n\bigr).
+\end{equation}
+In particular $M(1+b/q)>N$. The bound also holds with different local tables at the first $d$ sites.
+\end{theorem}
+\begin{proof}
+Restrict $x_1=\cdots=x_d=i$ and $y=j$. On this square slice, $A=I-G$ is integral and reduces to the identity modulo two. Its determinant is odd. As $A=Z+E$ and $Z$ has rank at most $M$, the rank $r$ of $E$ is at least $N-M$. Choose a nonsingular $r\times r$ submatrix $F$ of $E$.
+
+Expand $\det F$ by rows using $E=A-Z$. A term with more than $M$ rows from $Z$ vanishes by linear dependence. Each other term has at most $M$ denominators $2^b$. Hence $2^{bM}\det F$ is a nonzero integer. Hadamard's inequality gives
+\begin{equation}\label{eq:minor}
+ 2^{-bM}\le|\det F|\le(\sqrt r\,2^{-h})^r\le 2^{-(h-n/2)r}.
+\end{equation}
+Taking logarithms proves \eqref{eq:lower}.
+\end{proof}
+
+OpenAI's fixed-cut proof \cite{openai} takes a minor of $I-E$. Here the pointwise tolerance allows us to take a minor of $E$ itself. The argument needs no external cut bound. Its formal version uses the shared first-site table of \eqref{eq:model}.
+
+\newpage
+\section{Consequences at finite precision}
+\subsection{Below the first grid spacing}
+If $b<h$, then $2^b E$ is integral and has magnitude less than one. Thus $E=0$ and the identity slice forces $M\ge N$. Conversely $N$ indicator products give an exact representation at $b=0$. For any $k$ and $N/2\le M<N$ the two-letter construction gives
+\begin{equation}
+ h\le \bmin\le (k-1)h .
+\end{equation}
+The two endpoints agree for matrices. The construction alone does not prove the necessity of the factor $k-1$.
+
+\subsection{Two sites}
+The following finite construction was pointed out in the review. OpenAI \cite{openai} already gives the matrix $L^{i-j}$ in arbitrary size $2^m$. Take $L=2^{q+2n}$, restrict to consecutive labels within each block and extend both factors by zero outside it. The lower triangular entries are divisible by $2^q$ and the upper triangular entries have magnitude at most $2^{-q-2n}$.
+\begin{proposition}\label{t:matrix}
+For $k=2$, every $n,q\ge1$ and every $M\ge1$, feasibility follows from
+\begin{equation}
+ M\left(1+\floor{\frac b{q+2n}}\right)\ge N.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The parenthesis is the maximum block size in this construction. A block of size $s$ uses at most $(s-1)(q+2n)$ denominator bits. Partition the labels into at most $M$ blocks and pad with zero terms.
+\end{proof}
+For $M=2^r<N$ this and Theorem~\ref{t:lower} yield
+\begin{equation}
+ (2^{n-r}-1)(q+\tfrac32 n)\le\bmin\le(2^{n-r}-1)(q+2n).
+\end{equation}
+The corresponding upper and lower estimates of $\Bmin$ differ by less than $\log(4/3)<0.416$ bits. The exact threshold for $N/2\le M<N$ is $q+2n$.
+
+\subsection{Every point of the boundary}
+Fix $0\le\rho\le1$ and put $r=\min(\lfloor\rho n\rfloor,n-1)$. Take any sequence of positive integer modulus exponents $q$, with $M=2^r$. The following two sequences of precisions have opposite outcomes for all sufficiently large $n$.
+\begin{align}
+ b_-&=q(2^{n-r}-1),&
+ b_+&=q(2^{n-r+s_k(n)}-1).
+\end{align}
+Here $s_k(n)$ is the ceiling in (1.3) of the original supplement. The first budget is exactly $n$ and fails by Theorem~\ref{t:lower}. The second works by the original Theorem~1.1. As $s_k(n)=O_k(\sqrt n)$, both normalized budget pairs tend to $(\rho,1-\rho)$. Rates therefore fail to decide feasibility everywhere on the segment.
+
+The particular sufficient condition $s_k(n)\le n$ first holds at $n=370$ for $k=2$ and $n=495$ for $k=3$. The next construction has no such cutoff.
+
+\newpage
+\section{Polynomials in place of single powers}
+Put $L=\lceil N/M\rceil$, $R=\ZZ/2^q\ZZ$. Work in one group of at most $L$ labels. We will need polynomials $P_i(z)\in R[z]$ of degree at most $m-1$ and $R$-linear maps $\lambda_y$ on polynomials of degree at most $D=d(m-1)$ such that
+\begin{equation}\label{eq:decode}
+ \lambda_y(P_{x_1}\cdots P_{x_d})=\delta(x,y)\quad\text{in }R.
+\end{equation}
+This is related to degree-$d$ reverse multiplication-friendly embeddings \cite{rmfe}. We give the construction explicitly. It uses neither an asymptotic embedding theorem nor a conjecture on progression-free sets.
+
+\subsection{From coefficients to dyadic entries}
+Lift all coefficients and $w_{yj}=\lambda_y(z^j)$ to integers in $[0,2^q)$. Denote the lifted polynomials by $\widetilde P_i$. Set
+\begin{align}
+ W&=(m\,2^q)^d(D+1)2^q,\qquad H=h+\ceil{\log W},\quad B=2^H,\\
+ u(i)&=\widetilde P_i(B),\qquad v(y)=\sum_{j=0}^D w_{yj}B^{-j}.\label{eq:encode}
+\end{align}
+The constant coefficient in the resulting Laurent expansion is $\delta$ modulo $2^q$ by \eqref{eq:decode}. Every positive power is divisible by $2^q$. The sum of all coefficients is at most $W$, so the negative powers together contribute at most $W/B\le 2^{-h}$. Their exponents are at least $-D$. Moving the two errors to the other side gives \eqref{eq:model} with $b=HD$. Use one product per group, setting its local functions to zero outside that group. Mixed groups then give zero exactly. If $L=1$, indicator functions suffice.
+
+The exponent range controls the denominator, while the sum of coefficients controls the real error. One may replace $m$ in $W$ by a bound on the number of nonzero coefficients of an input. This is useful for the sparse polynomials below.
+
+\subsection{One interpolation}
+For any $J\ge2$ and $t\ge\ceil{\log J}$ take $S=R[T]/(F)$, with $F$ a monic lift of an irreducible binary polynomial of degree $t$. Choose $J$ points $\alpha_i$ in $S$ with distinct residues in $\mathbb F_{2^t}$. Their differences are units. Indeed an inverse modulo two lifts by the finite geometric series for an error in $2S$, whose $q$th power is zero.
+
+The Lagrange basis $L_i(X)$ takes value one at $\alpha_i$ and zero at the other points. Lift its coefficients to their unique degree-$<t$ representatives in $T$. Set
+\begin{equation}\label{eq:width}
+ w=d(t-1)+1,\quad X=z^w,\quad T=z,\quad m=(J-1)w+t .
+\end{equation}
+In any product of $d$ such polynomials the $T$-degree is less than $w$. Thus $z^{aw+c}$ uniquely recovers $X^aT^c$ for $0\le c<w$. This is Kronecker substitution \cite{kronecker}. Undo it linearly, reduce coefficients modulo $F$, evaluate at $\alpha_y$ and take the constant coordinate in $T$. This functional gives \eqref{eq:decode} with $J=L$. In particular
+\begin{equation}\label{eq:degrees}
+ D+1=(d(J-1)+1)(d(t-1)+1)\le d^2Jt .
+\end{equation}
+
+\newpage
+\section{An elementary upper bound}
+\begin{theorem}\label{t:width}
+Fix $k\ge2$. Uniformly for $1\le M\le N/2$ and $q\ge1$, there is a constant $C_k$ depending only on $k$ such that
+\begin{equation}\label{eq:upper}
+ \bmin\le C_k\lceil N/M\rceil(q+n)\log(2n).
+\end{equation}
+For fixed $k,q$ the minimum combined budget consequently satisfies
+\begin{equation}\label{eq:asym}
+ \Bmin=n+\log n+O_{k,q}(\log\log n)\qquad(n\to\infty).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $\ell=\max(1,\ceil{\log n})$ and $s=\lfloor n/(d^2\ell)\rfloor$. First take $n$ large enough for $s\ge2$. If $L\le s$, use the preceding construction with $J=L$ and $t=\ceil{\log L}$. Then $D+1\le d^2L\ell$.
+
+Otherwise use it first on $s$ labels with $t=\ceil{\log s}$. Call these inner polynomials $Q_i(T)$, and their decoding maps $\mu_i$. Their products have degree $D_{\rm in}$ with $D_{\rm in}+1\le d^2s\ell\le n$. Extend each $\mu_i$ to degrees below $n$ by ignoring the unused coefficients.
+
+Write the labels as pairs $(j,i)$ in $J=\ceil{L/s}$ blocks of $s$ slots, leaving unused slots empty. Use an outer ring $S=R[T]/(F_n)$ of degree $n$. For label $(j,i)$ use the polynomial
+\begin{equation}
+ L_j(X)\,Q_i(T)\quad\text{in } S[X],
+\end{equation}
+where the $L_j$ interpolate $J\le2^n$ residue points. Reduce every coefficient to degree below $n$ in $T$ before applying \eqref{eq:width} with $t=n$. To decode at $(j,i)$, undo the substitution and evaluate at the $j$th outer point. The result is zero unless all outer indices are $j$. Otherwise it is the product of the inner polynomials, unchanged by reduction because $D_{\rm in}<n$. Apply $\mu_i$ to its canonical representative. Every step is $R$-linear on the product, giving \eqref{eq:decode}.
+
+By \eqref{eq:degrees}, $D+1\le d^2Jn\le2d^2Ln/s=O_k(L\ell)$. Thus $\log m,\log(D+1)=O_k(n)$ and $H=O_k(q+n)$. For the finitely many smaller $n$ use one interpolation with $t=n$ and enlarge $C_k$. This proves \eqref{eq:upper}. On the other hand, Theorem~\ref{t:lower} gives
+\begin{equation}\label{eq:excess}
+ \Bmin-n\ge\log\!\left(1+(1-M/N)(k-\tfrac12)n/q\right).
+\end{equation}
+Since $M\ceil{N/M}\le N+M$, the upper excess at fixed $q$ is at most $\log n+\log\log(2n)+O_{k,q}(1)$. Equation~\eqref{eq:excess} gives the matching leading term.
+\end{proof}
+
+\subsection{Limits of this estimate}
+The elementary gap here is at most $\log\log(2n)+O_{k,q}(1)$ bits. The proof does not determine the exact integer breakpoint for arbitrary higher order. With $M=1$ the denominator still grows at least exponentially in $n$. An upper bound on allowed precision need not be the bit length of every individual coefficient.
+
+\newpage
+\section{A constant gap from curves}
+The elementary construction above gives a direct algorithm. Using curves with many rational points removes the remaining logarithmic factor in \eqref{eq:upper}. We use the tower bounds in \cite{rmfe} and the lifting results in \cite{lift}. This section is a written argument.
+
+\begin{theorem}\label{t:uniform}
+For fixed $k\ge2$, all $n,q\ge1$ and $1\le M<N$,
+\begin{align}
+ \frac{N}{2M}(q+n)&\le\bmin\le A_k\,\frac NM(q+n),\label{eq:geom}\\
+ \Bmin&=n+\log(1+n/q)+O_k(1).\label{eq:constant}
+\end{align}
+Here $A_k$ is independent of $n,q,M$. At $M=N$ the minimum precision drops to zero and the budget equals $n$.
+\end{theorem}
+
+\begin{proof}
+For the lower bound, $b\ge h$ gives $bM\ge M(q+n)$. Equation~\eqref{eq:lower} gives $bM\ge(N-M)(q+n)$. Add the two inequalities.
+
+\emph{The curve.} Let $L=\lceil N/M\rceil\ge2$ and $t=\ceil{\log(L+1)}$. The first tower in \cite[p.~19, (1)]{rmfe} over $\mathbb F_4$ gives a smooth projective curve with at least $1+2^t\ge L+2$ rational points and genus $g\le2^t<2(L+1)$. Choose $L$ evaluation points and two further points $P,Q$. Lift the curve and these points over the Witt vectors of $\mathbb F_4$ and reduce modulo $2^q$ \cite[Theorem~36 and Proposition~37]{lift}. This gives a smooth curve over $S=R[T]/(T^2+T+1)$ with disjoint sections. Use the same letters for the lifts.
+
+\emph{Interpolation.} Put $a=L+2g-1$, $A=aP$ and $J=da+1$. The spaces of sections of $\mathcal O(A)$ and $\mathcal O(dA)$ are free $S$-modules reducing to the corresponding spaces on the special fibre. Indeed, the two degrees exceed $2g-2$, so the first cohomology vanishes on that fibre. At each successive reduction modulo $2^j$, the kernel sheaf is the special-fibre line bundle. Its vanishing first cohomology gives surjectivity on sections. Lifting a basis gives generators by Nakayama's lemma, and additivity of length gives freeness.
+
+Evaluation of sections of $\mathcal O(A)$ at the $L$ points is onto modulo two by Riemann--Roch, since the residual degree is $2g-1$. It is therefore onto over $S$. Choose sections $f_i$ taking the standard basis values.
+
+\emph{One local expansion.} Take a parameter $X$ along $Q$. Expansion through degree $J-1$ maps sections of $\mathcal O(dA)$ to $S[X]/(X^J)$. This map is injective modulo two because $da-J=-1$. A full column minor is thus a unit, giving an $S$-linear left inverse. Since the poles lie at $P$, multiplying the truncated expansions of $d$ inputs modulo $X^J$ gives the expansion of their product.
+
+Represent each coefficient of $f_i$ in the basis $1,T$ and substitute $X=z^{d+1}$, $T=z$ in its truncated expansion. The $T$-degree in a product is at most $d$. Decode linearly by undoing the substitution, reducing in $S$, truncating at $J$, applying the left inverse, evaluating at $y$ and taking the constant coordinate. This gives \eqref{eq:decode}. Input degrees are at most $(d+1)(J-1)+1=O_k(L)$. Thus \S3 gives $b=O_k(L(q+n))$. Finally $L\le2N/M$. Dividing \eqref{eq:geom} by $q$ and multiplying by $M$ gives
+\[
+ \tfrac12 N(1+n/q)\le M(1+\bmin/q)\le (1+A_k)N(1+n/q).
+\]
+Taking logarithms proves \eqref{eq:constant}.
+\end{proof}
+
+\subsection{An explicit constant}
+Since $2^t\le 2L$, we have $a\le5L$ and $D+1\le C L$ with $C=5d^2(d+1)+d+1$. As $L\le N$, equation (3.2) gives $H\le h+k(q+n+\ceil{\log C})$. One may therefore take $A_k=2Ck(2+\ceil{\log C})$. This constant is deliberately loose.
+
+\newpage
+\section{Verification and corrections}
+\subsection{Coverage}
+The original archive checks 156 public theorems in 18 modules, including statements with hypotheses. In \code{Discovery.Breakpoint}, \code{below} and \code{pairs} already give the two bounds on page 2. The new sources use \code{Discovery.Review}. The log in the review directory prints the statements and audits 16 additional declarations separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean entry point or status\\
+\midrule
+Theorem~\ref{t:lower} for \eqref{eq:model} & \code{finite\_converse}, \code{strict\_budget}\\
+Proposition~\ref{t:matrix} & \code{matrix\_schedule}\\
+Boundary examples and strict deficit & \code{paired\_schedules}, \code{eventual\_impossible}\\
+Conversion of a supplied expansion & \code{pack}, \code{packed\_wireless}\\
+Interpolation and Theorem~\ref{t:width} & Written proof with finite tests\\
+Theorem~\ref{t:uniform} & \code{uniform\_lower} and a written upper bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script \code{check\_interpolation.py} checks all 75,144 entries in eight small instances using integers. For example, $(n,k,q,M)=(4,4,2,6)$ gives $D=69$, $H=43$ and $b=2967$. The script \code{check\_two\_layers.py} tests the composition in \S4 on 2,843 representative tuples. Both scripts exploit sparse input supports when bounding $W$. These checks test the formulas on examples. The hypotheses of \code{packed\_wireless} still require the coefficient expansion, its central congruence and its mass bound.
+
+\subsection{Attribution and scope}
+OpenAI's full matrix example follows its high-precision theorem \cite{openai}. The exponent method for $k\ge3$ uses an average-free set, which excludes three-term progressions by padding a pair with its midpoint. Bloom and Sisask \cite{bs} and Raghavan \cite{rag} bound the density of such sets. Those bounds constrain the single-exponent method. They do not apply to the polynomial encoding in \S3.
+
+In reference [4] of the original supplement the fourth surname should read \emph{Shabtay}. The linked proceedings version has Lemma 3.2, while the arXiv version has Lemma 3 in \S3.2 \cite{abb}. Reference [3] is available as Hexagon 2611.01470v1 \cite{peng}. Its record discloses no human verification. In [5], (14) is the recurrence and (15) the generating function \cite{bsine}.
+
+The graph cost theorem in Lean takes four substantive inputs, including the upper comparison for a supplied feasible cost. It does not optimize over networks unconditionally. The chord recovery argument uses an external independence claim \cite{scope}. The separate written collision argument avoids that input. Neither parent paper is fully formalized here.
+
+\emph{[Unverified] Historical priority.} No claim of priority is made for the bounds or their proofs.
+
+\begin{thebibliography}{10}
+\bibitem{openai} OpenAI, \href{https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, December 2026, Theorem 2.1 and discussion after Theorem 6.1.
+\bibitem{rmfe} D. Escudero, C. Hong, H. Liu, C. Xing and C. Yuan, \href{https://opencryptology.org/2023/173.pdf}{\emph{Degree-$D$ reverse multiplication-friendly embeddings: constructions and applications}}, ePrint 2023/173, pp.~16--21.
+\bibitem{lift} R. Cramer, M. Rambaud and C. Xing, \href{https://opencryptology.org/2019/832.pdf}{\emph{Asymptotically-good arithmetic secret sharing over $\ZZ/p^\ell\ZZ$ with strong multiplication and its applications to efficient MPC}}, ePrint 2019/832, Appendix F, p.~48.
+\bibitem{kronecker} FLINT, \href{https://fredrikj.net/fdoc/html/algorithms/polynomials/kronecker.html}{\emph{Kronecker substitution}}, polynomial algorithms.
+\bibitem{bs} T. Bloom and O. Sisask, \href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}, Theorem 1.
+\bibitem{rag} R. Raghavan, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}, Theorem 1.4.
+\bibitem{abb} A. Abboud, K. Bringmann, D. Hermelin and D. Shabtay, \href{https://people.csail.mit.edu/virgi/6.1420/papers/sethbicriteria.pdf}{\emph{SETH-Based Lower Bounds for Subset Sum and Bicriteria Path}}, p.~46. See also \href{https://arxiv.org/abs/1704.04546}{arXiv:1704.04546}, p.~8.
+\bibitem{peng} X. Peng, \href{https://hexagonmath.org/2611.01470v1}{\emph{Restricted partition rank of products of diagonal tensors}}, Theorem 1.
+\bibitem{bsine} J. Borwein and A. Straub, \href{https://arxiv.org/abs/1103.3893}{\emph{Log-sine evaluations of Mahler measures}}, \S2.1, p.~5.
+\bibitem{scope} OpenAI, \href{https://raw.githubusercontent.com/openai/math/main/lean/docs/382.md}{\emph{Lean scope for family 382}}, comparator statements and exclusions.
+\end{thebibliography}
+\end{document}
