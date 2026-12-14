@@ -1,0 +1,56 @@
+--- Discovery/ArithmeticBlock.lean ---
+
+def OnGrid (b : ℕ) (z : ℚ) : Prop := ∃ t : ℤ, (2 : ℚ)^b * z = (t : ℚ)
+
+def Divisible (q : ℕ) (z : ℚ) : Prop := ∃ t : ℤ, z = (2 : ℚ)^q * (t : ℚ)
+
+--- Binary/Model.lean ---
+
+abbrev Table (N : ℕ) := Matrix (Fin N) (Fin N) (ZMod 2)
+
+def target {N d : ℕ} (A : Table N) (x : Fin d → Fin N) (y : Fin N) : ℚ :=
+  if ∀ i, A (x i) y = 1 then 1 else 0
+
+def Wireless {N : ℕ} (A : Table N) (n d M b q : ℕ) : Prop :=
+  ∃ (u v : Fin M → Fin N → ℚ)
+    (G E : (Fin d → Fin N) → Fin N → ℚ),
+    (∀ (x : Fin d → Fin N) (y : Fin N),
+      let Z := ∑ t, (∏ i, u t (x i)) * v t y
+      target A x y = Z + G x y + E x y ∧
+      OnGrid b Z ∧ Divisible q (G x y) ∧ |E x y| ≤ ((2 : ℚ)^(q+(d+1)*n))⁻¹) ∧
+    (∑ x, ∑ y, E x y ^ 2) * (2 : ℚ)^((d+2)*n) ≤ (N:ℚ)
+
+--- Binary/Precision.lean ---
+
+def feasibleBits {N : ℕ} (A : Table N) (k n q M : ℕ) : Set ℕ :=
+  {b | Wireless A n (k-1) M b q}
+
+noncomputable def bMin {N : ℕ} (A : Table N) (k n q M : ℕ) : ℕ :=
+  sInf (feasibleBits A k n q M)
+
+theorem precision_window {N k n q M : ℕ} (A : Table N) (ha : A.det ≠ 0)
+    (hN : N ≤ 2^n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q)
+    (hm : 1 ≤ M) (hM : M < N) :
+    IsLeast (feasibleBits A k n q M) (bMin A k n q M) ∧
+    N * (q+n) ≤ 2 * (bMin A k n q M * M) ∧
+    bMin A k n q M * M ≤ Upper.safeConstant (k-1) * N * (q+n) ∧
+    bits N + bits (1+(n:ℝ)/q) - 1 ≤ minBudget A k n q M ∧
+    minBudget A k n q M ≤ bits N + bits (1+(n:ℝ)/q) +
+      bits ((Upper.safeConstant (k-1):ℝ)+1)
+
+--- Binary/Normalized.lean ---
+
+theorem normalized_window {N k n q M : ℕ} (A : Table N) (ha : A.det ≠ 0)
+    (hN : N ≤ 2^n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q)
+    (hm : 1 ≤ M) (hM : M ≤ N) :
+    let h := q+k*n
+    let b := bMin A k n q M
+    ((2*k-1)*N + M)*h ≤ 2*k*M*(h+b) ∧ M*(h+b) ≤ (8*k-5)*N*h
+
+theorem normalized_uniform {N k n q M : ℕ} (A : Table N) (ha : A.det ≠ 0)
+    (hN : N ≤ 2^n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q)
+    (hm : 1 ≤ M) (hM : M ≤ N) :
+    let h := q+k*n
+    let b := bMin A k n q M
+    3*N*h ≤ 4*M*(h+b) ∧ M*(h+b) ≤ 8*k*N*h
+

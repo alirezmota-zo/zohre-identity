@@ -1,0 +1,2 @@
+Checked 4,170 digit words and 31,830 slot readings exactly.
+K = 256, 257, 8192. w = 2, 6, 258, 65538, 2^90+6. L = 1, 2, 4, 8.

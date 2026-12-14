@@ -1,3 +1,20 @@
+replaying Capacity.Base
+replaying Capacity.Count
+replaying Capacity.Weights
+replaying Capacity.Expand
+replaying Capacity.Small
+replaying Capacity.Line
+replaying Capacity.Parity
+replaying Capacity.Propagate
+replaying Capacity.Gap
+replaying Capacity.Grid
+replaying Capacity.Tail
+replaying Capacity.Large
+replaying Capacity.Witness
+replaying Capacity.Obstruction
+replaying Capacity.CapacityBound
+replaying Capacity.Tensors
+replaying Capacity.RMS
 replaying Discovery.ArithmeticBlock
 replaying Discovery.Rate
 replaying Discovery.Alphabet
@@ -37,3 +54,4 @@ replaying Binary.Construction
 replaying Binary.Converse
 replaying Binary.Budget
 replaying Binary.Precision
+replaying Binary.Normalized

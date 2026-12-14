@@ -1,0 +1,112 @@
+--- Capacity/Base.lean ---
+
+def jet {m : ℕ} {R : Type*} [CommRing R] (c : Finset (Fin m) → R) (I : Finset (Fin m))
+    (x : Fin m → R) : R :=
+  ∑ A ∈ (Finset.univ : Finset (Finset (Fin m))).filter (fun A => I ⊆ A),
+    c A * ∏ i ∈ A \ I, x i
+
+--- Capacity/Line.lean ---
+
+noncomputable def along (c : Finset (Fin m) → ℤ) (Φ : Fin m → MvPolynomial (Fin p) ℤ)
+    (x : Fin m → ℂ) (u : Fin p → ℂ) : Polynomial ℂ :=
+  jet (fun A => C (c A : ℂ)) ∅
+    ((fun i => C (x i)) +
+      fun i => X * C (MvPolynomial.eval₂Hom (Int.castRingHom ℂ) u (Φ i)))
+
+theorem lemma_3_1 (Φ : Fin m → MvPolynomial (Fin p) ℤ)
+    (hdeg : ∀ i, (Φ i).totalDegree ≤ a)
+    (hnorm : ∀ i, ∑ v ∈ (Φ i).support, ((Φ i).coeff v).natAbs ≤ 2^p)
+    (hm : m = 4*d) (hr : r = 8*p*L)
+    (hL : 1 ≤ L) (ha : a+1 ≤ 2^L) (hmp : m ≤ 2^p) (hp : 2 ≤ p) (hd : r ≤ d) :
+    ∃ c : Finset (Fin m) → ℤ,
+      (∃ A, c A ≠ 0) ∧
+      (∀ A, (c A).natAbs ≤ 1) ∧
+      (∀ A, A.card ≠ d → c A = 0) ∧
+      (∀ (x : Fin m → ℂ) (u : Fin p → ℂ), (along c Φ x u).coeff r = 0) ∧
+      ∃ z : Fin m → Bool, |jet c ∅ (fun i => if z i then 1 else 0)| = 1
+
+--- Capacity/Witness.lean ---
+
+def value (Φ : Fin m → MvPolynomial (Fin p) ℤ) (u : Fin p → ℂ) : Fin m → ℂ :=
+  fun i => eval₂Hom (Int.castRingHom ℂ) u (Φ i)
+
+def border (Φ : Fin m → MvPolynomial (Fin p) ℤ) (M : ℕ) : Set (Fin m → ℂ) :=
+  closure (Set.range (fun u : Fin M → Fin p → ℂ => ∑ j, value Φ (u j)))
+
+--- Capacity/CapacityBound.lean ---
+
+def scale (both : Bool) (q : ℕ) (K : ℝ) : ℝ :=
+  let t := 2*(Real.log K / Real.log 2)
+  if both then max (q:ℝ) t else t
+
+def Reads (Φ : Fin D → MvPolynomial (Fin p) ℤ) (f : Fin v → Fin D)
+    (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
+  ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ border Φ M ∧
+    (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
+    (∀ i, |bit z i - (Z (f i) + (w:ℝ) * (g i : ℝ))| ≤ K⁻¹)
+
+theorem shattering_bound (Φ : Fin D → MvPolynomial (Fin p) ℤ)
+    (hdeg : ∀ i, (Φ i).totalDegree ≤ a)
+    (hnorm : ∀ i, ∑ u ∈ (Φ i).support, ((Φ i).coeff u).natAbs ≤ 2^p)
+    (hp : 2 ≤ p) (ha : 1 ≤ a) (hD : D ≤ 2^p)
+    (f : Fin v ↪ Fin D) (both : Bool) (B : ℝ) (hB : 1 ≤ B)
+    (hsh : ∀ z, Reads Φ f z both B) :
+    (v:ℝ) ≤ (if both then 1024 else 256 : ℝ)*p*Nat.clog 2 (a+1)*B
+
+--- Capacity/Tensors.lean ---
+
+def tensorBorder (idx : Fin D → Fin k → Fin N) (M : ℕ) : Set (Fin D → ℂ) :=
+  closure (Set.range (fun u : Fin M → Fin k → Fin N → ℂ =>
+    fun i : Fin D => ∑ j, ∏ l, u j l (idx i l)))
+
+def TensorReads (idx : Fin D → Fin k → Fin N) (f : Fin v → Fin D)
+    (z : Fin v → Bool) (both : Bool) (B : ℝ) : Prop :=
+  ∃ (M b q w : ℕ) (K : ℝ) (Z : Fin D → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧ Even w ∧ 2^q ≤ w ∧ 2^8 ≤ K ∧
+    (M:ℝ)*(1+(b:ℝ)/scale both q K) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ n : ℤ, (2:ℝ)^b * Z i = n) ∧
+    (∀ i, |bit z i - (Z (f i) + (w:ℝ) * (g i : ℝ))| ≤ K⁻¹)
+
+theorem tensor_combined_bound (idx : Fin (N^k) → Fin k → Fin N)
+    (hk : 2 ≤ k) (hN : 2 ≤ N) (f : Fin v ↪ Fin (N^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, TensorReads idx f z true B) :
+    (v:ℝ) ≤ 1024*k*N*Nat.clog 2 (k+1)*B
+
+def CanonicalReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (f : Fin v → Fin ((2^n)^k)) (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b q : ℕ) (Z : Fin ((2^n)^k) → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧
+    (M:ℝ)*(1+(b:ℝ)/((q+k*n : ℕ) : ℝ)) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, |bit z i - (Z (f i) + (2:ℝ)^q * (g i : ℝ))| ≤
+      (Real.sqrt ((2:ℝ)^(q+k*n)))⁻¹)
+
+theorem canonical_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (hk : 2 ≤ k) (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2^n)^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, CanonicalReads idx f z B) :
+    (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B
+
+--- Capacity/RMS.lean ---
+
+def RMSReads (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (f : Fin v → Fin ((2^n)^k)) (z : Fin v → Bool) (B : ℝ) : Prop :=
+  ∃ (M b q : ℕ) (Z e : Fin ((2^n)^k) → ℝ) (g : Fin v → ℤ),
+    1 ≤ M ∧ 1 ≤ q ∧
+    (M:ℝ)*(1+(b:ℝ)/((q+k*n : ℕ) : ℝ)) ≤ B ∧
+    (fun i => (Z i : ℂ)) ∈ tensorBorder idx M ∧
+    (∀ i, ∃ u : ℤ, (2:ℝ)^b * Z i = u) ∧
+    (∀ i, e (f i) = bit z i - (Z (f i) + (2:ℝ)^q * (g i : ℝ))) ∧
+    (∑ i, (e i)^2) ≤ (↑((2^n)^k : ℕ) : ℝ) / ((2:ℝ)^(q+k*n))^2
+
+theorem rms_shattering_bound (idx : Fin ((2^n)^k) → Fin k → Fin (2^n))
+    (hk : 2 ≤ k) (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2^n)^k))
+    (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ z, RMSReads idx f z B) :
+    (v:ℝ) ≤ 256*k*(2:ℝ)^n*Nat.clog 2 (k+1)*B :=
+  canonical_shattering_bound idx hk hn f B hB
+    (fun z => rms_to_canonical idx f z B (hsh z))
+

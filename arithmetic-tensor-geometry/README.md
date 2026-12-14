@@ -1,79 +1,76 @@
-# Arithmetic tensor geometry · Binary incidence tensors
+# Arithmetic tensor geometry
 
-**Ali Reza Motavalli** · 14 December 2026 · Lean 4.28.0
+**Ali Reza Motavalli** · 14 December 2026
 
-[New paper](paper/Binary-Incidence-Tensors.pdf) · [Main Lean theorem](Binary/Precision.lean) · [Exact model](Binary/Model.lean) · [Verification transcript](verification.txt)
+How many independent binary entries can a sum of products encode when the output is read modulo an even number and only a finite number of fractional digits are retained?
 
-## Main result
+## Papers
 
-Let $A$ be an $N$ by $N$ matrix over the field with two elements. Its columns specify sets of row labels. The last input $y$ chooses a column. The target equals one exactly when every earlier input belongs to that column's set. Equivalently, using the zero-one lift of each matrix entry,
+| PDF | Pages | Source |
+|---|---:|---|
+| [How many bits can a low-rank tensor carry?](paper/Tensor-Capacity.pdf) | 12 | [LaTeX](paper/Tensor-Capacity.tex) |
+| [The precision cost of binary incidence tensors](paper/Binary-Incidence-Tensors.pdf) | 9 | [LaTeX](paper/Binary-Incidence-Tensors.tex) |
+| [Writing independent bits at every tensor site](paper/Tensor-Sites-Supplement.pdf) | 8 | [LaTeX](paper/Tensor-Sites-Supplement.tex) |
 
-$$
-T_A(x_1,\ldots,x_{k-1},y)=\prod_{i=1}^{k-1}\bar A_{x_i y}.
-$$
+[BibTeX citations for the three papers](paper/Papers.bib)
 
-Pick $k\ge 2$, $n,q\ge 1$ with $N\le 2^n$. A representation uses $M$ rational products. Within each product the first $k-1$ sites share a table and the final site has its own table. The sum $Z$ lies on the grid $2^{-b}\mathbb Z$. The difference $T_A-Z$ consists of an integer multiple of $2^q$ and a real error of magnitude at most $2^{-q-kn}$ per entry. The formal definition also includes the implied squared Frobenius estimate. There is no bound on the heights of the local factors.
+### Independent modulus and accuracy
 
-For $1\le M<N$ and $A$ invertible **over the two-element field**, the minimum feasible precision exists and satisfies
-
-$$
-\frac{N}{2M}(q+n)\le b_{\min}\le C_k\frac NM(q+n),
-\qquad C_k=k+2(2k+4)(k-1).
-$$
-
-Putting $B_{\min}=\log_2 M+\log_2(1+b_{\min}/q)$ gives
+Let $k\ge 2$ be the number of sites and $N=2^n$ with $n\ge 1$ the number of labels per site. The local rational tables have unrestricted height. Only the sum of the $M$ products must lie on the grid $2^{-b}\mathbb Z$. For even modulus $w\ge 2$ and pointwise tolerance $1/K$ with $K\ge 256$, put
 
 $$
--1\le B_{\min}-\log_2 N-\log_2(1+n/q)\le\log_2(C_k+1).
+H=\max\{\log_2 w,\log_2 K\}.
 $$
 
-The choice $n=\lceil\log_2 N\rceil$ works for every $N\ge2$. At $M=N$ the minimum precision is zero, including the one-label case. The upper construction also works for singular matrices. Invertibility supplies the rank obstruction in the converse. No claim is made that the constructed precision is the exact minimum for $M<N$.
+Corollary 4.3 of the capacity paper gives the following order of growth at fixed $k$ for the maximum number of entries on which every binary labelling is possible.
 
-## Proof map
+$$
+\operatorname{VCdim}(\mathcal A_{w,K,M,b})
+=\Theta_k\left(\min\{N^k,NM(1+b/H)\}\right).
+$$
 
-All new declarations are in the namespace `Discovery.Binary`. The shared prime and rounding lemmas are in [Upper](Upper).
+The upper bound permits grid outputs of complex border rank at most $M$. The proof uses two divisibility arguments. The matching lower bound constructs rational tables. For the special choice $w=2^q$ and $K=2^{q+kn}$, the supplement improves the dependence of the lower bound on $k$.
 
-| Result | Lean declarations |
-| --- | --- |
-| Target, errors and grid | [Model](Binary/Model.lean) · `Table`, `target`, `Wireless` |
-| Product of zero-one entries and equivalence to the original diagonal model | [Endpoint](Binary/Endpoint.lean) · `target_product`, `identity_iff` |
-| Threshold tensor testing whether every input is at most the last | [Order](Binary/Order.lean) · `order_det`, `order_target` |
-| Cost and squared error for arbitrary sizes | [Tools](Binary/Tools.lean) · `schedule_cost`, `energy` |
-| Encoding a complete row in residues, with only the last input selecting a group | [Construction](Binary/Construction.lean) · `row_pattern`, `block_rows`, `construction` |
-| Rank obstruction, minor bound and precision threshold | [Converse](Binary/Converse.lean) · `slice`, `finite_converse`, `below`, `uniform_lower` |
-| Explicit additive constants in the logarithmic bound | [Budget](Binary/Budget.lean) · `budget_window` |
-| Attainment, both bounds, arbitrary size and endpoint | [Precision](Binary/Precision.lean) · `minimum_upper`, `precision_window`, `real_window`, `arbitrary_size`, `integral_iff`, `endpoint`, `order_window` |
+### Binary incidence
 
-## Papers and scope
+A binary matrix $A$ determines an array by taking a product of entries in a common column. Put $h=q+kn$. For $A$ invertible over the field of two elements and $1\le M\le N\le 2^n$, the minimum feasible precision satisfies
 
-| Paper | Verification status |
-| --- | --- |
-| [The precision cost of binary incidence tensors](paper/Binary-Incidence-Tensors.pdf) · [TeX](paper/Binary-Incidence-Tensors.tex) | The generalisation, including the lower and upper bounds and exact endpoint, is proved in [Binary](Binary). |
-| [A Chinese remainder proof of the diagonal precision bound](paper/Theorem-5.1-CRT.pdf) · [TeX](paper/Theorem-5.1-CRT.tex) | [Theorem 5.1](Upper/Theorem51.lean) with explicit constants, logarithmic estimate and endpoint. |
-| [The precision cost of a diagonal tensor](paper/Precision-Cost-Addendum.pdf) · [TeX](paper/Precision-Cost-Addendum.tex) | The original addendum is unchanged. Its status note predates the CRT proof. The conclusion of Theorem 5.1 now has a complete Lean proof by a different method. The curve and lifting argument is a written proof. The [packing step](Review/Bridge.lean) has explicit hypotheses. |
-| [One network must carry every cut](paper/One-Network-Every-Cut-Parent.pdf) · [TeX](paper/One-Network-Every-Cut-Parent.tex) | The original parent paper is unchanged. The [combined graph statements](Discovery/Main.lean) retain four substantive inputs concerning minors, contraction, specialisation and the exact-copy cost comparison. Those hypotheses do not occur in the binary precision theorem. |
+$$
+N-\frac{N-M}{2k}\le M(1+b_{\min}/h)\le(8k-5)N .
+$$
 
-The papers use the [shared preamble](paper/common.tex). Run pdfLaTeX twice on the chosen TeX file from the paper directory to resolve its references.
+The paper also gives the exact product count for arbitrary binary matrices at $0\le b<h$ using the Smith factors of the incidence flattening.
 
-## Reproducing the results
+## Proofs and verification
 
-Lean 4.28.0 and Mathlib commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365` are pinned. With elan, Git, Bash and Python 3.8 or later, run the following commands in the directory containing this README. The initial dependency download requires network access.
+| Result | Lean 4.28.0 source or written proof |
+|---|---|
+| Polynomial witness, Lemma 3.1 | [lemma_3_1](Capacity/Line.lean) |
+| Tolerance and combined upper bounds, Proposition 4.1 and Theorem 4.2 | [shattering_bound](Capacity/CapacityBound.lean) with the flag false and true respectively. See the [two obstructions](Capacity/Obstruction.lean). |
+| Tensor and root mean square upper bounds | [tensor_combined_bound and canonical_shattering_bound](Capacity/Tensors.lean) and [rms_shattering_bound](Capacity/RMS.lean) |
+| Binary incidence, Theorem 1.1 | [Wireless](Binary/Model.lean), [construction](Binary/Construction.lean), [converse](Binary/Converse.lean), [precision_window](Binary/Precision.lean) and [normalized_window](Binary/Normalized.lean) |
+| Further results | Written proofs cover the constant conversion and matching lower bound in Corollary 4.3, the probabilistic results, the balanced flattening comparison, the Smith and extremal results in Sections 4–7 of the binary paper and the supplement. |
 
-```sh
+The [capacity statements](Capacity-statements.txt) and [binary statements](Binary-statements.txt) provide short extracts. The [capacity transcript](verify-capacity.txt) records 17 rebuilt and replayed modules and 42 audited theorems. The [binary and supporting transcript](verify-binary.txt) records 40 modules and 192 audited theorems. These counts include earlier supporting work. The audits check dependencies against the list of standard axioms consisting of propext, Classical.choice and Quot.sound. Hypotheses are part of the theorem statements.
+
+## Reproducing the checks
+
+From the directory containing this file, use elan, Git, Bash and Python 3.10 or later. The toolchain and [dependency manifest](lake-manifest.json) pin Lean 4.28.0 and Mathlib at commit 8f9d9cff6bd728b17a24e163c9402775d9e6a365. The first build needs network access to retrieve dependencies. Check file integrity before rebuilding.
+
+~~~sh
+sha256sum -c SHA256SUMS
 lake exe cache get
 REPLAY=1 lake env bash verify.sh
 python3 binary_examples.py
-python3 examples.py
-python3 check_interpolation.py
-python3 check_two_layers.py
-```
+for script in tests/*_checks.py; do python3 "$script"; done
+~~~
 
-[verify.sh](verify.sh) compiles 39 modules from project sources in a fresh temporary directory with warnings treated as errors. [Audit.lean](Audit.lean) prints the formal models and selected statements, including the conditional graph theorems. It checks the axiom dependencies of 187 named public theorems, 25 in the binary section. Any dependency beyond `propext`, `Classical.choice` and `Quot.sound` fails the audit. Hypotheses are visible in the theorem types and must be assessed separately. The replay option invokes Lean's own kernel checker.
+On macOS the integrity command is shasum -a 256 -c SHA256SUMS. [verify.sh](verify.sh) runs both audits in clean temporary directories. Both scripts treat warnings as errors. The replay option runs Lean's kernel checker. The [exact arithmetic examples](tests) illustrate individual constructions and have accompanying output files. The [paper directory](paper) includes a shared [preamble](paper/common.tex). Run pdfLaTeX twice on the chosen source in that directory.
 
-For an incremental build use `lake build`, followed by `lake env lean Audit.lean`. The local [rebuild and audit](verification.txt), [replay record](replay.txt) and [exact test results](tests.txt) are included. Check file integrity with `sha256sum -c SHA256SUMS` or `shasum -a 256 -c SHA256SUMS`.
+## Related papers in the collection
 
-The [binary examples](binary_examples.py) test 3,903,938 entries. They cover every invertible matrix of sizes 2, 3 and 4 at the listed parameters, plus selected invertible and singular matrices of sizes 5 and 8. These checks illustrate the construction. The Lean proof quantifies over arbitrary sizes.
+- [A Chinese remainder proof of the diagonal precision bound](paper/Theorem-5.1-CRT.pdf) gives the proof of [Theorem 5.1](Upper/Theorem51.lean).
+- [The precision cost of a diagonal tensor](paper/Precision-Cost-Addendum.pdf) gives the original addendum. Its curve and lifting argument is a written proof.
+- [One network must carry every cut](paper/One-Network-Every-Cut-Parent.pdf) gives the parent network argument. The [combined graph statements](Discovery/Main.lean) retain four substantive hypotheses concerning minors, contraction, specialisation and cost comparison.
 
-## Contributions
-
-Ali Reza Motavalli posed the research questions and requested the formalisation. OpenAI's ChatGPT assisted with the arguments, exposition, scripts and Lean code. This collection makes no claim of historical priority. The verification is specific to the printed Lean statements.
+Ali Reza Motavalli posed the research questions. OpenAI's ChatGPT assisted with the arguments, exposition, tests and Lean formalisation.

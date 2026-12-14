@@ -1,0 +1,257 @@
+\input{common.tex}
+\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Supplement to \emph{How many bits can a low-rank tensor carry?}}
+\newcommand{\VC}{\operatorname{VCdim}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{document}
+\paper{Writing independent bits at every tensor site}{A product of $k$ local tables can use all $k$ tables to store independently prescribed bits. For $M$ products on $N$ labels with $b$ fractional bits and accuracy $2^{-h}$, we prove a shattering lower bound of order $\min\{N^k,kNM(1+b/h)\}$ with an absolute constant. We combine a construction on Hamming stars with an additive address whose fibres support linear interpolation. The latter construction gives the factor $k$ even when one product carries a positive fraction of all the entries.}
+
+\section{The result and the integral endpoint}
+Let $k\ge2$, $n,q,M\ge1$ and $b\ge0$ be integers, and put $N=2^n$, $D=N^k$, $h=q+kn$. Write $[a]=\{0,\ldots,a-1\}$. Let $\cH_{q,M,b}$ consist of the binary arrays $T$ on $[N]^k$ admitting rational tables with
+\begin{align}
+ Z(x)&=\sum_{j=1}^M\prod_{i=1}^k u_{ij}(x_i),& 2^b Z&\in\ZZ^D,\label{eq:model}\\
+ \operatorname{dist}(T(x)-Z(x),2^q\ZZ)&\le2^{-h}&&\text{at every position.}\nonumber
+\end{align}
+The tables may be different at every site. There is no height restriction. A set of positions is shattered if every assignment of bits on it extends to an array in the class. Its maximum possible size is the VC dimension.
+\begin{theorem}\label{th:main}
+Uniformly over all these parameters,
+\begin{equation}
+ \VC(\cH_{q,M,b})\ \ge\ 2^{-21}\min\{D,kNM(1+b/h)\}.
+\end{equation}
+Moreover $\VC(\cH_{q,1,0})=k(N-1)$.
+\end{theorem}
+The constant is deliberately conservative. For many parameters the direct constructions below are stronger. The companion paper's upper estimate leaves a factor of order $\log(k+1)$ in its dependence on tensor order.
+
+\begin{proof}[Proof of the endpoint]
+With $b=0$ the error in \eqref{eq:model} is an integer of magnitude less than one, so $T$ records the parity of $Z$. For a nonzero pure product, take the minimum $2$-adic valuation in each local table, assigning $+\infty$ to zero. The sum of the minima is attained and nonnegative. If it is positive, $T=0$. If it is zero, the odd entries are exactly the Cartesian product of the minimiser sets. Conversely every such box, including the empty set, has a product of indicator functions.
+
+Each point of a shattered set must have a coordinate value private to it. Otherwise a box containing all the other points contains it too. If the set has more than $N$ points, every coordinate has a repeated value, leaving at most $N-1$ private ones per site. For smaller sets use $N\le k(N-1)$. For equality take the $k(N-1)$ neighbours of a fixed point in Hamming distance one. Include each anchor value and select the other values independently. Khavari and Rabusseau use this same Hamming star for their real rank-one lower bound in \href{https://arxiv.org/pdf/2106.11827\#page=16}{arXiv:2106.11827, Appendix A.2.1, Theorem~11}.
+\end{proof}
+
+\newpage
+\section{Hamming stars with several products}
+A star here consists of changes to a single coordinate of a specified centre. Let $t$ prefix sites and $s=k-t\ge1$ suffix sites be fixed. For any power of two $L\le N^t$ split the prefix into $G=N^t/L$ groups of $L$ addresses $j\in[L]$ by concatenating its binary digits. The high digits test the group and the low ones determine $j$. Group membership consists of local tests, and $j$ is a sum of local contributions.
+
+\begin{lemma}\label{lem:star}
+If $w\ge h+2$ is an integer and $b\ge w(2L-1)$, then
+\[
+ \VC(\cH_{q,M,b})\ge \tfrac18\min\{D,sNML\}.
+\]
+For one product, $s(N/2)L$ positions can be shattered whenever $b\ge(h+1)(2L-1)$.
+\end{lemma}
+\begin{proof}
+Write each suffix label as a tag in $\{0,1\}$ and a residue modulo $N/2$. Take as centres all tuples whose residues sum to zero. There are $C=2^s(N/2)^{s-1}=2N^{s-1}$ choices. An allowed change replaces one tag-zero label by any tag-one label. A tuple with $j'$ tags equal to one has exactly $j'$ predecessors, since for each choice of changed site the missing residue is forced.
+
+Select up to $M$ distinct pairs of a group and a centre. For each suffix tuple reached in a group choose one selected predecessor to store its $L$ target bits, setting the corresponding bits at every other predecessor to zero. Put $H=2L-1$. The product for a selected pair is gated to its group and includes the prefix factor $2^{w(j-H)}$. Each suffix site returns one on its centre label, zero on disallowed changes, and on an allowed change returns
+\[
+ \sum_{v=0}^{L-1} e_v\, 2^{w(H-v)},
+\]
+where $e_v$ is the bit assigned to this change at address $v$. A constant prefactor may be absorbed at any site. All suffix factors are integral.
+
+For no change the product is at most $2^{-w}$, and this happens for at most one selected centre. For a single change, only the designated product can contribute. Its $v=j$ bit is read exactly, earlier bits give multiples of $2^q$ and later bits give a tail at most $1/(2^w-1)$. For two or more changes the exponent in units of $w$ is at least $-H+2(H-L+1)=1$, so every term is divisible by $2^q$. The two small errors sum to at most $2^{-h}$. Thus all unassigned positions can be labelled zero. With one centre the two small errors never coexist. Choosing all tags zero gives the last assertion.
+
+If $M\ge CG$, all centres can be used and at least half the positions are reached. Otherwise sample $M$ pairs uniformly without replacement. A position with $j'$ potential predecessors is reached with probability at least $1-\exp(-Mj'/(CG))$. By concavity in $j'$ and $\E j'=s/2$ over the whole grid, the covered fraction in expectation is at least
+\[
+ \tfrac12(1-e^{-Ms/(CG)})\ge\tfrac18\min\{1,sNML/D\}.
+\]
+Some fixed selection attains this bound.
+\end{proof}
+
+\newpage
+\section{An interpolation rule for large address ranges}
+When many sites are needed to supply an address, the preceding construction has few sites left for writing. We now use the same sites for both tasks. Fix once and for all
+\[
+ f=h+\ceil{\log_2 k}+2,\qquad w=2f+q+1 .
+\]
+Then $h+2\le w\le5h$, using $\ceil{\log_2 k}\le k-1$ and $h\ge q+k$.
+
+For $1\le s\le k$ let $a\colon[N]^s\to[R]$ be a sum of integer functions of the separate inputs. The incidence matrix of a fibre $a^{-1}(v)$ has one row per tuple and one column per pair $(i,z)$ of site and label. The corresponding entry is $\mathbf1\{x_i=z\}$. Call a fibre independent when this matrix has full row rank over $\RR$.
+
+\begin{lemma}\label{lem:interp}
+Arbitrary bits on the union of independent fibres, with zeros elsewhere, can be represented by one product at precision $w(2R-1)$ and accuracy $2^{-h}$.
+\end{lemma}
+\begin{proof}
+For each independent fibre choose real numbers $c_{i,z,v}$ solving
+\[
+ \sum_{i=1}^s c_{i,x_i,v}=T(x)\qquad(x\in a^{-1}(v)).
+\]
+On the remaining fibres choose all coefficients zero. Reduce each coefficient modulo $2^q$ into $[0,2^q)$ and round down to the grid $2^{-f}\ZZ$, obtaining $d_{i,z,v}$. This changes the sum modulo $2^q$ by at most $k2^{-f}$. The reduction step makes the size of the real solution immaterial.
+
+Set $H=2R-1$. The following is a single rational product since $a$ is additive across sites.
+\begin{equation}\label{eq:jet}
+ Z(x)=2^{w(a(x)-H)}\prod_{i=1}^s
+ \left(1+\sum_{v=0}^{R-1}d_{i,x_i,v}2^{w(H-v)}\right).
+\end{equation}
+The parenthesised factors are integral as $w(H-v)\ge f$. The grid condition follows at once. Write $j=a(x)$. The term taking no coefficient is at most $2^{-w}$. Terms taking one coefficient at $v=j$ give the intended sum. Those at $v<j$ are divisible by $2^q$ since $w-f\ge q$. Those at $v>j$ contribute at most $k2^q/(2^w-1)$ in total. For $\nu\ge2$ selected coefficients, clearing their denominators leaves at least
+\[
+ w\bigl(-H+\nu(H-R+1)\bigr)-\nu f
+  =w-2f+(\nu-2)(wR-f)\ge q
+\]
+powers of two. The error is at most $k2^{-f}+2^{-w}+k2^q/(2^w-1)\le2^{-h}$ by the choices of $f,w$.
+\end{proof}
+
+An additional address on disjoint prefix sites permits independent copies. If that address is $j'\in[L]$, use $a+Rj'$ in \eqref{eq:jet} with range $RL$ and keep the coefficients only at the original $s$ sites. Each new fibre fixes $j'$ and uses its own linear system.
+
+\newpage
+\section{Binary fibres with independent rows}
+We construct a short address on $s$ binary sites for $s\ge2048$. Put
+\[
+ v=\ceil{16\log_2 s},\quad u=s-v,\quad T_0=2^v,\quad
+ r=2^{\floor{\log_2(s/32)}},\quad A=T_0/r .
+\]
+Then $s/64<r\le s/32$, $r\ge64$ and $v\le s/8$. The last estimate follows at $2048$ and from the derivative of $16\log_2 s+1$. Identify a tuple with a prefix integer $P\in[2^u]$ in binary and a word $z\in\{0,1\}^v$. First we find a useful collection of low address digits.
+
+\begin{lemma}\label{lem:low}
+There are $h_i\in[A]$ such that for at least $A/2$ residues $g\in[A]$ the set
+\[
+ S_g=\{z:\textstyle\sum_i h_i z_i\equiv g\pmod A\}
+\]
+has size between $r/2$ and $2r$ and contains no four distinct words summing to zero over $\mathbb F_2$.
+\end{lemma}
+\begin{proof}
+Take $h_i$ and $g$ independent and uniform. The indicators of membership for distinct words are pairwise independent because their difference has a coordinate $\pm1$ and $g$ is uniform. Thus $\E |S_g|=r$ and the variance is at most $r$. By Chebyshev's inequality the probability of failure of the size condition is at most $4/r$.
+
+Consider a fixed ordered quadruple of distinct words summing to zero over $\mathbb F_2$. Flip coordinates to send the first word to zero. In the congruences this negates the corresponding $h_i$ and translates $g$ by a linear form in the $h_i$, an invertible transformation of the uniform distribution. The other words are now $x,y,x\oplus y$, where $\oplus$ denotes bitwise addition modulo two.
+
+If all three nonzero column types $(x_i,y_i)=(1,0),(0,1),(1,1)$ occur, then three columns of the last three words form the matrix
+\[
+ \begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix}.
+\]
+The simultaneous congruences have probability at most $2/A^4$. Indeed $g$ must be zero, and fixing all other coefficients leaves at most two solutions for the three displayed variables, by eliminating the first two. There are at most $T_0^3$ such quadruples.
+
+Otherwise at least two nonzero column types occur by distinctness. Two rows and columns give a unit minor, so the probability is at most $1/A^3$. There are at most $3T_0\,3^v$ such quadruples, by specifying the first word, a missing type and the remaining choices. The total failure probability is at most
+\[
+ 4/r+2r^4/T_0+3r^3(3/4)^v<1/2,
+\]
+since $T_0\ge s^{16}$ and $(3/4)^v\le s^{-6}$. Averaging over the $h_i$ proves the lemma.
+\end{proof}
+
+\newpage
+\section{How the upper digits create rank}
+\begin{lemma}\label{lem:binary}
+For $s\ge2048$ there is an additive address on the binary cube with range size at most $256\cdot2^{s-1}/s$ whose independent fibres cover at least $2^s/16$ tuples.
+\end{lemma}
+\begin{proof}
+Keep the low digits from Lemma~\ref{lem:low}. Let $l=\floor{s/2}$ and choose $F_i$ independently and uniformly in $[2^l]$. Our address is
+\[
+ a(P,z)=A\left(P+\sum_{i=1}^v F_i z_i\right)+\sum_{i=1}^v h_i z_i .
+\]
+Here $v2^l\le2^{u-1}$ by $v\le s/8$. Thus $a$ takes values in $[2A2^u]$, whose size is $2\cdot 2^s/r<256\cdot 2^{s-1}/s$.
+
+Fix a good $g$ from Lemma~\ref{lem:low} and a high address $2^{u-1}\le J<2^u$. The fibre at $AJ+g$ has exactly one tuple for each $z\in S_g$, with
+\[
+ P(z)=J-\sum_i F_i z_i-\floor{\sum_i h_i z_i/A}.
+\]
+This lies in $[2^u]$ for all choices of the random coefficients. Write $m=|S_g|\le2r$. For $0\le j<l$ let $V_j\in\RR^m$ have entries $(-1)^{P_j(z)}$, where $P_j(z)$ is bit $j$ of $P(z)$, starting at the least significant bit. These vectors are differences of columns of the incidence matrix.
+
+Reveal the digits of all $F_i$ one level at a time, least significant first. Conditional on earlier digits,
+\[
+ V_j(z)=\sigma_z(-1)^{\sum_i \xi_i z_i},
+\]
+where the signs $\sigma_z$ incorporate the already determined carries and the $\xi_i$ are fresh independent uniform bits. Indeed, modulo $2^{j+1}$ the new contribution to $P(z)$ is $-2^j\sum_i \xi_i z_i$.
+
+While the earlier vectors span a proper subspace, choose a unit vector $\lambda$ orthogonal to them, using only the past. For $Y=\langle\lambda,V_j\rangle$, the conditional second moment is one by orthogonality of distinct binary characters. The conditional fourth moment is at most three. A surviving quadruple must sum to zero over $\mathbb F_2$, hence must consist of pairs by the choice of $S_g$. The three pairings contribute at most $3(\sum_z\lambda_z^2)^2$. By Cauchy--Schwarz the conditional probability of $Y\ne0$ is at least $1/3$.
+
+The expected total increase in dimension is at most $m$. At each step its expected increment is at least one third of the probability that the span is still proper at the end. The final failure probability is therefore at most $3m/l\le6r/l<1/2$. If the vectors span, the fibre is independent. There are at least $(A/2)2^{u-1}$ proposed fibres, each with at least $r/2$ tuples. By linearity of expectation some choice covers at least $(A/2)2^{u-1}(r/2)/2=2^s/16$ tuples in independent fibres.
+\end{proof}
+
+\newpage
+\section{Passing from bits to alphabets of power-of-two size}
+\begin{lemma}\label{lem:full}
+For every $s\ge1$ and $N=2^n$ there is an additive address into $[R]$, with
+\[
+ R\le 2048\,N^{s-1}/s,
+\]
+whose independent fibres contain at least $N^s/16$ tuples.
+\end{lemma}
+\begin{proof}
+For $s<2048$ take the base-$N$ address of the first $s-1$ sites. Within any fibre the last site's indicator columns form an identity matrix. This includes $s=1$ with constant address. Suppose $s\ge2048$. The binary case is Lemma~\ref{lem:binary}. For $N=2Q$ with $Q\ge2$, split each label into one bit and a digit $y_i\in[Q]$. Define
+\begin{equation}\label{eq:checksum}
+ B=\sum_{i=1}^{s-1}Q^{i-1},\qquad
+ b_0(y)=\sum_{i=1}^{s-1}Q^{i-1}y_i+B y_s .
+\end{equation}
+The high address $b_0$ is less than $2Q^{s-1}$. In every fibre of $b_0$, fixing \emph{any one} digit determines the entire tuple.
+
+To prove this, fixing the last digit leaves an ordinary radix expansion. Now fix the digit at weight $Q^j$, $0\le j<s-1$. Suppose two tuples agree there and have equal addresses but distinct last digits. Order them so the difference of last digits is $\delta\in[1,Q-1]$. Write $\Delta_i$ for differences of other digits. The contribution below position $j$ is
+\[
+ U=\sum_{i=1}^{j}Q^{i-1}(\Delta_i+\delta).
+\]
+It is a multiple of $Q^j$ by equality of the addresses. As $-Q^j<U<2Q^j$, we have $U/Q^j=0$ or $1$. At position $j$ equality forces $\delta+U/Q^j\equiv0\pmod Q$, hence $\delta=Q-1$. But $\delta B=Q^{s-1}-1$ exceeds the largest possible change in all other digits when the specified digit is fixed. This is impossible.
+
+Combine the binary address $a$ of range size $R_2$ with \eqref{eq:checksum} by taking $a+R_2 b_0$. Within one combined fibre, tuples with different digit vectors use disjoint columns of the incidence matrix. Indeed agreement at any site would force equality of the digit vectors. Each block for a fixed digit vector has the original binary incidence matrix up to zero columns. Thus every independent binary fibre lifts to independent fibres, preserving its fraction of the cube. The range size is at most $2Q^{s-1}R_2\le512N^{s-1}/s$.
+\end{proof}
+
+\begin{corollary}\label{cor:copies}
+Let $C_0=4096$. Take a suffix of $s$ sites and a Cartesian group of prefixes admitting a bijection to $[L]$ that is a sum of local functions. One product supported on this group can shatter at least $LN^s/16$ positions at precision at most $C_0wLN^{s-1}/s$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:full} and the independent copies following Lemma~\ref{lem:interp}. The precision is $w(2RL-1)\le C_0wLN^{s-1}/s$. Gate the product to the group by local indicators.
+\end{proof}
+
+\newpage
+\section{A bound at zero fractional precision}
+The remaining case is small precision and many products. We use a direct decomposition of arbitrary rational tensors. It also explains how to control interactions among several stars when the fractional part is unavailable.
+
+\begin{lemma}\label{lem:exact}
+Every rational array on $[N]^s$, $s\ge1$, is a sum of at most $64N^{s-1}/s$ rational pure products.
+\end{lemma}
+\begin{proof}
+Write $U(s)$ for the maximum required number divided by $N^{s-1}$. We have $U(s)\le1$ by fixing all but one site. This suffices for $s<8$. For $s\ge8$ put $r=\ceil{s/2}$ and $l=s-r$. Use the tag and residue description of Lemma~\ref{lem:star}. Select each of the $2^r$ binary tag prefixes independently with probability $4/r$. Take every centre having a selected tag prefix, with arbitrary suffix tags and all residues summing to zero. Allow changes only in the first $r$ positions, from tag zero to tag one.
+
+A centre can write arbitrary rational entries on all its one-step successors for the cost of two products. At each site let $\delta_i$ be the indicator of its centre label. Let $v_i$ be supported on the allowed changes, zero on the remaining labels and identically zero in the last $l$ sites. Use
+\begin{equation}\label{eq:diff}
+ \prod_{i=1}^s(\delta_i+v_i)-\prod_{i=1}^s\delta_i .
+\end{equation}
+It is zero at the centre and writes the corresponding value of $v_i$ at every one-step successor. All other nonzero entries have at least two more tag ones in their prefix than the centre does.
+
+A binary prefix with $j$ ones has $j$ possible predecessor prefixes. If any one is selected, every tuple with this prefix of tags has an available predecessor centre, since the changed residue is forced. Assign one such centre per tuple. Process layers by increasing number of prefix ones. At layer $j$ write the residual after earlier contributions using \eqref{eq:diff} from centres at layer $j-1$, putting zero at unassigned changes. The products leave all preceding layers unchanged.
+
+For a prefix without a predecessor, handle each actual tuple of its first $r$ labels by decomposing the residual on the $l$ remaining sites recursively. Gate these products to the exact prefix, so they affect no other slice. This covers layer zero as well.
+
+In expectation there are $(4/r)\,2N^{s-1}$ centres. The expected fraction of prefixes without a predecessor is $2^{-r}\sum_j\binom rj(1-4/r)^j=(1-2/r)^r\le e^{-2}$. The cost bound for each selection is independent of the target. Averaging gives
+\[
+ U(s)\le 16/r+e^{-2}U(l)\le 32/s+64e^{-2}/l\le 64/s
+\]
+by induction, since $s/l\le 9/4$ for $s\ge8$.
+\end{proof}
+The decomposition uses ordinary arithmetic. In particular a binary target so represented meets \eqref{eq:model} with both errors zero, even if the local factors involve cancellation.
+
+\subsection{Related results}
+W. Bruzda, S. Friedland and K. {\.Z}yczkowski relate domination in a product of complete graphs to generic tensor rank in \href{https://arxiv.org/pdf/1912.06854\#page=32}{\emph{Tensor rank and entanglement of pure quantum states}, Lemma~5.7}. For the binary directed covering problem, J. N. Cooper, R. B. Ellis and A. B. Kahng prove the order $2^s/s$ at radius one in \href{https://arxiv.org/pdf/math/0309081\#page=8}{\emph{Asymmetric binary covering codes}, Theorem~9}. Complementing the tags switches their direction convention to ours. The argument above gives the rational decomposition directly by correcting successive layers.
+
+\newpage
+\section{Combining all precision and product ranges}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:main}]
+Set $s_0=\ceil{k/2}$, $X=1+b/h$ and $C_0=4096$. We may always pad with zero products. Whenever we choose disjoint prefix groups the products are zero outside their own groups, so their independent assignments combine without any extra error.
+
+\smallskip
+\noindent\textbf{Small precision, $b<w$.}
+Here $X\le6$. If $M<64N^{s_0-1}/s_0$, take $\min(M,N^{k-s_0})$ distinct fixed prefixes and use one ordinary box on each suffix of length $s_0$. Since $s_0-1\le k-s_0$, there are at least $M/64$ such prefixes in the selection. On each, the neighbours of the anchor from Section~1 give $s_0(N-1)$ independent positions. This shatters at least $kNM/256$ positions.
+
+Otherwise take the largest $s\in[s_0,k]$ with $64N^{s-1}/s\le M$. If $s=k$, Lemma~\ref{lem:exact} represents the entire array. If $s<k$, then $Y=Ms/(64N^{s-1})$ lies in $[1,N)$ by maximality. Choose $\floor Y$ distinct prefixes and apply Lemma~\ref{lem:exact} on each suffix. This shatters at least $(Y/2)N^s\ge kNM/256$ positions.
+
+\smallskip
+\noindent\textbf{Intermediate precision, $w\le b<C_0 w N^{s_0-1}/s_0$.}
+Take $t=s_0-1$, $s=k-t\ge k/2$ and let $L$ be the largest power of two at most $\max(1,b/(C_0 w))$. Then $L\le N^t$, $w(2L-1)\le b$ and $L\ge b/(2C_0 w)$. Since $X\le6b/w$, Lemma~\ref{lem:star} gives at least
+\[
+ \tfrac18\min\{D,sNML\}\ge \frac{1}{192C_0}\min\{D,kNMX\}
+\]
+independently assignable positions.
+
+\smallskip
+\noindent\textbf{Large precision, $b\ge C_0 w N^{s_0-1}/s_0$.}
+Take the largest $s\in[s_0,k]$ with $C_0 w N^{s-1}/s\le b$. If $s=k$, Corollary~\ref{cor:copies} already gives $D/16$ positions. Otherwise let $Y=bs/(C_0 w N^{s-1})$. Again $1\le Y<N$. Let $L$ be the largest power of two at most $Y$ and split the $k-s$ prefix sites into $G=N^{k-s}/L$ groups of $L$ addresses as in Section~2. Apply Corollary~\ref{cor:copies} independently to $\min(M,G)$ groups. Since $L\ge Y/2$ and $X\le6b/w$, this shatters at least
+\[
+ \frac1{16}\min\{D,MLN^s\}\ge\frac{1}{384C_0}\min\{D,kNMX\}.
+\]
+As $384C_0<2^{21}$, all three cases give the asserted constant.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Finite checks.} The accompanying \texttt{star\_checks.py} enumerates four small box classes, tests 22,752 modular entries across the star and interpolation constructions, and checks 188,512 digit and address pairs for uniqueness. The small examples illustrate the encoding. They do not test the high-dimensional existence argument in Sections~4 and~5.
+
+\smallskip
+\noindent\textbf{Scope.} This supplement is a written argument. The proof is given here in full and is outside the Lean formalisation. Ali Reza Motavalli posed the research question. Comments on the earlier manuscript motivated the star construction. OpenAI's ChatGPT assisted with the derivations and exposition.
+\end{document}

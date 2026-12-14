@@ -1,0 +1,11 @@
+N=4 n=2 k=3 q=1 M=1 L=4 b=176 matrices=20160 invertible=20160 entries=1290240
+N=4 n=2 k=3 q=1 M=2 L=2 b=92 matrices=20160 invertible=20160 entries=1290240
+N=4 n=2 k=3 q=1 M=3 L=2 b=92 matrices=20160 invertible=20160 entries=1290240
+N=2 n=1 k=4 q=2 M=1 L=2 b=133 matrices=6 invertible=6 entries=96
+N=3 n=2 k=3 q=1 M=1 L=3 b=134 matrices=168 invertible=168 entries=4536
+N=3 n=2 k=3 q=1 M=2 L=2 b=92 matrices=168 invertible=168 entries=4536
+N=5 n=3 k=4 q=2 M=3 L=2 b=237 matrices=5 invertible=2 entries=3125
+N=5 n=3 k=2 q=3 M=2 L=3 b=97 matrices=5 invertible=2 entries=125
+N=8 n=3 k=4 q=2 M=3 L=3 b=348 matrices=5 invertible=2 entries=20480
+N=8 n=3 k=2 q=3 M=5 L=2 b=68 matrices=5 invertible=2 entries=320
+Passed 3903938 exact entry checks.

@@ -1,0 +1,252 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Passed Discovery.ArithmeticBlock
+Passed Discovery.Rate
+Passed Discovery.Alphabet
+Passed Discovery.Wireless
+Passed Discovery.Integral
+Passed Discovery.Breakpoint
+Passed Discovery.Boundary
+Passed Discovery.Wires
+Passed Discovery.Grid
+Passed Discovery.Contraction
+Passed Discovery.Copies
+Passed Discovery.Selection
+Passed Discovery.Bound
+Passed Discovery.Transfer
+Passed Discovery.Interpolation
+Passed Discovery.Main
+Passed Review.Gram
+Passed Review.Size
+Passed Review.Slice
+Passed Review.Minor
+Passed Review.MatrixSchedule
+Passed Review.Converse
+Passed Review.Packing
+Passed Review.Bridge
+Passed Upper.Primes
+Passed Upper.Labels
+Passed Upper.Round
+Passed Upper.Constants
+Passed Upper.Budget
+Passed Upper.Construction
+Passed Upper.Theorem51
+Passed Binary.Model
+Passed Binary.Tools
+Passed Binary.Endpoint
+Passed Binary.Order
+Passed Binary.Construction
+Passed Binary.Converse
+Passed Binary.Budget
+Passed Binary.Precision
+Passed Binary.Normalized
+Discovery.Binary.normalized_window {N k n q M : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0)
+  (hN : N ≤ 2 ^ n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M ≤ N) :
+  have h := q + k * n;
+  have b := Discovery.Binary.bMin A k n q M;
+  ((2 * k - 1) * N + M) * h ≤ 2 * k * M * (h + b) ∧ M * (h + b) ≤ (8 * k - 5) * N * h
+'Discovery.Binary.normalized_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Discovery.Binary.Table : ℕ → Type :=
+fun N => Matrix (Fin N) (Fin N) (ZMod 2)
+def Discovery.Binary.target : {N d : ℕ} → Discovery.Binary.Table N → (Fin d → Fin N) → Fin N → ℚ :=
+fun {N d} A x y => if ∀ (i : Fin d), A (x i) y = 1 then 1 else 0
+def Discovery.Binary.Wireless : {N : ℕ} → Discovery.Binary.Table N → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {N} A n d M b q =>
+  ∃ u v G E,
+    (∀ (x : Fin d → Fin N) (y : Fin N),
+        have Z := ∑ t, (∏ i, u t (x i)) * v t y;
+        Discovery.Binary.target A x y = Z + G x y + E x y ∧
+          Discovery.ArithmeticBlock.OnGrid b Z ∧
+            Discovery.ArithmeticBlock.Divisible q (G x y) ∧ |E x y| ≤ (2 ^ (q + (d + 1) * n))⁻¹) ∧
+      (∑ x, ∑ y, E x y ^ 2) * 2 ^ ((d + 2) * n) ≤ ↑N
+def Discovery.Binary.feasibleBits : {N : ℕ} → Discovery.Binary.Table N → ℕ → ℕ → ℕ → ℕ → Set ℕ :=
+fun {N} A k n q M => {b | Discovery.Binary.Wireless A n (k - 1) M b q}
+def Discovery.Binary.bMin : {N : ℕ} → Discovery.Binary.Table N → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun {N} A k n q M => sInf (Discovery.Binary.feasibleBits A k n q M)
+def Discovery.Binary.minBudget : {N : ℕ} → Discovery.Binary.Table N → ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun {N} A k n q M => Discovery.Rate.bits ↑M + Discovery.Rate.discount (Discovery.Binary.bMin A k n q M) q
+def Discovery.Binary.precision : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun N n d q M =>
+  have h := q + (d + 1) * n;
+  have t := h + q + 2;
+  h + 1 + (2 * t + 1) * Discovery.Binary.blockLength N M * d
+Discovery.Binary.target_product {N d : ℕ} (A : Discovery.Binary.Table N) (x : Fin d → Fin N) (y : Fin N) :
+  Discovery.Binary.target A x y = ∏ i, Discovery.Binary.bit (A (x i) y)
+Discovery.Binary.identity_iff (n d M b q : ℕ) :
+  Discovery.Binary.Wireless 1 n d M b q ↔ Discovery.Alphabet.Wireless n d M b q
+Discovery.Binary.construction {N n d q M : ℕ} (A : Discovery.Binary.Table N) (hN : N ≤ 2 ^ n) (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (hq : 1 ≤ q) (hm : 1 ≤ M) (hm' : M ≤ N) :
+  Discovery.Binary.Wireless A n d M (Discovery.Binary.precision N n d q M) q ∧
+    Discovery.Binary.precision N n d q M * M ≤ Discovery.Upper.safeConstant d * N * (q + n)
+Discovery.Binary.finite_converse {N n d M b q : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0)
+  (hN : N ≤ 2 ^ n) (hd : 1 ≤ d) (hq : 1 ≤ q) (H : Discovery.Binary.Wireless A n d M b q) :
+  (2 * q + (2 * d + 1) * n) * (N - M) ≤ 2 * (b * M)
+Discovery.Binary.below {N n d M b q : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0) (hd : 1 ≤ d)
+  (hq : 1 ≤ q) (hb : b < q + (d + 1) * n) (H : Discovery.Binary.Wireless A n d M b q) : N ≤ M
+Discovery.Binary.strict_budget {N n d M b q : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0) (hN : N ≤ 2 ^ n)
+  (hd : 1 ≤ d) (hq : 1 ≤ q) (hn : 0 < n) (hm : M < N) (H : Discovery.Binary.Wireless A n d M b q) : q * N < M * (q + b)
+Discovery.Binary.minimum_upper {N k n q M : ℕ} (A : Discovery.Binary.Table N) (hN : N ≤ 2 ^ n) (hk : 2 ≤ k) (hn : 1 ≤ n)
+  (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M ≤ N) :
+  IsLeast (Discovery.Binary.feasibleBits A k n q M) (Discovery.Binary.bMin A k n q M) ∧
+    Discovery.Binary.bMin A k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * N * (q + n)
+Discovery.Binary.precision_window {N k n q M : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0)
+  (hN : N ≤ 2 ^ n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < N) :
+  IsLeast (Discovery.Binary.feasibleBits A k n q M) (Discovery.Binary.bMin A k n q M) ∧
+    N * (q + n) ≤ 2 * (Discovery.Binary.bMin A k n q M * M) ∧
+      Discovery.Binary.bMin A k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * N * (q + n) ∧
+        Discovery.Rate.bits ↑N + Discovery.Rate.bits (1 + ↑n / ↑q) - 1 ≤ Discovery.Binary.minBudget A k n q M ∧
+          Discovery.Binary.minBudget A k n q M ≤
+            Discovery.Rate.bits ↑N + Discovery.Rate.bits (1 + ↑n / ↑q) +
+              Discovery.Rate.bits (↑(Discovery.Upper.safeConstant (k - 1)) + 1)
+Discovery.Binary.arbitrary_size {N k q M : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0) (hk : 2 ≤ k)
+  (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < N) :
+  have n := Nat.clog 2 N;
+  IsLeast (Discovery.Binary.feasibleBits A k n q M) (Discovery.Binary.bMin A k n q M) ∧
+    ↑N / (2 * ↑M) * (↑q + ↑n) ≤ ↑(Discovery.Binary.bMin A k n q M) ∧
+      ↑(Discovery.Binary.bMin A k n q M) ≤ (↑k + 2 * (2 * ↑k + 4) * (↑k - 1)) * (↑N / ↑M) * (↑q + ↑n)
+Discovery.Binary.real_window {N k n q M : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0) (hN : N ≤ 2 ^ n)
+  (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < N) :
+  ↑N / (2 * ↑M) * (↑q + ↑n) ≤ ↑(Discovery.Binary.bMin A k n q M) ∧
+    ↑(Discovery.Binary.bMin A k n q M) ≤ (↑k + 2 * (2 * ↑k + 4) * (↑k - 1)) * (↑N / ↑M) * (↑q + ↑n)
+Discovery.Binary.integral_iff {N n d M q : ℕ} (A : Discovery.Binary.Table N) (ha : Matrix.det A ≠ 0) (hd : 1 ≤ d)
+  (hq : 1 ≤ q) : Discovery.Binary.Wireless A n d M 0 q ↔ N ≤ M
+Discovery.Binary.endpoint {N : ℕ} (A : Discovery.Binary.Table N) (k n q : ℕ) :
+  IsLeast (Discovery.Binary.feasibleBits A k n q N) 0 ∧
+    Discovery.Binary.bMin A k n q N = 0 ∧ Discovery.Binary.minBudget A k n q N = Discovery.Rate.bits ↑N
+Discovery.Binary.order_target {N d : ℕ} (x : Fin d → Fin N) (y : Fin N) :
+  Discovery.Binary.target (Discovery.Binary.orderTable N) x y = if ∀ (i : Fin d), x i ≤ y then 1 else 0
+Discovery.Binary.order_window {N k n q M : ℕ} (hN : N ≤ 2 ^ n) (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M)
+  (hM : M < N) :
+  ↑N / (2 * ↑M) * (↑q + ↑n) ≤ ↑(Discovery.Binary.bMin (Discovery.Binary.orderTable N) k n q M) ∧
+    ↑(Discovery.Binary.bMin (Discovery.Binary.orderTable N) k n q M) ≤
+      (↑k + 2 * (2 * ↑k + 4) * (↑k - 1)) * (↑N / ↑M) * (↑q + ↑n)
+'Discovery.Binary.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Binary.finite_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Binary.precision_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Binary.arbitrary_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Binary.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Binary.order_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Discovery.Main.bounds {V : Type} [Fintype V] [DecidableEq V] {edge : V → V → Prop} {price : V → V → ℝ} {τ D C : ℝ}
+  {n M b q : ℕ} (mat : Discovery.Interpolation.MinorInput) (step : Discovery.Transfer.ContractionInput)
+  (hk : 2 ≤ Fintype.card V) (opt : Discovery.Grid.Optimum edge price τ) (hp : ∀ (u v : V), 0 ≤ price u v) (hτ : 0 ≤ τ)
+  (hD : 0 ≤ D) (hq : 1 ≤ q) (H : Discovery.Main.Feasible edge price n M b q C)
+  (hs : Discovery.Interpolation.Specialize H.Z) (hc : Discovery.Main.CopyComparison n (Fintype.card V) M b q C τ D) :
+  τ * max (Discovery.Bound.threshold n M b q (Fintype.card V)) 0 ≤ C ∧
+    C ≤ Discovery.Main.target n M b q τ + Discovery.Main.loss (Fintype.card V) τ D * √(↑n + 1)
+Discovery.Main.rate {V : Type} [Fintype V] [DecidableEq V] {edge : V → V → Prop} {price : V → V → ℝ} {τ D : ℝ}
+  {M b q : ℕ → ℕ} {C : ℕ → ℝ} {ρ σ : ℝ} (mat : Discovery.Interpolation.MinorInput)
+  (step : Discovery.Transfer.ContractionInput) (hk : 2 ≤ Fintype.card V) (opt : Discovery.Grid.Optimum edge price τ)
+  (hp : ∀ (u v : V), 0 ≤ price u v) (hτ : 0 ≤ τ) (hD : 0 ≤ D)
+  (hm : Filter.Tendsto (Discovery.Rate.normalized fun n => Discovery.Rate.bits ↑(M n)) Filter.atTop (nhds ρ))
+  (hy : Filter.Tendsto (Discovery.Rate.normalized fun n => Discovery.Rate.discount (b n) (q n)) Filter.atTop (nhds σ))
+  (data :
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      1 ≤ q n ∧
+        (∃ H, Discovery.Interpolation.Specialize H.Z) ∧
+          Discovery.Main.CopyComparison n (Fintype.card V) (M n) (b n) (q n) (C n) τ D) :
+  Filter.Tendsto (Discovery.Rate.normalized C) Filter.atTop (nhds (τ * max (1 - ρ - σ) 0))
+Discovery.Review.packed_wireless.{u_1} {ι : Type u_1} [Fintype ι] {n d M H D q : ℕ} (u v : Fin M → Fin (2 ^ n) → ℚ)
+  (w : (Fin d → Fin (2 ^ n)) → Fin (2 ^ n) → ι → ℕ) (e : (Fin d → Fin (2 ^ n)) → Fin (2 ^ n) → ι → ℤ)
+  (hh : q + (d + 1) * n ≤ H)
+  (hexp :
+    ∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)), ∑ t, (∏ i, u t (x i)) * v t y = ∑ i, ↑(w x y i) * 2 ^ (↑H * e x y i))
+  (he : ∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)) (i : ι), -↑D ≤ e x y i)
+  (hw : ∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)), ∑ i, w x y i ≤ 2 ^ (H - (q + (d + 1) * n)))
+  (hc :
+    ∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)),
+      ∃ g, (∑ i, if e x y i = 0 then ↑(w x y i) else 0) = (if ∀ (i : Fin d), x i = y then 1 else 0) + 2 ^ q * g) :
+  Discovery.Alphabet.Wireless n d M (H * D) q
+def Discovery.Alphabet.Wireless : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n d M b q =>
+  ∃ u v G E,
+    (∀ (x : Fin d → Fin (2 ^ n)) (y : Fin (2 ^ n)),
+        have Z := ∑ t, (∏ i, u t (x i)) * v t y;
+        (if ∀ (i : Fin d), x i = y then 1 else 0) = Z + G x y + E x y ∧
+          Discovery.ArithmeticBlock.OnGrid b Z ∧
+            Discovery.ArithmeticBlock.Divisible q (G x y) ∧ |E x y| ≤ (2 ^ (q + (d + 1) * n))⁻¹) ∧
+      (∑ x, ∑ y, E x y ^ 2) * 2 ^ ((d + 2) * n) ≤ 2 ^ n
+def Discovery.Upper.feasibleBits : ℕ → ℕ → ℕ → ℕ → Set ℕ :=
+fun k n q M => {b | Discovery.Alphabet.Wireless n (k - 1) M b q}
+def Discovery.Upper.bMin : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun k n q M => sInf (Discovery.Upper.feasibleBits k n q M)
+def Discovery.Upper.minBudget : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun k n q M => Discovery.Rate.bits ↑M + Discovery.Rate.discount (Discovery.Upper.bMin k n q M) q
+def Discovery.Upper.precision : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n d q M =>
+  have h := q + (d + 1) * n;
+  have t := h + q + 2;
+  h + 1 + (2 * t + 1) * Discovery.Upper.blockLength n M * d
+def Discovery.Upper.safeConstant : ℕ → ℕ :=
+fun d => d + 1 + 2 * (2 * (d + 1) + 4) * d
+def Discovery.Upper.paperConstant : ℕ → ℕ :=
+fun d =>
+  have C := 5 * d ^ 2 * (d + 1) + d + 1;
+  2 * C * (d + 1) * (2 + Nat.clog 2 C)
+Discovery.Upper.construction {n d q M : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (hq : 1 ≤ q) (hm : 1 ≤ M) (hm' : M ≤ 2 ^ n) :
+  Discovery.Alphabet.Wireless n d M (Discovery.Upper.precision n d q M) q ∧
+    Discovery.Upper.precision n d q M * M ≤ Discovery.Upper.safeConstant d * 2 ^ n * (q + n)
+Discovery.Upper.minimum_upper {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M ≤ 2 ^ n) :
+  IsLeast (Discovery.Upper.feasibleBits k n q M) (Discovery.Upper.bMin k n q M) ∧
+    Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * 2 ^ n * (q + n)
+Discovery.Upper.geometric_upper_bound {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M)
+  (hM : M < 2 ^ n) :
+  Discovery.Alphabet.Wireless n (k - 1) M (Discovery.Upper.bMin k n q M) q ∧
+    Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.paperConstant (k - 1) * 2 ^ n * (q + n)
+Discovery.Upper.theorem_5_1 {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < 2 ^ n) :
+  IsLeast (Discovery.Upper.feasibleBits k n q M) (Discovery.Upper.bMin k n q M) ∧
+    2 ^ n * (q + n) ≤ 2 * (Discovery.Upper.bMin k n q M * M) ∧
+      Discovery.Upper.bMin k n q M * M ≤ Discovery.Upper.safeConstant (k - 1) * 2 ^ n * (q + n) ∧
+        ↑n + Discovery.Rate.bits (1 + ↑n / ↑q) - 1 ≤ Discovery.Upper.minBudget k n q M ∧
+          Discovery.Upper.minBudget k n q M ≤
+            ↑n + Discovery.Rate.bits (1 + ↑n / ↑q) + Discovery.Rate.bits (↑(Discovery.Upper.safeConstant (k - 1)) + 1)
+Discovery.Upper.real_window {k n q M : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (hq : 1 ≤ q) (hm : 1 ≤ M) (hM : M < 2 ^ n) :
+  2 ^ n / (2 * ↑M) * (↑q + ↑n) ≤ ↑(Discovery.Upper.bMin k n q M) ∧
+    ↑(Discovery.Upper.bMin k n q M) ≤ ↑(Discovery.Upper.paperConstant (k - 1)) * (2 ^ n / ↑M) * (↑q + ↑n)
+Discovery.Upper.endpoint (k n q : ℕ) :
+  IsLeast (Discovery.Upper.feasibleBits k n q (2 ^ n)) 0 ∧
+    Discovery.Upper.bMin k n q (2 ^ n) = 0 ∧ Discovery.Upper.minBudget k n q (2 ^ n) = ↑n
+'Discovery.Upper.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.geometric_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.Upper.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 192 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].
+replaying Discovery.ArithmeticBlock
+replaying Discovery.Rate
+replaying Discovery.Alphabet
+replaying Discovery.Wireless
+replaying Discovery.Integral
+replaying Discovery.Breakpoint
+replaying Discovery.Boundary
+replaying Discovery.Wires
+replaying Discovery.Grid
+replaying Discovery.Contraction
+replaying Discovery.Copies
+replaying Discovery.Selection
+replaying Discovery.Bound
+replaying Discovery.Transfer
+replaying Discovery.Interpolation
+replaying Discovery.Main
+replaying Review.Gram
+replaying Review.Size
+replaying Review.Slice
+replaying Review.Minor
+replaying Review.MatrixSchedule
+replaying Review.Converse
+replaying Review.Packing
+replaying Review.Bridge
+replaying Upper.Primes
+replaying Upper.Labels
+replaying Upper.Round
+replaying Upper.Constants
+replaying Upper.Budget
+replaying Upper.Construction
+replaying Upper.Theorem51
+replaying Binary.Model
+replaying Binary.Tools
+replaying Binary.Endpoint
+replaying Binary.Order
+replaying Binary.Construction
+replaying Binary.Converse
+replaying Binary.Budget
+replaying Binary.Precision
+replaying Binary.Normalized

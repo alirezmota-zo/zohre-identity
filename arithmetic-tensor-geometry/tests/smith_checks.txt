@@ -1,0 +1,19 @@
+Exhaustive N=1 matrices=2 d=1,2,3 q=1,2,3
+Exhaustive N=2 matrices=16 d=1,2,3 q=1,2,3
+Exhaustive N=3 matrices=512 d=1,2,3 q=1,2,3
+Sample N=4 matrices=96 d=1,2,3 q=1,2,3
+Binary dot product N=3 d=1 Smith=(1, 1, 2) q=(1, 2, 3) mu=(2, 3, 3)
+Binary dot product N=3 d=2 Smith=(1, 1, 1) q=(1, 2, 3) mu=(3, 3, 3)
+Binary dot product N=7 d=1 Smith=(1, 1, 1, 2, 2, 2, 4) q=(1, 2, 3) mu=(3, 6, 7)
+Binary dot product N=7 d=2 Smith=(1, 1, 1, 1, 1, 1, 2) q=(1, 2) mu=(6, 7)
+Initial subset families through rank 4: 140 Smith lists, 700 extremal counts
+Exact checks passed.
+crt_entries=738386
+crt_instances=13570
+fewer_than_columns=160
+flattenings=1882
+integral_entries=278783
+largest_span=65536
+modules=5645
+nonunit_visible=23
+zero_modules=27

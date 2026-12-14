@@ -1,0 +1,411 @@
+\input{common.tex}
+\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Shattering upper bounds in Lean 4.28.0}
+\newcommand{\VC}{\operatorname{VCdim}}
+\newcommand{\ellk}{\ell_k}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\begin{document}
+\paper{How many bits can a low-rank tensor carry?}{At fixed tensor order, each additional independent bit per local table entry costs precision on the scale of the required accuracy exponent. Even with unbounded factors and cancellations, a sum of $M$ products on $N$ labels can freely specify only order $NM(1+b/h)$ bits before saturation, where $b$ is the grid precision and $2^{-h}$ the tolerance. We prove a matching construction and a converse for complex border rank. For independent tolerance and modulus, a second divisibility argument shows that the larger exponent controls capacity. Lean verifies the polynomial witness and the shattering upper bounds.}
+
+\section{A tradeoff for arbitrary binary tensors}
+For integers $k\ge2$ and $n\ge1$ set $N=2^n$, $D=N^k$, $P=N^{k-1}$ and $[N]=\{0,\ldots,N-1\}$. Let $q,M\ge1$ and $b\ge0$ be integers. Put $h=q+kn$. A binary tensor $T$ on $[N]^k$ belongs to $\cH_{q,M,b}$ when
+\begin{align}
+ T&=Z+G+E, & Z(x)&=\sum_{j=1}^M\prod_{i=1}^k u_{ij}(x_i),\label{eq:model}\\
+ 2^bZ&\in\ZZ^D, &G&\in 2^q\ZZ^D,\qquad\|E\|_\infty\le2^{-h} .\nonumber
+\end{align}
+The rational tables $u_{ij}$ may differ at all sites. Their heights are unrestricted. The grid condition applies to the sum. Define the larger class $\cH^*_{q,M,b}$ by allowing the grid tensor $Z$ to have complex border rank at most $M$ and requiring only $\|E\|_F/\sqrt D\le2^{-h}$. Border rank at most $M$ means membership in the closure of sums of $M$ complex pure tensors.
+
+Write $M_{\min}(q,b,T)$ for the least positive $M$ giving membership in $\cH_{q,M,b}$, and $b_{\min}(q,M,T)$ for the least nonnegative $b$ giving membership. Section~2 proves existence. A set of tensor positions is \emph{shattered} if every binary labelling on those positions extends to some tensor in the class. The VC dimension is the maximum size of such a set.
+\begin{theorem}\label{th:vc}
+Write $B=M(1+b/h)$ and $\ellk=\lceil\log_2(k+1)\rceil$. Then
+\begin{equation}\label{eq:vc}
+ \tfrac14\min\{D,NB\}\le\VC(\cH_{q,M,b})\le
+ \VC(\cH^*_{q,M,b})\le\min\{D,256k\ellk NB\}.
+\end{equation}
+The upper bound holds even for the union $\cU_B$ of the larger classes over \emph{all} $q',M',b'$ with $M'(1+b'/(q'+kn))\le B$, for every real $B\ge1$.
+\end{theorem}
+\begin{corollary}\label{th:typ}
+For every binary target and every $q\ge1$ one product suffices at $b=(h+1)(P-1)$. For a uniformly random binary target, except with probability at most $2^{-(1-H_2(1/4))D}$, every representation in the larger model satisfies
+\begin{equation}\label{eq:barrier}
+ M(1+b/h)>P/(1024k\ellk)
+\end{equation}
+simultaneously for every $q,M,b$. Here $H_2$ is the binary entropy.
+\end{corollary}
+For fixed $k$, one product therefore costs $\Theta_k((q+kn)N^{k-1})$ precision bits for almost all tensors as $n$ grows. The precision counts fractional bits on the output grid. Factor heights do not enter this cost.
+
+\newpage
+\section{A digit for each address}
+Number the first $k-1$ inputs by the address $\alpha=\sum_{i=1}^{k-1}x_iN^{i-1}$, where $0\le\alpha<P$. Write $y$ for the last input and $T(\alpha,y)$ for the desired bit. Fix a power of two $L\le P$ and write $\alpha=gL+j$, $0\le j<L$. The high bits specify the group $g$ and the low bits specify the slot $j$. Set $w=h+1$.
+
+\begin{lemma}\label{lem:pack}
+For any choice of $u\le P/L$ groups, arbitrary target bits on those groups and zeros elsewhere can be represented with $u$ products at precision $w(L-1)$.
+\end{lemma}
+\begin{proof}
+The binary digits of the address are concatenated digits of the local inputs. Thus fixing $g$ imposes separate bit tests on each input. Even if the boundary falls inside one input, the low digits give
+\[
+ j=\sum_{i=1}^{k-1} j_i(x_i),\qquad j_i(x_i)=(x_iN^{i-1})\bmod L.
+\]
+There is no carry because these contributions occupy disjoint positions. In the product assigned to $g$, site $i$ returns $2^{w j_i(x_i)}$ if its high bits agree with $g$ and zero otherwise. At site $k$ use
+\[
+ v_g(y)=\sum_{s=0}^{L-1} T(gL+s,y)2^{-ws}.
+\]
+Only the product for the selected group can survive. Its output is
+\begin{equation}\label{eq:read}
+ Z(\alpha,y)=\sum_{s<j} T(gL+s,y)2^{w(j-s)}
+       +T(\alpha,y)+\sum_{s>j}T(gL+s,y)2^{-w(s-j)} .
+\end{equation}
+Take $G$ to be the negative of the first sum and $E$ the negative of the last. As $w\ge q$, the first sum is divisible by $2^q$. The tail is at most $1/(2^w-1)\le2^{-h}$. All denominators divide $2^{w(L-1)}$. Outside the chosen groups set both errors to zero.
+\end{proof}
+
+\subsection{How many independent bits?}
+Choose the largest power of two $L\le\min(P,1+b/w)$. Use $u=\min(M,P/L)$ groups and pad the sum by zero products. This shatters $NuL=N\min(ML,P)$ positions. Unless $L=P$, the next power exceeds $1+b/w$, so
+\[
+ L>\tfrac12(1+b/w)\ge\tfrac14(1+b/h).
+\]
+This proves the lower bound in \eqref{eq:vc}. Taking $L=P$ gives the universal one-product statement. More generally, choosing all $P/L$ groups shows that for every target
+\begin{equation}\label{eq:all}
+ M_{\min}(q,b,T)\le 4\max\{1,P/(1+b/h)\}.
+\end{equation}
+Thus a matching obstruction must allow a large amount of information to reside in fractional digits, even in a single product.
+
+\begin{example}[Four slots in one coefficient]
+Take $k=3$, $N=2$, $q=1$. Then $h=4$ and $2^w=32$. Suppose that for a fixed $y$ the bits in address order are $(1,0,1,1)$. The last site stores $v(y)=1+32^{-2}+32^{-3}$. The first two sites supply $32^{x_1}$ and $32^{2x_2}$. For $(x_1,x_2)=(0,1)$ the output is
+\[
+ 32^2v(y)=1024+1+1/32.
+\]
+The first term is even and the last is smaller than $1/16$. The bit at address two survives. The coefficient has denominator $2^{15}$ even though the target consists entirely of zeros and ones.
+\end{example}
+
+\newpage
+\section{A polynomial whose degree drops in many directions}
+For a matrix, a determinant is affine along every rank-one direction. A tensor need not have an obvious analogue on a prescribed set of entries. Our construction uses the pigeonhole proof of Siegel's lemma~\cite{siegel} to find a small integral solution of a system of prolongation equations. The terminology comes from the relation between derivatives and secants~\cite{lm,ss}.
+
+Let $\Phi\colon\CC^p\to\CC^D$ have integer coordinate polynomials of degree at most $a\ge1$, each with sum of absolute coefficients at most $2^p$. It suffices that $p\ge2$ and $D\le2^p$. Define
+\begin{equation}\label{eq:params}
+ \ell_a=\lceil\log_2(a+1)\rceil,\qquad r=8p\ell_a .
+\end{equation}
+The pure tensor map has $p=kN$ and $a=k$. For a set $S$ of positions write $U_S$ for the restriction of an array $U$ to $S$.
+
+\begin{lemma}\label{lem:poly}
+Suppose $|S|=m\ge4r$ and $4\mid m$. Set $d=m/4$. There exists a nonzero homogeneous multiaffine polynomial $F$ of degree $d$ in the $m$ variables $X_i$, $i\in S$, with coefficients in $\{-1,0,1\}$ satisfying
+\begin{equation}\label{eq:dir}
+ [t^r] F(X+t\Phi(u)_S)=0\qquad\text{for all }X\in\CC^m,\ u\in\CC^p .
+\end{equation}
+Some binary vector $z$ on $S$ satisfies $F(z)=\pm1$.
+\end{lemma}
+\begin{proof}
+Consider the $2^J$ choices of zero-one coefficients on the $J=\binom md$ squarefree monomials of degree $d$. In the coefficient of $t^r$, exactly $d-r$ of the $X$ variables remain. The polynomial in the $p$ parameters has degree at most $ar$. There are thus at most
+\[
+ R=\binom{m}{d-r}\binom{p+ar}{p}
+\]
+possible monomials in $(X,u)$. Each coefficient is integral of absolute value at most $J2^{pr}$. Indeed, for each initial monomial the retained variables determine which $r$ factors were replaced. The product of their coefficient norms is at most $2^{pr}$.
+
+Since $d=m/4$, the ratio of the first binomial coefficient to $J$ is at most $3^{-r}$. The standard estimate $\binom vp\le(ev/p)^p$ now gives
+\[
+ R/J\le 3^{-r}[e(1+8a\ell_a)]^p<3^{-r/2}.
+\]
+For the last step, $e(1+8a\ell_a)<3^{4\ell_a}$. This holds directly for $\ell_a=1$, and for $\ell_a\ge2$ the left side is at most $9e\,4^{\ell_a}<81^{\ell_a}$. Also
+\[
+ \log_2(1+2J2^{pr})\le2+D+pr<3^{r/2}.
+\]
+Indeed with $t=p\ell_a$ we have $2+D+pr\le2+2^t+8t^2\le3\cdot4^t<3^{4t}$, using $t^2\le4^{t-1}$ for integers $t\ge1$. Hence $(1+2J2^{pr})^R<2^J$. Two choices give the same coefficient polynomial. Their difference gives $F$. Take $z$ to be the indicator of the support of any one of its nonzero monomials. Every other monomial vanishes there.
+\end{proof}
+
+\newpage
+\section{Independent tolerance and modulus}
+Fix $\Phi$ as in Section~3. A labelling $z$ on positions $W$ is \emph{readable} if a single $Z\in2^{-b}\ZZ^D$ in the complex closure of sums of $M$ image points satisfies
+\[
+ z_i=Z_i+w g_i+E_i,\qquad g_i\in\ZZ,\quad |E_i|\le K^{-1}\quad(i\in W).
+\]
+Here $w\ge2$ is even, $K\ge256$, $\lambda=\log_2 K$, and $q=\lfloor\log_2 w\rfloor$. No accuracy is required off $W$. Take the union over the allowed parameters at each budget, including $K,w$. Write $J_I(X)=\partial_I F(X)$ for a mixed partial with distinct indices. In particular $J_\varnothing=F$.
+
+\begin{proposition}[Tolerance bound]\label{prop:read}
+Under $M(1+b/(2\lambda))\le B$, $B\ge1$, readable labellings on any fixed $W$ have VC dimension at most $256p\ell_a B$.
+\end{proposition}
+\begin{proof}
+Suppose a set of size $V>32rB$ is shattered. Pass to $S$ of size $m=4\floor{V/4}>16rB$. Take $F,z,d$ from Lemma~\ref{lem:poly}, and a witness on $W$ restricting to $z$ on $S$. Suppress the restrictions below. Set $\sigma=M(r-1)$. Differentiating \eqref{eq:dir} in $X$ and translating the base point along $\Phi(u)$ shows that the $r$th derivative vanishes everywhere on that line. Hence $J_I(X+\sum_{j=1}^M t_j\Phi(u_j))$ has degree at most $r-1$ in each $t_j$. Setting all variables equal and passing to the closure gives
+\begin{equation}\label{eq:drop}
+ \deg_t J_I(X+tZ)\le \sigma,\qquad J_I(\pm Z)=0\quad\text{if } |I|+\sigma<d.
+\end{equation}
+The coefficients are polynomial in $Z$, and the second conclusion uses homogeneity. Only the final $Z$ is required to lie on a prescribed grid.
+
+Put $A=z-wg=Z+E$. Since $A$ is integral, the coefficient of $t^j$ in $J_I(A-tZ)$ lies in $2^{-bj}\ZZ$. Evaluation at one gives $2^{b\sigma}J_I(E)\in\ZZ$. When $|I|\le\sigma$,
+\[
+ |2^{b\sigma}J_I(E)|\le2^{b\sigma+m-\lambda(d-\sigma)}
+ <2^{m-\lambda m/8}\le1 .
+\]
+Indeed $\sigma(1+b/(2\lambda))<m/16$ and $d=m/4$. This is the Liouville integrality gap. The integer vanishes. By multiaffinity
+\[
+ [t^j]F(E+tZ)=\sum_{|I|=j}J_I(E)\prod_{i\in I}Z_i .
+\]
+For $j\le\sigma$ all summands vanish and \eqref{eq:drop} handles higher orders. This gives $F(A)=0$, impossible since $F(A)\equiv F(z)\equiv1\bmod2$.
+\end{proof}
+
+For the original class, $\|E\|_\infty\le\sqrt D\,2^{-h}\le2^{-h/2}$. Put $K=2^{h/2}$ when $h\ge16$. If $h<16$ then $kn\le14$. For $k=2,3$, $P\le256$. For $k\ge4$, $P/k=(n/2^n)(2^{kn}/(kn))\le2^{13}/14<256\ell_k$. The bound is then trivial. This proves the upper half of Theorem~\ref{th:vc}.
+
+\newpage
+\subsection{Reversing the divisibility argument}
+The preceding proof sees only parity and accuracy. A large modulus also imposes a restriction. To detect this restriction evaluate the polynomial at the target perturbed by the small error, then translate it back to the binary target.
+
+\begin{theorem}[Combined bound]\label{th:combined}
+Under the weaker budget condition
+\[
+ M\left(1+\frac{b}{\max\{q,2\lambda\}}\right)\le B
+\]
+the VC dimension of readable labellings is at most $1024p\ell_a B$, simultaneously over all even moduli and tolerances as above.
+\end{theorem}
+\begin{proof}
+If $V>128rB$ positions are shattered, use $m=4\floor{V/4}>64rB$. As before choose a witness for the binary vector of Lemma~\ref{lem:poly}. If $q\le 2\lambda$ or $q<64$, then $\max\{q,2\lambda\}\le 4(2\lambda)$. Hence $\sigma(1+b/(2\lambda))<m/16$ and the preceding contradiction applies to this witness. Otherwise $q\ge64$ and
+\[
+ \sigma(1+b/q)<m/32.
+\]
+Set $X=z-E=Z+wg$. Since $F$ is multiaffine, for $I\subseteq S$,
+\[
+ J_I(X)=\sum_{J\supseteq I} \partial_J F(Z)\prod_{i\in J\setminus I}w g_i.
+\]
+By \eqref{eq:drop} a nonzero term has $|J|\ge d-\sigma$. Its denominator divides $2^{b\sigma}$ because $\partial_J F$ is homogeneous of degree $d-|J|$. Consequently, for $16|I|\le3m$,
+\begin{equation}\label{eq:large}
+ 2^{b\sigma}J_I(X)\in w^{d-|I|-\sigma}\ZZ.
+\end{equation}
+But $|X_i|\le2$ and $q(d-|I|-\sigma)-b\sigma>qm/32\ge2m$. Therefore
+\[
+ |2^{b\sigma}J_I(X)|\le2^{b\sigma+m+d}< 2^{q(d-|I|-\sigma)}\le w^{d-|I|-\sigma}.
+\]
+The partial vanishes. In $F(z)=F(X+E)$ only terms with $16|I|>3m$ can remain. Regroup them by the original squarefree monomial. There are at most $2^m$ monomials and at most $2^d$ subsets per monomial. Each term has absolute value at most $2^d2^{-8|I|}<2^d2^{-3m/2}$. Their total magnitude is less than one since $2d=m/2$. This contradicts $|F(z)|=1$.
+\end{proof}
+
+The crucial distinction is the direction of translation. On the small residual one uses ordinary integrality. On the perturbed target one uses a growing multiple of the modulus. Bounding the high Taylor orders avoids an assumption that the tolerance decreases with the number of positions.
+
+\newpage
+\subsection{Matching the two exponents}
+Let $\mathcal A_{w,K,M,b}$ be the full binary arrays read by sums of $M$ rational products with grid precision $b$, modulus $w$ and pointwise tolerance $K^{-1}$. For any fixed even $w\ge2$, $K\ge256$ and $N=2^n$, put
+\[
+ H=\max\{\log_2 w,\log_2 K\},\qquad B_H=M(1+b/H).
+\]
+\begin{corollary}\label{cor:dec}
+For the decoupled parameters,
+\[
+ \tfrac16\min\{D,NB_H\}\le \VC(\mathcal A_{w,K,M,b})
+ \le \min\{D,2048k\ell_k NB_H\}.
+\]
+The upper bound allows complex border rank in place of rational products.
+\end{corollary}
+\begin{proof}
+Use $p=kN$, $a=k$ and $H/2\le\max\{q,2\lambda\}\le2H$. Theorem~\ref{th:combined} gives the upper bound. For the lower bound choose the integer radix
+\[
+ R=w\lceil 4K/w\rceil,\qquad 4K\le R<4K+w\le5\cdot 2^H.
+\]
+This can contain odd factors. Repeat the address construction in Lemma~\ref{lem:pack}, with site factors $R^{j_i}$ and ideal last table $v=\sum_{s<L} T(gL+s,y)R^{-s}$. For $L=1$ use this table exactly. For $L\ge2$ replace $v$ by its truncation to
+\[
+ b_L=\lceil\log_2(2K R^{L-1})\rceil
+\]
+fractional binary digits. This changes the product by at most $R^{L-1}2^{-b_L}\le1/(2K)$. Earlier digits are multiples of $w$ in the ideal evaluation and later digits contribute at most $1/(R-1)\le1/(2K)$. The actual sum lies on the dyadic grid. Moreover
+\[
+ b_L\le (H+3)(L-1)+H+2\le 3H(L-1).
+\]
+Choose the largest power of two $L\le\min(P,1+b/(3H))$. As in Section~2 this shatters $N\min(ML,P)$ positions, giving the claimed lower bound.
+\end{proof}
+
+\subsection{When the modulus dominates}
+For $w=2^q$ the construction can simply take slot width $\max\{q,\lceil\lambda\rceil+1\}$. In particular the conclusion still holds for fixed tolerance $2^{-8}$ as $q$ tends to infinity. At fixed $k$, each additional block of order $NM$ independently assignable bits costs order $H$ fractional positions in the range before saturation. This statement concerns independent labels and the precision of the output. The total bit length of unrestricted rational factors is a different quantity.
+
+The upper bound of Theorem~\ref{th:combined} is formalised in Lean. The matching radix construction in Corollary~\ref{cor:dec} is a written proof.
+\newpage
+\section{The cost for almost every target}
+For $0<x<1$, put $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$ and use the continuous values at zero and one. We use the following form of the Sauer--Shelah lemma.
+
+\begin{lemma}\label{lem:count}
+Let $v$ be an integer with $0\le v\le s/2$. A family of binary strings on $s$ positions of VC dimension at most $v$ has size at most
+\[
+ \sum_{j=0}^v\binom sj\le 2^{sH_2(v/s)}\qquad (s\ge1).
+\]
+\end{lemma}
+\begin{proof}
+For the first bound, valid also for $v>s/2$, split by the last bit and project onto the other $s-1$ coordinates. The sum of the two projected sizes equals the size of their union plus that of their intersection. The union has dimension at most $v$. The intersection has dimension at most $v-1$, since any set it shatters can be enlarged by the last position in the original family. Induction and Pascal's identity give the sum, starting with one empty string at length zero and an empty family for $v<0$. For $x=v/s\in(0,1/2]$ each weight $x^j(1-x)^{s-j}$ for $j\le v$ is at least $2^{-sH_2(x)}$. Use the binomial expansion of $(x+1-x)^s$. The case $v=0$ is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{th:typ}]
+The construction is Lemma~\ref{lem:pack} with $L=P$. Set $B_0=P/(1024k\ellk)$. If $B_0<1$, every admissible budget exceeds $B_0$. Otherwise $\VC(\cU_{B_0})\le D/4$. Lemma~\ref{lem:count} bounds the size of this one union by $2^{DH_2(1/4)}$. Dividing by $2^D$ proves the stated exception bound. In particular the precision and modulus may be chosen after seeing the target.
+\end{proof}
+
+\subsection{Two ways of spending the budget}
+Outside that exceptional set, \eqref{eq:all} and \eqref{eq:barrier} give, for the rational product model,
+\begin{equation}
+ M_{\min}(q,b,T)=\Theta_k\!\left(\max\left\{1,\frac{P}{1+b/h}\right\}\right).
+\end{equation}
+If $1\le M\le P/(2048k\ellk)$ and $M_0$ is the largest power of two at most $M$, then
+\[
+ \frac{hP}{2048k\ellk M}<b_{\min}(q,M,T)
+ \le (h+1)(P/M_0-1)<\frac{2(h+1)P}{M}.
+\]
+The lower bound follows by subtracting $M$ in \eqref{eq:barrier}. The upper bound uses $L=P/M_0$. The constants here allow a short proof. In small dimensions the lower bound can be vacuous.
+
+\subsection{Structured targets}
+For a binary matrix $A$, the tensor $T_A(x_1,\ldots,x_{k-1},y)=\prod_{i<k} A_{x_i y}$ admits one product at $O_k(hN)$ precision by the companion Chinese remainder construction~\cite{binary}. For fixed $k\ge3$ the typical one-product cost is larger by at least a constant times $N^{k-2}$. For $k=3$ the explicit bound in \eqref{eq:barrier} is vacuous through $n=6$. The determinant comparison in Section~7 remains stronger through $n=11$.
+
+\newpage
+\section{Even a small advantage over half costs precision}
+The previous counting argument required a complete representation. We now allow a single tensor $Z$ to succeed on a set of positions chosen after seeing the target, with no accuracy condition on the other positions. Success at $i$ means
+\[
+ \operatorname{dist}(T_i-Z_i,2^q\ZZ)\le2^{-h/2}.
+\]
+The two possible bits have disjoint success intervals modulo $2^q$ since $h\ge3$.
+
+\begin{theorem}\label{th:robust}
+Fix $0<\eta\le1/2$ and put $L_\eta=\log_2(2/\eta)$. For a uniformly random binary tensor, with probability at least $1-2^{-\eta^2 D/3}$, every grid tensor of complex border rank at most $M$ that succeeds on at least $(1/2+\eta)D$ positions satisfies
+\begin{equation}\label{eq:rigid}
+ M(1+b/h)>\frac{\eta^2 N^{k-1}}{3072 k\ellk L_\eta}.
+\end{equation}
+The conclusion holds simultaneously for all $q,M,b$ with this fixed $\eta$.
+\end{theorem}
+\begin{proof}
+Let $s=\lceil\eta D/(1+\eta)\rceil$, $m_0=\lceil(1/2+\eta)D\rceil$, $\alpha=\eta/(8L_\eta)$ and $B_*=\alpha s/(256k\ellk N)$. This budget is at least the right side of \eqref{eq:rigid}. Assume $B_*\ge1$, since otherwise the claim is automatic.
+
+Count the $s$-subsets $W$ on which the target restriction is readable at any budget at most $B_*$. Denote this random count by $X$. For each fixed $W$, Proposition~\ref{prop:read} bounds the VC dimension by $\floor{\alpha s}$. By Lemma~\ref{lem:count} and monotonicity of binary entropy up to $1/2$,
+\[
+ \mathbb E X\le\binom Ds 2^{s(H_2(\alpha)-1)} .
+\]
+If one witness succeeds on $m_0$ positions, all their $s$-subsets count, so $X\ge\binom{m_0}s$. For $0\le j<s$ we have $(1+\eta)j\le\eta D$, whence $(m_0-j)/(D-j)\ge(1+\eta)/2$. Markov's inequality bounds the probability of such a witness by
+\[
+ \frac{\binom Ds}{\binom{m_0}s}2^{s(H_2(\alpha)-1)}
+ \le 2^{-s(\log_2(1+\eta)-H_2(\alpha))}.
+\]
+Finally $\log_2(1+\eta)\ge\eta$ by concavity. Also $H_2(\alpha)\le\alpha\log_2(e/\alpha)\le\eta/2$, since $L_\eta+2+\log_2(eL_\eta)\le4L_\eta$ for $L_\eta\ge2$. Now $s\ge2\eta D/3$ proves the claim.
+\end{proof}
+
+For fixed $k,\eta$ the precision scale for one product is consequently the same up to constants whether all bits are required or only a fraction $1/2+\eta$. The upper estimate follows by representing every bit. This conclusion is not uniform as $\eta\to0$. Choose the smallest power of two $L\ge\max(1,2\eta P)$. Encode one group of $L$ addresses by Lemma~\ref{lem:pack}. Fill the complement with its majority bit using a constant product minus a multiple of the group's indicator. This succeeds on at least $(1/2+\eta)D$ entries at budget $O(1+\eta P)$. The gap from $\eta^2/\log(2/\eta)$ remains open here.
+
+\subsection{Mean absolute error}
+One can also allow errors that concentrate on a small set. If
+\[
+ \frac{1}{D}\sum_i \operatorname{dist}(T_i-Z_i,2^q\ZZ)\le \tfrac14\,2^{-h/2},
+\]
+at least three quarters of the positions succeed. Theorem~\ref{th:robust} with $\eta=1/4$ applies. In particular this covers a mean absolute error bound of $2^{-h}$ whenever $h\ge4$. There is no restriction on where the largest errors occur.
+
+\newpage
+\newpage
+\section{A baseline from a balanced flattening}\label{sec:flatten}
+
+Group the first $\lfloor k/2\rfloor$ inputs into a row index and the rest into a column index. Write
+\[
+ R=N^{\lfloor k/2\rfloor},\qquad C=D/R,\qquad h=q+kn,\qquad B=M(1+b/h).
+\]
+The matrix argument from the companion paper yields the following comparison.
+
+\begin{proposition}\label{prop:flat}
+For a uniform binary tensor, except with probability at most $2^{2-D/4}$, every representation with grid $2^{-b}\ZZ$, complex border rank at most $M$, shifts divisible by $2^q$ and $\|E\|_F/\sqrt D\le 2^{-h}$ satisfies $B>3R/8$. The event is simultaneous in all $q,M,b$.
+\end{proposition}
+
+\begin{proof}
+A uniform $u\times v$ binary matrix has rank at most $j$ over $\mathbb F_2$ with probability at most
+\begin{equation}\label{eq:flatrank}
+ 4\cdot2^{-(u-j)(v-j)}\qquad(0\le j\le\min(u,v)).
+\end{equation}
+Indeed, its columns must lie in some $j$-dimensional subspace. Counting ordered bases bounds the number of such subspaces by $2^{j(u-j)}/\prod_{i=1}^j(1-2^{-i})$. The denominator is at least $(1-1/2)(1-1/4)(1-\sum_{i\ge3}2^{-i})=9/32$. Each subspace accommodates $2^{jv}$ matrices.
+
+\smallskip
+\noindent\emph{An error minor.}
+Write $T=Z+G+E$ in matrix form. Every pure tensor flattens to a matrix of rank at most one. Vanishing of minors passes to the closure, so $\rnk Z\le M$. Suppose $t$ rows of $T$ are independent over $\mathbb F_2$. The corresponding rows of $T-G$ have rank $t$ over the reals since some minor is odd. For $M<t$ the error on those rows has a nonsingular $r\times r$ minor $H$ with $r=t-M$. Expand $\det H$ in rows of $(T-G)-Z$. Terms using more than $M$ rows of $Z$ vanish. The remaining denominators divide $2^{bM}$. Thus
+\[
+ 2^{-bM}\le|\det H|\le(\|H\|_F/\sqrt r)^r
+\]
+by Hadamard and the arithmetic--geometric mean inequality.
+
+\smallskip
+\noindent\emph{Pointwise errors.}
+By \eqref{eq:flatrank}, the binary rank exceeds $R/2$ outside the stated exceptional probability. Take $t=R/2+1$. If $M\ge t$, the conclusion follows directly. Otherwise $\|E\|_\infty\le2^{-h}$ gives $\|H\|_F\le r2^{-h}$. Since $\log_2 r\le kn/2<h/2$, this gives $bM\ge r(h-\tfrac12\log_2 r)>3hr/4$, whence $B>3R/8$.
+
+\smallskip
+\noindent\emph{Root mean square errors.}
+If the chosen $t$ rows have total squared error at most $A2^{-2h}$, with $A/t\ge e$ and $M<t$, the minor estimate yields
+\begin{equation}\label{eq:flatenergy}
+ B\ge t-\frac{r}{2h}\log_2(A/r)>t\left(1-\frac{\log_2(A/t)}{2h}\right).
+\end{equation}
+Indeed $x\log_2(A/x)$ is strictly increasing on $(0,A/e]$. We use $A=D$ except in the large square case. In all cases $t>3R/8$, so $M\ge t$ is immediate.
+
+\newpage
+\noindent\emph{Rectangular case.}
+If $k$ is odd then $C=NR\ge2R$. Take $t=\lfloor3R/5\rfloor+1$. Failure to find $t$ independent rows costs at most $4\cdot2^{-D/4}$ by \eqref{eq:flatrank}, since $(2R/5)(C-3R/5)\ge D/4$. We have $D/t\ge C\ge4$ and
+\[
+ \log_2(D/t)\le\log_2(5C/3)\le(2/3)kn+\log_2(5/3)\le 3h/4 .
+\]
+Equation~\eqref{eq:flatenergy} gives $B>5t/8>3R/8$.
+
+\smallskip
+\noindent\emph{Small square case.}
+If $k$ is even and $R=2$ then $B\ge1$. For $4\le R\le64$ take $t=R/2+1$ as in the pointwise case. Then $D/t\ge R\ge4$, $\log_2(D/t)\le\log_2 R+1\le(h+1)/2$ and $R+2\le6h$ for these powers of two. Hence \eqref{eq:flatenergy} gives $B>t(3/4-1/(4h))\ge3R/8$.
+
+\smallskip
+\noindent\emph{Large square case.}
+Let $k$ be even, $R\ge128$, $t=R/2$ and $\lambda=7/10$. We claim that outside the stated exceptional probability, every set of $R-u$ rows has binary rank at least $t-\lambda u$. For $u=0$ failure has probability at most $4\cdot2^{-D/4-R-1}$ by \eqref{eq:flatrank} at $j=t-1$. For $u\ge5R/7$ the condition is automatic. For each fixed set with $0<u<5R/7$ apply \eqref{eq:flatrank} at $j=\lceil t-\lambda u\rceil-1$. The exponent satisfies
+\[
+ (R-u-j)(R-j)\ge D/4+u(R/5-21u/100).
+\]
+For $u\le R/2$ the extra term is at least $19Ru/200$, and there are at most $R^u$ sets. Since $19R/200-\log_2 R\ge5$, their total contribution relative to $4\cdot2^{-D/4}$ is at most $\sum_{u\ge1}2^{-5u}=1/31$. For $R/2<u<5R/7$ the extra term exceeds $R^2/40$. Summing over at most $2^R$ sets gives a further relative contribution at most $2^{R-R^2/40}$. Together with $2^{-R-1}$ these bounds sum to less than one.
+
+Order the rows by increasing squared error $e_1\le\cdots\le e_R$. Greedily retain independent binary rows until $t$ are selected. Every suffix of length $u$ contains at most $\lambda u$ selected rows, since the preceding rows have rank at least $t-\lambda u$. Writing $e_0=0$ and summing each increment $e_i-e_{i-1}$ times its suffix count shows that the selected energy is at most $\lambda\sum_i e_i$. Use $A=\lambda D$ in \eqref{eq:flatenergy}. Then $A/t=2\lambda R>e$ and $\log_2(A/t)<\log_2 R+1/2\le h/2$. Thus $B>3R/8$. All rank events depend only on $T$.
+\end{proof}
+
+\subsection{Comparison of the constants}
+Compared with $P/(1024k\lceil\log_2(k+1)\rceil)$, the threshold $3R/8$ is $1536$ times larger for $k=2$. For $k=3$ the two expressions are $N^2/6144$ and $3N/8$. The former first exceeds the latter at $N=4096$ among powers of two. Their exceptional probabilities differ. For fixed $k\ge3$ the ratio $N^{k-1}/R$ tends to infinity.
+\newpage
+\section{What is uniform and what is verified}
+
+\subsection{Dependence on tensor order}
+There is an exact endpoint in the rational product model. At $M=1,b=0$ the class consists of indicators of Cartesian boxes and has VC dimension $k(N-1)$. In a nonzero product the sum of the least local $2$-adic valuations is attained, hence nonnegative. If positive, the parity is everywhere zero. Otherwise the odd entries are precisely the product of the minimiser sets. Conversely a box is a product of indicator functions. A shattered point must have a private value in some coordinate, since a box containing its companions would otherwise contain it. Above $N$ points, each coordinate has a repeated value and at most $N-1$ private ones. At most $N$ points already satisfy the bound. Take the Hamming neighbours of one anchor for equality, the star construction of~\cite{kr}.
+
+The separate supplement \emph{Writing independent bits at every tensor site} gives the written lower bound
+\[
+ 2^{-21}\min\{D,kNB\}\le\VC(\cH_{q,M,b}).
+\]
+Use the larger of this and the lower bound in Theorem~\ref{th:vc}. Up to absolute constants a factor $\lceil\log_2(k+1)\rceil$ remains between the bounds. The typical-cost conclusions in Sections~5 and~6 keep $k$ fixed.
+
+\subsection{Fixed network architectures}
+In a contraction with $a$ vertices and $p\ge kn$ independent local entries, suppose each entry is a distinct parameter. Every assignment of internal edge indices selects one entry per vertex. The entries determine the assignment, so each output polynomial has degree $a$ and at most $2^p$ monomials, all with unit coefficient. Proposition~\ref{prop:read} and Theorem~\ref{th:combined} apply for this fixed architecture. They do not bound a union over arbitrary architectures.
+
+\subsection{Lean 4.28.0}
+The following names in the namespace \code{Capacity} are included with a rebuild and axiom audit. The polynomial statement uses squarefree coefficients indexed by finite subsets. The combined bound uses $2^q\le w$ and even $w$. This permits $q=\lfloor\log_2 w\rfloor$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration\\
+\midrule
+Lemma~\ref{lem:poly}, including a binary unit value & \code{lemma\_3\_1}\\
+Limits of sums and the grid argument & \code{border\_drop}, \code{jet\_grid}\\
+The two integrality arguments & \code{precision\_obstruction}, \code{modulus\_obstruction}\\
+Proposition~\ref{prop:read} and Theorem~\ref{th:combined} & \code{shattering\_bound} with either flag\\
+Tensor form, arbitrary even modulus & \code{tensor\_combined\_bound}\\
+Canonical pointwise and RMS bounds & \code{canonical\_shattering\_bound}, \code{rms\_shattering\_bound}\\
+\bottomrule
+\end{tabular}\end{center}
+The matching constructions, the entropy and partial-recovery arguments, the determinant baseline and the supplement are written proofs. The exact tests in \code{universal\_checks.py} cover 64,016 tensor entries and 627 matrix expansions. These computations illustrate specific steps and play no role in the formal proofs.
+
+\newpage
+\section{Related work and scope}
+OpenAI's high-precision lower bound concerns products of shared labels. The following identity example already exhibits the two errors in a single product~\cite{openai}. Positional encoding has many predecessors. Bartlett, Maiorov and Meir~\cite{bmm} use bit extraction. Shen, Yang and Zhang~\cite{shen} isolate a bit with a binary shift. Vardi, Yehudai and Shamir~\cite{vys} quantify the influence of finite parameter bit lengths on memorisation. Here local parameters can have unbounded heights and only the summed output must lie on the grid.
+
+The parameter count times a logarithm of the degree already appears in ordinary tensor-network capacity bounds~\cite{kr}. The finite grid and the unbounded modular shifts change the class of allowed readings. The rigidity argument of Malykhin~\cite{mal} builds on Alon, Frankl and R\"odl~\cite{afr}. Torus polynomials~\cite{torus} offer a different periodic model. The bound of Section~7 uses one flattening. For fixed $k\ge3$ the power $N^{k-1}$ in Corollary~\ref{th:typ} exceeds $N^{\lfloor k/2\rfloor}$. The barrier of~\cite{barrier} concerns a specified class of rank methods for ordinary tensor rank. Our assertion concerns almost all binary targets and arithmetic precision. It provides no explicit family of tensors of high ordinary rank.
+
+Sheshadri~\cite{ks} studies integral descent and common denominators in arithmetic tensor complexity. The denominator in our model constrains the sum of the products, while the individual factors may have arbitrarily large denominators.
+
+\smallskip
+\noindent\textbf{Contributions.} Ali Reza Motavalli posed the research question. Comments on the earlier manuscript prompted the determinant comparison, the decoupling of precision from modulus and the study of $k$-dependence. OpenAI's ChatGPT assisted with the arguments, exposition, tests and Lean formalisation.
+
+\begin{thebibliography}{99}\small
+\bibitem{openai} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L1372-L1398}{\emph{Arithmetic tensor geometry}}, 11 December 2026, source lines 1372--1398.
+\bibitem{bmm} P. L. Bartlett, V. Maiorov and R. Meir, \href{https://papers.nips.cc/paper_files/paper/1998/file/bc7316929fe1545bf0b98d114ee3ecb8-Paper.pdf}{\emph{Almost linear VC dimension bounds for piecewise polynomial networks}}, NIPS 1998.
+\bibitem{shen} Z. Shen, H. Yang and S. Zhang, \href{https://arxiv.org/abs/2010.14075}{\emph{Neural network approximation: Three hidden layers are enough}}, arXiv:2010.14075, Proposition 3.2.
+\bibitem{vys} G. Vardi, G. Yehudai and O. Shamir, \href{https://openreview.net/pdf?id=MkTPtnjeYTV}{\emph{On the optimal memorization power of ReLU neural networks}}, ICLR 2022, Theorem 6.1.
+\bibitem{kr} B. Khavari and G. Rabusseau, \href{https://proceedings.neurips.cc/paper_files/paper/2021/file/5a9d8bf5b7a4b35f3110dde8673bdda2-Paper.pdf}{\emph{Lower and upper bounds on the pseudo-dimension of tensor network models}}, NeurIPS 2021, Theorem 2. See also \href{https://arxiv.org/pdf/2106.11827}{arXiv:2106.11827}, Theorem 11.
+\bibitem{mal} Y. Malykhin, \href{https://arxiv.org/abs/2010.14801}{\emph{Matrix and tensor rigidity and $L_p$-approximation}}, arXiv:2010.14801, Statement 3.2.
+\bibitem{afr} N. Alon, P. Frankl and V. R\"odl, \emph{Geometrical realization of set systems and probabilistic communication complexity}, FOCS 1985, 277--280.
+\bibitem{torus} A. Bhrushundi, K. Hosseini, S. Lovett and S. Rao, \href{https://arxiv.org/abs/1804.08176}{\emph{Torus polynomials: An algebraic approach to ACC lower bounds}}, arXiv:1804.08176.
+\bibitem{barrier} K. Efremenko, A. Garg, R. Oliveira and A. Wigderson, \href{https://arxiv.org/abs/1710.09502}{\emph{Barriers for rank methods in arithmetic complexity}}, arXiv:1710.09502.
+\bibitem{lm} J. M. Landsberg and L. Manivel, \href{https://arxiv.org/abs/math/0311388}{\emph{On the ideals of secant varieties of Segre varieties}}, \S3.
+\bibitem{ss} J. Sidman and S. Sullivant, \href{https://arxiv.org/abs/math/0611696}{\emph{Prolongations and computational algebra}}, Theorems 4.1--4.2.
+\bibitem{siegel} J.-H. Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio15-4.pdf}{\emph{Diophantine approximation}, \S4.4}, Theorem 4.22, Siegel's lemma.
+\bibitem{ks} K. Sheshadri, \href{https://arxiv.org/abs/2612.00999}{\emph{Coefficient-space computation and arithmetic tensor complexity}}, arXiv:2612.00999.
+\bibitem{binary} A. R. Motavalli, \emph{The precision cost of binary incidence tensors}, companion paper, 2026.
+\end{thebibliography}
+\end{document}

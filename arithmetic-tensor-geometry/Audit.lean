@@ -1,3 +1,4 @@
+import Binary.Normalized
 import Binary.Precision
 import Discovery.Selection
 import Discovery.Main
@@ -7,6 +8,10 @@ import Lean.Util.CollectAxioms
 
 /-! Inspect the model, the conclusions and their axiom dependencies. -/
 open Lean
+
+#check Discovery.Binary.normalized_window
+#print axioms Discovery.Binary.normalized_window
+
 
 #print Discovery.Binary.Table
 #print Discovery.Binary.target
@@ -249,7 +254,12 @@ run_cmd do
     `Discovery.Binary.order_window,
     `Discovery.Binary.block_bounds,
     `Discovery.Binary.schedule_cost,
-    `Discovery.Binary.energy]
+    `Discovery.Binary.energy,
+    `Discovery.Binary.normalized_schedule,
+    `Discovery.Binary.normalized_upper,
+    `Discovery.Binary.normalized_lower,
+    `Discovery.Binary.normalized_window,
+    `Discovery.Binary.normalized_uniform]
   let env ← getEnv
   for nm in names do
     unless env.contains nm do

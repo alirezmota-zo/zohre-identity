@@ -1,0 +1,132 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Passed Capacity.Base
+Passed Capacity.Count
+Passed Capacity.Weights
+Passed Capacity.Expand
+Passed Capacity.Small
+Passed Capacity.Line
+Passed Capacity.Parity
+Passed Capacity.Propagate
+Passed Capacity.Gap
+Passed Capacity.Grid
+Passed Capacity.Tail
+Passed Capacity.Large
+Passed Capacity.Witness
+Passed Capacity.Obstruction
+Passed Capacity.CapacityBound
+Passed Capacity.Tensors
+Passed Capacity.RMS
+def Capacity.jet.{u_1} : {m : ℕ} →
+  {R : Type u_1} → [CommRing R] → (Finset (Fin m) → R) → Finset (Fin m) → (Fin m → R) → R :=
+fun {m} {R} [CommRing R] c I x => ∑ A with I ⊆ A, c A * ∏ i ∈ A \ I, x i
+def Capacity.along : {m p : ℕ} →
+  (Finset (Fin m) → ℤ) → (Fin m → MvPolynomial (Fin p) ℤ) → (Fin m → ℂ) → (Fin p → ℂ) → Polynomial ℂ :=
+fun {m p} c Φ x u =>
+  Capacity.jet (fun A => Polynomial.C ↑(c A)) ∅
+    ((fun i => Polynomial.C (x i)) + fun i =>
+      Polynomial.X * Polynomial.C ((MvPolynomial.eval₂Hom (Int.castRingHom ℂ) u) (Φ i)))
+def Capacity.border : {m p : ℕ} → (Fin m → MvPolynomial (Fin p) ℤ) → ℕ → Set (Fin m → ℂ) :=
+fun {m p} Φ M => closure (Set.range fun u => ∑ j, Capacity.value Φ (u j))
+def Capacity.Reads : {v D p : ℕ} →
+  (Fin D → MvPolynomial (Fin p) ℤ) → (Fin v → Fin D) → (Fin v → Bool) → Bool → ℝ → Prop :=
+fun {v D p} Φ f z both B =>
+  ∃ M b q w K Z g,
+    1 ≤ M ∧
+      1 ≤ q ∧
+        Even w ∧
+          2 ^ q ≤ w ∧
+            2 ^ 8 ≤ K ∧
+              ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
+                (fun i => ↑(Z i)) ∈ Capacity.border Φ M ∧
+                  (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
+                    ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
+def Capacity.scale : Bool → ℕ → ℝ → ℝ :=
+fun both q K =>
+  have t := 2 * (Real.log K / Real.log 2);
+  if both = true then max (↑q) t else t
+def Capacity.tensorBorder : {k N D : ℕ} → (Fin D → Fin k → Fin N) → ℕ → Set (Fin D → ℂ) :=
+fun {k N D} idx M => closure (Set.range fun u i => ∑ j, ∏ l, u j l (idx i l))
+def Capacity.TensorReads : {k N D v : ℕ} →
+  (Fin D → Fin k → Fin N) → (Fin v → Fin D) → (Fin v → Bool) → Bool → ℝ → Prop :=
+fun {k N D v} idx f z both B =>
+  ∃ M b q w K Z g,
+    1 ≤ M ∧
+      1 ≤ q ∧
+        Even w ∧
+          2 ^ q ≤ w ∧
+            2 ^ 8 ≤ K ∧
+              ↑M * (1 + ↑b / Capacity.scale both q K) ≤ B ∧
+                (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+                  (∀ (i : Fin D), ∃ n, 2 ^ b * Z i = ↑n) ∧
+                    ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + ↑w * ↑(g i))| ≤ K⁻¹
+def Capacity.CanonicalReads : {k v n : ℕ} →
+  (Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) → (Fin v → Fin ((2 ^ n) ^ k)) → (Fin v → Bool) → ℝ → Prop :=
+fun {k v n} idx f z B =>
+  ∃ M b q Z g,
+    1 ≤ M ∧
+      1 ≤ q ∧
+        ↑M * (1 + ↑b / ↑(q + k * n)) ≤ B ∧
+          (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+            (∀ (i : Fin ((2 ^ n) ^ k)), ∃ u, 2 ^ b * Z i = ↑u) ∧
+              ∀ (i : Fin v), |Capacity.bit z i - (Z (f i) + 2 ^ q * ↑(g i))| ≤ (√(2 ^ (q + k * n)))⁻¹
+def Capacity.RMSReads : {n k v : ℕ} →
+  (Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) → (Fin v → Fin ((2 ^ n) ^ k)) → (Fin v → Bool) → ℝ → Prop :=
+fun {n k v} idx f z B =>
+  ∃ M b q Z e g,
+    1 ≤ M ∧
+      1 ≤ q ∧
+        ↑M * (1 + ↑b / ↑(q + k * n)) ≤ B ∧
+          (fun i => ↑(Z i)) ∈ Capacity.tensorBorder idx M ∧
+            (∀ (i : Fin ((2 ^ n) ^ k)), ∃ u, 2 ^ b * Z i = ↑u) ∧
+              (∀ (i : Fin v), e (f i) = Capacity.bit z i - (Z (f i) + 2 ^ q * ↑(g i))) ∧
+                ∑ i, e i ^ 2 ≤ ↑((2 ^ n) ^ k) / (2 ^ (q + k * n)) ^ 2
+Capacity.lemma_3_1 {m d p a r L : ℕ} (Φ : Fin m → MvPolynomial (Fin p) ℤ) (hdeg : ∀ (i : Fin m), (Φ i).totalDegree ≤ a)
+  (hnorm : ∀ (i : Fin m), ∑ v ∈ (Φ i).support, (MvPolynomial.coeff v (Φ i)).natAbs ≤ 2 ^ p) (hm : m = 4 * d)
+  (hr : r = 8 * p * L) (hL : 1 ≤ L) (ha : a + 1 ≤ 2 ^ L) (hmp : m ≤ 2 ^ p) (hp : 2 ≤ p) (hd : r ≤ d) :
+  ∃ c,
+    (∃ A, c A ≠ 0) ∧
+      (∀ (A : Finset (Fin m)), (c A).natAbs ≤ 1) ∧
+        (∀ (A : Finset (Fin m)), A.card ≠ d → c A = 0) ∧
+          (∀ (x : Fin m → ℂ) (u : Fin p → ℂ), (Capacity.along c Φ x u).coeff r = 0) ∧
+            ∃ z, |Capacity.jet c ∅ fun i => if z i = true then 1 else 0| = 1
+Capacity.shattering_bound {v D a p : ℕ} (Φ : Fin D → MvPolynomial (Fin p) ℤ)
+  (hdeg : ∀ (i : Fin D), (Φ i).totalDegree ≤ a)
+  (hnorm : ∀ (i : Fin D), ∑ u ∈ (Φ i).support, (MvPolynomial.coeff u (Φ i)).natAbs ≤ 2 ^ p) (hp : 2 ≤ p) (ha : 1 ≤ a)
+  (hD : D ≤ 2 ^ p) (f : Fin v ↪ Fin D) (both : Bool) (B : ℝ) (hB : 1 ≤ B)
+  (hsh : ∀ (z : Fin v → Bool), Capacity.Reads Φ (⇑f) z both B) :
+  ↑v ≤ (if both = true then 1024 else 256) * ↑p * ↑(Nat.clog 2 (a + 1)) * B
+Capacity.tensor_tolerance_bound {k N v : ℕ} (idx : Fin (N ^ k) → Fin k → Fin N) (hk : 2 ≤ k) (hN : 2 ≤ N)
+  (f : Fin v ↪ Fin (N ^ k)) (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ (z : Fin v → Bool), Capacity.TensorReads idx (⇑f) z false B) :
+  ↑v ≤ 256 * ↑k * ↑N * ↑(Nat.clog 2 (k + 1)) * B
+Capacity.tensor_combined_bound {k N v : ℕ} (idx : Fin (N ^ k) → Fin k → Fin N) (hk : 2 ≤ k) (hN : 2 ≤ N)
+  (f : Fin v ↪ Fin (N ^ k)) (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ (z : Fin v → Bool), Capacity.TensorReads idx (⇑f) z true B) :
+  ↑v ≤ 1024 * ↑k * ↑N * ↑(Nat.clog 2 (k + 1)) * B
+Capacity.canonical_shattering_bound {k v n : ℕ} (idx : Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) (hk : 2 ≤ k)
+  (hn : 1 ≤ n) (f : Fin v ↪ Fin ((2 ^ n) ^ k)) (B : ℝ) (hB : 1 ≤ B)
+  (hsh : ∀ (z : Fin v → Bool), Capacity.CanonicalReads idx (⇑f) z B) : ↑v ≤ 256 * ↑k * 2 ^ n * ↑(Nat.clog 2 (k + 1)) * B
+Capacity.rms_shattering_bound {n k v : ℕ} (idx : Fin ((2 ^ n) ^ k) → Fin k → Fin (2 ^ n)) (hk : 2 ≤ k) (hn : 1 ≤ n)
+  (f : Fin v ↪ Fin ((2 ^ n) ^ k)) (B : ℝ) (hB : 1 ≤ B) (hsh : ∀ (z : Fin v → Bool), Capacity.RMSReads idx (⇑f) z B) :
+  ↑v ≤ 256 * ↑k * 2 ^ n * ↑(Nat.clog 2 (k + 1)) * B
+'Capacity.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.tensor_combined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.canonical_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.rms_shattering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 42 public theorems. Their joint axiom dependencies are [propext, Quot.sound, Classical.choice].
+replaying Capacity.Base
+replaying Capacity.Count
+replaying Capacity.Weights
+replaying Capacity.Expand
+replaying Capacity.Small
+replaying Capacity.Line
+replaying Capacity.Parity
+replaying Capacity.Propagate
+replaying Capacity.Gap
+replaying Capacity.Grid
+replaying Capacity.Tail
+replaying Capacity.Large
+replaying Capacity.Witness
+replaying Capacity.Obstruction
+replaying Capacity.CapacityBound
+replaying Capacity.Tensors
+replaying Capacity.RMS

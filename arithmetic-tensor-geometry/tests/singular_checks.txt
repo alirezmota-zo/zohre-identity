@@ -1,0 +1,7 @@
+All binary square matrices through size 3. Matrices 530 instances 4770 entries 181074
+rho=4 d=2 q=1 sharp product count=10
+rho=4 d=2 q=2 sharp product count=14
+rho=4 d=2 q=3 sharp product count=15
+rho=4 d=2 q=4 sharp product count=15
+Full binary dot-product tables, ranks 1 through 4. Instances 60 entries 434992 normalised minors 240
+Total instances 4830 total entries 616066

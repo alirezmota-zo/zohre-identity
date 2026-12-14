@@ -1,0 +1,18 @@
+Boxes N=2 k=2 exact VC=2 distinct boxes=10
+Boxes N=2 k=3 exact VC=3 distinct boxes=28
+Boxes N=2 k=4 exact VC=4 distinct boxes=82
+Boxes N=4 k=2 exact VC=6 distinct boxes=226
+Star N=2 k=3 t=1 L=2 M=1 q=1 positions=4 entry checks=128
+Star N=2 k=4 t=2 L=4 M=1 q=3 positions=8 entry checks=4096
+Star N=2 k=4 t=1 L=2 M=3 q=1 positions=6 entry checks=1024
+Star N=4 k=3 t=1 L=2 M=5 q=2 positions=14 entry checks=512
+Star N=4 k=4 t=1 L=4 M=17 q=3 positions=172 entry checks=2048
+Star N=4 k=5 t=2 L=8 M=14 q=2 positions=176 entry checks=8192
+Star N=8 k=3 t=1 L=4 M=6 q=1 positions=108 entry checks=4096
+Star N=2 k=5 t=0 L=1 M=32 q=3 positions=31 entry checks=256
+Interpolation N=2 k=4 q=2 independent positions=10 total=16 entry checks=96
+Interpolation N=2 k=6 q=3 independent positions=64 total=64 entry checks=384
+Interpolation N=2 k=8 q=2 independent positions=256 total=256 entry checks=1536
+Interpolation N=4 k=3 q=1 independent positions=64 total=64 entry checks=384
+Total exact modular entry checks=22752
+Unique digit-address pairs checked= 188512
