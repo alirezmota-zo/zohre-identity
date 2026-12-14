@@ -13,6 +13,12 @@ import Geometry
 #print axioms TensorLimits.Signatures.simplex_eq_choose
 #print axioms TensorLimits.Signatures.quotient_choose
 
+-- Geometry/BlockDecay.lean
+#print axioms TensorLimits.Blocks.cp_powers
+#print axioms TensorLimits.Blocks.power_saving
+#print axioms TensorLimits.Blocks.decay
+#print axioms TensorLimits.Blocks.uniform_decay
+
 -- Geometry/BlockDepth.lean
 #print axioms TensorLimits.Interpolation.local_ratio
 #print axioms TensorLimits.Interpolation.MatLocal.det_local
@@ -56,6 +62,51 @@ import Geometry
 #print axioms TensorLimits.Interpolation.totalCost_bound
 #print axioms TensorLimits.Interpolation.walsh_simultaneous
 
+-- Geometry/BlockDyadic.lean
+#print axioms TensorLimits.Blocks.volume_from_zero
+#print axioms TensorLimits.Blocks.dyadic_zero
+#print axioms TensorLimits.Controlled.layout_order
+#print axioms TensorLimits.Controlled.layout_slot
+#print axioms TensorLimits.Controlled.any_prefix
+#print axioms TensorLimits.Controlled.exhaustive_full
+#print axioms TensorLimits.Controlled.exhaustive_binary
+#print axioms TensorLimits.Controlled.exhaustive_rank
+#print axioms TensorLimits.Controlled.exhaustive_upper
+#print axioms TensorLimits.Controlled.controlled_subquadratic
+#print axioms TensorLimits.Controlled.exhaustive_window
+#print axioms TensorLimits.Blocks.theorem_2_2_exact
+
+-- Geometry/BlockFunctional.lean
+#print axioms TensorLimits.Blocks.simultaneous_functional
+#print axioms TensorLimits.Blocks.functional_pivot
+
+-- Geometry/BlockSlice.lean
+#print axioms TensorLimits.Blocks.cp_index
+#print axioms TensorLimits.Blocks.missing_line
+
+-- Geometry/BlockStrict.lean
+#print axioms TensorLimits.Blocks.project_rows
+#print axioms TensorLimits.Blocks.strict_rank
+
+-- Geometry/BlockTheorem.lean
+#print axioms TensorLimits.Blocks.uniform_strict
+#print axioms TensorLimits.Blocks.theorem_2_2
+#print axioms TensorLimits.Blocks.dyadic_direct
+#print axioms TensorLimits.Blocks.strict_escape
+#print axioms TensorLimits.Blocks.dyadic_cost_direct
+#print axioms TensorLimits.Blocks.theorem_2_2_witness
+#print axioms TensorLimits.Persistence.dyadic_test_only
+
+-- Geometry/BooleanBuild.lean
+#print axioms TensorLimits.BooleanPrediction.Bank.Grows.refl
+#print axioms TensorLimits.BooleanPrediction.Bank.Grows.trans
+#print axioms TensorLimits.BooleanPrediction.Bank.Ready.extend
+#print axioms TensorLimits.BooleanPrediction.Bank.constant
+#print axioms TensorLimits.BooleanPrediction.Bank.input
+#print axioms TensorLimits.BooleanPrediction.Bank.output
+#print axioms TensorLimits.BooleanPrediction.Bank.gate
+#print axioms TensorLimits.BooleanPrediction.Bank.mux
+
 -- Geometry/BooleanLower.lean
 #print axioms TensorLimits.BooleanPrediction.step_depends
 #print axioms TensorLimits.BooleanPrediction.stable
@@ -93,6 +144,18 @@ import Geometry
 #print axioms TensorLimits.BooleanPrediction.all_words
 #print axioms TensorLimits.BooleanPrediction.search_spec
 #print axioms TensorLimits.BooleanPrediction.search_lower
+
+-- Geometry/BooleanMean.lean
+#print axioms TensorLimits.Machine.boolean_mean
+
+-- Geometry/BooleanUpper.lean
+#print axioms TensorLimits.BooleanPrediction.Bank.select
+#print axioms TensorLimits.BooleanPrediction.Bank.library
+#print axioms TensorLimits.BooleanPrediction.Bank.suffix_bank
+#print axioms TensorLimits.BooleanPrediction.prefix_cost
+#print axioms TensorLimits.BooleanPrediction.exact_boolean
+#print axioms TensorLimits.BooleanPrediction.exact_least_cost
+#print axioms TensorLimits.BooleanPrediction.fixed_advantage_window
 
 -- Geometry/Border.lean
 #print axioms TensorLimits.ComplexBorder.embed_add
@@ -220,6 +283,107 @@ import Geometry
 #print axioms TensorLimits.Lifts.absorb_loss
 #print axioms TensorLimits.Lifts.certified_lower
 #print axioms TensorLimits.Lifts.certified_coupled
+
+-- Geometry/ChainBase.lean
+
+-- Geometry/ChainBounds.lean
+#print axioms TensorLimits.WalshDecode.chain_bounds
+
+-- Geometry/ChainCost.lean
+#print axioms TensorLimits.WalshDecode.SharedCost.scalar
+#print axioms TensorLimits.WalshDecode.Available.weaken
+#print axioms TensorLimits.WalshDecode.Cost.extend
+#print axioms TensorLimits.WalshDecode.Cost.shared
+#print axioms TensorLimits.WalshDecode.Available.free
+#print axioms TensorLimits.WalshDecode.inject_free
+#print axioms TensorLimits.WalshDecode.tower_program
+#print axioms TensorLimits.WalshDecode.sum_program
+#print axioms TensorLimits.WalshDecode.chain_factored
+#print axioms TensorLimits.WalshDecode.chain_cost
+#print axioms TensorLimits.WalshDecode.shared_real_reading
+
+-- Geometry/ChainCount.lean
+#print axioms TensorLimits.WalshDecode.cTree_pos
+#print axioms TensorLimits.WalshDecode.cTree_bound
+
+-- Geometry/ChainDual.lean
+#print axioms TensorLimits.WalshDecode.dual_special
+#print axioms TensorLimits.WalshDecode.dual_square
+#print axioms TensorLimits.WalshDecode.dual_inject
+#print axioms TensorLimits.WalshDecode.tower_dual
+
+-- Geometry/ChainGrouped.lean
+#print axioms TensorLimits.WalshDecode.cGroup_integer
+
+-- Geometry/ChainLead.lean
+#print axioms TensorLimits.WalshDecode.cBlock_transform
+#print axioms TensorLimits.WalshDecode.cScale_inverse
+#print axioms TensorLimits.WalshDecode.cLeading_rational
+#print axioms TensorLimits.WalshDecode.cLeading_integer
+#print axioms TensorLimits.WalshDecode.extend_col
+
+-- Geometry/ChainPeel.lean
+#print axioms TensorLimits.WalshDecode.Peel.zero
+#print axioms TensorLimits.WalshDecode.Peel.add
+#print axioms TensorLimits.WalshDecode.Peel.sum
+#print axioms TensorLimits.WalshDecode.Peel.mul
+#print axioms TensorLimits.WalshDecode.Peel.discard
+#print axioms TensorLimits.WalshDecode.Peel.extract
+#print axioms TensorLimits.WalshDecode.injectE_diff
+#print axioms TensorLimits.WalshDecode.injectE_single
+#print axioms TensorLimits.WalshDecode.injectE_other
+
+-- Geometry/ChainReading.lean
+#print axioms TensorLimits.WalshDecode.chain_table
+
+-- Geometry/ChainRows.lean
+#print axioms TensorLimits.WalshDecode.cGroup_mod
+#print axioms TensorLimits.WalshDecode.cGroup_div
+#print axioms TensorLimits.WalshDecode.cGroup_lt
+#print axioms TensorLimits.WalshDecode.grade_Utag
+#print axioms TensorLimits.WalshDecode.cGroup_grade
+#print axioms TensorLimits.WalshDecode.chain_rows
+
+-- Geometry/ChainScore.lean
+#print axioms TensorLimits.WalshDecode.cScore_zero
+#print axioms TensorLimits.WalshDecode.cScore_base
+#print axioms TensorLimits.WalshDecode.cScore_dual
+#print axioms TensorLimits.WalshDecode.cScore_full
+#print axioms TensorLimits.WalshDecode.cLog_limits
+#print axioms TensorLimits.WalshDecode.cScore_step
+#print axioms TensorLimits.WalshDecode.cScore_le
+#print axioms TensorLimits.WalshDecode.chain_step
+
+-- Geometry/ChainSelect.lean
+#print axioms TensorLimits.WalshDecode.paired_eq
+#print axioms TensorLimits.WalshDecode.rowCount_bounds
+#print axioms TensorLimits.WalshDecode.pick_eq
+#print axioms TensorLimits.WalshDecode.choose_lead
+#print axioms TensorLimits.WalshDecode.select_rows
+
+-- Geometry/ChainSplit.lean
+#print axioms TensorLimits.WalshDecode.diff_product
+#print axioms TensorLimits.WalshDecode.split_clean
+#print axioms TensorLimits.WalshDecode.split_dirty
+
+-- Geometry/ChainSystem.lean
+#print axioms TensorLimits.WalshDecode.chain_discount
+#print axioms TensorLimits.WalshDecode.chainSystem_congruent
+#print axioms TensorLimits.WalshDecode.chainSystem_coeff
+#print axioms TensorLimits.WalshDecode.chainSystem_coeff'
+
+-- Geometry/ChainTerm.lean
+
+-- Geometry/ChainTheorem.lean
+#print axioms TensorLimits.WalshDecode.SharedCost.enlarge
+#print axioms TensorLimits.WalshDecode.SharedReading.enlarge
+#print axioms TensorLimits.WalshDecode.chain_uniform
+#print axioms TensorLimits.WalshDecode.theorem_12_4
+
+-- Geometry/ChainTrivial.lean
+#print axioms TensorLimits.WalshDecode.tower_empty
+#print axioms TensorLimits.WalshDecode.tower_trivial
+#print axioms TensorLimits.WalshDecode.tower_base
 
 -- Geometry/Characteristics.lean
 #print axioms TensorLimits.Mixed.locus_count
@@ -467,6 +631,79 @@ import Geometry
 #print axioms TensorLimits.Faces.sparse_faces
 #print axioms TensorLimits.Faces.lemma_9_3
 
+-- Geometry/FibreCode.lean
+#print axioms TensorLimits.BooleanPrediction.prefix_code
+#print axioms TensorLimits.BooleanPrediction.literal_code
+
+-- Geometry/FibreConsequences.lean
+#print axioms TensorLimits.BooleanPrediction.SharpBoolean.bound
+#print axioms TensorLimits.BooleanPrediction.sharp_time
+#print axioms TensorLimits.BooleanPrediction.sharp_mean
+#print axioms TensorLimits.BooleanPrediction.common_sharp
+#print axioms TensorLimits.BooleanPrediction.common_sharp_exists
+
+-- Geometry/FibreCount.lean
+#print axioms TensorLimits.Tails.sparse_half
+#print axioms TensorLimits.Tails.sparse_small
+
+-- Geometry/FibreLiteral.lean
+#print axioms TensorLimits.BooleanPrediction.literal_level
+
+-- Geometry/FibreMajority.lean
+#print axioms TensorLimits.BooleanPrediction.majority_level
+
+-- Geometry/FibreRate.lean
+#print axioms TensorLimits.BooleanPrediction.fibre_rate
+#print axioms TensorLimits.BooleanPrediction.fibre_range
+
+-- Geometry/FibreScale.lean
+#print axioms TensorLimits.BooleanPrediction.fibre_scale
+
+-- Geometry/FibreScore.lean
+#print axioms TensorLimits.BooleanPrediction.score_global
+#print axioms TensorLimits.BooleanPrediction.score_flip
+#print axioms TensorLimits.BooleanPrediction.score_orient
+
+-- Geometry/FibreSearch.lean
+#print axioms TensorLimits.BooleanPrediction.fibre_checked_iff
+#print axioms TensorLimits.BooleanPrediction.fibre_search_spec
+
+-- Geometry/FibreSelected.lean
+#print axioms TensorLimits.BooleanPrediction.fibre_selected
+
+-- Geometry/FibreTheorem.lean
+#print axioms TensorLimits.BooleanPrediction.fibre_upper
+#print axioms TensorLimits.BooleanPrediction.SharpBoolean.window
+#print axioms TensorLimits.BooleanPrediction.theorem_8_4_random
+
+-- Geometry/FibreUniform.lean
+#print axioms TensorLimits.BooleanPrediction.all_literal
+#print axioms TensorLimits.BooleanPrediction.all_majority
+#print axioms TensorLimits.BooleanPrediction.all_fibres
+
+-- Geometry/FibreUnion.lean
+#print axioms TensorLimits.BooleanPrediction.finite_union_scaled
+#print axioms TensorLimits.BooleanPrediction.finite_union_geometric
+
+-- Geometry/FibreVote.lean
+#print axioms TensorLimits.Tails.score_moments
+#print axioms TensorLimits.Tails.many_majorities_strong
+#print axioms TensorLimits.Tails.many_majorities
+
+-- Geometry/FibreWork.lean
+#print axioms TensorLimits.BooleanPrediction.literal_head
+#print axioms TensorLimits.BooleanPrediction.majority_head
+#print axioms TensorLimits.BooleanPrediction.lower_work
+#print axioms TensorLimits.BooleanPrediction.literal_work
+#print axioms TensorLimits.BooleanPrediction.majority_work
+#print axioms TensorLimits.BooleanPrediction.fibre_work
+#print axioms TensorLimits.BooleanPrediction.measured_spec
+#print axioms TensorLimits.BooleanPrediction.measured_hits
+#print axioms TensorLimits.BooleanPrediction.selector_evaluations
+#print axioms TensorLimits.BooleanPrediction.words_length
+#print axioms TensorLimits.BooleanPrediction.candidate_count
+#print axioms TensorLimits.BooleanPrediction.tested_size
+
 -- Geometry/FixedGraph.lean
 #print axioms TensorLimits.GraphCount.depth_subset
 #print axioms TensorLimits.GraphCount.corollary_9_6_upper
@@ -615,6 +852,84 @@ import Geometry
 #print axioms TensorLimits.LocalSelection.replacement
 #print axioms TensorLimits.LocalSelection.abs_dvd
 #print axioms TensorLimits.LocalSelection.simultaneous
+
+-- Geometry/MachineBase.lean
+
+-- Geometry/MachineBlocks.lean
+#print axioms TensorLimits.Machine.near_anchor
+#print axioms TensorLimits.Machine.mux4
+#print axioms TensorLimits.Machine.select_blocks
+#print axioms TensorLimits.Machine.shrink
+#print axioms TensorLimits.Machine.expand
+
+-- Geometry/MachineBoolean.lean
+#print axioms TensorLimits.Machine.material.step
+#print axioms TensorLimits.Machine.Adds.bank
+#print axioms TensorLimits.Machine.source_bank
+#print axioms TensorLimits.Machine.hits_correct
+#print axioms TensorLimits.Machine.boolean_cost
+#print axioms TensorLimits.Machine.boolean_time
+
+-- Geometry/MachineCircuits.lean
+#print axioms TensorLimits.Machine.Adds.sub
+#print axioms TensorLimits.Machine.Arith.subset
+#print axioms TensorLimits.Machine.Adds.extend
+#print axioms TensorLimits.Machine.batch
+#print axioms TensorLimits.Machine.combine
+#print axioms TensorLimits.Machine.table
+#print axioms TensorLimits.Machine.gather
+#print axioms TensorLimits.Machine.Adds.arith
+
+-- Geometry/MachineExpected.lean
+#print axioms TensorLimits.Machine.truncated_forecast
+#print axioms TensorLimits.Machine.average_forecast
+
+-- Geometry/MachineLeaf.lean
+#print axioms TensorLimits.Machine.leaf
+
+-- Geometry/MachineObstruction.lean
+#print axioms TensorLimits.Machine.machine_predicts
+#print axioms TensorLimits.Machine.proposition_8_1
+#print axioms TensorLimits.Machine.worst_time
+#print axioms TensorLimits.Machine.superpolynomial
+#print axioms TensorLimits.Machine.removes_padding
+#print axioms TensorLimits.Machine.expected_time
+
+-- Geometry/MachinePrediction.lean
+#print axioms TensorLimits.Machine.sources_cost
+#print axioms TensorLimits.Machine.initial_symbols
+#print axioms TensorLimits.Machine.choose_tape
+#print axioms TensorLimits.Machine.exact_feasible
+#print axioms TensorLimits.Machine.prediction_of_simulation
+#print axioms TensorLimits.Machine.prediction_time
+#print axioms TensorLimits.Machine.no_polynomial
+
+-- Geometry/MachineRecursion.lean
+#print axioms TensorLimits.Machine.Window.weaken
+#print axioms TensorLimits.Machine.half
+#print axioms TensorLimits.Machine.double
+#print axioms TensorLimits.Machine.dyadic
+
+-- Geometry/MachineSimulation.lean
+#print axioms TensorLimits.Machine.initial_window
+#print axioms TensorLimits.Machine.cost_bound
+#print axioms TensorLimits.Machine.simulation
+
+-- Geometry/MachineTime.lean
+#print axioms TensorLimits.Machine.half_scale
+#print axioms TensorLimits.Machine.time_bound
+#print axioms TensorLimits.Machine.power_dominates
+#print axioms TensorLimits.Machine.excludes_polynomial
+
+-- Geometry/MachineWindow.lean
+#print axioms TensorLimits.Machine.const_mem
+#print axioms TensorLimits.Machine.run_add
+#print axioms TensorLimits.Machine.drift
+#print axioms TensorLimits.Machine.quiet
+#print axioms TensorLimits.Machine.off_range
+#print axioms TensorLimits.Machine.sector_spec
+#print axioms TensorLimits.Machine.block_fin
+#print axioms TensorLimits.Machine.build_window
 
 -- Geometry/MaskBinary.lean
 #print axioms TensorLimits.MaskBinary.pack_succ
@@ -1151,6 +1466,16 @@ import Geometry
 #print axioms TensorLimits.Shapes.shape_count
 #print axioms TensorLimits.Shapes.outputs_bound
 #print axioms TensorLimits.Shapes.count
+
+-- Geometry/SignMixture.lean
+#print axioms TensorLimits.Tails.tilt_sum
+#print axioms TensorLimits.Tails.tilt_mixed
+#print axioms TensorLimits.Tails.tilt_covariance
+#print axioms TensorLimits.Tails.mixture_variance
+
+-- Geometry/SignTail.lean
+#print axioms TensorLimits.Tails.tilt_score
+#print axioms TensorLimits.Tails.sign_tail
 
 -- Geometry/Simultaneous.lean
 #print axioms TensorLimits.Trade.nested

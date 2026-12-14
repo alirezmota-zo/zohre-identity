@@ -3,14 +3,43 @@
 **Ali Reza Motavalli MBBS MA MSc MHPE**  
 Lean 4 sources accompanying the manuscript dated 15 December 2026
 
-**Partial formalisation.** [Coverage](COVERAGE.md) lists all 35 numbered results. Thirteen have proofs of the indicated formulations. The other 22 are conditional or partial. The 1,710 public theorems and lemmas include intermediate steps.
+**Partial formalisation.** [Coverage](COVERAGE.md) lists all 35 numbered results. Sixteen have proofs of the indicated formulations. The other 19 are conditional or partial. The 1,925 public theorems and lemmas include intermediate steps.
 
 The input is the 39-page file `Tensor-Limits.pdf` with SHA-256
 `2b6f0001e319a0c677f17c4f0927fea6bc269f1853845274a41a97e70c941718`.
 
 ## Results in this revision
 
-The following are finite Lean statements. Each linked file contains the definitions or proofs, and [the statement report](reports/statements.txt) prints the types of 191 selected declarations. The [coverage table](COVERAGE.md) lists the missing parts of the manuscript separately.
+The following are finite Lean statements. Each linked file contains the definitions or proofs, and [the statement report](reports/statements.txt) prints the types of 239 selected declarations. The [coverage table](COVERAGE.md) lists the missing parts of the manuscript separately.
+
+### A one-copy rank saving proves Theorem 2.2
+
+Every rational cube of side $d\ge 2$ has rank strictly below $d^2$. A zero line saves a term in the ordinary slicing bound. Otherwise choose a slice and a rational linear functional nonzero on every row of that slice. For each row position, subtract multiples of its chosen row from all the other slices until the residual rows lie in the kernel of the functional. The chosen rows and all their multiples cost $d$ products in total. The remaining $d-1$ slices each need at most $d-1$ products.
+
+The [strict rank bound](geometry/Geometry/BlockStrict.lean) gives a direct proof of [Theorem 2.2](geometry/Geometry/BlockTheorem.lean). If $r=\max(1,R(S))$, then $m\ge Dr$ implies $D R(S^{\otimes m})\le d^{2m}$. This follows from $mr^m\le r(r+1)^m$ and $r+1\le d^2$. Taking a maximum of the resulting thresholds on a finite catalogue prefix is sufficient. The proof also gives the [upper bound in Corollary 2.3](geometry/Geometry/BlockDyadic.lean) for an explicit catalogue. It gives no uniform power saving for the varying bases in Theorem 2.4.
+
+### A common squaring chain proves Theorem 12.4
+
+Write $L=\lfloor\log_2 n\rfloor+9$. For each integer modulus $w\ge 2$, real $K\ge256$, $n\ge200$ and integer target table, [the shared circuit](geometry/Geometry/ChainTheorem.lean) gives
+$$
+r\le 1100L,\qquad b\le C_{w,K}2^nL^5.
+$$
+
+The proof [pairs identical interpolation vectors](geometry/Geometry/ChainSelect.lean) in the linear forms at levels $2j+1$ and $2j+2$. For a group with positive tag weight $l$, the decoder selects height $2j+1+\lceil\log_2 l\rceil$. The two levels contributing to the leading term therefore carry a common vector. A [finite-difference calculation](geometry/Geometry/ChainDual.lean) recovers the earlier interpolation matrix up to positive row factors. The empty tag is handled separately. This enables the use of Lemma 12.3 without a new random interpolation argument. The [circuit model](geometry/Geometry/ChainCost.lean) charges every multiplication of two available affine combinations and retains its result for subsequent gates.
+
+### From prediction time to arithmetic cost
+
+[Proposition 8.1](geometry/Geometry/MachineObstruction.lean) starts with a finite-state machine whose heads move at most one cell per step. A [recursive simulation](geometry/Geometry/MachineSimulation.lean) routes windows of tape symbols to the two half-length runs. At each scale the total routing cost is linear in time. Fixing a random tape with at least the average success and compiling the Boolean gates gives an arithmetic predictor with at most $C t\lfloor\log_2 t\rfloor$ gates. The constant depends on the machine. The [expected-time argument](geometry/Geometry/MachineExpected.lean) uses half the original advantage after truncation.
+
+### Boolean prediction at every advantage
+
+For $D=2^n$, $m=\eta^2 D$ and $S=\max(1,m/\log_2(n+m))$, the [random-table part of Theorem 8.4](geometry/Geometry/FibreTheorem.lean) gives
+$$
+S/28\le C_T(\eta)\le 10^7S
+$$
+simultaneously for $0<\eta\le 1/2$. The exceptional fraction is at most $1/(1+\lfloor\log_2 n\rfloor)$ for $\lfloor\log_2 n\rfloor\ge128$. The threshold is asymptotic. The upper witnesses use AND, OR and NOT. The lower estimate even permits every binary gate.
+
+The two predictors use [fibre majorities](geometry/Geometry/FibreMajority.lean) and [signed coordinates](geometry/Geometry/FibreLiteral.lean). For the latter a [product of linear weights](geometry/Geometry/SignMixture.lean) over independent signs has mean one. Orthogonality bounds the mixed second moments by one, so a large mixture forces some coordinate to predict well. The [integer selector](geometry/Geometry/FibreSelected.lean) searches for a qualifying table. Its [work bounds](geometry/Geometry/FibreWork.lean) count table–circuit tests and recursive wire visits. The implementation enumerates lists, and the proofs do not bound its working space or the bit cost of enumeration. The full joint selection claim in Theorem 8.4 remains open.
 
 ### One description for every row subset
 
@@ -115,7 +144,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The check script regenerates the module imports and axiom queries from the source files, then checks the reports for unexpected dependencies. The reports cover public declarations introduced with `theorem` and `lemma`. Private lemmas used by those results are reached through the dependency traversal. An axiom report does not rule out a strong hypothesis in a theorem's type. For example, the upper estimate of Theorem 2.2 explicitly accepts `FixedPowerBound`.
+The check script regenerates the module imports and axiom queries from the source files, then checks the reports for unexpected dependencies. The reports cover public declarations introduced with `theorem` and `lemma`. Private lemmas used by those results are reached through the dependency traversal. An axiom report does not rule out a strong hypothesis in a theorem's type. For example, the lower estimate in `Controlled.exhaustive_window` explicitly accepts `FiniteTest`.
 
 - [Standard-library dependencies](reports/stdlib-axioms.txt)
 - [Mathlib-dependent proofs](reports/geometry-axioms.txt)

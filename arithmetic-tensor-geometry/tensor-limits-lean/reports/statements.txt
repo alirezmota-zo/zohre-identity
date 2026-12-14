@@ -1329,3 +1329,334 @@ TensorLimits.MaskRational.packing {r s : ℕ} {X : Type} [Fintype X] (A : Matrix
   (b : X → ↥I → ℤ) (hb : ∀ (x : X) (i : ↥I), b x i = 0 ∨ b x i = 1) (hi : Function.Injective b)
   (h : ∀ (x : X), ∃ (u : ↥I → ℚ), TensorLimits.RatioPivot.proj A I u ∧ ∀ (i : ↥I), |u i - ↑(b x i)| ≤ 1 / 8) :
   Fintype.card X ≤ 3 ^ s
+TensorLimits.Blocks.project_rows {n : ℕ} (T : TensorLimits.Blocks.Cube n) (a : Fin n) (t : Fin n → ℚ)
+  (h : ∀ (j : Fin n), ∑ k : Fin n, t k * T a j k ≠ 0) : TensorLimits.Blocks.rank T ≤ n + (n - 1) * (n - 1)
+TensorLimits.Blocks.strict_rank {n : ℕ} (T : TensorLimits.Blocks.Cube n) (hn : 2 ≤ n) :
+  TensorLimits.Blocks.rank T < n * n
+TensorLimits.Blocks.decay (B : TensorLimits.Blocks.Base) (h : TensorLimits.Blocks.rank B.S < B.d * B.d) (D : ℕ) :
+  ∃ (m₀ : ℕ), ∀ m ≥ m₀, D * TensorLimits.Blocks.rank (B.power m) ≤ B.d ^ m * B.d ^ m
+TensorLimits.Blocks.uniform_strict {C : TensorLimits.Blocks.Catalogue} (I D : ℕ) :
+  ∃ (A : ℕ), ∀ {N : ℕ} (b : TensorLimits.Blocks.Block C N), b.idx ≤ I → A < b.width → D * b.charge ≤ b.square
+TensorLimits.Blocks.theorem_2_2 {C : TensorLimits.Blocks.Catalogue} {side : ℕ → ℕ}
+  (bs : (n : ℕ) → List (TensorLimits.Blocks.Block C (side n)))
+  (sumBound :
+    ∃ (K : ℕ) (n₀ : ℕ),
+      ∀ n ≥ n₀, TensorLimits.Blocks.mass TensorLimits.Blocks.Block.square (bs n) ≤ K * (side n * side n))
+  (tight : TensorLimits.Blocks.Tight side bs)
+  (bounded :
+    ∀ (A : ℕ),
+      TensorLimits.Blocks.Subquadratic side fun (n : ℕ) =>
+        TensorLimits.Blocks.mass (TensorLimits.Blocks.Block.small A) (bs n)) :
+  TensorLimits.Blocks.Subquadratic side fun (n : ℕ) => TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble (bs n))
+TensorLimits.Blocks.theorem_2_2_witness {C : TensorLimits.Blocks.Catalogue} {p q u v : ℕ} (hp : p > 0) (hv : v > 0)
+  (I : ℕ) :
+  ∃ (N₀ : ℕ),
+    ∀ N ≥ N₀,
+      ∀ (bs : List (TensorLimits.Blocks.Block C N)),
+        v * TensorLimits.Blocks.mass TensorLimits.Blocks.Block.width bs ≤ u * N →
+          p * (N * N) ≤ q * TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble bs) →
+            ∃ b ∈ bs, TensorLimits.Blocks.Witness p q u v N b ∧ I < b.idx
+TensorLimits.Blocks.theorem_2_2_exact {C : TensorLimits.Blocks.Catalogue}
+  (bs : (n : ℕ) → List (TensorLimits.Blocks.Block C (2 ^ n)))
+  (sumBound :
+    ∃ (K : ℕ) (n₀ : ℕ),
+      ∀ n ≥ n₀, TensorLimits.Blocks.mass TensorLimits.Blocks.Block.square (bs n) ≤ K * (2 ^ n * 2 ^ n))
+  (tight : TensorLimits.Blocks.Tight (fun (n : ℕ) => 2 ^ n) bs)
+  (bounded :
+    ∀ (A : ℕ),
+      TensorLimits.Blocks.Subquadratic (fun (n : ℕ) => 2 ^ n) fun (n : ℕ) =>
+        TensorLimits.Blocks.mass (TensorLimits.Blocks.Block.small A) (bs n))
+  (binary : ∀ (n : ℕ), TensorLimits.Blocks.Binary (TensorLimits.Blocks.assemble (bs n))) (t : ℕ) :
+  ∃ (n₀ : ℕ),
+    ∀ n ≥ n₀,
+      ∃ (M : ℕ),
+        t * M ≤ 2 ^ n * 2 ^ n ∧ ∀ (q : ℕ), TensorLimits.Blocks.ExactReading (TensorLimits.Blocks.assemble (bs n)) q M
+TensorLimits.Blocks.dyadic_direct {C : TensorLimits.Blocks.Catalogue}
+  (bs : (n : ℕ) → List (TensorLimits.Blocks.Block C (2 ^ n)))
+  (ordered : ∀ (n : ℕ), List.Pairwise (fun (x y : TensorLimits.Blocks.Block C (2 ^ n)) => x.idx < y.idx) (bs n))
+  (start : ∀ (n : ℕ), ∀ b ∈ bs n, 0 < b.idx) (slot : ∀ (n : ℕ), ∀ b ∈ bs n, 2 ^ b.idx * b.width ≤ 2 ^ n) :
+  TensorLimits.Blocks.Subquadratic (fun (n : ℕ) => 2 ^ n) fun (n : ℕ) =>
+    TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble (bs n))
+TensorLimits.Controlled.exhaustive_full : TensorLimits.Persistence.FullSlots TensorLimits.Controlled.exhaustive
+TensorLimits.Controlled.exhaustive_upper (t : ℕ) :
+  ∃ (n₀ : ℕ),
+    ∀ n ≥ n₀,
+      ∃ (M : ℕ),
+        t * M ≤ 2 ^ n * 2 ^ n ∧ ∀ (q : ℕ), TensorLimits.Blocks.ExactReading (TensorLimits.Controlled.exhaustive n) q M
+TensorLimits.Controlled.exhaustive_window {mode : TensorLimits.Persistence.Mode}
+  (test : TensorLimits.Persistence.FiniteTest mode) :
+  (TensorLimits.Blocks.Subquadratic (fun (n : ℕ) => 2 ^ n) fun (n : ℕ) =>
+      TensorLimits.Blocks.rank (TensorLimits.Controlled.exhaustive n)) ∧
+    ∀ (u v : ℕ),
+      TensorLimits.Persistence.Below u v →
+        ∃ (n₀ : ℕ),
+          ∀ n ≥ n₀,
+            ∀ (q : ℕ),
+              0 < q →
+                TensorLimits.Persistence.Coupled mode (TensorLimits.Controlled.exhaustive n) q 0
+                    (TensorLimits.Blocks.rank (TensorLimits.Controlled.exhaustive n)) ∧
+                  ∀ (b M : ℕ),
+                    TensorLimits.Persistence.Coupled mode (TensorLimits.Controlled.exhaustive n) q b M →
+                      2 ^ (u * n) * (q + 3 * n) ^ v ≤ (M * (q + 3 * n + b)) ^ v
+TensorLimits.Controlled.controlled_subquadratic :
+  TensorLimits.Blocks.Subquadratic (fun (n : ℕ) => 2 ^ n) fun (n : ℕ) =>
+    TensorLimits.Blocks.rank (TensorLimits.Controlled.family n)
+TensorLimits.Machine.simulation {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) :
+  ∃ (C : ℕ),
+    ∀ {X : Type} (c : X → TensorLimits.Machine.Config I Q Γ) (t : ℕ),
+      1 ≤ t →
+        ∀ (L : Set (X → Prop)),
+          (fun (x : X) => True) ∈ L →
+            (fun (x : X) => False) ∈ L →
+              (∀ (x : X) (i : I), (c x).head i = 0) →
+                (∀ (x y : X), (c x).state = (c y).state) →
+                  (∀ (i : I) (j : ℤ) (a : Γ), (fun (x : X) => (c x).tape i j = a) ∈ L) →
+                    ∃ (M : Set (X → Prop)),
+                      TensorLimits.Machine.Adds L M (C * t * (t.log2 + 1)) ∧
+                        (fun (x : X) => TensorLimits.Machine.signal m t (c x)) ∈ M
+TensorLimits.Machine.proposition_8_1 {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) :
+  ∃ (D : ℕ),
+    ∀ {n t : ℕ} {T : TensorLimits.Machine.Address n → Bool} {η : ℝ},
+      2 ≤ n →
+        n ≤ t →
+          TensorLimits.Machine.Forecast m t T η →
+            ∀ (b : ℕ) (w : ℤ) (K : ℝ),
+              0 ≤ K →
+                TensorLimits.Machine.Feasible T b η w K (TensorLimits.Machine.ST T b η w K) ∧
+                  TensorLimits.Machine.ST T b η w K ≤ D * t * t.log2
+TensorLimits.Machine.worst_time {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) (A : ℕ) :
+  ∃ (C : ℕ),
+    ∀ {n t : ℕ} {T : TensorLimits.Machine.Address n → Bool} {η : ℝ} {b : ℕ} {w : ℤ} {K : ℝ},
+      2 ≤ n →
+        n ≤ t →
+          TensorLimits.Machine.Forecast m t T η →
+            0 ≤ K → 2 ^ (n / 2) ≤ A * TensorLimits.Machine.ST T b η w K → 2 ^ (n / 2) ≤ C * n * t
+TensorLimits.Machine.superpolynomial {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) (d B A : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {t : ℕ} {T : TensorLimits.Machine.Address n → Bool} {η : ℝ} {b : ℕ} {w : ℤ} {K : ℝ},
+      n ≤ t →
+        TensorLimits.Machine.Forecast m t T η →
+          0 ≤ K → 2 ^ (n / 2) ≤ A * TensorLimits.Machine.ST T b η w K → B * n ^ d < t
+TensorLimits.Machine.average_forecast {I Q Γ : Type} {n : ℕ} {η E : ℝ} {m : TensorLimits.Machine.Machine I Q Γ}
+  {T : TensorLimits.Machine.Address n → Bool} (h : TensorLimits.Machine.AverageForecast m E T η) (hn : 1 ≤ n)
+  (hη : 0 < η) : TensorLimits.Machine.Forecast m (max n ⌈2 * E / η⌉₊) T (η / 2)
+TensorLimits.Machine.expected_time {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) (A : ℕ) :
+  ∃ (C : ℕ),
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ {T : TensorLimits.Machine.Address n → Bool} {η E : ℝ} {b : ℕ} {w : ℤ} {K : ℝ},
+        0 < η →
+          TensorLimits.Machine.AverageForecast m E T η →
+            0 ≤ K → 2 ^ (n / 2) ≤ A * TensorLimits.Machine.ST T b (η / 2) w K → η * 2 ^ (n / 2) ≤ 4 * ↑C * ↑n * E
+TensorLimits.BooleanPrediction.exact_boolean (n : ℕ) (T : TensorLimits.Shapes.Input n → Bool) :
+  ∃ (s : ℕ) (C : TensorLimits.BooleanPrediction.Code n s),
+    TensorLimits.BooleanPrediction.Legal C ∧
+      TensorLimits.BooleanPrediction.Standard C ∧
+        TensorLimits.BooleanPrediction.eval C = T ∧ max 1 s * (n + 1) ≤ 32 * 2 ^ n
+TensorLimits.BooleanPrediction.literal_code (d j : ℕ) (f : TensorLimits.Shapes.Input d → Fin j × Bool) :
+  ∃ (s : ℕ),
+    max 1 s ≤ 8 * 2 ^ d ∧
+      ∃ (C : TensorLimits.BooleanPrediction.Code (d + j) s),
+        TensorLimits.BooleanPrediction.Legal C ∧
+          TensorLimits.BooleanPrediction.Standard C ∧
+            TensorLimits.BooleanPrediction.eval C = fun (x : TensorLimits.Shapes.Input (d + j)) =>
+              TensorLimits.BooleanPrediction.literal (f (TensorLimits.BooleanPrediction.prefix x))
+                (TensorLimits.BooleanPrediction.suffix x)
+TensorLimits.BooleanPrediction.prefix_code (d j : ℕ) (f : TensorLimits.Shapes.Input d → Bool) :
+  ∃ (s : ℕ),
+    max 1 s * (d + 1) ≤ 32 * 2 ^ d ∧
+      ∃ (C : TensorLimits.BooleanPrediction.Code (d + j) s),
+        TensorLimits.BooleanPrediction.Legal C ∧
+          TensorLimits.BooleanPrediction.Standard C ∧
+            TensorLimits.BooleanPrediction.eval C = fun (x : TensorLimits.Shapes.Input (d + j)) =>
+              f (TensorLimits.BooleanPrediction.prefix x)
+TensorLimits.Tails.mixture_variance {α ι : Type} [Fintype α] [DecidableEq α] [Fintype ι] (a : ℝ) (ha : 0 ≤ a)
+  (hb : a ≤ 1) (p : ι → α → Bool) (hp : ∀ (i j : ι), i ≠ j → TensorLimits.Tails.score (p i) (p j) = 0) :
+  ∑ T : α → Bool, (TensorLimits.Tails.mixture a p T - ↑(Fintype.card ι)) ^ 2 ≤
+    2 ^ Fintype.card α * ↑(Fintype.card ι) * Real.exp (a ^ 2 * ↑(Fintype.card α))
+TensorLimits.Tails.sign_tail {α ι : Type} [Fintype α] [DecidableEq α] [Fintype ι] (p : ι → α → Bool)
+  (hp : ∀ (i j : ι), i ≠ j → TensorLimits.Tails.score (p i) (p j) = 0) (k : ℕ) (hk : 16 ≤ k) (hf : k ≤ Fintype.card α) :
+  ↑{T : α → Bool | ¬∃ (i : ι), √(↑k * ↑(Fintype.card α)) ≤ 16 * TensorLimits.Tails.score (p i) T}.card *
+      ↑(Fintype.card ι) ≤
+    2 ^ Fintype.card α * 4 * 4 ^ k
+TensorLimits.Tails.many_majorities {α : Type} [Fintype α] [DecidableEq α] (p : α → Bool) :
+  2 ^ Fintype.card α ≤ 16 * ↑{T : α → Bool | ↑(Fintype.card α) ≤ 4 * TensorLimits.Tails.score p T ^ 2}.card
+TensorLimits.BooleanPrediction.literal_level (d j k : ℕ) (hj : 0 < j) (hk : 16 ≤ k) (hf : k ≤ 2 ^ j) :
+  ∃ (bad : Finset (TensorLimits.Shapes.Input (d + j) → Bool)),
+    bad.card * j ≤ 8 * 4 ^ k * 2 ^ 2 ^ (d + j) ∧
+      ∀ T ∉ bad,
+        ∀ (η : ℝ),
+          0 < η →
+            η ≤ 1 / 2 →
+              4096 * (η ^ 2 * 2 ^ (d + j)) ≤ 2 ^ d * ↑k →
+                ∃ (s : ℕ),
+                  max 1 s ≤ 8 * 2 ^ d ∧
+                    ∃ (C : TensorLimits.BooleanPrediction.Code (d + j) s),
+                      TensorLimits.BooleanPrediction.Legal C ∧
+                        TensorLimits.BooleanPrediction.Standard C ∧
+                          (1 / 2 + η) * 2 ^ (d + j) ≤
+                            ↑(TensorLimits.Tails.hits (TensorLimits.BooleanPrediction.eval C) T)
+TensorLimits.BooleanPrediction.majority_level (d j : ℕ) :
+  ∃ (bad : Finset (TensorLimits.Shapes.Input (d + j) → Bool)),
+    bad.card * 2 ^ d ≤ 1024 * 2 ^ 2 ^ (d + j) ∧
+      ∀ T ∉ bad,
+        ∀ (η : ℝ),
+          0 < η →
+            η ≤ 1 / 2 →
+              16384 * (η ^ 2 * 2 ^ (d + j)) ≤ 2 ^ d →
+                ∃ (s : ℕ),
+                  max 1 s * (d + 1) ≤ 32 * 2 ^ d ∧
+                    ∃ (C : TensorLimits.BooleanPrediction.Code (d + j) s),
+                      TensorLimits.BooleanPrediction.Legal C ∧
+                        TensorLimits.BooleanPrediction.Standard C ∧
+                          (1 / 2 + η) * 2 ^ (d + j) ≤
+                            ↑(TensorLimits.Tails.hits (TensorLimits.BooleanPrediction.eval C) T)
+TensorLimits.BooleanPrediction.all_fibres (n : ℕ) (hn : 128 ≤ n.log2) :
+  ∃ (B : Finset (TensorLimits.Shapes.Input n → Bool)),
+    B.card * (n.log2 + 1) ≤ 2 ^ 2 ^ n ∧
+      ∀ T ∉ B,
+        (∀ d ≤ n.log2, TensorLimits.BooleanPrediction.LitOK d (n.log2 / 8) T) ∧
+          (∀ (d : ℕ), n.log2 ≤ d → d ≤ n → TensorLimits.BooleanPrediction.MajOK d T) ∧
+            ∀ (η : ℝ),
+              0 < η →
+                η ≤ 1 / 2 →
+                  TensorLimits.BooleanPrediction.scale n (η ^ 2 * 2 ^ n) ≤
+                    28 * ↑(TensorLimits.BooleanPrediction.leastCost T η)
+TensorLimits.BooleanPrediction.theorem_8_4_random (n : ℕ) (hn : 128 ≤ n.log2) :
+  ∃ (B : Finset (TensorLimits.Shapes.Input n → Bool)),
+    B.card * (n.log2 + 1) ≤ 2 ^ 2 ^ n ∧ ∀ T ∉ B, TensorLimits.BooleanPrediction.SharpBoolean T
+TensorLimits.BooleanPrediction.SharpBoolean.window {n : ℕ} {T : TensorLimits.Shapes.Input n → Bool}
+  (ht : TensorLimits.BooleanPrediction.SharpBoolean T) (η : ℝ) (hp : 0 < η) (he : η ≤ 1 / 2) :
+  TensorLimits.BooleanPrediction.scale n (η ^ 2 * 2 ^ n) ≤ 28 * ↑(TensorLimits.BooleanPrediction.leastCost T η) ∧
+    ↑(TensorLimits.BooleanPrediction.leastCost T η) ≤ 10000000 * TensorLimits.BooleanPrediction.scale n (η ^ 2 * 2 ^ n)
+TensorLimits.BooleanPrediction.common_sharp (n : ℕ) (hn : 128 ≤ n.log2) :
+  ∃ (B : Finset (TensorLimits.Shapes.Input n → Bool)),
+    B.card * (n.log2 + 1) ≤ 4 * 2 ^ 2 ^ n ∧
+      ∀ T ∉ B, TensorLimits.BooleanPrediction.SharpBoolean T ∧ TensorLimits.CommonTables.Hard T
+TensorLimits.BooleanPrediction.common_sharp_exists (n : ℕ) (hn : 128 ≤ n.log2) :
+  ∃ (T : TensorLimits.Shapes.Input n → Bool),
+    TensorLimits.BooleanPrediction.SharpBoolean T ∧ TensorLimits.CommonTables.Hard T
+TensorLimits.BooleanPrediction.fibre_checked_iff {n : ℕ} (T : TensorLimits.Shapes.Input n → Bool) :
+  TensorLimits.BooleanPrediction.FibreChecked T ↔
+    TensorLimits.BooleanPrediction.Checked T ∧
+      (∀ d ≤ n.log2, TensorLimits.BooleanPrediction.LitOK d (n.log2 / 8) T) ∧
+        ∀ (d : ℕ), n.log2 ≤ d → d ≤ n → TensorLimits.BooleanPrediction.MajOK d T
+TensorLimits.BooleanPrediction.fibre_selected (n : ℕ) (hn : 128 ≤ n.log2) :
+  ∃ (T : TensorLimits.Shapes.Input n → Bool),
+    TensorLimits.BooleanPrediction.fibreSearch n = some T ∧
+      TensorLimits.BooleanPrediction.Checked T ∧ TensorLimits.BooleanPrediction.SharpBoolean T
+TensorLimits.BooleanPrediction.fibre_work (n : ℕ) (hn : 2 ≤ n) :
+  TensorLimits.BooleanPrediction.selectorTests n ≤ 2 ^ (2009 * 2 ^ n)
+TensorLimits.BooleanPrediction.selector_evaluations (n : ℕ) (hn : 2 ≤ n) :
+  ∃ (V : ℕ),
+    TensorLimits.BooleanPrediction.selectorTests n * V ≤ 2 ^ (2043 * 2 ^ n) ∧
+      ∀ s ≤ 32 * 2 ^ n,
+        ∀ (C : TensorLimits.BooleanPrediction.Code n s) (T : TensorLimits.Shapes.Input n → Bool),
+          (TensorLimits.BooleanPrediction.measuredHits C T).1 =
+              TensorLimits.Tails.hits (TensorLimits.BooleanPrediction.eval C) T ∧
+            (TensorLimits.BooleanPrediction.measuredHits C T).2 ≤ V
+TensorLimits.BooleanPrediction.sharp_time {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) :
+  ∃ (C : ℕ),
+    ∀ {n t : ℕ} {T : TensorLimits.Shapes.Input n → Bool} {η : ℝ},
+      2 ≤ n →
+        n ≤ t →
+          TensorLimits.BooleanPrediction.SharpBoolean T →
+            TensorLimits.Machine.Forecast m t T η → 0 < η → η ≤ 1 / 2 → η ^ 2 * 2 ^ n ≤ ↑C * ↑n ^ 2 * ↑t
+TensorLimits.BooleanPrediction.sharp_mean {I Q Γ : Type} [Fintype I] [Fintype Q] [Fintype Γ]
+  (m : TensorLimits.Machine.Machine I Q Γ) :
+  ∃ (C : ℕ),
+    ∀ (η : ℝ),
+      0 < η →
+        η ≤ 1 / 2 →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ {T : TensorLimits.Shapes.Input n → Bool} {E : ℝ},
+              TensorLimits.BooleanPrediction.SharpBoolean T →
+                TensorLimits.Machine.AverageForecast m E T η → η ^ 3 * 2 ^ n ≤ ↑C * ↑n ^ 2 * E
+TensorLimits.WalshDecode.diff_product {q : ℕ} (z : TensorLimits.Walsh.Tag q) (F G : TensorLimits.Walsh.Tag q → ℤ) :
+  (TensorLimits.WalshDecode.diff z fun (x : TensorLimits.Walsh.Tag q) => F x * G x) =
+    ∑ p ∈ TensorLimits.WalshDecode.splits z, TensorLimits.WalshDecode.diff p.1 F * TensorLimits.WalshDecode.diff p.2 G
+TensorLimits.WalshDecode.cTree_pos {q : ℕ} (f : ℕ) (z : TensorLimits.Walsh.Tag q)
+  (hl : 2 ^ f ≤ 2 * TensorLimits.WalshDecode.wt z) (hu : TensorLimits.WalshDecode.wt z ≤ 2 ^ f) :
+  0 < TensorLimits.WalshDecode.cTree f z
+TensorLimits.WalshDecode.cTree_bound {q : ℕ} (f : ℕ) (z : TensorLimits.Walsh.Tag q) :
+  TensorLimits.WalshDecode.cTree f z ≤ 2 ^ ((2 * q + 1) * 2 ^ f)
+TensorLimits.WalshDecode.tower_dual {q g H : ℕ} (U : Fin q → ℕ) (hU : ∀ (i : Fin q), 1 ≤ U i) (v : ℕ → Fin q → ℤ)
+  (u f : ℕ) (hu : 1 ≤ u) (hg : H * (u + f) + H ≤ g) (z : TensorLimits.Walsh.Tag q) :
+  TensorLimits.WalshDecode.Peel g H (TensorLimits.WalshDecode.grade U z)
+    ((u - 1) * TensorLimits.WalshDecode.wt z + 2 ^ f)
+    (TensorLimits.WalshDecode.diff z (TensorLimits.WalshDecode.tower g H U v (u + f)))
+    (TensorLimits.WalshDecode.dualLead v u f z)
+TensorLimits.WalshDecode.dual_special {q : ℕ} (v : ℕ → Fin q → ℤ) (u : ℕ) (hv : v (u + 1) = v u) (f : ℕ)
+  (z : TensorLimits.Walsh.Tag q) :
+  TensorLimits.WalshDecode.dualLead v u f z =
+    ↑(TensorLimits.WalshDecode.cTree f z) * TensorLimits.WalshDecode.mult (v u) z
+TensorLimits.WalshDecode.select_rows {q B : ℕ} {u : Fin q → ℤ} (hu : ∀ (i : Fin q), 0 < u i)
+  {ws : List (TensorLimits.Isolation.Draw q (2 ^ B))} (hlen : ws.length = 256 * (q + 9)) {g H : ℕ}
+  (hg : H * TensorLimits.WalshDecode.chainLength q ≤ g) (a d : ℕ) :
+  ∃ (v : ℕ → Fin q → ℤ) (F :
+    TensorLimits.Decode.Bits (a + q) → TensorLimits.WalshDecode.Col a (TensorLimits.WalshDecode.chainLength q) → ℤ) (R :
+    TensorLimits.Decode.Bits (a + q) → TensorLimits.WalshDecode.Col a (TensorLimits.WalshDecode.chainLength q) → ℤ) (C :
+    TensorLimits.Walsh.Tag q → ℕ) (pick : ℕ → Fin ws.length → Fin (TensorLimits.WalshDecode.chainLength q)),
+    (∀ (z : TensorLimits.Walsh.Tag q), 0 < C z) ∧
+      (∀ (z : TensorLimits.Walsh.Tag q), C z ≤ 2 ^ ((2 * q + 1) * (2 * q))) ∧
+        (∀ (x : TensorLimits.Decode.Bits (a + q)) (j : TensorLimits.WalshDecode.Col a ws.length),
+            F x (pick (TensorLimits.WalshDecode.wt (TensorLimits.WalshDecode.rightBits x)) j.1, j.2) =
+              TensorLimits.WalshDecode.cLeading d C ws x j) ∧
+          ∀ (x : TensorLimits.Decode.Bits (a + q))
+            (j : TensorLimits.WalshDecode.Col a (TensorLimits.WalshDecode.chainLength q)),
+            TensorLimits.Decode.Bits.transform
+                (TensorLimits.WalshDecode.chainTerm (g * (q + 1)) g H d (TensorLimits.WalshDecode.Utag u) v j) x =
+              2 ^
+                  (g * TensorLimits.WalshDecode.cGroup u x -
+                    H * TensorLimits.WalshDecode.cScore (↑j.1) (TensorLimits.WalshDecode.cGroup u x % (q + 1))) *
+                (F x j + 2 ^ H * R x j)
+TensorLimits.WalshDecode.cGroup_integer {n q a B d H R J : ℕ} {u : Fin q → ℤ} (hu : ∀ (i : Fin q), 0 < u i) (hd : a ≤ d)
+  (hd' : d + 1 ≤ 2 ^ H) {C : TensorLimits.Walsh.Tag q → ℕ} (hC : ∀ (z : TensorLimits.Walsh.Tag q), 0 < C z)
+  (hC' : ∀ (z : TensorLimits.Walsh.Tag q), C z ≤ 2 ^ R) {ws : List (TensorLimits.Isolation.Draw q (2 ^ B))}
+  (p : Fin (2 ^ q) ≃ TensorLimits.Walsh.Tag q)
+  (hsol :
+    ∀ (i : Fin (2 ^ (a + 1))),
+      TensorLimits.Interpolation.Solves (TensorLimits.Interpolation.rowPicker ⇑p)
+        (TensorLimits.Interpolation.walshMatrix a u ↑↑i) ws n)
+  (F : TensorLimits.Decode.Bits (a + q) → TensorLimits.WalshDecode.Col a J → ℤ) (pick : ℕ → Fin ws.length → Fin J)
+  (hF :
+    ∀ (x : TensorLimits.Decode.Bits (a + q)) (j : TensorLimits.WalshDecode.Col a ws.length),
+      F x (pick (TensorLimits.WalshDecode.wt (TensorLimits.WalshDecode.rightBits x)) j.1, j.2) =
+        TensorLimits.WalshDecode.cLeading d C ws x j)
+  (t : ℕ) (ht : t < (q + 1) * 2 ^ (a + 1)) (z : TensorLimits.Decode.Bits (a + q) → ℤ) :
+  ∃ (c : TensorLimits.WalshDecode.Col a J → ℤ) (r : ℤ),
+    ∀ (x : TensorLimits.Decode.Bits (a + q)),
+      TensorLimits.WalshDecode.cGroup u x = t →
+        TensorLimits.Decode.total (fun (j : TensorLimits.WalshDecode.Col a J) => F x j * c j) Finset.univ.toList =
+          (1 + 2 * r) * 2 ^ (n + H * (a + q) + R) * z x
+TensorLimits.WalshDecode.chain_cost {a q J : ℕ} (G g H d : ℕ) (U : Fin q → ℕ) (v : ℕ → Fin q → ℤ)
+  (c : TensorLimits.WalshDecode.Col a J → ℤ) :
+  TensorLimits.WalshDecode.SharedCost (TensorLimits.WalshDecode.chainExpression G g H (2 ^ d) U v c) (d + 2 * J + 1)
+TensorLimits.WalshDecode.chain_table (n : ℕ) (hn : 200 ≤ n) (w K : ℤ) (hw : 0 < w) (hk : 0 < K)
+  (T : TensorLimits.Decode.Bits n → ℤ) :
+  ∃ (q : ℕ) (a : ℕ),
+    a + q = n ∧
+      100 * 2 ^ q ≤ n ∧
+        n < 200 * 2 ^ q ∧
+          TensorLimits.WalshDecode.SharedReadsAt T w K
+            (TensorLimits.WalshDecode.chainG n q w K * ((q + 1) * 2 ^ (a + 1)))
+            (q + 8 + 2 * TensorLimits.WalshDecode.chainLength q + 1)
+TensorLimits.WalshDecode.chain_uniform (w : ℤ) (K : ℝ) (hw : 2 ≤ w) (hk : 256 ≤ K) (n : ℕ) :
+  n ≥ 200 →
+    ∀ (T : TensorLimits.Decode.Bits n → ℤ),
+      TensorLimits.WalshDecode.SharedReading T w K
+        (2048 * TensorLimits.WalshDecode.constantFactor w ⌈K⌉ * 2 ^ n * TensorLimits.WalshDecode.firstLog n ^ 5)
+        (1100 * TensorLimits.WalshDecode.firstLog n)
+TensorLimits.WalshDecode.theorem_12_4 (w : ℤ) (K : ℝ) (hw : 2 ≤ w) (hk : 256 ≤ K) :
+  ∃ (C : ℕ),
+    0 < C ∧
+      ∀ n ≥ 200,
+        ∀ (T : TensorLimits.Decode.Bits n → ℤ),
+          ∃ (b : ℕ) (r : ℕ),
+            TensorLimits.WalshDecode.SharedReading T w K b r ∧
+              b ≤ C * 2 ^ n * TensorLimits.WalshDecode.firstLog n ^ 5 ∧ r ≤ 1100 * TensorLimits.WalshDecode.firstLog n

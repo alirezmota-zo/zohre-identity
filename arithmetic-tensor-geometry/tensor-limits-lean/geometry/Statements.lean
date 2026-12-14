@@ -193,3 +193,59 @@ set_option pp.piBinderTypes true
 #check TensorLimits.ErrorMinor.denominator_det
 #check TensorLimits.ErrorMinor.real_case
 #check TensorLimits.MaskRational.packing
+
+-- Direct power-block obstruction and the full catalogue
+#check TensorLimits.Blocks.project_rows
+#check TensorLimits.Blocks.strict_rank
+#check TensorLimits.Blocks.decay
+#check TensorLimits.Blocks.uniform_strict
+#check TensorLimits.Blocks.theorem_2_2
+#check TensorLimits.Blocks.theorem_2_2_witness
+#check TensorLimits.Blocks.theorem_2_2_exact
+#check TensorLimits.Blocks.dyadic_direct
+#check TensorLimits.Controlled.exhaustive_full
+#check TensorLimits.Controlled.exhaustive_upper
+#check TensorLimits.Controlled.exhaustive_window
+#check TensorLimits.Controlled.controlled_subquadratic
+
+-- Computation time
+#check TensorLimits.Machine.simulation
+#check TensorLimits.Machine.proposition_8_1
+#check TensorLimits.Machine.worst_time
+#check TensorLimits.Machine.superpolynomial
+#check TensorLimits.Machine.average_forecast
+#check TensorLimits.Machine.expected_time
+
+-- Boolean prediction
+#check TensorLimits.BooleanPrediction.exact_boolean
+#check TensorLimits.BooleanPrediction.literal_code
+#check TensorLimits.BooleanPrediction.prefix_code
+#check TensorLimits.Tails.mixture_variance
+#check TensorLimits.Tails.sign_tail
+#check TensorLimits.Tails.many_majorities
+#check TensorLimits.BooleanPrediction.literal_level
+#check TensorLimits.BooleanPrediction.majority_level
+#check TensorLimits.BooleanPrediction.all_fibres
+#check TensorLimits.BooleanPrediction.theorem_8_4_random
+#check TensorLimits.BooleanPrediction.SharpBoolean.window
+#check TensorLimits.BooleanPrediction.common_sharp
+#check TensorLimits.BooleanPrediction.common_sharp_exists
+#check TensorLimits.BooleanPrediction.fibre_checked_iff
+#check TensorLimits.BooleanPrediction.fibre_selected
+#check TensorLimits.BooleanPrediction.fibre_work
+#check TensorLimits.BooleanPrediction.selector_evaluations
+#check TensorLimits.BooleanPrediction.sharp_time
+#check TensorLimits.BooleanPrediction.sharp_mean
+
+-- Shared squarings
+#check TensorLimits.WalshDecode.diff_product
+#check TensorLimits.WalshDecode.cTree_pos
+#check TensorLimits.WalshDecode.cTree_bound
+#check TensorLimits.WalshDecode.tower_dual
+#check TensorLimits.WalshDecode.dual_special
+#check TensorLimits.WalshDecode.select_rows
+#check TensorLimits.WalshDecode.cGroup_integer
+#check TensorLimits.WalshDecode.chain_cost
+#check TensorLimits.WalshDecode.chain_table
+#check TensorLimits.WalshDecode.chain_uniform
+#check TensorLimits.WalshDecode.theorem_12_4

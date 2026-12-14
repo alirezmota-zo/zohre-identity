@@ -153,7 +153,62 @@ Checked Geometry.MaskPacking
 Checked Geometry.MaskRational
 Checked Geometry.MaskColumns
 Checked Geometry.MaskEstimate
-Offline builds in fresh trees. The 26 added modules used the unchanged compiled dependencies. Axiom queries ran in batches.
+Checked Geometry.BlockDecay
+Checked Geometry.BlockDyadic
+Checked Geometry.BlockFunctional
+Checked Geometry.BlockSlice
+Checked Geometry.BlockStrict
+Checked Geometry.BlockTheorem
+Checked Geometry.BooleanBuild
+Checked Geometry.BooleanMean
+Checked Geometry.BooleanUpper
+Checked Geometry.ChainBase
+Checked Geometry.ChainBounds
+Checked Geometry.ChainCost
+Checked Geometry.ChainCount
+Checked Geometry.ChainDual
+Checked Geometry.ChainGrouped
+Checked Geometry.ChainLead
+Checked Geometry.ChainPeel
+Checked Geometry.ChainReading
+Checked Geometry.ChainRows
+Checked Geometry.ChainScore
+Checked Geometry.ChainSelect
+Checked Geometry.ChainSplit
+Checked Geometry.ChainSystem
+Checked Geometry.ChainTerm
+Checked Geometry.ChainTheorem
+Checked Geometry.ChainTrivial
+Checked Geometry.FibreCode
+Checked Geometry.FibreConsequences
+Checked Geometry.FibreCount
+Checked Geometry.FibreLiteral
+Checked Geometry.FibreMajority
+Checked Geometry.FibreRate
+Checked Geometry.FibreScale
+Checked Geometry.FibreScore
+Checked Geometry.FibreSearch
+Checked Geometry.FibreSelected
+Checked Geometry.FibreTheorem
+Checked Geometry.FibreUniform
+Checked Geometry.FibreUnion
+Checked Geometry.FibreVote
+Checked Geometry.FibreWork
+Checked Geometry.MachineBase
+Checked Geometry.MachineBlocks
+Checked Geometry.MachineBoolean
+Checked Geometry.MachineCircuits
+Checked Geometry.MachineExpected
+Checked Geometry.MachineLeaf
+Checked Geometry.MachineObstruction
+Checked Geometry.MachinePrediction
+Checked Geometry.MachineRecursion
+Checked Geometry.MachineSimulation
+Checked Geometry.MachineTime
+Checked Geometry.MachineWindow
+Checked Geometry.SignMixture
+Checked Geometry.SignTail
+Offline compilation. 55 new modules built against 130 unchanged geometry modules. Axiom reports checked in batches.
 stdlib: 654 public theorems checked
-geometry: 1056 public theorems checked
+geometry: 1271 public theorems checked
 Lean checks complete
