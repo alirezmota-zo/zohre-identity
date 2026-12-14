@@ -1,10 +1,16 @@
 # The Zohre Identity
 
-**Ali Reza Motavalli** · 14 December 2026 · v1.3.0
+**Ali Reza Motavalli** · Working revision of 15 December 2026
 
-[New paper](photon) · [Tagged release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0) · [Download the 26-page PDF](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Zohre-Papers-v1.3.0.pdf) · [Phone edition](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Zohre-Reader-v1.3.0.html) · [Cite](CITATION.bib)
+## The first two zeta zeros from twenty products
 
-The [earlier v1.2.0 release commit](https://github.com/alirezmota-zo/zohre-identity/tree/c845b197f06219908fea986ae9863e561fa7606a) contains the original three papers, the proofs and the numerical certificates. The short build correction below explains how to resolve the PDF bookmarks from a clean checkout. [Software Heritage visit history](https://archive.softwareheritage.org/browse/origin/visits/?origin_url=https://github.com/alirezmota-zo/zohre-identity) lists captures of this repository.
+Under the Riemann hypothesis, the [twenty-product certificate](papers/Two-Zeros.pdf) separates the first two ordinates counted with multiplicity. It gives $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The certificate uses sixteen distinct indices. Its ten strict inequalities can be checked by [rational intervals](checks/check_two_zeros.py) or [Arb](checks/second_zero.py) without a zero table. The contribution is the short input list and its sign proof. The [general rank algorithm](papers/Recovery.pdf) is separate and computationally prohibitive.
+
+[Revised mobile edition](Zohre-Reader-revised.html) · [Numerical checks](checks/README.md) · [Corrected projection theorem](papers/Photon.pdf) · [Proof supplement](papers/Photon-Supplement.pdf)
+
+Theorem 2 of the projection paper now permits only finitely many extra centre-line points with $0<t<H$. This working revision retains the original proof supplement and all contribution disclosures. The [v1.3.0 tag](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0) identifies the published collection and its checksums. Both versioned PDF and HTML pairs in this tree are historical editions. For citations to those texts use the [release bibliography](CITATION.bib).
+
+## The identity at complex zeros
 
 For the nontrivial zeros $\rho$ of the Riemann zeta function in the upper half-plane, counted with multiplicity, the following equality holds **without assuming the Riemann hypothesis**.
 
@@ -20,12 +26,12 @@ The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$
 
 | Paper | Statement and scope | Materials |
 | --- | --- | --- |
-| [The Zohre Identity](papers/Identity.pdf) | The full identity, the one-sided comparison using heights, two families of rational cancellations and a truncation bound. The independence corollary has a separate hypothesis. | [LaTeX](papers/Identity.tex) · [Lean](lean/Audit.lean) · [Calculations](anc) |
+| [The Zohre Identity](papers/Identity.pdf) | The complex-zero product is unconditional. The height-only product reaches $8/15$ exactly under RH. The two-family classification is formal. Its numerical corollary assumes joint algebraic independence. | [LaTeX](papers/Identity.tex) · [Lean](lean/Audit.lean) · [Calculations](anc) |
 | [Computability of zeta zeros from sparse ratios of zeta values](papers/Recovery.pdf) | Under RH, a finite test returns a certified approximation of the ordinate of any given rank at sufficiently large scales. The general construction is computationally infeasible. | [LaTeX](papers/Recovery.tex) · [Lean and replay instructions](reconstruction/README.md) · [Cost check](checks/cost.py) |
 | [The first two zeta zeros from twenty products](papers/Two-Zeros.pdf) | Under RH, $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The intervals separate the first two ranks, so the first zero is simple under this assumption. | [LaTeX](papers/Two-Zeros.tex) · [Scripts](checks/README.md) · [Integer weights](checks/weights) |
 | [A sharp projection bound for compensated products](papers/Photon.pdf) | The ideal-conductor evaluation and the two sharp comparison theorems are unconditional. Corollary 4 uses an external Dirichlet theorem. | [Overview and code](photon) · [LaTeX](papers/Photon.tex) · [Supplement](papers/Photon-Supplement.pdf) |
 
-For a phone, save the [HTML file](Zohre-Reader-v1.3.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
+For a phone, save the [revised HTML file](Zohre-Reader-revised.html) and open it in a browser with MathML support. All text and formulas are embedded.
 
 ### What changed in v1.3.0
 
@@ -37,7 +43,7 @@ The [release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.
 
 **Terminology.** Equation (1.1) of the first paper gives the identity above. Version 1.1.0 and the Lean declaration `Zohre.identity` used the name for the height equality. Replacing $\rho(1-\rho)$ by $(\Im\rho)^2+1/4$ gives the product $M$ of Proposition 3.1. It satisfies $0<M\le8/15$, with equality precisely under RH. The local theorem for the full identity is `Zohre.companion`. The revision places the height comparison alongside the results of Gun, Murty and Rath and of Suman and Das.
 
-**Sparse data.** The input is a stream of ratios $\zeta(n+1)/\zeta(n)$, or corresponding separate zero products. The rational values of the combined products alone are insufficient as inputs to this construction. Any effectively enumerable unbounded set of integers $n\ge2$ works in the paper. The [two Lean modules](https://github.com/alirezmota-zo/zohre-identity/tree/1ba15a9d89e5756d106274ae5a6dee754339f9bb/reconstruction) treat $n=2m^2$ and $n=12m^2-1$. For rank $k+1$, a success at scale $M$ gives error at most $2/M$, and success follows once $M\ge\gamma_{k+1}+1$. At $M=16$ and $k=0$, the polynomial degree alone has over a quadrillion decimal digits.
+**Sparse data.** The input is a stream of ratios $\zeta(n+1)/\zeta(n)$, or corresponding separate zero products. The rational values of the combined products alone are insufficient as inputs to this construction. Any effectively enumerable unbounded set of integers $n\ge2$ works in the paper. The [two Lean modules](https://github.com/alirezmota-zo/zohre-identity/tree/1ba15a9d89e5756d106274ae5a6dee754339f9bb/reconstruction) treat $n=2m^2$ and $n=12m^2-1$. For rank $k+1$, a success at scale $M$ gives error at most $2/M$, and success follows once $M\ge\gamma_{k+1}+1$. At $M=16$ and $k=0$, the counting degree has 1,199,331,706,256,845 decimal digits. The second interpolation index lies strictly between $2\times 10^{20341}$ and $3\times 10^{20341}$. These costs apply to this construction. They leave the complexity of other methods open.
 
 **The first two zeros.** A single paper now presents both calculations. The [twenty rows](checks/weights/rows.csv) use sixteen distinct indices. The two bounds use a direct convexity argument independent of the general rank procedure. Each of the two polynomials that certify convexity has 191 positive coefficients in the original variable. The [five vectors and their hashes](checks/weights/SHA256SUMS) let readers reproduce the certificates. The numerical bounds use exact polynomial arithmetic and Arb intervals and have no Lean certificate.
 
@@ -53,13 +59,14 @@ python3 -m venv .venv
 .venv/bin/python checks/zohre_zero_bound.py
 .venv/bin/python checks/second_zero.py
 .venv/bin/python checks/cost.py
+.venv/bin/python checks/check_two_zeros.py checks/weights
 ```
 
 ### Formal verification and limits
 
 The [identity verification record](lean/verification.txt) explains the local Lean 4.35.0 build. The rank paper prints the definitions of `Reconstruction` and `Reconstruction₂`. The [rank proof guide](reconstruction/README.md) links the two modules, checker logs, export extension and scripts. The local theorem `Zohre.Recover.both` explicitly assumes RH.
 
-The recorded combined exports apply an [external proof of RH](https://math.mit.edu/~drew/shortgrh/) to the local theorems. The [height check](lean/certificate/con-ron.log) accepted 218,065 declarations. The [combined rank check](reconstruction/certificate/combined-con-ron.log) accepted 218,596. The [standalone rank check](reconstruction/certificate/release-local.txt) covers 63,441 declarations. The full upstream source build and separate standard Lean kernel replay of the upstream proof were not completed here. The closing applications of RH were checked in the combined exports. The numerical interval calculations are separate.
+The following numbers belong to the archived verification records. This revision did not rebuild the external proof or relink the extensions. The recorded combined exports apply an [external proof of RH](https://math.mit.edu/~drew/shortgrh/) to the local theorems. The [height check](lean/certificate/con-ron.log) accepted 218,065 declarations. The [combined rank check](reconstruction/certificate/combined-con-ron.log) accepted 218,596. The [standalone rank check](reconstruction/certificate/release-local.txt) covers 63,441 declarations. The full upstream source build and separate standard Lean kernel replay of the upstream proof were not completed here. The closing applications of RH were checked in the combined exports. The numerical interval calculations are separate.
 
 The following table maps each proof obligation for the identity paper to the principal Lean declarations. The [audit](lean/audit_out.txt) prints definitions, types and axiom dependencies. [Dependencies](lean/DEPENDENCIES.md) gives the exact revisions and provenance.
 

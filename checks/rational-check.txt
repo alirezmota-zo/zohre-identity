@@ -1,0 +1,21 @@
+h1 nullity 1, degree 38 all coefficients positive
+k1 nullity 1, degree 36 all coefficients positive
+pair 1 convexity polynomial all 191 coefficients positive
+margin (rounded for display) 0.00013324071907 > 1.3324e-4
+margin (rounded for display) 0.499218357121 > 4.9921e-1
+margin (rounded for display) 0.000781642879142 > 7.8164e-4
+margin (rounded for display) 7.25370864762e-08 > 7.2537e-8
+margin (rounded for display) 5.4848129436e-08 > 5.4848e-8
+g2 nullity 1, degree 38 all coefficients positive
+h2 nullity 1, degree 38 all coefficients positive
+k2 nullity 1, degree 36 all coefficients positive
+pair 2 convexity polynomial all 191 coefficients positive
+margin (rounded for display) 4.09168387861e-05 > 4.09e-5
+margin (rounded for display) 0.0216447543328 > 2.16e-2
+margin (rounded for display) 0.0997184674805 > 9.97e-2
+margin (rounded for display) 1.4330005838e-07 > 1.43e-7
+margin (rounded for display) 2.10982655425e-07 > 2.10e-7
+PASS. All bounds tested on rational enclosures before decimal display.
+PASS. One product alone gives gamma1 >12.71788815 under RH.
+PASS. Original recovery degree has 1199331706256845 decimal digits.
+PASS. First two interpolation pivots.
