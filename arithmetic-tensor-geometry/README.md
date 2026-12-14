@@ -1,6 +1,10 @@
 # Arithmetic tensor geometry
 
-**Ali Reza Motavalli MBBS MA MSc MHPE** · Working revision of 15 December 2026
+**Ali Reza Motavalli MBBS MA MSc MHPE** · [tensor-v1.0.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · 15 December 2026
+
+[Collected papers](Tensor-Papers-v1.0.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/Tensor-Verification-v1.0.0.zip) · [Download checksums](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SHA256SUMS) · [Zohre papers](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0)
+
+The archive contains this entire directory, including the LaTeX sources, proof files, test scripts and transcripts. The [source manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SOURCE-SHA256SUMS) covers its contents. To rebuild the release assets from the root of a clean Git checkout of this tag, run `python3 release/package.py arithmetic-tensor-geometry dist`.
 
 ## A Chinese remainder proof of the diagonal precision bound
 

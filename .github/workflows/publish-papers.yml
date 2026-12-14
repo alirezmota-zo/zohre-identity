@@ -1,0 +1,63 @@
+name: Publish Zohre v1.4.0 and tensor v1.0.0
+'on':
+  push:
+    branches: [main, arithmetic-tensor-geometry]
+    paths: ['.github/workflows/publish-papers.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    # Each edition may be published only from its reviewed predecessor.
+    if: >-
+      github.repository == 'alirezmota-zo/zohre-identity' &&
+      ((github.ref_name == 'main' && github.event.before == '1747a932f18cc8ab36f1df5bc717ea1efe3bfeb5') ||
+       (github.ref_name == 'arithmetic-tensor-geometry' && github.event.before == '9336187f4a57fa65feac69918bb1203f1b94a7f3'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify source manifests and assemble downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum --quiet --check SHA256SUMS
+          (cd photon && sha256sum --quiet --check SHA256SUMS)
+          if [[ "$GITHUB_REF_NAME" == arithmetic-tensor-geometry ]]; then
+            (cd arithmetic-tensor-geometry && sha256sum --quiet --check SHA256SUMS)
+          fi
+          python3 release/package.py "$GITHUB_REF_NAME" dist
+          (cd dist && sha256sum --check SHA256SUMS)
+          for file in dist/*.zip; do unzip -tq "$file"; done
+      - name: Publish this exact revision and verify the downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_NAME" == main ]]; then
+            tag=v1.4.0
+            title='The Zohre Identity and companion papers · v1.4.0'
+            latest=true
+            notes=release/zohre.md
+          else
+            tag=tensor-v1.0.0
+            title='Arithmetic tensor geometry · v1.0.0'
+            latest=false
+            notes=release/tensor.md
+          fi
+          cp "$notes" "$RUNNER_TEMP/notes.md"
+          {
+            printf '\n[Source commit %s](https://github.com/%s/commit/%s) · [Provenance](https://github.com/%s/releases/download/%s/PROVENANCE.json)\n\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$tag"
+            echo 'Use `sha256sum --check SHA256SUMS` in the directory containing the release assets. GitHub generates the two source archives separately. `SOURCE-SHA256SUMS` covers the project files inside the full verification archive.'
+          } >> "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$title" --notes-file "$RUNNER_TEMP/notes.md" --latest="$latest"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/downloads"
+          diff -qr dist "$RUNNER_TEMP/downloads"
+          (cd "$RUNNER_TEMP/downloads" && sha256sum --check SHA256SUMS)

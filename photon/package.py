@@ -1,6 +1,6 @@
 """Rebuild the revised verification ZIP from the checked-in manifest.
 
-Run this file from an unmodified working revision using Python 3.10+.
+Run this file from an unmodified v1.4.0 checkout using Python 3.10+.
 Only the manifest entries and the manifest itself are written.
 """
 import hashlib
@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 base = Path(__file__).resolve().parent
 source = base.parent
 manifest = base / "SHA256SUMS"
-name = "Photon-Verification-revised"
+name = "Photon-Verification-v1.4.0"
 output = source / (name + ".zip")
 entries = {manifest: manifest.read_bytes()}
 for line in entries[manifest].decode().splitlines():
