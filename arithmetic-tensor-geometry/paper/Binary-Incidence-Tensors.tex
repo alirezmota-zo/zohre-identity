@@ -1,18 +1,107 @@
-\input{common.tex}
-\renewcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Invertible case in Lean 4.28.0}
-\newcommand{\F}{\mathbb F}
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{float}
+\usepackage{amsthm,mathrsfs,bm,booktabs,color,array}
+\ifdefined\newcounteralias
+  \newcommand{\sharedtheorem}[2]{\newtheorem{#1}[theorem]{#2}}
+\else
+  \usepackage{aliascnt}
+  \newcommand{\sharedtheorem}[2]{%
+    \newaliascnt{#1}{theorem}%
+    \newtheorem{#1}[#1]{#2}%
+    \aliascntresetthe{#1}}
+\fi
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={The precision cost of binary incidence tensors}}
+\newtheorem{theorem}{Theorem}[section]
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[The precision cost of binary incidence tensors]{\large The precision cost of binary incidence tensors}
+\author{Ali Reza Motavalli MBBS MA MSc MHPE}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Ali Reza Motavalli MBBS MA MSc MHPE}}
+%
+\makeatletter
+%
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering
+  \large\authors\par
+  \vskip 4pt\normalfont\normalsize\editiondate\par
+  \endgroup}
+\makeatother
+\theoremstyle{definition}
+\sharedtheorem{definition}{Definition}
+\sharedtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\E}{\mathbf E}
+\definecolor{ink}{RGB}{24,65,99}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbf R}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+
+\renewcommand{\thepart}{\Roman{part}}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+%
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\raggedbottom
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\CC}{\mathbf C}
+\DeclareMathOperator{\rnk}{rank}
+\theoremstyle{definition}
+\sharedtheorem{example}{Example}
+\theoremstyle{plain}
+\newcommand{\F}{\mathbf F}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{B_{\min}}
 \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
 \begin{document}
-\paper{The precision cost of binary incidence tensors}{For a binary matrix, consider the tensor testing whether every one of several inputs lies in a set selected by the last input. A single integer invariant of its flattening determines the exact number of products needed below the rounding threshold, and controls the entire precision tradeoff up to constants depending only on the order. It counts Smith factors visible modulo the specified power of two. For binary invertible matrices we prove sharper bounds in Lean. The general Smith classification and the extremal formulas are written proofs.}
+\begin{abstract}
+A binary matrix specifies a family of sets. We study the tensor that records whether the first $k-1$ inputs all belong to the set selected by the last input. We approximate this tensor modulo $2^q$ by a sum of products whose first $k-1$ factors share one table.
+
+Below the rounding threshold, the least number of products equals the number of Smith factors of the incidence flattening that are nonzero modulo $2^q$. The same count controls the tradeoff between the number of products and the fractional precision of their sum, up to constants depending only on $k$. For the full binary dot-product table, the row module is an effective-degree Reed--Muller code with zero constant term.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
 
 \section{From equality to membership}
 Write $[N]=\{0,\ldots,N-1\}$. Let $k=d+1\ge2$, $n,q\ge1$ and $1\le N\le2^n$. For $A\in\F_2^{N\times N}$ let $\bar A$ denote its lift to zeros and ones in $\Q$. Define
 \begin{equation}
  T_A(x_1,\ldots,x_d,y)=\prod_{i=1}^d\bar A_{x_i y}.
 \end{equation}
-For the identity matrix this tests equality of all $k$ labels. Taking $A_{iy}=1$ precisely when $i\le y$ instead gives $T_A(x,y)=\mathbf 1\{\max_i x_i\le y\}$. This upper triangular matrix has determinant one.
+The identity matrix tests equality of all $k$ labels, a shared index in the terminology of~\cite{oai}. Taking $A_{iy}=1$ precisely when $i\le y$ instead gives $T_A(x,y)=\mathbf 1\{\max_i x_i\le y\}$. This upper triangular matrix has determinant one.
 
 A nonnegative integer $b$ is feasible for $M$ products if there are rational tables $u_t,v_t$ and rational errors $G,E$ with
 \begin{align}
@@ -21,9 +110,9 @@ A nonnegative integer $b$ is feasible for $M$ products if there are rational tab
  2^b Z&\in\ZZ,\quad G\in 2^q\ZZ, &
  |E|&\le 2^{-h},\qquad h=q+kn .
 \end{align}
-These conditions are entrywise. The formal model also requires $2^{(k+1)n}\|E\|_F^2\le N$, which follows by summing over $N^k$ entries. Each product uses the same table at the first $d$ sites. There is no height bound on the rational factors.
+These conditions are entrywise. Summing the pointwise bound over $N^k$ entries also gives $2^{(k+1)n}\|E\|_F^2\le N$. Within each product the first $d$ sites share one table. The factors have unrestricted height.
 
-Write $\bmin$ for the least feasible $b$ at the given $M$. We use the same units as the capacity paper,
+Write $\bmin$ for the least feasible $b$ at fixed $M$. Our budget and its minimum are
 \[
  B=M(1+b/h),\qquad B_{\min}=M(1+\bmin/h).
 \]
@@ -34,9 +123,8 @@ If $\det_{\F_2}A\ne0$ and $1\le M\le N$, the minimum exists and
 \end{equation}
 For $M<N$ one also has $\bmin\ge h$. For $M=N$ one has $\bmin=0$. The upper bound and the $M=N$ endpoint apply to singular matrices too.
 \end{theorem}
-For arbitrary $N\ge2$ we may set $n=\ceil{\log_2 N}$. The bound implies $3N/4\le B_{\min}\le8kN$. The Lean declaration \code{normalized\_window} uses cross-multiplied integer inequalities. For singular matrices the more informative size is the number of nonzero Smith factors modulo $2^q$ of the entire tensor flattening. Section~4 derives that result separately.
+For invertible $A$, \eqref{eq:window} gives $3N/4\le B_{\min}\le8kN$ for every allowed $n$, including $n=\ceil{\log_2 N}$ when $N\ge2$. For singular matrices, Section~4 replaces $N$ by the number of Smith factors visible modulo $2^q$. Sections~6--8 identify the extremal tables and explain the role of polynomial degree.
 
-\newpage
 \section{One integer per row and group}
 Let $1\le M\le N$ and put
 \begin{equation}
@@ -46,13 +134,13 @@ Let $1\le M\le N$ and put
 Inject the columns into $M$ groups with $L$ slots each, padding empty slots by zeros. Write $(g(y),j(y))$ for the position of column $y$. A row can have ones in several groups. Only the last input chooses which summand is active.
 
 \subsection{Primes}
-Choose $L$ distinct primes $2^{t-1}\le p_j\le2^s$. To see that there are enough, set $m=2^{2t}$. The central binomial coefficient is at least $2^m$, and each prime contributes a power at most $2m$ by the factorial valuation formula. Thus the number of distinct prime divisors is at least $m/(2t+1)\ge2^t$, since $t\ge4$. Removing primes less than $2^{t-1}$ leaves at least $2^{t-1}\ge N$.
+Choose $L$ distinct primes $2^{t-1}\le p_j\le2^s$. To see that there are enough, set $m=2^{2t}$. The central binomial coefficient $\binom{2m}{m}$ is at least $2^m$, and each prime contributes a power at most $2m$ by the factorial valuation formula. Thus the number of distinct prime divisors is at least $m/(2t+1)\ge2^t$, since $t\ge4$. Removing primes less than $2^{t-1}$ leaves at least $2^{t-1}\ge N$.
 
 \subsection{Residues}
-Fix a group $g$ and a row $a$. Form $P_1$ from the product of the slot primes where this row has a one, and $P_0$ from the remaining primes. Empty products equal one. As these products are coprime, choose
+Fix a group $g$ and a row $i$. Form $P_1$ from the product of the slot primes where this row has a one, and $P_0$ from the remaining primes. Empty products equal one. As these products are coprime, choose
 \[
-  0\le u_g(a)<P_1P_0,\qquad u_g(a)\equiv1\pmod{P_1},
-  \qquad u_g(a)\equiv0\pmod{P_0}.
+  0\le u_g(i)<P_1P_0,\qquad u_g(i)\equiv1\pmod{P_1},
+  \qquad u_g(i)\equiv0\pmod{P_0}.
 \]
 In group $g(y)$ let $p=p_{j(y)}$, $a=T_A(x,y)$ and $U=\prod_i u_{g(y)}(x_i)$. Multiplication of the residues gives
 \begin{equation}\label{eq:encode}
@@ -72,14 +160,13 @@ Here $0\le1-c\le2^q/p\le2^{-h-1}$ and $0\le U(c-v)\le2^{w-b}=2^{-h-1}$. Since $U
 \]
 For the last inequality it suffices that $(4d+1)h\ge1+4dq+10d$. Substitute $h\ge q+d+1$ and use $4d^2+1\ge5d$. Taking the least feasible integer proves the upper bound.
 
-\newpage
-\section{The converse and its verification}
+\section{The converse and the precision threshold}
 \begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
 Restrict $x_1=\cdots=x_d=i$ and $y=j$. As $d\ge1$ the target on this slice is $\bar A$. Denote the restricted arrays by the same letters. The matrix $Z+E=\bar A-G$ is integral and reduces to $A$ modulo two. Its determinant is odd, so its rational rank is $N$. Since $Z$ factors through $M$ columns, the rank $r$ of $E$ is at least $N-M$.
 
-For $M<N$ take a nonsingular $r\times r$ minor $F$ of $E$. Expand its determinant in rows using $E=(\bar A-G)-Z$. Any term taking more than $M$ rows from $Z$ vanishes. Thus $2^{bM}\det F$ is a nonzero integer. Hadamard's inequality gives
+For $M<N$ take a nonsingular $r\times r$ minor $V$ of $E$. Expand its determinant in rows using $E=(\bar A-G)-Z$. Any term taking more than $M$ rows from $Z$ vanishes. Thus $2^{bM}\det V$ is a nonzero integer. Hadamard's inequality gives
 \[
- 2^{-bM}\le |\det F|\le(\sqrt{r}\,2^{-h})^r\le2^{-(h-n/2)r}.
+ 2^{-bM}\le |\det V|\le(\sqrt{r}\,2^{-h})^r\le2^{-(h-n/2)r}.
 \]
 Moreover, if $b<h$, every entry of $2^bE$ is integral of magnitude less than one, contradicting $r>0$. We obtain the stronger pair of bounds
 \begin{equation}\label{eq:strong}
@@ -93,37 +180,40 @@ At $M=N$ choose $u_t(i)=\bar A_{it}$, $v_t(y)=\mathbf1\{t=y\}$ and both errors z
 \end{proof}
 
 \subsection{Precision below the grid threshold}
-The obstruction $b<h$ uses no invertibility. Indeed $E=T_A-G-Z$ lies on the grid $2^{-b}\ZZ$, so $|E|\le2^{-h}$ forces $E=0$. Thus every such output is already integral. The next section identifies the exact number of terms for an arbitrary table throughout this interval.
+For every binary table, $E=T_A-G-Z$ lies on $2^{-b}\ZZ$. If $b<h$, the bound $|E|\le2^{-h}$ forces $E=0$. Thus $Z$ is integral and agrees with $T_A$ modulo $2^q$.
 
-\subsection{Proof map}
-The declarations below belong to \code{Discovery.Binary}. The definition \code{Wireless} quantifies the rational factors and both errors. The determinant hypothesis is stated over \code{ZMod 2}.
-\begin{center}
-\small
+\subsection{Notation}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Statement & Lean declaration\\
+Symbol & Meaning\\
 \midrule
-Product formula and diagonal case & \code{target\_product}, \code{identity\_iff}\\
-Threshold example & \code{order\_det}, \code{order\_target}, \code{order\_window}\\
-Row encoding and feasibility & \code{row\_pattern}, \code{block\_rows}, \code{construction}\\
-Obstructions in \eqref{eq:strong} & \code{below}, \code{finite\_converse}\\
-Minimum and logarithmic interval & \code{minimum\_upper}, \code{precision\_window}\\
-Real inequalities and arbitrary sizes & \code{real\_window}, \code{arbitrary\_size}\\
-Integral threshold and exact endpoint & \code{integral\_iff}, \code{endpoint}\\
-Normalised cost in \eqref{eq:window} & \code{normalized\_window}, \code{normalized\_uniform}\\
+$A,\bar A$ & Binary table and its zero-one lift\\
+$N,n$ & Number of labels and a positive bit length with $N\le2^n$\\
+$k,d$ & Tensor order and number $d=k-1$ of shared-table sites\\
+$M,b$ & Number of products and fractional bits on the sum $Z$\\
+$q,h$ & Modulus exponent and accuracy exponent $h=q+kn$\\
+$G,E$ & Shift divisible by $2^q$ and pointwise rounding error\\
+$B,\Bmin$ & Normalised budget and its minimum at fixed $M$\\
+$t,s,L$ & Prime-size parameters and slots per group in Sections~2 and~4\\
+$F,\sigma_j$ & Flattening of $T_A$ and its positive Smith factors\\
+$R_q,\mathcal U$ & Ring $\ZZ/2^q\ZZ$ and column module of $F$ over that ring\\
+$\mu_q(A,d)$ & Count of Smith factors not divisible by $2^q$\\
+$\rho,C$ & Binary rank and number of distinct nonzero columns of $A$\\
+$S(\rho,d,q)$ & Count of nonconstant squarefree monomials of degree $\le d+q-1$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The companion program checks 3,903,938 entries in exact arithmetic, including all invertible binary matrices of sizes two, three and four at the stated test parameters. The general proof uses no numerical tests as hypotheses. The earlier logarithmic statistic uses $b/q$ inside a logarithm. It remains available in the archive. Here all tradeoffs use $b/h$.
-\newpage
-\section{The exact threshold for an arbitrary binary matrix}
-Fix $d=k-1$. Let $F$ be the $N^d\times N$ integer matrix with rows indexed by all ordered $d$-tuples $x$ and columns by $y$, with entries $T_A(x,y)$. Let $s_1,\ldots,s_t$ be the positive invariant factors in the Smith normal form of $F$. Define
-\begin{equation}\label{eq:mu}
- \mu=\mu_q(A,d)=\#\{j:2^q\nmid s_j\}.
-\end{equation}
-This is the inner rank of $F$ over $\ZZ/2^q\ZZ$. For $q\ge2$ see L.-P. Huang, B. Lv and K. Wang, \href{https://arxiv.org/pdf/1705.04610\#page=3}{\emph{Vector spaces and Grassmann graphs over residue class rings}}, Lemmas~2.1--2.2. At $q=1$ it is the binary rank. The point here is that this matrix count is attainable with a single shared table per product on the first $d$ sites.
 
-All results from this section through Section~7 are written proofs. For a zero tensor the empty sum is allowed.
+\section{The exact threshold for an arbitrary binary matrix}
+Let $F=(T_A(x,y))_{x\in[N]^d,\,y\in[N]}$. Write $\sigma_1,\ldots,\sigma_\nu$ for the positive invariant factors in its Smith normal form. Put
+\begin{equation}\label{eq:mu}
+ \mu=\mu_q(A,d)=\#\{j:2^q\nmid \sigma_j\}.
+\end{equation}
+This is the inner rank of $F$ over $\ZZ/2^q\ZZ$, the least inner dimension of a matrix factorisation over that ring~\cite{hlw}. At $q=1$ it is binary rank.
+
+We compare shared tables with two variants. The first allows independent tables at the $d$ sites. The second requires only that $Z$ lie in the Euclidean closure of sums of $M$ complex pure tensors. Both retain the grid and error conditions. Each model has its own $\bmin$. We allow the empty sum for the zero tensor.
 
 \begin{theorem}\label{th:smith}
 For any binary matrix, the least product count for each $0\le b<h$ equals $\mu$. This remains true for independent first-site tables or when one minimises complex border rank of the grid output. If $1\le M\le\mu$, the least precision in each model satisfies
@@ -133,27 +223,26 @@ For any binary matrix, the least product count for each $0\le b<h$ equals $\mu$.
 When $M<\mu$, $\bmin\ge h$. For $M\ge\mu$ one has $\bmin=0$.
 \end{theorem}
 \begin{proof}
-Put $R_q=\ZZ/2^q\ZZ$ and let $U$ be the column module of $F$ over $R_q$. Integer changes of basis in the Smith reduction remain invertible over $R_q$. Consequently $U$ is isomorphic to a direct sum of $\mu$ nonzero cyclic ideals $2^{e_j}R_q$, with $0\le e_j<q$. Each contributes one dimension to $U/2U$ over $\F_2$. In particular
+Put $R_q=\ZZ/2^q\ZZ$ and let $\mathcal U$ be the column module of $F$ over $R_q$. Integer changes of basis in the Smith reduction remain invertible over $R_q$. Consequently $\mathcal U$ is isomorphic to a direct sum of $\mu$ nonzero cyclic ideals $2^{e_j}R_q$, with $0\le e_j<q$. Each contributes one dimension to $\mathcal U/2\mathcal U$ over $\F_2$. In particular
 \[
- \dim_{\F_2}(U/2U)=\mu .
+ \dim_{\F_2}(\mathcal U/2\mathcal U)=\mu .
 \]
-Select $\mu$ actual columns whose classes form a basis there. Their span $U_0$ satisfies $U=U_0+2U$. Iterating $q$ times gives $U=U_0+2^qU=U_0$. Every original column is thus a linear combination of the selected ones modulo $2^q$. Write their indices as $y_j$ and take coefficient representatives $0\le c_{jy}<2^q$. Then
+Select $\mu$ actual columns whose classes form a basis there. Their span $\mathcal U_0$ satisfies $\mathcal U=\mathcal U_0+2\mathcal U$. Iterating $q$ times gives $\mathcal U=\mathcal U_0+2^q\mathcal U=\mathcal U_0$. Every original column is thus a linear combination of the selected ones modulo $2^q$. Write their indices as $y_j$ and take coefficient representatives $0\le c_{jy}<2^q$. Then
 \[
  F(x,y)\equiv\sum_{j=1}^{\mu} c_{jy}\prod_{a=1}^d\bar A_{x_a y_j}\pmod {2^q}.
 \]
 This is a shared-table construction with integral output.
 
-Conversely every integer lift of $F\bmod 2^q$ has rational rank at least $\mu$. Its column module modulo $2^q$ is the same $U$, while its Smith form has at most its rational rank many positive diagonal entries. For $b<h$ the output itself is such a lift. Each product has flattening rank at most one. Rank at most $M$ persists under complex limits by vanishing of minors. This proves the exact threshold.
+Conversely every integer lift of $F\bmod 2^q$ has rational rank at least $\mu$. Its column module modulo $2^q$ is the same $\mathcal U$, while its Smith form has at most its rational rank many positive diagonal entries. For $b<h$ the output itself is such a lift. Each product has flattening rank at most one. Rank at most $M$ persists under complex limits by vanishing of minors. This proves the exact threshold for all three models.
 \end{proof}
 
-\newpage
 \subsection{The precision tradeoff}
-\begin{proof}[Completion of the proof of Theorem~\ref{th:smith}]
+\begin{proof}[Proof of the budget bounds in Theorem~\ref{th:smith}]
 The flattening of $T_A-G$ is an integral lift of rank at least $\mu$. If $M<\mu$, take a nonzero minor of $E$ of order $r=\mu-M$. As in Section~3 its determinant has denominator dividing $2^{bM}$, because terms involving more than $M$ rows from $Z$ vanish. Since $r\le N$,
 \[
  bM\ge(h-n/2)(\mu-M).
 \]
-This proves the lower bound in \eqref{eq:smithbound} even for complex border rank.
+As $n/h\le1/k$, this gives the lower bound in \eqref{eq:smithbound} even for complex border rank. For $M=\mu$ this bound follows from $b\ge0$.
 
 For the upper bound, encoding a generating set needs more accurate rounding because the final site will combine many decoded columns. Set
 \[
@@ -176,15 +265,19 @@ The remaining shift is divisible by $2^q$, by the column congruence and the same
 \subsection{What the invariant counts}
 For $q=1$, $\mu$ is the binary rank of the matrix of products of $d$ rows of $A$, with repetition allowed. For larger $q$, even Smith factors begin to contribute. For example, the matrix with rows $(1,1,0)$, $(1,0,1)$ and $(0,1,1)$ has Smith factors $1,1,2$ at $d=1$. Its exact integral product count is two for $q=1$ and three for every $q\ge2$. Merely counting distinct nonzero columns would give three in both cases.
 
-The finite computation \code{smith\_checks.py} tests 5,645 column modules, 278,783 entries of integral constructions and 738,386 entries after combining Chinese remainder decoders.
-\newpage
+For $1\le M\le\mu$, the ratio of the upper and lower estimates in \eqref{eq:smithbound} is at most
+\[
+  \frac{12k-9}{1-1/(2k)}.
+\]
+This upper bound for the ratio depends only on the order $k$.
+
 \section{How binary rank controls integral constructions}\label{sec:singular}
 
 Let $\rho=\rnk_{\F_2}A$ and let $C$ be the number of distinct nonzero columns of $A$. Write $d=k-1\ge1$ and define
 \begin{equation}\label{eq:Sdot}
  S(\rho,d,q)=\sum_{j=1}^{\min(\rho,d+q-1)}\binom{\rho}{j}.
 \end{equation}
-The next two results are written proofs. They allow the empty sum for a zero target. For $b<h$ the error $E$ must vanish, since $2^bE$ is integral of magnitude less than one. Hence every such witness already works at $b=0$.
+The exponent $d+q-1$ comes from the divisibility of coefficients in the integer polynomial for parity. It allows a range of costs between the binary rank and the number of distinct columns.
 
 \begin{proposition}\label{prop:singular}
 Every binary table admits a shared representation at $b=0$ with at most $\min\{C,S(\rho,d,q)\}$ products. Every representation with $b<h$ needs at least $\rho$ products. The lower bound still holds when the sites use different tables or the grid tensor has complex border rank at most $M$ in place of a given product decomposition.
@@ -192,22 +285,21 @@ Every binary table admits a shared representation at $b=0$ with at most $\min\{C
 \begin{proof}
 For the lower bound restrict to $x_1=\cdots=x_d=i$ and choose a nonsingular $\rho\times\rho$ binary minor of $A$. Its integral lift after subtracting $G$ has odd determinant. The same restriction of $Z$ has rank at most $M$, also for border rank by vanishing of minors. Thus $M\ge\rho$.
 
-One product per distinct nonzero column suffices by using that column at every first site and its occurrence indicator at the final site. For the other construction take a binary rank factorisation $A_{iy}=u_i\cdot v_y$ with $u_i,v_y\in\F_2^\rho$. Let $Y_y$ be the support of $v_y$. For $Y\subseteq\{1,\ldots,\rho\}$ form the virtual column $L_Y(i)$ equal to the zero-one lift of $\sum_{j\in Y}u_{ij}$ modulo two. Its shared product is $P_Y(x)=\prod_{a=1}^d L_Y(x_a)$, so $P_{Y_y}(x)=T_A(x,y)$.
+One product per distinct nonzero column suffices by using that column at every first site and its occurrence indicator at the final site. For the other construction take a binary rank factorisation $A_{iy}=u_i\cdot v_y$ with $u_i,v_y\in\F_2^\rho$. Let $Y_y$ be the support of $v_y$. For $Y\subseteq[\rho]$ form the virtual column $L_Y(i)$ equal to the zero-one lift of $\sum_{j\in Y}u_{ij}$ modulo two. Its shared product is $P_Y(x)=\prod_{a=1}^d L_Y(x_a)$, so $P_{Y_y}(x)=T_A(x,y)$.
 
 Regard $P_Y$ as a function of the subset $Y$. Its integer differences are
 \[
- C_J(x)=\sum_{K\subseteq J}(-1)^{|J|-|K|}P_K(x),
- \qquad P_Y(x)=\sum_{J\subseteq Y} C_J(x).
+ \Delta_J(x)=\sum_{K\subseteq J}(-1)^{|J|-|K|}P_K(x),
+ \qquad P_Y(x)=\sum_{J\subseteq Y} \Delta_J(x).
 \]
 Inversion follows by summing the alternating signs over each interval of subsets. In integers, with the entries of $u_i$ lifted to bits,
 \[
  L_Y(i)=\frac{1-\prod_{j\in Y}(1-2u_{ij})}{2}
  =\sum_{\varnothing\ne B\subseteq Y}(-2)^{|B|-1}\prod_{j\in B}u_{ij}.
 \]
-Thus $C_J$ receives precisely the terms with union $J$ of the $d$ nonempty sets $B_a$. Every such term contains $2^{\sum_a |B_a|-d}$, so $2^{\max(0,|J|-d)}$ divides $C_J$. Modulo $2^q$ discard all $|J|\ge d+q$. Substituting the differences back and collecting by $K$ leaves only the $S(\rho,d,q)$ possible products $P_K$ with $1\le|K|\le d+q-1$. Their integer weights depend only on $y$, as required.
+Thus $\Delta_J$ receives precisely the terms with union $J$ of the $d$ nonempty sets $B_a$. Every such term contains $2^{\sum_a |B_a|-d}$, so $2^{\max(0,|J|-d)}$ divides $\Delta_J$. Modulo $2^q$ discard all $|J|\ge d+q$. Substituting the differences back and collecting by $K$ leaves only the $S(\rho,d,q)$ possible products $P_K$ with $1\le|K|\le d+q-1$. Their integer weights depend only on $y$, as required.
 \end{proof}
 
-\newpage
 \section{An exact example for every modulus}\label{sec:dot}
 
 For $\rho\ge1$ consider the square binary table $A_{u,v}=u\cdot v$ indexed by all $u,v\in\F_2^\rho$. It has $N=2^\rho$ labels, binary rank $\rho$ and $2^\rho-1$ nonzero columns. A small binary rank can therefore coexist with a large cost at integral precision.
@@ -218,9 +310,9 @@ For this table and every $0\le b<h$, the minimum number of products is exactly $
 \begin{proof}
 The upper bound is Proposition~\ref{prop:singular}. For the lower bound flatten the first $d$ inputs against the last. Index the selected rows and columns by all nonempty sets $J$ of size at most $d+q-1$, in increasing order of size, breaking ties identically.
 
-Column $Y$ uses the indicator vector of $Y$. For row $J$ with $|J|\ge d$ partition $J$ into $d$ nonempty blocks and take their indicator vectors as the first $d$ inputs. For $|J|<d$ take its singleton vectors and repeat one to fill the remaining sites. Denote this row by $x(J)$. The integer difference $C_K(x(J))$ of the previous section vanishes unless $K\subseteq J$, as the row depends only on $Y\cap J$. Moreover,
+Column $Y$ uses the indicator vector of $Y$. For row $J$ with $|J|\ge d$ partition $J$ into $d$ nonempty blocks and take their indicator vectors as the first $d$ inputs. For $|J|<d$ take its singleton vectors and repeat one to fill the remaining sites. Denote this row by $x(J)$. The integer difference $\Delta_K(x(J))$ of the previous section vanishes unless $K\subseteq J$, as the row depends only on $Y\cap J$. Moreover,
 \[
- C_J(x(J))=(-2)^{\max(0,|J|-d)} .
+ \Delta_J(x(J))=(-2)^{\max(0,|J|-d)} .
 \]
 Indeed, for disjoint blocks the only way to cover $J$ is to select every element of every block. In the repeated singleton case the product is the indicator of $J\subseteq Y$.
 
@@ -230,11 +322,11 @@ Apply the alternating column differences to the selected square submatrix of $Z=
 \subsection{A transition at fixed binary rank}
 For $d=2$ and $q=1$ the exact count is $\rho(\rho+1)/2$. At $\rho=4$, the minimum rises from $10$ to $14$ to $15$ as $q$ increases from one to three. For $d+q-1\ge\rho$ the cost is the entire nonzero column count.
 
-\subsection{Exact checks}
-The program \code{singular\_checks.py} checks 616,066 entries in 4,830 instances. It includes every square binary matrix through size three and dot-product tables through rank four. It also checks 240 normalised minors, including three families of shifts divisible by $2^q$ for each test. The proof covers arbitrary shifts.
-\newpage
+\subsection{The binary case}
+At $q=1$, the relevant rows are products of $d$ linear forms on $\F_2^\rho$. They vanish at the origin and have multilinear degree at most $d$. Conversely a monomial of degree $j$ with $1\le j\le d$ is a product of $j$ coordinate functions. Repeating one coordinate fills the remaining sites without changing its value. Thus the binary row space is the subcode of the Reed--Muller code $\operatorname{RM}(\min(d,\rho),\rho)$ vanishing at the origin. Its dimension is the code dimension minus one, namely $S(\rho,d,1)$. The coefficient divisibilities in the preceding proof describe what persists over higher powers of two.
+
 \section{The largest possible cost at fixed size and rank}
-The full dot-product table of Section~6 has a useful refinement. One can keep the size fixed and vary the binary rank. The invariant factors also explain the successive thresholds in $q$.
+The binary rank can be varied at fixed table size. The resulting family of tables has invariant factors that explain the successive thresholds in $q$.
 
 \begin{theorem}\label{th:fixed}
 For $0\le\rho\le N$, $d\ge1$ and $q\ge1$,
@@ -245,7 +337,7 @@ For $0\le\rho\le N$, $d\ge1$ and $q\ge1$,
 One table at the given $N,\rho$ attains this for all $d,q$ simultaneously.
 \end{theorem}
 \begin{proof}
-The upper estimate follows from Proposition~\ref{prop:singular}. For $\rho=0$ take the zero table. Otherwise let $\mathcal D$ consist of the first $\min(N,2^\rho-1)$ nonempty subsets of $[\rho]=\{1,\ldots,\rho\}$ in increasing size, breaking ties arbitrarily. It contains all singletons and is closed under nonempty subsets. Use the table $A_{X,Y}=|X\cap Y|\bmod2$ on these labels, padding with zeros if necessary. Its singleton minor is the identity and the dot-product factorisation proves its binary rank is $\rho$.
+The upper estimate follows from Proposition~\ref{prop:singular}. For $\rho=0$ take the zero table. Otherwise let $\mathcal D$ consist of the first $\min(N,2^\rho-1)$ nonempty subsets of $[\rho]$ in increasing size, breaking ties arbitrarily. It contains all singletons and is closed under nonempty subsets. Use the table $A_{X,Y}=|X\cap Y|\bmod2$ on these labels, padding with zeros if necessary. Its singleton minor is the identity and the dot-product factorisation proves its binary rank is $\rho$.
 
 Write $y_J(Y)=\mathbf1\{J\subseteq Y\}$. On the nonzero columns the $y_J$ for $J\in\mathcal D$ form a unimodular basis, by triangularity. We claim the integral row lattice of the flattening is generated by the independent rows
 \[
@@ -259,58 +351,49 @@ If $|J|\ge d$, partition $J$ into $d$ nonempty parts, apply this identity to eac
 
 The positive invariant factors are consequently the displayed powers of two, in increasing order, since each divides the next. Zero padding adds no positive factors. Counting the factors visible modulo $2^q$ proves the theorem.
 \end{proof}
-The finite checks include 140 lists of invariant factors and 700 extremal counts at ranks through four. Integer invariant factors of incidence matrices are classical. See P. Sin, \href{https://people.clas.ufl.edu/sin/files/snf.pdf}{\emph{Smith normal forms of incidence matrices}}, for background.
-\newpage
-\section{Formal statements as checked}
-\noindent The following excerpts retain the Lean binders and hypotheses. The first two definitions are in \code{Discovery.ArithmeticBlock}. The others are in \code{Discovery.Binary}, with the arithmetic and rate namespaces open as needed. The two theorem proofs are omitted from this display. The archive includes the full source and unabridged text excerpts.
+For example, take $N=12$, $\rho=4$, $d=2$. The selected sets have sizes $1,2,3$ with multiplicities $4,6,2$. The positive Smith factors are ten ones and two twos. Thus the minimum integral product count is ten modulo two and twelve modulo every higher power of two. The same construction for $N=16$ includes all subsets and gives the transition $10,14,15$ of Section~6.
 
-\smallskip
-\begingroup
-\parindent0pt\ttfamily\fontsize{8.35}{10.55}\selectfont
-\hbox{def\enspace{}OnGrid\enspace{}(b\enspace{}:\enspace{}$\mathbb N$)\enspace{}(z\enspace{}:\enspace{}$\mathbb Q$)\enspace{}:\enspace{}Prop\enspace{}:=\enspace{}$\exists$\enspace{}t\enspace{}:\enspace{}$\mathbb Z$,\enspace{}(2\enspace{}:\enspace{}$\mathbb Q$)\char94{}b\enspace{}*\enspace{}z\enspace{}=\enspace{}(t\enspace{}:\enspace{}$\mathbb Q$)\strut}
-\vskip3pt
-\hbox{def\enspace{}Divisible\enspace{}(q\enspace{}:\enspace{}$\mathbb N$)\enspace{}(z\enspace{}:\enspace{}$\mathbb Q$)\enspace{}:\enspace{}Prop\enspace{}:=\enspace{}$\exists$\enspace{}t\enspace{}:\enspace{}$\mathbb Z$,\enspace{}z\enspace{}=\enspace{}(2\enspace{}:\enspace{}$\mathbb Q$)\char94{}q\enspace{}*\enspace{}(t\enspace{}:\enspace{}$\mathbb Q$)\strut}
-\vskip3pt
-\hbox{abbrev\enspace{}Table\enspace{}(N\enspace{}:\enspace{}$\mathbb N$)\enspace{}:=\enspace{}Matrix\enspace{}(Fin\enspace{}N)\enspace{}(Fin\enspace{}N)\enspace{}(ZMod\enspace{}2)\strut}
-\vskip3pt
-\hbox{def\enspace{}target\enspace{}\char123{}N\enspace{}d\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(x\enspace{}:\enspace{}Fin\enspace{}d\enspace{}$\to$\enspace{}Fin\enspace{}N)\enspace{}(y\enspace{}:\enspace{}Fin\enspace{}N)\enspace{}:\enspace{}$\mathbb Q$\enspace{}:=\strut}
-\hbox{\enspace{}\enspace{}if\enspace{}$\forall$\enspace{}i,\enspace{}A\enspace{}(x\enspace{}i)\enspace{}y\enspace{}=\enspace{}1\enspace{}then\enspace{}1\enspace{}else\enspace{}0\strut}
-\vskip3pt
-\hbox{def\enspace{}Wireless\enspace{}\char123{}N\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(n\enspace{}d\enspace{}M\enspace{}b\enspace{}q\enspace{}:\enspace{}$\mathbb N$)\enspace{}:\enspace{}Prop\enspace{}:=\strut}
-\hbox{\enspace{}\enspace{}$\exists$\enspace{}(u\enspace{}v\enspace{}:\enspace{}Fin\enspace{}M\enspace{}$\to$\enspace{}Fin\enspace{}N\enspace{}$\to$\enspace{}$\mathbb Q$)\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}(G\enspace{}E\enspace{}:\enspace{}(Fin\enspace{}d\enspace{}$\to$\enspace{}Fin\enspace{}N)\enspace{}$\to$\enspace{}Fin\enspace{}N\enspace{}$\to$\enspace{}$\mathbb Q$),\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}($\forall$\enspace{}(x\enspace{}:\enspace{}Fin\enspace{}d\enspace{}$\to$\enspace{}Fin\enspace{}N)\enspace{}(y\enspace{}:\enspace{}Fin\enspace{}N),\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}let\enspace{}Z\enspace{}:=\enspace{}$\textstyle\sum$\enspace{}t,\enspace{}($\textstyle\prod$\enspace{}i,\enspace{}u\enspace{}t\enspace{}(x\enspace{}i))\enspace{}*\enspace{}v\enspace{}t\enspace{}y\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}target\enspace{}A\enspace{}x\enspace{}y\enspace{}=\enspace{}Z\enspace{}+\enspace{}G\enspace{}x\enspace{}y\enspace{}+\enspace{}E\enspace{}x\enspace{}y\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}OnGrid\enspace{}b\enspace{}Z\enspace{}$\wedge$\enspace{}Divisible\enspace{}q\enspace{}(G\enspace{}x\enspace{}y)\enspace{}$\wedge$\enspace{}|E\enspace{}x\enspace{}y|\enspace{}$\le$\enspace{}((2\enspace{}:\enspace{}$\mathbb Q$)\char94{}(q+(d+1)*n))$^{-1}$)\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}($\textstyle\sum$\enspace{}x,\enspace{}$\textstyle\sum$\enspace{}y,\enspace{}E\enspace{}x\enspace{}y\enspace{}\char94{}\enspace{}2)\enspace{}*\enspace{}(2\enspace{}:\enspace{}$\mathbb Q$)\char94{}((d+2)*n)\enspace{}$\le$\enspace{}(N:$\mathbb Q$)\strut}
-\vskip3pt
-\hbox{def\enspace{}feasibleBits\enspace{}\char123{}N\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(k\enspace{}n\enspace{}q\enspace{}M\enspace{}:\enspace{}$\mathbb N$)\enspace{}:\enspace{}Set\enspace{}$\mathbb N$\enspace{}:=\strut}
-\hbox{\enspace{}\enspace{}\char123{}b\enspace{}|\enspace{}Wireless\enspace{}A\enspace{}n\enspace{}(k-1)\enspace{}M\enspace{}b\enspace{}q\char125{}\strut}
-\vskip3pt
-\hbox{noncomputable\enspace{}def\enspace{}bMin\enspace{}\char123{}N\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(k\enspace{}n\enspace{}q\enspace{}M\enspace{}:\enspace{}$\mathbb N$)\enspace{}:\enspace{}$\mathbb N$\enspace{}:=\strut}
-\hbox{\enspace{}\enspace{}sInf\enspace{}(feasibleBits\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M)\strut}
-\vskip3pt
-\hbox{theorem\enspace{}precision\char95{}window\enspace{}\char123{}N\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(ha\enspace{}:\enspace{}A.det\enspace{}$\ne$\enspace{}0)\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}(hN\enspace{}:\enspace{}N\enspace{}$\le$\enspace{}2\char94{}n)\enspace{}(hk\enspace{}:\enspace{}2\enspace{}$\le$\enspace{}k)\enspace{}(hn\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}n)\enspace{}(hq\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}q)\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}(hm\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}M)\enspace{}(hM\enspace{}:\enspace{}M\enspace{}<\enspace{}N)\enspace{}:\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}IsLeast\enspace{}(feasibleBits\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M)\enspace{}(bMin\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M)\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}N\enspace{}*\enspace{}(q+n)\enspace{}$\le$\enspace{}2\enspace{}*\enspace{}(bMin\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}*\enspace{}M)\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}bMin\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}*\enspace{}M\enspace{}$\le$\enspace{}Upper.safeConstant\enspace{}(k-1)\enspace{}*\enspace{}N\enspace{}*\enspace{}(q+n)\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}bits\enspace{}N\enspace{}+\enspace{}bits\enspace{}(1+(n:$\mathbb R$)/q)\enspace{}-\enspace{}1\enspace{}$\le$\enspace{}minBudget\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}$\wedge$\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}minBudget\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}$\le$\enspace{}bits\enspace{}N\enspace{}+\enspace{}bits\enspace{}(1+(n:$\mathbb R$)/q)\enspace{}+\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}\enspace{}bits\enspace{}((Upper.safeConstant\enspace{}(k-1):$\mathbb R$)+1)\strut}
-\vskip3pt
-\hbox{theorem\enspace{}normalized\char95{}window\enspace{}\char123{}N\enspace{}k\enspace{}n\enspace{}q\enspace{}M\enspace{}:\enspace{}$\mathbb N$\char125{}\enspace{}(A\enspace{}:\enspace{}Table\enspace{}N)\enspace{}(ha\enspace{}:\enspace{}A.det\enspace{}$\ne$\enspace{}0)\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}(hN\enspace{}:\enspace{}N\enspace{}$\le$\enspace{}2\char94{}n)\enspace{}(hk\enspace{}:\enspace{}2\enspace{}$\le$\enspace{}k)\enspace{}(hn\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}n)\enspace{}(hq\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}q)\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}(hm\enspace{}:\enspace{}1\enspace{}$\le$\enspace{}M)\enspace{}(hM\enspace{}:\enspace{}M\enspace{}$\le$\enspace{}N)\enspace{}:\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}let\enspace{}h\enspace{}:=\enspace{}q+k*n\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}let\enspace{}b\enspace{}:=\enspace{}bMin\enspace{}A\enspace{}k\enspace{}n\enspace{}q\enspace{}M\strut}
-\hbox{\enspace{}\enspace{}\enspace{}\enspace{}((2*k-1)*N\enspace{}+\enspace{}M)*h\enspace{}$\le$\enspace{}2*k*M*(h+b)\enspace{}$\wedge$\enspace{}M*(h+b)\enspace{}$\le$\enspace{}(8*k-5)*N*h\strut}
-\endgroup
-\smallskip
-\noindent\textbf{Scope.} The earlier statistic \code{minBudget} is $\log_2 M+\log_2(1+b_{\min}/q)$. The declaration \code{normalized\_window} uses $h=q+kn$ and is the precise formal counterpart of \eqref{eq:window}. Its proof establishes inequalities over natural numbers without division. The Smith and extremal results are outside these Lean statements.
+\section{Related work and the row module}
 
-\smallskip
-\noindent Ali Reza Motavalli posed the question. The comments on the earlier manuscript motivated the normalisation and singular cases. OpenAI's ChatGPT assisted with proofs, code and exposition.
+\subsection{Arithmetic precision}
+OpenAI~\cite{oai} studies products of shared labels. Its high-precision theorem bounds a spectral cost with a logarithmic term for a denominator exponent. The example following the theorem uses a rank-one matrix with entries $L^{i-j}$ to approximate the identity. Here one column selects an arbitrary subset of labels. The budget $M(1+b/h)$ counts products and limits precision on their sum. The symbol $h$ denotes our accuracy exponent, while the denominator exponent in that theorem corresponds to $b$.
+
+\subsection{Integer incidence matrices}
+Smith forms separate the prime-power contributions to incidence problems~\cite{sin}. For a comparison with a fixed layer, let $W_{a,c}$ record inclusion of $a$-subsets in $c$-subsets of a $v$-element ground set. If $a\le\min(c,v-c)$, Wilson's diagonal form~\cite[Theorem~2]{wilson} has entries
+\[
+ \binom{c-i}{a-i}\quad\text{with multiplicity}\quad
+ \binom vi-\binom v{i-1},\qquad 0\le i\le a,
+\]
+where $\binom v{-1}=0$. In Section~7 the incidence functions $y_J$ are evaluated on a family containing all nonempty subsets of each member. Its inclusion matrix is triangular with diagonal one. The powers of two arise from products of parity functions.
+
+\subsection{Effective-degree Reed--Muller codes}
+For a function $f\colon\F_2^\rho\to R_q$ define its effective degree as in Schmidt~\cite[Definitions~7--8]{schmidt} by
+\[
+ \operatorname{effdeg}(f)=
+ \max_{0\le i<q}\bigl(\deg(f\bmod 2^{i+1})-i\bigr).
+\]
+Degrees refer to the unique multilinear expansion on the Boolean cube, with $\deg 0=-\infty$. Evaluation is invertible over every $R_q$ by subset inversion. The code $\operatorname{ERM}(a,\rho,q)$ consists of the evaluations with effective degree at most $a$.
+
+\begin{corollary}\label{cor:erm}
+For the full dot-product table of Section~6, the row module of $F$ over $R_q$ is
+\[
+ \{f\in\operatorname{ERM}(\min(d,\rho),\rho,q): f(0)=0\}.
+\]
+Deleting the zero column gives the code shortened at the origin.
+\end{corollary}
+\begin{proof}
+A nonzero coefficient of $y_J$ with $2$-adic valuation $e<q$ first appears modulo $2^{e+1}$. Its contribution to effective degree is $|J|-e$. Thus the degree condition is equivalent to divisibility by $2^{\max(0,|J|-d)}$ for every nonconstant coefficient. The condition $f(0)=0$ discards the constant term. The resulting weighted monomials are precisely the generators in the proof of Theorem~\ref{th:fixed} for the full family of nonempty sets, reduced modulo $2^q$. The omitted zero column is identically zero.
+\end{proof}
+In particular the count in Theorem~\ref{th:dot} is the minimum number of module generators. A monomial of degree $j>d$ starts to count at $q=j-d+1$. For the truncated family of Section~7, restriction to the selected columns keeps just the corresponding weighted monomials.
+
+\section*{Contributions}
+Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hlw} L.-P. Huang, B. Lv and K. Wang, \href{https://arxiv.org/pdf/1705.04610\#page=3}{\emph{Vector spaces and Grassmann graphs over residue class rings}}, arXiv:1705.04610, Lemmas~2.1--2.2.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L1483-L1511}{\emph{Arithmetic tensor geometry}}, source dated 9 December 2026, lines 1483--1511 of the 11 December directory.
+\bibitem{schmidt} K.-U. Schmidt, \href{https://arxiv.org/pdf/cs/0611160\#page=8}{\emph{Complementary sets, generalized Reed--Muller codes, and power control for OFDM}}, IEEE Trans. Inform. Theory \textbf{53} (2007), 808--814. See arXiv:cs/0611160, pp.~8--9.
+\bibitem{sin} P. Sin, \href{https://people.clas.ufl.edu/sin/files/snf.pdf}{\emph{Smith normal forms of incidence matrices}}, Sci. China Math. \textbf{56} (2013), 1359--1371, arXiv:1401.8210.
+\bibitem{wilson} R.~M. Wilson, \href{https://www.sciencedirect.com/science/article/pii/S0195669813800467}{\emph{A diagonal form for the incidence matrices of $t$-subsets vs.\ $k$-subsets}}, European J. Combin. \textbf{11} (1990), 609--615.
+\end{thebibliography}
 \end{document}
