@@ -12,6 +12,8 @@ import TensorLimits.Precision
 import TensorLimits.RatioDegree
 import TensorLimits.Records
 import TensorLimits.Refined
+import TensorLimits.RegisterCode
+import TensorLimits.RegisterInputs
 import TensorLimits.Rounding
 import TensorLimits.Scores
 import TensorLimits.Seeds

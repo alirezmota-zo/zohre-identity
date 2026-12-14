@@ -489,6 +489,24 @@ import TensorLimits
 #print axioms TensorLimits.Records.propagate
 #print axioms TensorLimits.Records.slack_mod
 
+-- TensorLimits/RegisterCode.lean
+#print axioms TensorLimits.Registers.available.ne
+#print axioms TensorLimits.Registers.keep_run
+#print axioms TensorLimits.Registers.keep_exp
+#print axioms TensorLimits.Registers.flow_all
+#print axioms TensorLimits.Registers.input_exp
+#print axioms TensorLimits.Registers.finish_code
+#print axioms TensorLimits.Registers.finish_run
+#print axioms TensorLimits.Registers.finish_bound
+#print axioms TensorLimits.Registers.upper_program
+
+-- TensorLimits/RegisterInputs.lean
+#print axioms TensorLimits.Registers.digit_eq
+#print axioms TensorLimits.Registers.name_input
+#print axioms TensorLimits.Registers.name_open
+#print axioms TensorLimits.Registers.all_available
+#print axioms TensorLimits.Registers.prev
+
 -- TensorLimits/Rounding.lean
 #print axioms TensorLimits.Rounding.binom_mul
 #print axioms TensorLimits.Rounding.binom_one

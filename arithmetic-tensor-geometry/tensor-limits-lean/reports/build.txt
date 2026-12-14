@@ -1,31 +1,57 @@
 Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
-✔ [20/23] Built TensorLimits.Stable (856ms)
-✔ [21/23] Built TensorLimits.Precision (2.8s)
-✔ [22/23] Built TensorLimits (491ms)
-Build completed successfully (23 jobs).
+✔ [2/25] Built TensorLimits.Blocks (2.6s)
+✔ [3/25] Built TensorLimits.Seeds (4.8s)
+✔ [4/25] Built TensorLimits.Division (2.9s)
+✔ [5/25] Built TensorLimits.Decode (2.1s)
+✔ [6/25] Built TensorLimits.Depth (4.6s)
+✔ [7/25] Built TensorLimits.LocalRatios (2.7s)
+✔ [8/25] Built TensorLimits.Signatures (3.4s)
+✔ [9/25] Built TensorLimits.Obstruction (4.6s)
+✔ [10/25] Built TensorLimits.Scores (2.5s)
+✔ [11/25] Built TensorLimits.Simulation (762ms)
+✔ [12/25] Built TensorLimits.Persistence (1.1s)
+✔ [13/25] Built TensorLimits.RatioDegree (1.1s)
+✔ [14/25] Built TensorLimits.Records (1.7s)
+✔ [15/25] Built TensorLimits.Mixed (964ms)
+✔ [16/25] Built TensorLimits.Expansion (1.2s)
+✔ [17/25] Built TensorLimits.Construction (1.8s)
+✔ [18/25] Built TensorLimits.Rounding (1.8s)
+✔ [19/25] Built TensorLimits.RegisterCode (901ms)
+✔ [20/25] Built TensorLimits.Refined (533ms)
+✔ [21/25] Built TensorLimits.RegisterInputs (623ms)
+✔ [22/25] Built TensorLimits.Precision (2.2s)
+✔ [23/25] Built TensorLimits.Stable (582ms)
+✔ [24/25] Built TensorLimits (475ms)
+Build completed successfully (25 jobs).
 Checked Geometry.Faces
 Checked Geometry.Binomial
 Checked Geometry.Border
+Checked Geometry.Selection
 Checked Geometry.Tails
 Checked Geometry.Normalize
 Checked Geometry.Weights
 Checked Geometry.Histories
 Checked Geometry.Lifts
-Checked Geometry.Selection
+Checked Geometry.LocalSelection
+Checked Geometry.UniformTail
 Checked Geometry.Compression
 Checked Geometry.Entropy
 Checked Geometry.Profiles
 Checked Geometry.Projection
 Checked Geometry.Walsh
 Checked Geometry.Rates
+Checked Geometry.LocalRows
 Checked Geometry.Product
 Checked Geometry.Characteristics
+Checked Geometry.Hadamard
+Checked Geometry.JointScale
 Checked Geometry.Charge
 Checked Geometry.Simultaneous
 Checked Geometry.Isolation
 Checked Geometry.Limit
 Checked Geometry.Cancellation
 Checked Geometry.Observations
+Checked Geometry.LocalBound
 Checked Geometry.ActiveRecords
 Checked Geometry.WeightedEval
 Checked Geometry.Interpolation
@@ -38,17 +64,70 @@ Checked Geometry.MinorDraw
 Checked Geometry.Exact
 Checked Geometry.Descent
 Checked Geometry.DegreeCount
+Checked Geometry.ErrorMinor
 Checked Geometry.PivotDepth
 Checked Geometry.BorderGrid
 Checked Geometry.Exponent
 Checked Geometry.FixedGraph
+Checked Geometry.ErrorMinorRank
 Checked Geometry.PivotGap
+Checked Geometry.BorderSelection
 Checked Geometry.PowerPadding
 Checked Geometry.CompressionRecords
+Checked Geometry.SeedGraph
 Checked Geometry.Shapes
+Checked Geometry.ErrorMinorCuts
+Checked Geometry.BlockDepth
+Checked Geometry.BorderSelectionReal
 Checked Geometry.CertifiedFamily
 Checked Geometry.Extensions
 Checked Geometry.Typical
-stdlib: 640 public theorems checked
-geometry: 533 public theorems checked
+Checked Geometry.BlockDepthFull
+Checked Geometry.CatalogueData
+Checked Geometry.CatalogueWindow
+Checked Geometry.DigitGraph
+Checked Geometry.Prediction
+Checked Geometry.RegisterSemantics
+Checked Geometry.WalshDecode
+Checked Geometry.CatalogueSlots
+Checked Geometry.ControlledTest
+Checked Geometry.DigitGraphRows
+Checked Geometry.DigitGraphUpper
+Checked Geometry.SeedGraphRounded
+Checked Geometry.JointLower
+Checked Geometry.RegisterCompiler
+Checked Geometry.WalshDecodeLead
+Checked Geometry.CatalogueLaw
+Checked Geometry.ControlledSlots
+Checked Geometry.DigitGraphCells
+Checked Geometry.DigitGraphMax
+Checked Geometry.BooleanLower
+Checked Geometry.CompleteScale
+Checked Geometry.WalshDecodeSystem
+Checked Geometry.ControlledLaw
+Checked Geometry.DigitGraphBounds
+Checked Geometry.SeedGraphParity
+Checked Geometry.CommonTables
+Checked Geometry.ControlledCost
+Checked Geometry.DigitGraphFinal
+Checked Geometry.EffectiveParity
+Checked Geometry.RealDigits
+Checked Geometry.RealPrediction
+Checked Geometry.ErrorMinorTensor
+Checked Geometry.RMSCut
+Checked Geometry.ControlledWork
+Checked Geometry.CapacityWindow
+Checked Geometry.WalshDecodePower
+Checked Geometry.WalshDecodeProduct
+Checked Geometry.WalshDecodeReading
+Checked Geometry.WalshPrecision
+Checked Geometry.WalshDecodeCost
+Checked Geometry.RowSwitch
+Checked Geometry.RowBudget
+Checked Geometry.WalshFamily
+Checked Geometry.WalshTheorem
+Checked Geometry.RealCharge
+Offline build in a fresh tree. Geometry module checks and axiom queries ran in batches.
+stdlib: 654 public theorems checked
+geometry: 983 public theorems checked
 Lean checks complete
