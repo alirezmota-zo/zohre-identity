@@ -1,0 +1,8 @@
+Bound on derivative of weighted kernel = -266614/4826809
+T = 1.5 : c(T) lies strictly between 4905001024773614731368149379 and 4905001024773614731368149380 in units of 10^-27
+T = 5.5 : c(T) lies strictly between 17223435495341506228675910397 and 17223435495341506228675910398 in units of 10^-27
+T = 6 : c(T) lies strictly between 17624508558843271552697353615 and 17624508558843271552697353616 in units of 10^-27
+T = 300 : c(T) lies strictly between 19998950043887145687679466935 and 19998950043887145687679466936 in units of 10^-27
+T = 25000000 : c(T) lies strictly between 19999999999999848800000000000 and 19999999999999848800000000001 in units of 10^-27
+All exact checks for the sharp coefficients passed.
+Exact counterexample passed.

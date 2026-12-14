@@ -1,0 +1,7 @@
+rejected: omitted | missing or extra entries
+rejected: repeated | invalid ordering or range
+rejected: reversed | invalid ordering or range
+rejected: outside range | invalid ordering or range
+rejected: perturbed at depth 130 | no sign crossing at 1
+Checked 35 displaced factors and their reflections, 7 endpoint cases and 7 zero-displacement cases.
+Checked 180 variable-shift cases and the small-height counterexample.

@@ -1,0 +1,14 @@
+'Zohre.has_full_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.photon_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.photon_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zohre.photon_full.{u_1} {ι : Type u_1} {z : ι → ℂ} {G θ γ b : ℝ} (k : ℝ) (hθ : 0 < θ)
+  (hr : HasSum Zohre.rad (2 * Real.pi ^ 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi ^ 4 * θ ^ 8 / 60))
+  (hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)
+  (hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :
+  HasProd (fun i => Zohre.compensated (z i)) ↑(Real.exp (-γ) * Zohre.quantity k)
+Zohre.photon_projected.{u_1} {ι : Type u_1} {z : ι → ℂ} {G θ γ b : ℝ} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)
+  (hr : HasSum Zohre.rad (2 * Real.pi ^ 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi ^ 4 * θ ^ 8 / 60))
+  (ht : ∀ (i : ι), 3 / 2 ≤ (z i).im) (hs : ∀ (i : ι), 0 ≤ (z i).re ∧ (z i).re ≤ 1)
+  (hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)
+  (hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) (line : ∀ (i : ι), (z i).re = 1 / 2) :
+  Zohre.quantity k = Real.exp γ * Zohre.P z

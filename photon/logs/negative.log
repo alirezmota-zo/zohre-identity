@@ -1,0 +1,7 @@
+link/Withheld.lean:7:20: error: Type mismatch
+  reduce
+has type
+  AllDirichlet → Result
+but is expected to have type
+  Result
+Negative control passed. The unapplied reduction was rejected.

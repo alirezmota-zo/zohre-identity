@@ -1,0 +1,26 @@
+name = "zohre_photon"
+version = "3.0.0"
+defaultTargets = ["ZohrePhoton", "SharpKernel", "SharpDefect", "SharpConstants", "FullProduct", "BetaBridge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "ZohrePhoton"
+
+[[lean_lib]]
+name = "SharpKernel"
+
+[[lean_lib]]
+name = "SharpDefect"
+
+[[lean_lib]]
+name = "SharpConstants"
+
+[[lean_lib]]
+name = "FullProduct"
+
+[[lean_lib]]
+name = "BetaBridge"

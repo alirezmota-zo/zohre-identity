@@ -1,0 +1,10 @@
+../compact-solution.ndjson.zst: OK
+External compact export verified against both pinned hashes.
+DirichletLZerosOnLine def {'all': [1356738], 'hints': {'regular': 54}, 'levelParams': [], 'name': 1356738, 'safety': 'safe', 'type': 3, 'value': 93308912}
+LFunction_eq_zero_re thm {'all': [1356750], 'levelParams': [], 'name': 1356750, 'type': 93313564, 'value': 93313574}
+{'names': 1356766, 'levels': 13274, 'expressions': 93313601, 'source': 1356750, 'records': 204583}
+Shared declarations skipped at export: 129815
+Local declarations by kind [('def', 49), ('inductive', 1), ('thm', 102)]
+Target Zohre.Beta.height_from_external of type Zohre.Beta.Result
+Expected combined declaration count 204736
+Rebuilt suffix matches the distributed suffix byte for byte.

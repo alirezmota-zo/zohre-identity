@@ -1,0 +1,12 @@
+'Zohre.Sharp.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.height300' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zohre.Sharp.optimal {h A C : ℝ} (hh : 9 ≤ h) :
+  (∀ (y b : ℝ), h ≤ y → 0 ≤ b → b ≤ 1 → A * Zohre.cost y b ≤ Zohre.loss y b ∧ Zohre.loss y b ≤ C * Zohre.cost y b) ↔
+    A ≤ Zohre.Sharp.coeff h ∧ 20 ≤ C
+Zohre.Sharp.height300.{u_1} {ι : Type u_1} {z : ι → ℂ} {A b : ℝ} (ht : ∀ (i : ι), 3 / 2 ≤ (z i).im)
+  (hs : ∀ (i : ι), 0 ≤ (z i).re ∧ (z i).re ≤ 1) (cut : ∀ (i : ι), (z i).im < 300 → (z i).re = 1 / 2) (ha : 0 ≤ A)
+  (hp : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) :
+  19.99895 * Zohre.W z ≤ Real.log (A * Real.exp (-2 * b) / Zohre.P z) ∧
+    Real.log (A * Real.exp (-2 * b) / Zohre.P z) ≤ 20 * Zohre.W z

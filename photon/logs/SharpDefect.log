@@ -1,0 +1,7 @@
+'Zohre.Sharp.loss_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.Sharp.sharp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zohre.Sharp.sharp_sum.{u_1} {h : ℝ} {ι : Type u_1} {z : ι → ℂ} (hz : Zohre.RangeData z) (hh : 9 ≤ h)
+  (cut : ∀ (i : ι), Zohre.Y (z i) < h → (z i).re = 1 / 2) :
+  Zohre.Sharp.coeff h * Zohre.W z ≤ Zohre.L z ∧ Zohre.L z ≤ 20 * Zohre.W z

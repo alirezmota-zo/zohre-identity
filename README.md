@@ -1,10 +1,10 @@
 # The Zohre Identity
 
-**Ali Reza Motavalli** · 14 December 2026 · v1.2.0
+**Ali Reza Motavalli** · 14 December 2026 · v1.3.0
 
-[Tagged release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.2.0) · [Download the 19-page PDF](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/Zohre-Papers-v1.2.0.pdf) · [Phone edition](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/Zohre-Reader-v1.2.0.html) · [Cite](CITATION.bib)
+[New paper](photon) · [Tagged release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0) · [Download the 26-page PDF](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Zohre-Papers-v1.3.0.pdf) · [Phone edition](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Zohre-Reader-v1.3.0.html) · [Cite](CITATION.bib)
 
-The [v1.2.0 release commit](https://github.com/alirezmota-zo/zohre-identity/tree/c845b197f06219908fea986ae9863e561fa7606a) contains all three papers, the proofs and the numerical certificates. The short build correction below explains how to resolve the PDF bookmarks from a clean checkout. [Software Heritage visit history](https://archive.softwareheritage.org/browse/origin/visits/?origin_url=https://github.com/alirezmota-zo/zohre-identity) lists captures of this repository.
+The [earlier v1.2.0 release commit](https://github.com/alirezmota-zo/zohre-identity/tree/c845b197f06219908fea986ae9863e561fa7606a) contains the original three papers, the proofs and the numerical certificates. The short build correction below explains how to resolve the PDF bookmarks from a clean checkout. [Software Heritage visit history](https://archive.softwareheritage.org/browse/origin/visits/?origin_url=https://github.com/alirezmota-zo/zohre-identity) lists captures of this repository.
 
 For the nontrivial zeros $\rho$ of the Riemann zeta function in the upper half-plane, counted with multiplicity, the following equality holds **without assuming the Riemann hypothesis**.
 
@@ -23,8 +23,15 @@ The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$
 | [The Zohre Identity](papers/Identity.pdf) | The full identity, the one-sided comparison using heights, two families of rational cancellations and a truncation bound. The independence corollary has a separate hypothesis. | [LaTeX](papers/Identity.tex) · [Lean](lean/Audit.lean) · [Calculations](anc) |
 | [Computability of zeta zeros from sparse ratios of zeta values](papers/Recovery.pdf) | Under RH, a finite test returns a certified approximation of the ordinate of any given rank at sufficiently large scales. The general construction is computationally infeasible. | [LaTeX](papers/Recovery.tex) · [Lean and replay instructions](reconstruction/README.md) · [Cost check](checks/cost.py) |
 | [The first two zeta zeros from twenty products](papers/Two-Zeros.pdf) | Under RH, $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The intervals separate the first two ranks, so the first zero is simple under this assumption. | [LaTeX](papers/Two-Zeros.tex) · [Scripts](checks/README.md) · [Integer weights](checks/weights) |
+| [A sharp projection bound for compensated products](papers/Photon.pdf) | The ideal-conductor evaluation and the two sharp comparison theorems are unconditional. Corollary 4 uses an external Dirichlet theorem. | [Overview and code](photon) · [LaTeX](papers/Photon.tex) · [Supplement](papers/Photon-Supplement.pdf) |
 
-For a phone, save the [HTML file](Zohre-Reader-v1.2.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
+For a phone, save the [HTML file](Zohre-Reader-v1.3.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
+
+### What changed in v1.3.0
+
+The [fourth paper](photon) evaluates two thermodynamic quantities when the thermal length equals twice the plate separation. Their normalised product is an exact product over Dirichlet beta zeros. A sharp inequality bounds the error of retaining only the heights. The [supplement](papers/Photon-Supplement.pdf) records the analytic proofs and the scope of the formal checks.
+
+The [release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0) includes both reading editions and a separate verification package. The first three papers retain their v1.2.0 texts, dates and version numbers. To check the new material, follow the [photon instructions](photon/README.md). The original zeta materials are documented below.
 
 ### What changed in v1.2.0
 
@@ -36,7 +43,7 @@ For a phone, save the [HTML file](Zohre-Reader-v1.2.0.html) and open it in a bro
 
 ## Reproduction
 
-Verify a checkout or an extracted source archive against its own [SHA-256 manifest](SHA256SUMS). The [release manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.2.0/SHA256SUMS) covers the tagged source. Run the following commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
+Verify a checkout or an extracted source archive against its own [SHA-256 manifest](SHA256SUMS). The [release manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/SHA256SUMS) covers the tagged source. Run the following commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
 
 ```sh
 sha256sum --check SHA256SUMS
@@ -116,7 +123,7 @@ python3 -m venv .venv
 
 ### Typesetting
 
-Use pdfLaTeX with Latin Modern fonts and the packages listed in each preamble. On a clean build the first paper needs a third pass to resolve the theorem numbers in its PDF bookmarks. Two passes suffice for the other papers. The published files include the resolved bookmarks.
+The [fourth paper and supplement](photon/README.md) use XeLaTeX. For the original three papers use pdfLaTeX with Latin Modern fonts and the packages listed in each preamble. On a clean build the first paper needs a third pass to resolve the theorem numbers in its PDF bookmarks. The second and third papers take two passes. The published files include the resolved bookmarks.
 
 ```sh
 cd papers
@@ -130,6 +137,6 @@ pdflatex -halt-on-error Identity.tex
 
 ## Contributions and citation
 
-Ali Reza Motavalli conceived the identity project, posed the question of recovering individual zeros and takes responsibility for all three papers. OpenAI's ChatGPT found and proved the identity, devised the reconstruction and numerical arguments, and wrote the local Lean code and scripts. This revision used Codex (GPT-6) on 14 December 2026. Each paper describes its own contributions. These are working papers. The AI-assisted review was not journal peer review.
+Ali Reza Motavalli conceived the identity project, posed the question of recovering individual zeros and takes responsibility for the first three papers. OpenAI's ChatGPT found and proved the identity, devised the reconstruction and numerical arguments, and wrote the local Lean code and scripts. For the fourth paper, Motavalli asked for a connection to physics. ChatGPT assisted with the derivations, writing, code and checks. Each paper describes its own contributions. These are working papers. The AI-assisted review was not journal peer review.
 
-Cite the relevant paper by title, author, year and version using the [three BibTeX entries](CITATION.bib). The [citation metadata](CITATION.cff) also identifies the software collection.
+Cite the relevant paper by title, author, year and version using the [four BibTeX entries](CITATION.bib). The [citation metadata](CITATION.cff) also identifies the software collection.

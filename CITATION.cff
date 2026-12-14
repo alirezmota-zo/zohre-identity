@@ -2,17 +2,19 @@ cff-version: 1.2.0
 message: "Please cite the relevant paper from CITATION.bib and identify the version of the code used."
 title: "The Zohre Identity and companion papers"
 type: software
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-14"
 authors:
   - family-names: "Motavalli"
     given-names: "Ali Reza"
 repository-code: "https://github.com/alirezmota-zo/zohre-identity"
-abstract: "A prime and zero product identity, a rank reconstruction theorem and finite bounds on the first two positive ordinates under the Riemann hypothesis. Includes Lean proofs and separate interval certificates."
+abstract: "A prime and zero product identity, a rank reconstruction theorem and finite bounds on the first two positive ordinates under the Riemann hypothesis. A fourth paper studies thermal radiation, Dirichlet beta zeros and sharp projection bounds. Includes Lean reductions and separate interval certificates."
 keywords:
   - "Riemann zeta function"
   - "infinite products"
   - "Lean 4"
+  - "Dirichlet beta function"
+  - "Thermal radiation"
   - "interval arithmetic"
 preferred-citation:
   type: unpublished

@@ -1,0 +1,28 @@
+'Zohre.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.strong_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.field_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.photon_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zohre.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zohre.photon_identity.{u_1} {κ : Type u_1} {z : κ → ℂ} {G θ γ b : ℝ} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)
+  (hr : HasSum Zohre.rad (2 * Real.pi ^ 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi ^ 4 * θ ^ 8 / 60))
+  (ht : ∀ (i : κ), 3 / 2 ≤ (z i).im) (hs : ∀ (i : κ), 0 ≤ (z i).re ∧ (z i).re ≤ 1)
+  (hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)
+  (hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :
+  Zohre.quantity k = G * θ ^ 8 ∧
+    Zohre.quantity k = Real.exp γ * Zohre.P z * Real.exp (Zohre.L z) ∧
+      (Zohre.quantity k = Real.exp γ * Zohre.P z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧
+        (4 * Zohre.W z ≤ Zohre.L z ∧ Zohre.L z ≤ 20 * Zohre.W z) ∧
+          (4 * G / Real.pi = Zohre.Raw z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧
+            (2 * b = Zohre.U z ↔ ∀ (i : κ), (z i).re = 1 / 2)
+Zohre.readings.{u_1} {κ : Type u_1} {z : κ → ℂ} {G θ γ b : ℝ} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)
+  (hr : HasSum Zohre.rad (2 * Real.pi ^ 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi ^ 4 * θ ^ 8 / 60))
+  (ht : ∀ (i : κ), 3 / 2 ≤ (z i).im) (hs : ∀ (i : κ), 0 ≤ (z i).re ∧ (z i).re ≤ 1)
+  (hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)
+  (hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :
+  6 * Zohre.entropy k 1 / Real.pi ≤ Zohre.Raw z ∧
+    Real.exp (γ - Zohre.U z) ≤ 5 * (2 * Zohre.heat k 1 - 3 * Zohre.entropy k 1) / Real.pi ∧
+      (6 * Zohre.entropy k 1 / Real.pi = Zohre.Raw z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧
+        (5 * (2 * Zohre.heat k 1 - 3 * Zohre.entropy k 1) / Real.pi = Real.exp (γ - Zohre.U z) ↔
+          ∀ (i : κ), (z i).re = 1 / 2)

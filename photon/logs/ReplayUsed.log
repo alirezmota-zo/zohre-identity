@@ -1,0 +1,31 @@
+Axiom dependency Quot.sound
+Axiom dependency propext
+Axiom dependency Classical.choice
+Replaying 56197 declarations for 26 theorems in a fresh environment.
+Accepted Zohre.pointwise
+Accepted Zohre.strong_bounds
+Accepted Zohre.comparison
+Accepted Zohre.two_tests
+Accepted Zohre.field_equality
+Accepted Zohre.photon_identity
+Accepted Zohre.readings
+Accepted Zohre.Sharp.sharp_interval
+Accepted Zohre.Sharp.loss_eq_mean
+Accepted Zohre.Sharp.attained
+Accepted Zohre.Sharp.coeff_pos
+Accepted Zohre.Sharp.sharp_sum
+Accepted Zohre.Sharp.explicit_lower
+Accepted Zohre.Sharp.optimal
+Accepted Zohre.Sharp.log_bound
+Accepted Zohre.Sharp.height300
+Accepted Zohre.has_full_product
+Accepted Zohre.photon_full
+Accepted Zohre.photon_projected
+Accepted Zohre.Beta.mathlib_beta
+Accepted Zohre.Beta.identify
+Accepted Zohre.Beta.multiplicities
+Accepted Zohre.Beta.completed_zeros
+Accepted Zohre.Beta.specialize
+Accepted Zohre.Beta.heights
+Accepted Zohre.Beta.reduce
+Dependency replay passed.

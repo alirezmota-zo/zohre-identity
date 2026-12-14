@@ -1,0 +1,893 @@
+% Compile twice with XeLaTeX. Text and mathematics use Latin Modern.
+\documentclass[10pt,letterpaper,twoside,leqno]{amsart}
+\usepackage{fontspec,unicode-math,booktabs,xcolor}
+\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\sigfont{DejaVu Sans}
+\colorlet{marine}{black}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={Supplement to A sharp projection bound for compensated products},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{Supplement to A sharp projection bound for compensated products}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries\papertitle\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.3.0\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hd}[1]{\subsection*{#1}}
+\newcommand{\lead}[1]{\noindent #1\par}
+\newcommand{\fine}[1]{\par\smallskip{\small\noindent #1\par}}
+\newcommand{\rref}[2]{\href{#1}{#2}}
+\newcommand{\sref}[2]{\par\noindent\hangindent=2.3em\hangafter=1\makebox[2.3em][l]{[#1]}\ignorespaces#2\par}
+\newcommand{\Tnote}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\jump}[2]{\href{#1}{#2}}
+\newcommand{\fin}{\unskip\nobreak\hfill\qedsymbol\par}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\kb}{k_{\mathrm B}}\newcommand{\sq}{S_{\mathrm Q}}\newcommand{\ga}{\gamma_{\!E}}
+\newcommand{\tht}{\vartheta}\newcommand{\F}{\mathcal F}\newcommand{\B}{\mathcal B}
+\newcommand{\GAP}{\mathcal L}\newcommand{\nrm}[1]{\left|#1\right|}
+\newcommand{\hts}{\mathcal Z_+}\newcommand{\bp}{\beta}
+\newcommand{\RR}{R_0}\newcommand{\AAng}{A_0}\providecommand{\half}{\tfrac12}
+\newcommand{\tc}{T_*}\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\rowgap}{\renewcommand{\arraystretch}{1.23}}
+\providecommand{\supp}[1]{\textsf{S#1}}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\Ang}{\mathcal A}
+\newcommand{\etaI}{\eta(\ii)}
+\newcommand{\disc}{\mathcal E}
+\newcommand{\var}{\xi}
+\newcommand{\wgt}{\omega}
+\newcommand{\cut}{\lambda}
+\newcommand{\ttm}[1]{{\fontsize{9.0}{12}\selectfont\ttfamily #1}}
+\begin{document}
+\frontmatterZ{This supplement gives the analytic details of the evaluation for the Maxwell field and the estimates for the projection of zeros. Sections S1–S11 prove the identities and inequalities. Sections S12–S15 give numerical certificates. Sections S16–S18 identify the external proof and the checks used in the height formula. Appendices A1–A4 print the formal statements and their hypotheses. References follow the numbering in the \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon.pdf}{main paper}.}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\section{From Maxwell modes to the lattice}
+\subsection*{Physical hypotheses and mode count}
+Consider a free electromagnetic field in thermal equilibrium in vacuum between infinite perfect conductors at $z=0,a$, with the gap fixed during differentiation. We use the full field per unit plate area, ignore edges, and fix the static flux sector. The quantisation input is the usual independent bosonic oscillator for each physical normal mode [1–3].
+
+For an in-plane Fourier wave vector of modulus $\kappa$, rotate it onto the first coordinate axis. Vanishing tangential electric field and $\nabla\!\cdot E=0$ give the profiles
+\[
+ E=(A\sin(n\pi z/a),B\sin(n\pi z/a),D_0\cos(n\pi z/a))\,\ee^{\ii\kappa x},
+ \qquad \ii\kappa A=(n\pi/a)D_0 .
+\]
+Indeed the normal derivative of $E_z$ vanishes at the plates. Sine and cosine completeness and the componentwise wave equation exhaust the positive-frequency modes. Faraday's law determines the magnetic field, with zero normal component at each plate. For $n>0$ two independent amplitudes remain. For $n=0$ only $E_z$ remains, except for the static point $\kappa=0$. Thus $n\in\Z$ counts exactly the polarisations. Dispersion is $\omega=c\sqrt{\kappa^2+(n\pi/a)^2}$.
+
+\subsection*{Partition function}
+Let $r=\tc/T$, $p=L\symbf\kappa$ and $g$ be the thermal log partition function per unit area times $L^2$. The oscillator geometric sum and the planar Fourier measure give
+\begin{equation}\label{eq:thermal}
+ g(r)=-\sum_{n\in\Z}\int_{\R^2}\log(1-\ee^{-r\sqrt{|p|^2+(2\pi n)^2}})
+          \,\frac{d^2p}{(2\pi)^2}.
+\end{equation}
+For the planar density, take a periodic square of side $B_{\rm box}$. The momentum mesh in $p$ is $\Delta=2\pi L/B_{\rm box}$, giving weight $\Delta^2/(2\pi)^2$. Only $n=0$ is singular. On compact positive $r$ intervals the integrand near zero is $O(1+|\log |p||)$. Shell $k\ge1$ in the maximum norm has $8k$ points. With $N=\lfloor\epsilon/\Delta\rfloor$ the small disk contributes at most a constant times
+\[
+\Delta^2\sum_{k=1}^N k(1+|\log\epsilon|+\log((N+1)/k))
+=O(\epsilon^2(1+|\log\epsilon|)).
+\]
+Use $\log((N+1)/k)\le(N+1)/k$ for $N\ge1$. The empty sum is zero. The integral obeys the same bound. Away from zero Riemann sums converge, with exponential tails in $|p|+|n|$ locally uniform in $r$.
+
+\subsection*{Periodisation with the constants retained}
+Use $-\log(1-z)=\sum_{j\ge1}z^j/j$ and Tonelli. At $d=jr$ the planar integral of $\ee^{-d\sqrt{|p|^2+k^2}}$ is
+$F_d(k)=\ee^{-d|k|}(|k|/d+1/d^2)/(2\pi)$ by polar coordinates. Periodise in $k$ with period $2\pi$. Exponential decay gives uniform convergence on a period. The Fourier coefficient at integer $m$ is
+\[
+ \frac{1}{2\pi}\int_{\R}F_d(k)\ee^{-\ii mk}\,dk
+ =\frac{1}{2\pi^2}\re\left[\frac{1}{d(d+\ii m)^2}+\frac{1}{d^2(d+\ii m)}\right]
+ =\frac{d}{\pi^2(d^2+m^2)^2}.
+\]
+These coefficients are summable, so Fourier uniqueness gives the value at zero. Restore both signs of $j$ and subtract the $j=0$ row. The prime excludes the origin. Thus
+\begin{equation}\label{eq:lattice}
+ g(r)=\frac{r}{2\pi^2}f(r^2)-kr,\qquad
+ f(u)=\sum_{m,j\in\Z}'(m^2+uj^2)^{-2},\qquad k=\zeta(4)/\pi^2 .
+\end{equation}
+
+
+
+\section{The radial sum and the radiation convention}
+\subsection*{Two derivatives and two square sums}
+Let $G=\beta(2)$, where $\beta(z)=\sum_{k\ge0}(-1)^k(2k+1)^{-z}$ on $\re z>0$. Write $R=m^2+j^2$ and define $\RR=\sum'R^{-2}$ and $\AAng=\sum'\re(m+\ii j)^{-4}$. On the square shell $\max(|m|,|j|)=n\ge1$ there are $8n$ points and $R\ge n^2$. Thus both sums converge absolutely. For $u\ge1/2$, the denominator in $f$ is at least $R/2$. The summand, its derivative and its second derivative are bounded in modulus by $4/R^2,16/R^2,96/R^2$. Uniform convergence justifies both differentiations. From the definitions of entropy and fixed-gap heat capacity,
+\[
+ s(r)=g(r)-rg'(r)=-r^3 f'(r^2)/\pi^2,\qquad v(r)=-r s'(r).
+\]
+This removes every linear term in \eqref{eq:lattice}. At $r=1$ the symmetries give
+\begin{align*}
+ f'(1)&=-2\sum'j^2/R^3=-\RR,\\
+ f''(1)&=6\sum'j^4/R^4=3\sum'(m^4+j^4)/R^4=(9\RR+3\AAng)/4.
+\end{align*}
+We used $4(m^4+j^4)=3R^2+(m^4-6m^2j^2+j^4)$ and the fact that the last parenthesis divided by $R^4$ is the real part in $\AAng$. In particular
+\begin{equation}\label{eq:RA}
+ s=\RR/\pi^2,\qquad v=(3f'(1)+2f''(1))/\pi^2,\qquad
+ 2v-3s=3\AAng/\pi^2 .
+\end{equation}
+
+\subsection*{The radial evaluation}
+The Gaussian integers are Euclidean by rounding both coordinates of a quotient, leaving squared error at most $1/2$. Every nonzero ideal has exactly four generators. Modulo an odd prime $p$, $X^2+1$ splits precisely when $p\equiv1\bmod4$ by cyclicity of the multiplicative group. The quotient $\Z[\ii]/p\Z[\ii]\simeq\mathbb F_p[X]/(X^2+1)$ is therefore either a product of two fields of size $p$ or one field of size $p^2$. The factorisation of $2$ is $-{\ii}(1+\ii)^2$. Hence the ideal series has factors $(1-2^{-z})^{-1}$, $(1-p^{-z})^{-2}$ for split $p$, and $(1-p^{-2z})^{-1}$ for inert $p$. These multiply to $\zeta(z)\beta(z)$ for $\re z>1$. Thus $\RR=4\zeta(2)\beta(2)=2\pi^2G/3$, using the Basel sum.
+
+\subsection*{Thermodynamic convention}
+For the standard vacuum energy per area $-\pi^2\hbar c/(720a^3)$, $\Phi(r)=g(r)+\pi^2r/90$. Thus $\Phi(1/r)=r^2\Phi(r)$, giving $\Phi'(1)=-\Phi(1)$ and $\Phi(1)=G/3$. The scaled internal and Helmholtz free energies are respectively $-\kb T r\Phi'(r)$ and $-\kb T\Phi(r)$. A term linear in $r$ changes those energies but contributes neither entropy nor heat capacity. In contrast the bulk black-body term has a different temperature dependence.
+
+The free-space photon entropy density is $4\pi^2\kb(\kb T/\hbar c)^3/45$. Indeed the bulk log partition function per volume follows by integrating $-2\log(1-\ee^{-\hbar c|k|/(\kb T)})$ with measure $d^3k/(2\pi)^3$, expanding and using $\zeta(4)=\pi^4/90$. At $\tc$, multiplication by $aL^2=L^3/2$ gives a dimensionless bulk contribution $d=2\pi^2/45$ to $s$ and $3d$ to $v$. Removing it changes $\F$ to $30(s-d)(2v-3s-3d)/\pi^2=-0.1872117362\ldots$.
+
+The ideal mode count retains the transverse electric thermal zero-frequency contribution of the ideal plasma limit. A dissipative Drude prescription for real metals changes this term [13]. This concerns the thermal frequency sum, distinct from the normal index $n$ of S1. No material model or measurement apparatus enters the theorem. Using the \rref{https://www.bipm.org/en/measurement-units/si-defining-constants}{SI constants} $h=6.62607015\cdot10^{-34}\,{\rm J\,s}$, $c=299792458\,{\rm m/s}$ and $\kb=1.380649\cdot10^{-23}\,{\rm J/K}$ gives $a\tc=hc/(4\pi\kb)\simeq1.145\cdot10^{-3}\,{\rm m\,K}$.
+
+\section{The angular sum from a square period}
+\lead{The fourth-power lattice sum is sensitive to direction. We evaluate it directly from the differential equation of an elliptic function and derive that equation here.}
+
+\subsection*{The period integral [4]}
+Write $J=\varpi$ in the notation of the note. Let $\Lambda=\Z+\ii\Z$, $J=\int_1^\infty [u(u^2-1)]^{-1/2}\,du$. Then
+\[
+ \AAng=\frac{J^4}{15},\qquad
+ J=2\int_0^1\frac{dx}{\sqrt{1-x^4}}=\frac12\,\mathrm B(1/4,1/2).
+\]
+Here $\mathrm B$ denotes Euler's beta integral. The two integral transformations are $u=x^{-2}$ followed by $x^4$ as the new variable.
+
+\pf Define the meromorphic function
+\[
+ p(z)=\frac1{z^2}+
+ \sum_{\lambda\in\Lambda\setminus\{0\}}
+   \left(\frac1{(z-\lambda)^2}-\frac1{\lambda^2}\right).
+\]
+For $z$ on a compact set away from the poles, the large-$|\lambda|$ terms are $O(|\lambda|^{-3})$. Square shells give locally normal convergence. Reindexing gives $p(-z)=p(z)$ and $p(\ii z)=-p(z)$. Termwise differentiation gives the absolutely convergent periodic series $p'(z)=-2\sum_{\lambda\in\Lambda}(z-\lambda)^{-3}$. For $\omega=1,\ii$, $p(z+\omega)-p(z)$ is constant, and is zero at $z=-\omega/2$ by evenness. Thus $p$ has both periods.
+
+Complex conjugation cancels the imaginary part of $\sum'\lambda^{-4}$. Expanding at zero and using rotation gives $p(z)=z^{-2}+3\AAng z^2+O(z^6)$. The periodic function
+\[
+ p'(z)^2-4p(z)^3+60\AAng p(z)
+\]
+has $z^{-6}$ coefficient $4-4=0$. Its $z^{-2}$ coefficient is $(-24-36+60)\AAng=0$, and the remainder is $O(z^2)$. Translation removes the singularity at every lattice point. The resulting entire periodic function is bounded on a compact period square and hence on the plane. Liouville's theorem makes it constant, and its value at the origin makes that constant zero.
+
+Oddness and periodicity force $p'$ to vanish at $1/2,\ii/2,(1+\ii)/2$. These are all its zeros modulo $\Lambda$, each simple. Indeed, integrate $p''/p'$ around a translated fundamental square avoiding zeros and poles on the boundary. Opposite sides cancel, and the only pole of $p'$ has order three. On $0<x<1/2$ the function $p(x)$ is real with $p'(x)<0$, since it decreases near zero and the derivative never vanishes there. It cannot cross zero, by the differential equation. Moreover $e=p(1/2)$ is strictly positive. Rotation and periodicity give $p((1+\ii)/2)=0$, a zero of order at least two. The same zero count for $p$ gives exactly two zeros with multiplicity per square, excluding another at $1/2$.
+
+Substitution at $1/2$ now gives $60\AAng=4e^2$. On the decreasing real segment the negative square root is required. Integration and then $w=eu$ give
+\[
+ \frac12=\int_e^\infty\frac{dw}{2\sqrt{w(w^2-e^2)}}=\frac{J}{2\sqrt e}.
+\]
+Thus $e=J^2$ and $\AAng=e^2/15$.\fin
+
+
+\section{Theta normalisation without a table}
+\subsection*{The square theta constant}
+With $\tht=\sum_{n\in\Z}\ee^{-\pi n^2}$,
+\begin{equation}\label{eq:theta}
+ J=\frac{\pi\tht^2}{\sqrt2},\qquad
+ \tht=\frac{\Gamma(1/4)}{\sqrt2\,\pi^{3/4}},\qquad
+ \AAng=\frac{\pi^4\tht^8}{60}.
+\end{equation}
+
+\pf For $t>0$ put $a_t=\sum_n\ee^{-\pi t n^2}$, $b_t=\sum_n(-1)^n\ee^{-\pi t n^2}$ and $d_t=\sum_n\ee^{-\pi t(n+1/2)^2}$, with $n\in\Z$. The periodised Gaussian has Fourier coefficients $t^{-1/2}\ee^{-\pi m^2/t}$. This follows by the Gaussian integral at frequency zero and an integration by parts in the Fourier transform, giving $F'(\xi)=-2\pi\xi F(\xi)/t$. Fourier evaluation at a half-integer yields $d_t=t^{-1/2}b_{1/t}$. In particular $b_t>0$ and $d_1=b_1$.
+
+In each double sum replace $(m,n)$ by $((m+n)/2,(m-n)/2)$. For two integral inputs the outputs are either both integers or both half-integers, with sign $+1$ or $-1$ in $b_t^2$. For two shifted inputs the outputs have opposite types, in either order. These bijections give
+\[
+ a_t^2=a_{2t}^2+d_{2t}^2,\quad b_t^2=a_{2t}^2-d_{2t}^2,\quad
+ d_t^2=2a_{2t}d_{2t}.
+\]
+Thus $a_t^4-b_t^4=d_t^4$ and $a_t b_t=b_{2t}^2$, taking the positive root. At $t=1$ we have $b_1^2=a_1^2/\sqrt2$. The map $(A,B)\mapsto((A+B)/2,\sqrt{AB})$ sends $(a_t^2,b_t^2)$ to $(a_{2t}^2,b_{2t}^2)$, whose iterates tend to $(1,1)$.
+
+For $A,B>0$ let $I(A,B)=\int_0^\infty[(x^2+A^2)(x^2+B^2)]^{-1/2}\,dx$. The increasing substitution $u=(x-AB/x)/2$ maps the integration interval onto $\R$. Now $dx/x=du/\sqrt{u^2+AB}$, and the product under the root is $4x^2(u^2+(A+B)^2/4)$. Evenness proves invariance of $I$ under the same map. Passing to the limit by domination with a constant times $(1+x^2)^{-1}$ gives $I(a_1^2,b_1^2)=I(1,1)=\pi/2$. By homogeneity,
+\[
+ \frac{\pi\tht^2}{2}=I(1,1/\sqrt2)=
+ \int_0^1\frac{dy}{\sqrt{(1-y^2)(1-y^2/2)}}=
+ \sqrt2\int_0^1\frac{dz}{\sqrt{1-z^4}}=\frac{J}{\sqrt2}.
+\]
+The two changes of variable are $x=y/\sqrt{2(1-y^2)}$ and then $y=\sqrt2\,z/\sqrt{1+z^2}$. Euler's beta integral, $\Gamma(1/2)=\sqrt\pi$ and $\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2$ imply $J=\Gamma(1/4)^2/(2\sqrt{2\pi})$. This proves \eqref{eq:theta}.\fin
+
+\subsection*{Conclusion for the field}
+Substitution in \eqref{eq:RA} yields $s=2G/3$ and $2v-3s=\pi^2\tht^8/20$. Multiplication gives $\F=30s(2v-3s)/\pi^2=G\tht^8$. The same iteration gives $\tht^2=1/\operatorname{AGM}(1,1/\sqrt2)$, used for the numerical check.
+
+\subsection*{Normalisation of the even zeta values}
+For completeness, the needed constants follow from a single real Fourier series. Two integrations by parts give the cosine coefficients $4(-1)^n/n^2$ of $x^2$ on $[-\pi,\pi]$, with constant term $\pi^2/3$. The series is absolutely convergent and the periodic extension is continuous. Evaluating at $\pi$ gives $\pi^2=\pi^2/3+4\zeta(2)$. Integrating its square using orthogonality gives $\pi^4/5=\pi^4/9+8\zeta(4)$. Thus $\zeta(2)=\pi^2/6$ and $\zeta(4)=\pi^4/90$ as used in S1 and S2.
+
+
+\section{Completion and the open strip}
+Let $\chi(n)=\sin(\pi n/2)$. This is the nonprincipal real odd character modulo four, primitive since the unit groups modulo one and two are trivial. Its partial sums have modulus at most one. Partial summation gives local uniform convergence of $\beta(z)=\sum_{n\ge1}\chi(n)n^{-z}$ on $\re z>0$ and
+\[
+ \beta(z)=z\int_1^\infty\Big(\sum_{n\le x}\chi(n)\Big)x^{-z-1}\,dx,
+ \qquad |\beta(z)|\le |z|/\re z .
+\]
+
+\subsection*{Symmetry and growth}
+The function
+\begin{equation}\label{eq:completion}
+ \B(z)=(4/\pi)^{(z+1)/2}\Gamma((z+1)/2)\beta(z)
+\end{equation}
+continues to an entire function with $\B(1-z)=\B(z)$, $\B(\overline z)=\overline{\B(z)}$, $\B(0)=\B(1)=1$ and $\log^+|\B(z)|=O((|z|+2)\log(|z|+2))$. Its zeros lie in the open critical strip and are nonreal.
+
+\pf Put $\Theta(u)=\sum_{n\ge1}n\chi(n)\ee^{-\pi n^2u/4}$. With Fourier phase $\ee^{-2\pi\ii x\xi}$, differentiating the Gaussian transform gives the transform of $x\ee^{-\pi ux^2/4}$ as $-\ii(4/u)^{3/2}\xi\ee^{-4\pi\xi^2/u}$. Periodise after multiplication by $\ee^{\pi\ii x/2}$ and evaluate at zero. Both series converge absolutely. Thus
+\[
+ 2\ii\Theta(u)=-2\ii u^{-3/2}\sum_{m\in\Z}(4m-1)
+       \ee^{-\pi(4m-1)^2/(4u)}=2\ii u^{-3/2}\Theta(1/u).
+\]
+The last equality separates positive and negative representatives of $3\bmod4$. Mellin integration termwise for $\re z>1$ gives
+\[
+ \B(z)=\int_0^\infty\Theta(u)u^{(z+1)/2}\frac{du}{u}
+ =\int_1^\infty\Theta(u)\big(u^{(z+1)/2}+u^{(2-z)/2}\big)\frac{du}{u}.
+\]
+Exponential decay gives entireness, both symmetries and the growth estimate by comparison with $\int_1^\infty \ee^{-\pi u/4}u^{(|z|+2)/2}\,du$ and real Stirling. Multiplication by the entire reciprocal completion factors continues $\beta$ to the whole plane. The arctangent series gives $\beta(1)=\pi/4$, and positivity of the alternating series for real $z>0$ excludes real zeros by reflection.
+
+Absolute convergence and complete multiplicativity give $\beta(z)=\prod_p(1-\chi(p)p^{-z})^{-1}\ne 0$ for $\re z>1$. To handle the boundary, for $\sigma>1$ expand the logarithm of
+\[
+ \zeta(\sigma)^3|\beta(\sigma+\ii t)|^4
+ \big|(1-2^{-\sigma-2\ii t})\zeta(\sigma+2\ii t)\big|.
+\]
+At each odd prime power the numerator is $3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2$, with $\ee^{\ii\theta}=\chi(p)^k\ee^{-\ii kt\log p}$. At two it is $3$. The product is at least one. The identity $\zeta(z)=z/(z-1)-z\int_1^\infty\{x\}x^{-z-1}dx$ gives a simple pole at one and regularity at $1+2\ii t$ for $t\ne0$. A zero at $1+\ii t$ would force the product to be $O(\sigma-1)$. Reflection excludes the left boundary as well.\fin
+
+
+\section{The zero product with multiplicities}
+\subsection*{A small-height exclusion}
+Let $\hts$ be the multiset of zeros of $\B$ of positive imaginary part, each repeated to its order of vanishing. Set $q_\rho=\rho(1-\rho)$ and $t=\im\rho$. Then $t>3/2$.
+
+\pf Write $z=\sigma+\ii t$, $1/2\le\sigma\le1$. Pairing the tail after the first term gives
+\[
+ \beta(z)-1=\int_3^\infty {\mathbf{1}}_{\cup_{j\ge0}[3+4j,5+4j]}(u)(u^{-z})'\,du.
+\]
+The primitive starting at three of the indicator minus $1/2$ lies in $[0,1]$ on every period. The mean part integrates to $-3^{-z}/2$. Integrate the remainder by parts, with zero boundary terms. If $|t|\le3/2$,
+\[
+ |\beta(z)-1|\le 3^{-\sigma}
+ \left(\frac12+\frac{|z||z+1|}{3(\sigma+1)}\right)
+ \le \frac1{\sqrt3}\left(\frac12+\frac{\sqrt{26}}6\right)<1 .
+\]
+Use $|z|\le\sqrt{13}/2$, $|z+1|/(\sigma+1)\le\sqrt2$. Reflection covers the remaining half.\fin
+
+\subsection*{A product with no exponential ambiguity}
+With $b=\B'(1)/\B(1)$,
+\begin{equation}\label{eq:prod}
+ \B(z)=\prod_{\rho\in\hts}\left(1+\frac{z(z-1)}{q_\rho}\right),
+ \qquad b=\sum_{\rho\in\hts}q_\rho^{-1}.
+\end{equation}
+
+\pf The even Taylor series of $\B(1/2+u)$ defines an entire function $F(w)$ with $w=u^2-1/4=z(z-1)$ and $F(0)=1$. The map identifies $\rho$ with $1-\rho$, exactly one of which has positive height. The derivative $2\rho-1$ is nonzero, so the zeros of $F$ are precisely $-q_\rho$ with the same multiplicities. Section S5 gives $\log^+ M_F(R)=O(\sqrt R\log R)$ as $R\to\infty$, with $M_F$ the maximum modulus. Jensen's formula at radius $2R$ gives
+\[
+n(R)\log 2\le\log M_F(2R)=O(\sqrt R\log R),
+\]
+where $n(R)$ counts zeros in the closed disk with multiplicity. The inequality also follows by taking a decreasing sequence of outer radii avoiding zeros. On each successive shell above $R$, the reciprocal sum is at most $n(2^{j+1}R)/(2^jR)$, $j\ge0$. Summing yields $\sum_{|q_\rho|>R}|q_\rho|^{-1}=O(R^{-1/2}\log R)$.
+
+The product $Q(w)=\prod(1+w/q_\rho)$ therefore converges normally. Since $F/Q$ is entire and zero-free, it is $\ee^\ell$ with $\ell$ entire and $\ell(0)=0$. For large $R$ choose $u\in[R,2R]$ at distance at least one from every $|q_\rho|\le4R$. The excluded length is at most $2n(4R)=o(R)$. On $|w|=u$ each such factor has modulus at least $1/(4R)$. For the rest use $\log|1+w/q_\rho|\ge-2|w/q_\rho|$. Thus
+\[
+M=\max_{|w|=u}\re\ell(w)\le\log M_F(u)+n(4R)\log(4R)+O(\sqrt R\log R)
+=O(\sqrt R\log^2 R).
+\]
+If $\ell(w)=\sum_{k\ge1}a_kw^k$, the $k$th Fourier coefficient of $\re\ell(u\ee^{\ii\theta})$ is $a_ku^k/2$ for $k\ge1$. The nonnegative function $M-\re\ell(u\ee^{\ii\theta})$ has mean $M$, so $|a_k|u^k/2\le M$. Letting $R\to\infty$ gives $\ell=0$. Local normal convergence justifies differentiation at one. Finally $|q_\rho|\le t^2+1/4+t$ implies $\sum t^{-2}<\infty$.\fin
+
+\section{An independent evaluation of the slope}
+\subsection*{Special values of the completion}
+We have
+\begin{equation}\label{eq:slope}
+ \B(2)=4G/\pi,\qquad b=\ga/2+\tfrac12\log(4/\pi)-4\log\tht .
+\end{equation}
+
+\pf The first value follows from \eqref{eq:completion} with $\Gamma(3/2)=\sqrt\pi/2$. To compute the derivative, write $A=1/4$, $B=3/4$ and
+\[
+ H_N(z)=\sum_{n=0}^{N-1}\big((n+A)^{-z}-(n+B)^{-z}\big)+\tfrac12(N+A)^{-z}.
+\]
+We claim $H_N(z)\to 4^z\beta(z)$ locally uniformly on $\re z>-1$. Indeed $H_{N+1}-H_N$ is the average of $(N+A)^{-z}$ and $(N+1+A)^{-z}$ minus the midpoint value. Its modulus on a compact set $K$ is at most $C_K(N+A)^{-\min_{z\in K}\re z-2}$ for $N\ge1$ by two integrations of the second derivative with respect to the real base. The limit is holomorphic there, and it equals the series on $\re z>0$. Analytic continuation proves the claim. In particular $\beta(0)=1/2$. Differentiating the locally uniform limit gives
+\begin{align*}
+ (4^z\beta(z))'\big|_{z=0}
+ &=\lim_{N\to\infty}\left[
+ \log\frac{\Gamma(N+B)\Gamma(A)}{\Gamma(N+A)\Gamma(B)}
+ -\frac12\log(N+A)\right]\\
+ &=\log\frac{\Gamma(1/4)}{\Gamma(3/4)}
+\end{align*}
+by the real Stirling ratio. Thus $\beta'(0)/\beta(0)=-\log4+2\log[\Gamma(1/4)/\Gamma(3/4)]$.
+
+Let $\psi=\Gamma'/\Gamma$. The Euler product for $1/\Gamma$ gives $\psi(1)=-\ga$, and logarithmic differentiation of the duplication formula at $1/2$ gives $\psi(1/2)=-\ga-2\log2$ [7]. Differentiating $\B(z)=\B(1-z)$ now yields
+\begin{align*}
+ b&=-\frac12\log(4/\pi)-\frac12\psi(1/2)-\frac{\beta'(0)}{\beta(0)}\\
+  &=\ga/2+\log8+\tfrac52\log\pi-4\log\Gamma(1/4)
+   =\ga/2+\tfrac12\log(4/\pi)-4\log\tht .
+\end{align*}
+The second line uses gamma reflection and \eqref{eq:theta}.\fin
+
+\subsection*{Theorem 1 without a critical-line input}
+Since $\sum|q_\rho|^{-1}<\infty$, the product and the exponential of the sum can be multiplied without an ordering convention. Equations \eqref{eq:prod} and \eqref{eq:slope} give
+\[
+ D=\B(2)\ee^{-2b}=\frac{4G}\pi\,\ee^{-\ga}\frac\pi4\,\tht^8
+  =\ee^{-\ga}\F>0 .
+\]
+This step uses the full complex $q_\rho$. Replacing these quantities by $t^2+1/4$ at this point would assume what the comparison is meant to test.\fin
+
+
+\section{The square-lattice limit formula}
+\lead{At the square lattice the constant term of the Epstein zeta function gives a second derivation of the slope. We prove the required case of the first Kronecker limit formula to specify every factor of two.}
+
+\subsection*{The zero Fourier mode}
+Let $Z(z)=\sum'(m^2+j^2)^{-z}=4\zeta(z)\beta(z)$ by S2. For $\re z>1$ remove $j=0$, write the remaining powers as gamma integrals, and use the Gaussian transform of S4,
+$\sum_{m\in\Z}\ee^{-m^2u}=\sqrt{\pi/u}\sum_{n\in\Z}\ee^{-\pi^2n^2/u}$.
+Separating $n=0$ gives
+\begin{align*}
+Z(z)={}&2\zeta(2z)+
+2\sqrt\pi\,\frac{\Gamma(z-1/2)}{\Gamma(z)}\zeta(2z-1)\\
+&+\frac{4\sqrt\pi}{\Gamma(z)}
+\sum_{j,n\ge1}\int_0^\infty u^{z-3/2}
+   \ee^{-j^2u-\pi^2n^2/u}\,du .
+\end{align*}
+Absolute convergence follows by using $\re z$ in the integrals before transformation. The last double sum is locally normally convergent around one. Indeed half the exponent gives a factor bounded by $\ee^{-\pi jn}$ and the other half by $\ee^{-(u+\pi^2/u)/2}$, integrable against each compact range of powers. Since $\zeta(1+h)=1/h+\ga+O(h)$ and $\psi(1/2)-\psi(1)=-2\log2$, the middle term has Laurent expansion
+\[
+\frac{\pi}{z-1}+2\pi(\ga-\log2)+O(z-1).
+\]
+The zeta constant term follows as well by subtracting the integral of $x^{-z}$ from the sum over $[1,\infty)$, interval by interval. The resulting series converges normally near one by the derivative bound $O(n^{-1-\re z})$ and telescopes there to the defining limit of $\ga$.
+
+\subsection*{The nonzero Fourier modes}
+At $z=1$ the integral equals $\sqrt\pi\,\ee^{-2\pi jn}/j$. To see this, set $y=j\sqrt u$ and $A=\pi jn$. The exponent is $-(y-A/y)^2-2A$. Substitution of $A/y$ for $y$ shows that twice the integral of $\ee^{-(y-A/y)^2}$ over positive $y$ is the integral with weight $1+A/y^2$. That integral is $\sqrt\pi$ via the variable $y-A/y$. Hence the last line of the expansion at $z=1$ equals
+\[
+4\pi\sum_{j,n\ge1}\frac{\ee^{-2\pi jn}}{j}
+=-4\pi\sum_{n\ge1}\log(1-\ee^{-2\pi n})
+=-4\pi\log\etaI-\pi^2/3 .
+\]
+The last constant cancels $2\zeta(2)$. Comparing with $4\zeta(z)\beta(z)$ yields
+$\beta'(1)/\beta(1)=\ga-2\log2-4\log\etaI$. Thus $\ee^{\ga-2b}=4\pi\etaI^8$ and S7 gives $\tht^8=16\etaI^8$. Combined with S3–S4 this recovers $E_4(\ii)=12\etaI^8$ directly. The general discriminant identity is optional for this proof.\fin
+
+\fine{The use of the Gaussian integer lattice in S2 and S8 is local to the evaluation. No hypothesis about zeros of a Dedekind zeta function occurs in the proof or in the formal specialisation.}
+
+
+\section{The cost of suppressing the real parts}
+\subsection*{Two factors and their difference}
+Write $y=4t^2$, $d=4\delta^2$, $q=q_\rho$, $x_t=8/(y+1)$ and
+\[
+ M=(y+1-d)^2+4yd=16|q|^2,\qquad N=(y+9-d)^2+4yd=16|q+2|^2.
+\]
+For $y\ge9$ and $0\le d\le1$, clearing positive denominators gives
+\begin{align}
+ R_\rho&=\frac{|1+2/q|^2}{(1+x_t)^2}
+ =\frac{(y+1)^2N}{(y+9)^2M},&
+ J_\rho&=x_t-2\re(1/q)=\frac{8d(3y+d-1)}{(y+1)M},\label{eq:ratio}\\
+ 1-R_\rho&=\frac{16d(3y^2+yd+10y+5d-9)}{(y+9)^2M},&
+ E&=\tfrac12\log R_\rho+J_\rho.\label{eq:resid}
+\end{align}
+Each of $-\tfrac12\log R_\rho$ and $J_\rho$ is nonnegative and vanishes precisely at $d=0$. For beta let $V=\prod_{\hts}(1+x_t)$, $U=\sum_{\hts}x_t$, $P=V\ee^{-U}$ and $\GAP=\log(D/P)$. By S6 the logarithms and sums converge absolutely. Pairing conjugates gives
+\[
+\log(V/\B(2))=-\tfrac12\sum\log R_\rho,\qquad
+U-2b=\sum J_\rho,\qquad \GAP=(U-2b)-\log(V/\B(2)).
+\]
+Thus $\B(2)\le V$, $2b\le U$ and $P\le D$, with the last sign from Theorem 2. Equality in any one forces every point onto the line. Conversely, the cited theorem in Corollary 4 supplies all three equalities for beta. Sharpness concerns arbitrary multisets.
+
+\subsection*{Uniform expansion}
+In \eqref{eq:ratio}–\eqref{eq:resid}, $M/y^2=1+O(1/y)$ uniformly in $d$. Hence $1-R_\rho=48d/y^2+O(d/y^3)$ and $J_\rho=24d/y^2+O(d/y^3)$. Expanding the logarithm preserves the latter error since $d^2/y^4\le d/y^3$. Both leading terms after taking $-\tfrac12\log R_\rho$ and $J_\rho$ are $6\delta^2/t^4$. In (3) of the note $x,r_0=O(t^{-2})$ uniformly for $0\le u\le2$. Bounded first derivatives of $K$ on the rectangle give $I_2=20+O(t^{-2})$, hence $E=20\delta^2/t^6+O(\delta^2/t^8)$.
+
+\subsection*{Failure without a height restriction}
+Take $\rho=3/5+\ii/5$. Direct substitution gives $R_\rho=54665/52441$ and $J_\rho=-3/29$. Hence $E<(R_\rho-1)/2+J_\rho=-125075/1520789<0$. Reflection doubles this negative discrepancy. No optimality claim is made for the cutoff $3/2$.
+
+\fine{\textbf{Precedent.} In [8, Corollary 5] the completion for a primitive Dirichlet character differs by a constant factor, giving logarithmic derivative $-b$ at zero. Both signs of the ordinate contribute, so their expression becomes $-4\sum_{\hts}(1+4t^2)^{-1}=-U/2$. Here the coefficients are bounded by one, the logarithmic Euler coefficients are $\chi(p)^k/k$ on prime powers, S5 gives the functional equation, and S6 exceeds the required height $1/\sqrt3$.}
+
+
+\subsection*{The two optimal slope coefficients at \texorpdfstring{$H=3/2$}{H = 3/2}}
+For $\lambda=2$, let $E(y,d)$ denote the discrepancy in \eqref{eq:resid}. Then $I_2(4/y,d/y)=y^3E(y,d)/(16d)$ for $d>0$. Write $c=c(3/2)$. At $y=9,d=1$ one has $(M,N,M_d,N_d)=(117,325,18,2)$, so $E_d=3392/38025$. Along $d=1$,
+\[
+ E(y,1)=\frac{24}{(y+1)(y+4)}+\frac12\log\frac{(y+1)^2(y+16)}{y(y+9)^2},
+\qquad E_y(9,1)=-\frac{904}{38025}.
+\]
+Using $dy/d\xi=-y^2/4$ along the edge and $\partial d/\partial r_0=y$ at fixed $\xi$ gives
+\[
+\alpha=\frac{27}4c-\frac{741393}{33800},\qquad
+\kappa=9c-\frac{154548}{4225}.
+\]
+The largest $\partial I_2/\partial r_0$ on $[0,4/9]\times[0,1/9]$ is exactly $-\kappa$, since both relevant derivatives are positive by S10. Its value lies in $(-7.565601,-7.565600)$ by S11.
+
+
+\section{Curvature of the integrated kernel}
+\lead{The estimate below holds on the entire parameter rectangle for each allowed shift. The finite arithmetic bounds full intervals of the variables.}
+\subsection*{Lemma. Signs of the second derivatives}
+Write $r$ for $r_0$, $I=I_\lambda$, $p=1+x$, $A=2-2x+r$, $B=p^2+2(1-x)r+r^2$ and $D_1=B_r=A+r$. For $0\le\xi\le H^{-2}$ and $0\le r\le1/9$, we have
+\[
+ I_{\xi\xi}>0,\qquad I_{\xi r}>0,\qquad I_{rr}\ge 19\lambda^2/640.
+\]
+\pf All denominators are at least one, so the derivatives pass through the integral. As $B=(p-r)^2+4r$,
+$(B^{-1})_{xx}=[6(p-r)^2-8r]/B^3>0$. Nonnegative decreasing convex functions of $x$ have decreasing convex products by the product rule. Apply this to $A,p^{-2},B^{-1}$ and use strict convexity of $B^{-2}$ to get $K_{xx}>0$. Next,
+\[
+K_r=\frac1{p^2B}-\frac{AD_1}{p^2B^2}-\frac{16D_1}{B^3},\qquad
+ K_{rx}\ge \frac{32}{B^3}-\frac2{p^3B}-\frac{B_x}{p^2B^2}>0 .
+\]
+Use $A_x=(D_1)_x=-2$, $A,D_1\ge0$ and $B_x>0$ to discard nonnegative terms. For the last sign, $B\le(10/9)^2p^2$, $B_x\le2p$, $p\le2$ imply $2B^2/p^3+B_xB/p^2\le4[(10/9)^4+(10/9)^2]<32$. This proves the first two claims.
+
+\subsection*{A rational bound for the integrated second derivative}
+For $0\le j<36$, consider $x\in[X,Y]=[j/36,(j+1)/36]$. Write $P=1+X$, $Q=1+Y$, $a=2-2Y$, $b=2-2X+1/9$, $e=b+1/9$, $l=P^2$, $h=Q^2+a/9+1/81$. Then $A\in[a,b]$, $D_1\in[a,e]$, $B\in[l,h]$ by monotonicity of $B$. Therefore
+\begin{align*}
+K_{rr}&=-\frac{2D_1+2A}{p^2B^2}+\frac{2AD_1^2}{p^2B^3}-\frac{32}{B^3}+\frac{48D_1^2}{B^4}\\
+&\ge -\frac{2e+2b}{P^2l^2}+\frac{2a^3}{Q^2h^3}-\frac{32}{l^3}+\frac{48a^2}{h^4}=:L_j.
+\end{align*}
+Put $u=\lambda z$. Since $x\le (1-z)/9+z$, on $i/32\le z\le(i+1)/32$ we have $0\le x\le(i+5)/36$. The floors $m_i=\lfloor10\min_{0\le j\le i+4}L_j\rfloor$ by direct substitution are
+\[
+92,\ 62,\ 39,\ 22,\ 8,\ -1,\ -8,\ -14,\ -17,\ -19,\quad\text{then }-21\text{ for }10\le i\le31 .
+\]
+Integrating $1-z$ on each panel gives $I_{rr}/\lambda^2\ge\sum_{i=0}^{31}(63-2i)m_i/20480=608/20480=19/640$. The file \code{gradient.py} checks every comparison with fractions.\fin
+
+\fine{\textbf{Scope.} Positivity of the three entries gives strict convexity on segments with both coordinate increments nonnegative. No positive-definiteness assertion about the Hessian is needed.}
+
+\subsection*{A consequence using three weighted sums}
+Let $M_2=\sum_{\mathcal M}\delta^2/t^8$ and $M_4=\sum_{\mathcal M}\delta^4/t^8$. In the notation of Theorem 3 put $\mathcal E_\lambda=\log(|D_\lambda|/P_\lambda)$. Summing the affine bounds of (4) gives
+\begin{align*}
+\mathcal E_\lambda&\ge C_2W+\alpha(hW-M_2)+\kappa(M_2/4-M_4),\\
+\mathcal E_\lambda&\le C_0W-\big[(C_0-C_1)(M_2-4M_4)+4(C_0-C_2)M_4\big]/h .
+\end{align*}
+Thus $W,M_2,M_4$ suffice to evaluate both estimates. The four corrections have the indicated signs directly from $t\ge H$, $|\delta|\le1/2$. If $W>0$ and $\mathcal E_\lambda/W-C_2\le\varepsilon$, the fraction of weight on points with $h-\xi\ge d_0>0$ is at most $\varepsilon/(\alpha d_0)$. For $\xi/4-r\ge d_0$ the corresponding bound is $\varepsilon/(\kappa d_0)$. Both follow by retaining just those contributions to the lower estimate.
+
+
+\section{Rational certificates for the optimal coefficient}
+\lead{An elementary inequality gives a useful coefficient even at large height, where direct floating-point evaluation subtracts nearly equal terms.}
+\subsection*{Proposition. A uniform estimate}
+For $H\ge3/2$ and $Y=4H^2$ one has
+\[
+ \boxed{\displaystyle 20-\frac{378}{Y}<c(H)<20.}
+\]
+\pf The upper bound is strict because $H^{-2}>0$ and $K$ decreases strictly with $x$. Let
+\[
+ R=\frac{(Y+1)^2(Y+16)}{Y(Y+9)^2},\qquad
+ 1-R=\frac{16(3Y-1)}{Y(Y+9)^2}>0.
+\]
+On $0<x\le 1$, $\log x\ge(x-x^{-1})/2$, since the derivative of the difference is $-(x-1)^2/(2x^2)$ and the difference vanishes at $1$. Thus $c(H)$ is at least
+\[
+ C_0=\frac{Y^3}{16}\left(\frac{R-R^{-1}}{4}+\frac{24}{(Y+1)(Y+4)}\right).
+\]
+To check the sign without a numerical approximation, clearing denominators yields
+\begin{align*}
+ C_0-20+\frac{378}{Y}
+ &=\frac{2Q(Y)}{Y(Y+1)^2(Y+4)(Y+9)^2(Y+16)},\\
+ Q(Y)&=2844Y^5+72805Y^4+609658Y^3\\
+ &\hspace{1.1em}{}+1991637Y^2+2431620Y+979776 .
+\end{align*}
+Every term is positive. In particular, if all upper zeros below $300$ are on the line, then $19.99895\,W\le\GAP\le20W$ because $378/360000=0.00105$. This includes $W=0$.\fin
+
+\subsection*{Certified values at smaller cutoffs}
+Set $z=(1-R)/(1+R)\in(0,1)$. Integrating the geometric expansion of $1/(1-z^2)$ gives
+\[
+ 0<-\tfrac12\log R-\sum_{k=0}^{23}\frac{z^{2k+1}}{2k+1}
+ <\frac{z^{49}}{49(1-z^2)} .
+\]
+Applying these inequalities with rational arithmetic gives the enclosures below. The third column bounds the error in the second.
+
+\begin{center}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rrr}
+\toprule
+$H$ & Lower endpoint & Width\\\midrule
+$3/2$ & $4.905001024773614731$ & $10^{-18}$\\
+$11/2$ & $17.223435495341506228$ & $10^{-18}$\\
+$6$ & $17.624508558843271552$ & $10^{-18}$\\
+$300$ & $19.998950043887145687$ & $10^{-18}$\\
+$25\,000\,000$ & $19.999999999999848800$ & $10^{-18}$\\
+\bottomrule
+\end{tabular}\end{center}
+\fine{The file \code{sharp.py} checks the weighted decrease in §5 of the note, both endpoint formulas and all five enclosures to 27 decimal places. The inequality for $\log x$ and the uniform lower bound are also checked in Lean.}
+
+
+\section{Certifying the 203 zeros below height 300}
+\lead{A scan for sign changes can miss a pair of nearby roots or a multiple root. A separate contour count establishes completeness. Theorems 1–3 use no numerical zero list.}
+
+\subsection*{The count on the full strip}
+For $T=6,300$, consider the positively oriented boundary of $[-1,2]+\ii[0,T]$, starting at $1/2$. On the right vertical edge, $|\beta(z)-1|\le\sum_{n\ge3} n^{-2}<1$. On the top segment $1/2\le\sigma\le2$ at height $T$, the script bisects until real ball bounds certify $\re\beta(\sigma+\ii T)>0$ on each whole closed panel. It evaluates the character directly and checks the Hurwitz difference
+\[
+ \beta(z)=4^{-z}[\zeta(z,1/4)-\zeta(z,3/4)]
+\]
+obtained by splitting residue classes and continuing. Both interfaces share the FLINT implementation (\rref{https://python-flint.readthedocs.io/}{python-flint 0.9.0}, \rref{https://flintlib.org/doc/using_arb.html}{FLINT 3.6.0}). The bottom edge of $\B$ is positive by S5. The remaining half of the path is the reversed reflection of the first half. Since $\B(1-\overline z)=\overline{\B(z)}$, the two changes of argument are equal, and there are no boundary zeros.
+
+On the first half use the gamma logarithm continuous from the positive axis in $\re z>0$. The beta argument stays principal since the beta values there have positive real part. The argument principle therefore gives the number of upper zeros with $0<t\le T$, counted with multiplicity, as
+\[
+ N_+(T)=\frac{\phi(T)+\arg\beta(1/2+\ii T)}{\pi},\qquad
+ \phi(T)=\frac T2\log(4/\pi)+\im\log\Gamma(3/4+\ii T/2).
+\]
+Each quotient enclosure has radius below $10^{-30}$ and contains exactly one integer.
+
+\begin{center}\small\rowgap
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$T$ & Top panels & Count & Disjoint sign changes\\
+\midrule 6 & 55 & 0 & 0\\
+300 & 7 & 203 & 203\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subsection*{Isolation and multiplicity}
+On the line the functional equation makes $\B(1/2+\ii t)$ real. Dividing by the positive modulus of the completion factor gives the continuous real function $Z(t)=\ee^{\ii\phi(t)}\beta(1/2+\ii t)$. Candidate ordinates come from a coarse scan and Newton iteration. The subsequent proof is independent of how the candidates were found.
+
+For each candidate the code evaluates $Z$ at two outward-rounded endpoints, requires strict opposite signs and checks that the enclosing interval has radius below $2\cdot10^{-152}$. The 203 intervals, including any enlargement by ball arithmetic, are strictly ordered inside $(6,300)$. The first and last ordinates start at $6.02094890469759665\ldots$ and $298.87032030707756002\ldots$.
+
+Each interval contains at least one zero. Any extra zero, including an off-line one or extra multiplicity, would increase the count to at least 204. Thus the certified list is complete and all these zeros are simple, subject to the computed interval inclusions. No claim of simplicity at higher ordinates is needed.
+
+
+\section{Reconstructing the unobserved factors}
+\subsection*{Odd values without a special-value table}
+Let $\operatorname{sech}z=\sum_{j\ge0}E_{2j}z^{2j}/(2j)!$ near zero. Multiplication by $\cosh z$ gives the integer recurrence $E_0=1$ and $E_{2j}=-\sum_{k<j}\binom{2j}{2k}E_{2k}$. For real $|r|<1$,
+\[
+ \int_0^\infty\frac{\cosh(rx)}{\cosh x}\,dx
+ =\frac12\int_{-\infty}^\infty\frac{\ee^{rx}}{\cosh x}\,dx
+ =\frac12\int_0^\infty\frac{u^{(1+r)/2-1}}{1+u}\,du
+ =\frac{\pi}{2}\sec(\pi r/2).
+\]
+Use $u=\ee^{2x}$ and gamma reflection. Differentiate $2j$ times at zero, justified by exponential domination on compact subintervals. For $j\ge1$ the series $1/\cosh x=2\sum_{k\ge0}(-1)^k\ee^{-(2k+1)x}$ integrates absolutely termwise against $x^{2j}$. Comparing gives
+\[
+ \beta(2j+1)=\frac{|E_{2j}|\pi^{2j+1}}{4^{j+1}(2j)!},\qquad
+ \B(2j+1)=\frac{|E_{2j}|j!\pi^j}{(2j)!}.
+\]
+
+\subsection*{Interpolation allowing complex omitted zeros}
+Let $F_0$ be the 203 upper zeros of S12, and $T=300$. For $x\ge0$ define
+\[
+ h(x)=\sum_{t>T}\int_0^1\frac{du}{q_\rho+xu}.
+\]
+This is real by reflection and absolutely convergent since $\re q_\rho\ge t^2$. The omitted logarithm in $D$ is $2[h(2)-h(0)]$, integrating the principal logarithm in the right half-plane. For $x_j=2j(2j+1)$, $1\le j\le m=149$, \eqref{eq:prod} gives
+\[
+ h(x_j)=\frac1{x_j}\left(\log\B(2j+1)-\sum_{\rho\in F_0}\log(1+x_j/q_\rho)\right).
+\]
+Let $p$ interpolate $h$ at these nodes with degree below $m$. Since the cardinal interpolation sum is finite, it commutes with the absolutely convergent sum and integral defining $h$. For fixed $q,u$, the kernel $1/(q+xu)$ minus its interpolant is exactly
+\[
+ \frac{u^m\prod_{j=1}^m(x_j-x)}{(q+xu)\prod_{j=1}^m(q+x_j u)} .
+\]
+Indeed, after multiplying by $q+xu$ the difference of the proposed sides has degree at most $m$, vanishes at the nodes and at $-q/u$ for $u>0$, and the case $u=0$ is constant interpolation. For $0\le x\le2$ each denominator factor has modulus at least $t^2$, and $\prod x_j=(2m+1)!$.
+
+As $\re q+(\im q)^2/\re q\le t^2+1/4+1$, we have $\re(1/q)\ge1/(2t^2)$ above $T$, using $|\im q|\le t$ and $\re q\ge t^2$. Hence $\log|1+6/q|\ge\log(1+3/t^2)\ge 1/t^2$ by $\log(1+a)\ge a/(1+a)$. All lower contributions are positive. Thus $\sum_{t>T} t^{-2}\le\log\B(3)=\log(\pi/2)<1$. Integrating $u^m$ and bounding both endpoints gives
+\[
+2|h(2)-h(0)-p(2)+p(0)|\le\frac{4(2m+1)!}{(m+1)T^{2m}}<1.79\cdot10^{-128}.
+\]
+
+
+\section{Projection error above a verified cutoff}
+\lead{The previous section controls the numerical reconstruction of the full product. This section bounds the additional change if all unobserved zeros are replaced by their heights.}
+
+\subsection*{An explicit bound without an all-height theorem}
+Suppose all upper zeros up to and including $H\ge300$ are on the critical line. Then $\GAP\le5\sum_{t>H} t^{-6}$ by Theorem 2 and $\delta^2\le1/4$. Write $N(T)$ for the number of zeros of both signs with $|t|\le T$, including multiplicity, and $\ell(T)=\log(2(T+2)/\pi)$. At conductor four Theorem 1.1 of Bennett, Martin, O’Bryant and Rechnitzer [12] gives
+\[
+ N(T)=\frac{T}{\pi}\log\frac{2T}{\pi\ee}+\frac14+E(T),\qquad
+ |E(T)|\le3\ell(T)\quad (T\ge H).
+\]
+Indeed the parity is odd, $\ell(T)>2$, and their bound $0.22737\ell+2\log(1+\ell)-0.5$ is smaller than $3\ell$. Conjugation gives the upper count $N(T)/2$. Integrating by parts on $(H,\infty)$, with $T^{-6}N(T)\to0$, gives
+\[
+ \sum_{t>H}t^{-6}=-\frac{N(H)}{2H^6}+3\int_H^\infty N(u)u^{-7}\,du .
+\]
+The constant cancels. The derivative of the smooth term is $\pi^{-1}\log(2u/\pi)$. In the error integral use $\ell(u)\le\ell(H)+\log(u/H)$. For $p>1$,
+\[
+ \int_H^\infty u^{-p}\,du=\frac{H^{1-p}}{p-1},\qquad
+ \int_H^\infty u^{-p}\log(u/H)\,du=\frac{H^{1-p}}{(p-1)^2}.
+\]
+Combining the smooth integral with both error terms and using $1-\ee^{-x}\le x$ gives
+\begin{equation}\label{eq:finite}
+ 0\le\frac{D-P}{D}\le\GAP\le
+ \frac{\log(2H/\pi)+1/5}{2\pi H^5}
+ +\frac{15}{2H^6}\left(2\ell(H)+\frac16\right).
+\end{equation}
+\begin{center}\small\rowgap
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Finite input & $H$ & Upper bound\\
+\midrule
+S12 & $300$ & $4.68\cdot10^{-13}$\\
+Platt [11, Theorem 7.1] & $25\,000\,000$ & $2.74\cdot10^{-37}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The bounds $4.6701787090\ldots\cdot10^{-13}$ and $2.7351819918\ldots\cdot10^{-37}$ are rounded upwards. The even-modulus branch of Platt's Theorem 7.1 in [11] reads $q\le400\,000$, $t_0=\max(10^8/q,7.5\cdot10^7/q+200)$ “for even $q$” for primitive characters. At $q=4$, $25\,000\,000$ dominates both branches, including the odd branch with $3.75\cdot10^7$ replacing $7.5\cdot10^7$. That computation was not repeated here. Both finite rows are independent of Corollary 4.
+
+\subsection*{Why the distinction matters}
+The 203 compensated factors alone give $0.9982216245649287\ldots$. Including the rest by S13 gives $D=0.9982216026175406\ldots$. That correction is much larger than the first projection bound. Omitting a factor and moving its zero to the line affect the product in different ways.
+
+
+\section{A check with integer arithmetic}
+\lead{The file \code{rational.py} reconstructs the two field observables and the lattice value with integer arithmetic and rational endpoints, without special-function software or a zero list.}
+
+\subsection*{Oscillator expansion and truncation}
+For $y=\hbar\omega/(\kb T)$ the entropy per mode in units of $\kb$ is $h(y)=y/(\ee^y-1)-\log(1-\ee^{-y})$. At $\tc$, expand $h(y)=\sum_{k\ge1}(y+1/k)\ee^{-ky}$ and integrate by parts. Alternatively the heat integrand before the planar weight is $-yh'(y)=y^2\sum_{k\ge1} k\ee^{-ky}$. Polar coordinates give measure $y\,dy/(2\pi)$ from $2\pi|n|$ to infinity. Positivity permits termwise integration. For $z=2\pi n$ and $q=\ee^{-\pi}$, the zero mode and all positive modes give
+\begin{align*}
+ 2\pi s&=3\zeta(3)+2\sum_{n,k\ge1}q^{2nk}
+     (z^2/k+3z/k^2+3/k^3),\\
+ 2\pi v&=6\zeta(3)+2\sum_{n,k\ge1}q^{2nk}
+     (z^3+3z^2/k+6z/k^2+6/k^3).
+\end{align*}
+Group by $j=nk$. Each group has at most $j$ terms, $z<7j$, so each entire group is bounded by $1200j^4q^{2j}$. Beyond $j=71$ successive majorants have ratio at most $(73/72)^4\ee^{-6}<1/2$. The omitted tails before division by $2\pi$ are at most $2400\cdot72^4q^{144}$. The ball calculation uses the weaker $\ee^{-432}$ in place of $q^{144}$.
+
+\subsection*{Exact starting intervals}
+Use $\pi=16\arctan(1/5)-4\arctan(1/239)$. Twice applying the tangent doubling rule gives $\tan(4\arctan(1/5))=120/119$. Subtraction gives tangent one in $(0,\pi/2)$. Use 140 terms of each alternating arctangent series and the next-term error. For $q$ truncate the exponential through degree 200 with error in $[-4^{201}/201!,0]$ by Taylor's theorem. Then $q<1/2$, so $1+2\sum_{n=1}^{12}q^{n^2}$ misses less than $4q^{169}$ from $\tht$.
+
+For $(a,p)=(2,2),(1,3)$ let $b_i=(1+ai)^{-p}$. The alternating sums are $G$ and $3\zeta(3)/4$. With $d\mu=(-\log x)^{p-1}dx/(p-1)!$ on $(0,1)$, substitution gives $b_i=\int x^{ai}\,d\mu$. The alternating partial sums are bounded by one pointwise, so the limit integrates $1/(1+x^a)$. Its geometric expansion yields
+\[
+ \sum_{i\ge0}(-1)^i b_i=\sum_{k=0}^{599}\frac{\Delta^k b_0}{2^{k+1}}+R,
+ \qquad \Delta b_i=b_i-b_{i+1},\qquad 0<R\le2^{-600}.
+\]
+Indeed $\Delta^k b_0=\int(1-x^a)^k\,d\mu\le1$. Differences use exact integers after a common denominator is chosen. Subsequent interval operations round outward on the grid $10^{-190}\Z$ by floor and ceiling of all endpoint operations. The divisors have positive lower endpoints.
+
+\fine{The ball version independently uses $\tht^8=\operatorname{AGM}(1,1/\sqrt2)^{-4}$ and compares with the Gaussian sum. Both integer routes to $\F$ fall in the same interval between consecutive multiples of $10^{-150}$. The complete integer endpoints for $s,v,v/s,\F$ and the bulk correction are in \code{logs/rational.log}. These calculations check the constants and signs. Equations \eqref{eq:RA} and \eqref{eq:theta} prove the equalities.}
+
+
+\section{External theorem and frozen inputs}
+\lead{Only Corollary 4 and consequences explicitly invoking it use an all-height Dirichlet theorem. This section identifies the exact object. The next page explains the evidence for its application.}
+\subsection*{The one external input}
+In the compact edition of [15], \code{src/Statements.lean} defines \code{DirichletLZerosOnLine}. Its quantifiers are, with the typeclass instance written explicitly,
+\[
+\begin{gathered}
+\forall\,(N:\mathbb N)\ [\mathrm{NeZero}\ N]\ (\chi:\mathrm{DirichletCharacter}\ \mathbb C\ N)\ (z:\mathbb C),\\
+0<\re z\ \to\ \re z<1\ \to\ \mathrm{DirichletCharacter.LFunction}\ \chi\ z=0
+\ \to\ \re z=1/2 .
+\end{gathered}
+\]
+In \code{src/Main.lean}, \code{LFunction\_eq\_zero\_re} proves that proposition. We use the theorem in this specific release. Alpöge's announcement and the original verification record [14] are background. The shorter source [15] and its proof export [16] supply one route. No institutional statement about the Riemann zeta function is used as evidence about a Dirichlet character. We rely on machine checking and make no claim of a completed human review.
+
+\subsection*{Where to obtain the input}
+\fine{Accessed 14 December 2026. The links below are live in the PDF. The archive contains these URLs as selectable text in \code{provenance/RECORD.md}, along with the source and export manifests.}
+\Tnote{Source} \rref{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{\code{lsernau/grh-lean}, compact edition}, published 25 November 2026.\\
+\ttm{72fead102f663d5c7a407964a13dc0cf9d977207}\par
+\Tnote{Toolchain} \rref{https://github.com/leanprover/lean4/releases/tag/v4.35.0}{Lean 4.35.0} and \rref{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib} at the following revisions, respectively.\\
+\ttm{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}\\
+\ttm{56a005855ea17e0b0958f73ec801ae140b0a1679}
+\subsection*{SHA-256 digests}
+\fine{\rref{https://codeload.github.com/lsernau/grh-lean/tar.gz/72fead10}{Source archive, URL using the abbreviated commit}. All 1,625 entries match the \rref{https://math.mit.edu/~drew/shortgrh/source-files.sha256}{published manifest}.}
+\ttm{6c67ba7c05d2aca3c074f199baff368e3569251230ae51dcfb6f0533bbe9c36d}\par
+\fine{\rref{https://math.mit.edu/~drew/shortgrh/compact-solution.ndjson.zst}{MIT compact proof export}. The following hashes refer to compressed and decoded bytes, in order.}
+\ttm{d558294b0c2c659b76118cc8af8aa24c42464a22e1c0180440fa46997a4518c3}\\
+\ttm{ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b}\par
+\fine{Reference suffix, compressed and decoded. Rebuild the decoded suffix as in S18.}
+\ttm{0c005d4ecb26b7e93924086bcb38279febf1929e50cac3ef90037299715bfa6c}\\
+\ttm{2347a4dcb8ad9729e94f28d43b13df98dae570fe1f5d047d5f769c6ed8f4a8c3}
+
+\fine{Hashes identify the inputs to a run. Reproduction also requires checking the theorem types, definitions, proof terms and mathematical interpretation.}
+
+\section{What the formal checks establish}
+\subsection*{Matching the actual beta function}
+The module \code{BetaBridge.lean} builds the character from Mathlib's $\chi_4$ and proves its even and odd values. It proves that its $L$-function is entire, has the alternating series on $\re z>1$ and is the unique entire continuation of that series. A zero occurrence is a zero in the upper open strip together with an index in the finite set of size equal to its analytic order. Function equality induces a point-preserving equivalence of the occurrence types. The module also proves analyticity and nonvanishing of the completion factor on $\re z>0$, and equality of the zero orders before and after completion. The external input is specialised at modulus four using its actual type.
+
+\subsection*{Two distinct computations}
+\textbf{Local replay.} Six modules passed \code{leanchecker}. A fresh Lean kernel environment replayed 56,197 declarations for 26 selected theorem roots and compared the resulting types and proof terms. The only recorded axioms were \code{propext}, \code{Classical.choice} and \code{Quot.sound}. These checks cover the fixed shift, including sharpness. The general shift and the sharper bounds of Theorem 3 have written proofs.
+
+\begin{center}\small\rowgap
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Module & Roots & Main content\\\midrule
+\code{ZohrePhoton} & 7 & Lattice derivatives, products, two factors\\
+\code{SharpKernel} & 1 & Integrated kernel extrema\\
+\code{SharpDefect} & 4 & Identity, attainment, positivity, summation\\
+\code{SharpConstants} & 4 & Rational estimate, optimality and log bounds\\
+\code{FullProduct} & 3 & Complex product and reduction to heights\\
+\code{BetaBridge} & 7 & Character, multiplicities, completion, specialisation\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Linked check.} The unmodified compact proof export has 204,583 declaration records. The local exporter supplied 152 additional records for the reduction and its dependencies. The last record is the application
+\[
+\texttt{Zohre.Beta.height\_from\_external : Zohre.Beta.Result}
+\]
+\[
+\texttt{:= Zohre.Beta.reduce LFunction\_eq\_zero\_re}.
+\]
+The independent checker \code{con-ron} accepted all 204,736 records in \code{--verified} mode. This links elaborated proof terms. The external source tree was checked against its manifest but was not rebuilt locally. The file \code{link/MainImport.lean} shows the source counterpart. Its import command is not the basis of the recorded run.
+
+\subsection*{Remaining written inputs}
+The conclusion includes the beta line assertion and an implication called \code{TemperatureProduct}. It retains the two lattice evaluations, positivity of $G,\tht$, the height floor, the product for $\B(2)$, the sum for $b$ and its closed form. S1–S7 supply these and the physical reduction. The formal argument begins with the lattice expression for $g$, with an arbitrary linear term. No formal verification of electromagnetic quantisation, the interval library or the full analytic proof is claimed.
+
+\section{How to challenge the computations}
+\subsection*{A reproducibility map}
+The supplied \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip}{verification archive} includes the editable note and supplement, Lean sources, proof reconstruction scripts, reference outputs and a SHA-256 manifest. Run the commands below in the extracted \code{photon/} directory. \code{README.md} gives the exact setup and the two different options for checking the external link. The checks generate new output in \code{build/} and keep the original run records in \code{logs/}.
+
+\Tnote{Integer and rational tests} Run \code{python3 sharp.py}, \code{python3 gradient.py}, \code{python3 polynomials.py} and \code{python3 rational.py}. The gradient test checks the complete rational panel estimate of S10. The integer evaluation in S15 is independent of any approximate zeros and of the special functions in FLINT.
+
+\Tnote{Numerical completeness} Run \code{bash check-numbers.sh} with python-flint 0.9.0. The first pass locates candidates without the supplied file. The last pass starts from the supplied guesses. Each pass proves the count and checks the enclosing intervals afresh, subject to the inclusion properties of FLINT's ball arithmetic. The two beta interfaces are implemented by the same library. Neither duplicated software calls nor agreement of printed digits alone establish completeness.
+
+\Tnote{Adversarial cases} The recorded controls reject a missing entry, a duplicate, transposed entries, a point outside the range and an ordinate perturbed by $10^{-130}$. The script also checks 35 displaced points with their reflections, seven boundary and seven centre-line cases, 180 variable-shift cases, 320 checks of both refined bounds at 460 decimal digits and the failure example in S9. These are regression tests. The proof for the full continuum is in §§4–6 of the note.
+
+\Tnote{Formal deduction} Run \code{bash check-lean.sh --fresh} after fetching the specified imports. The first 19 roots and the seven new roots are printed in the appendix. The compiler output also expands the claim used for the link, including its hypotheses. The archived namespace is retained for reproducibility.
+
+\Tnote{External theorem} The source manifest can be checked by \code{bash check-source.sh}. After compiling the six modules, run \code{bash rebuild-link.sh} to reconstruct the local suffix from source. Run \code{bash check-relocation.sh} and then \code{bash check-linked.sh} to verify the application against the pinned external export. The scripts check the decoded digests in S16.
+
+\subsection*{Interpretation of the tests}
+The inverse estimate is weak at high ordinates. The numerical count is valuable even after Corollary 4 because that corollary states neither the number of zeros through 300 nor their simplicity. The count addresses both. The two finite error estimates are independent of the external all-height calculation.
+
+\fine{Checks use the local software and the public source records identified in S16. The linked check relies on the checker, its inputs and the mathematical definitions. None of these checks supplies a finding of historical priority.}
+
+\renewcommand{\theHsection}{A\arabic{section}}\setcounter{section}{0}\renewcommand{\thesection}{A\arabic{section}}
+
+\clearpage\section{The original seven reductions}
+\fine{Appendices A1–A4 reproduce the output of \code{StatementsLocal.lean} with line wrapping for print. All binders and hypotheses of the 26 selected roots are retained. In these signatures, the formal cutoffs are squared and multiplied by four.}
+\begingroup\sigfont\fontsize{8.1}{10.6}\selectfont\setlength{\parskip}{0pt}\raggedright
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.pointwise} \{y b : ℝ\} (hy : 9 ≤ y) (hb : 0 ≤ b) (hb' : b ≤ 1) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}4 * Zohre.cost y b ≤ Zohre.loss y b ∧ Zohre.loss y b ≤ 20 * Zohre.cost y b\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.strong\_bounds.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} (h : Zohre.RangeData z) (high : ∀ (i : ι), 144 ≤ Zohre.Y (z i)) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}17 * Zohre.W z ≤ Zohre.L z ∧ Zohre.L z ≤ 20 * Zohre.W z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.comparison.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} (h : Zohre.RangeData z) \{A b : ℝ\} (ha : 0 ≤ A)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hprod : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A) (hsum : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.P z ≤ A * Real.exp (-2 * b) ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}(A * Real.exp (-2 * b) = Zohre.P z ↔ ∀ (i : ι), (z i).re = 1 / 2) ∧\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}Real.log (A * Real.exp (-2 * b) / Zohre.P z) = Zohre.L z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.two\_tests.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} (h : Zohre.RangeData z) \{A b : ℝ\} (ha : 0 < A)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hprod : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A) (hsum : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}A ≤ Zohre.Raw z ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}2 * b ≤ Zohre.U z ∧\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}(A = Zohre.Raw z ↔ ∀ (i : ι), (z i).re = 1 / 2) ∧ (2 * b = Zohre.U z ↔ ∀ (i : ι), (z i).re = 1 / 2)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.field\_equality} \{G θ : ℝ\} (hr : HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3))\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(ha : HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60)) (k : ℝ) : Zohre.quantity k = G * θ \textasciicircum{} 8\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.photon\_identity.\{u\_1\}} \{κ : Type u\_1\} \{z : κ → ℂ\} \{G θ γ b : ℝ\} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hr : HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60))\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(ht : ∀ (i : κ), 3 / 2 ≤ (z i).im) (hs : ∀ (i : κ), 0 ≤ (z i).re ∧ (z i).re ≤ 1)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.quantity k = G * θ \textasciicircum{} 8 ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}Zohre.quantity k = Real.exp γ * Zohre.P z * Real.exp (Zohre.L z) ∧\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}(Zohre.quantity k = Real.exp γ * Zohre.P z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧\par
+\noindent\hangindent=24.48pt\hangafter=1\hspace*{16.48pt}(4 * Zohre.W z ≤ Zohre.L z ∧ Zohre.L z ≤ 20 * Zohre.W z) ∧\par
+\noindent\hangindent=28.6pt\hangafter=1\hspace*{20.6pt}(4 * G / Real.pi = Zohre.Raw z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧\par
+\noindent\hangindent=32.72pt\hangafter=1\hspace*{24.72pt}(2 * b = Zohre.U z ↔ ∀ (i : κ), (z i).re = 1 / 2)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.readings.\{u\_1\}} \{κ : Type u\_1\} \{z : κ → ℂ\} \{G θ γ b : ℝ\} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hr : HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60))\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(ht : ∀ (i : κ), 3 / 2 ≤ (z i).im) (hs : ∀ (i : κ), 0 ≤ (z i).re ∧ (z i).re ≤ 1)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}6 * Zohre.entropy k 1 / Real.pi ≤ Zohre.Raw z ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}Real.exp (γ - Zohre.U z) ≤ 5 * (2 * Zohre.heat k 1 - 3 * Zohre.entropy k 1) / Real.pi ∧\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}(6 * Zohre.entropy k 1 / Real.pi = Zohre.Raw z ↔ ∀ (i : κ), (z i).re = 1 / 2) ∧\par
+\noindent\hangindent=24.48pt\hangafter=1\hspace*{16.48pt}(5 * (2 * Zohre.heat k 1 - 3 * Zohre.entropy k 1) / Real.pi = Real.exp (γ - Zohre.U z) ↔\par
+\noindent\hangindent=28.6pt\hangafter=1\hspace*{20.6pt}∀ (i : κ), (z i).re = 1 / 2)\par
+\endgroup
+\fine{The notation \code{HasProd} and \code{HasSum} records convergence to the specified values. A separate statement in A2 constructs the full compensated product. The hypotheses are part of each type.}
+\clearpage\section{Optimal bounds and products}
+\fine{The nine sharp-comparison results and three full-product results below complete the original 19 roots. The formal parameter $h=4H^2$, $y=4t^2$ and the second argument of \code{cost} is $4\delta^2$.}
+\begingroup\sigfont\fontsize{8.1}{10.6}\selectfont\setlength{\parskip}{0pt}\raggedright
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.sharp\_interval} \{r v w : ℝ\} (hv : 0 ≤ v) (h : v ≤ w) (hw : w ≤ 4 / 9) (hr : 0 ≤ r) (hrv : r ≤ v / 4) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.Sharp.mean w (w / 4) ≤ Zohre.Sharp.mean v r ∧ Zohre.Sharp.mean v r ≤ 20\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.loss\_eq\_mean} \{y b : ℝ\} (hy : 9 ≤ y) (hb : 0 ≤ b) (hb' : b ≤ 1) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.loss y b = Zohre.cost y b * Zohre.Sharp.mean (4 / y) (b / y)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.attained} \{h : ℝ\} (hh : 9 ≤ h) : Zohre.loss h 1 = Zohre.Sharp.coeff h * Zohre.cost h 1 ∧ 0 < Zohre.cost h 1\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.coeff\_pos} \{h : ℝ\} (hh : 9 ≤ h) : 0 < Zohre.Sharp.coeff h\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.sharp\_sum.\{u\_1\}} \{h : ℝ\} \{ι : Type u\_1\} \{z : ι → ℂ\} (hz : Zohre.RangeData z) (hh : 9 ≤ h)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(cut : ∀ (i : ι), Zohre.Y (z i) < h → (z i).re = 1 / 2) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.Sharp.coeff h * Zohre.W z ≤ Zohre.L z ∧ Zohre.L z ≤ 20 * Zohre.W z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.explicit\_lower} \{h : ℝ\} (hh : 9 ≤ h) : 20 - 378 / h < Zohre.Sharp.coeff h\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.optimal} \{h A C : ℝ\} (hh : 9 ≤ h) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(∀ (y b : ℝ), h ≤ y → 0 ≤ b → b ≤ 1 → A * Zohre.cost y b ≤ Zohre.loss y b ∧ Zohre.loss y b ≤ C * Zohre.cost y b) ↔\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}A ≤ Zohre.Sharp.coeff h ∧ 20 ≤ C\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.log\_bound.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} \{h A b : ℝ\} (hz : Zohre.RangeData z) (hh : 9 ≤ h)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(cut : ∀ (i : ι), Zohre.Y (z i) < h → (z i).re = 1 / 2) (ha : 0 ≤ A)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hp : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.Sharp.coeff h * Zohre.W z ≤ Real.log (A * Real.exp (-2 * b) / Zohre.P z) ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}Real.log (A * Real.exp (-2 * b) / Zohre.P z) ≤ 20 * Zohre.W z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Sharp.height300.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} \{A b : ℝ\} (ht : ∀ (i : ι), 3 / 2 ≤ (z i).im)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hs : ∀ (i : ι), 0 ≤ (z i).re ∧ (z i).re ≤ 1) (cut : ∀ (i : ι), (z i).im < 300 → (z i).re = 1 / 2) (ha : 0 ≤ A)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hp : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}19.99895 * Zohre.W z ≤ Real.log (A * Real.exp (-2 * b) / Zohre.P z) ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}Real.log (A * Real.exp (-2 * b) / Zohre.P z) ≤ 20 * Zohre.W z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.has\_full\_product.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} \{A b : ℝ\} (hp : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑A)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b) : HasProd (fun i => Zohre.compensated (z i)) ↑(A * Real.exp (-2 * b))\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.photon\_full.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} \{G θ γ b : ℝ\} (k : ℝ) (hθ : 0 < θ)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hr : HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60))\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}HasProd (fun i => Zohre.compensated (z i)) ↑(Real.exp (-γ) * Zohre.quantity k)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.photon\_projected.\{u\_1\}} \{ι : Type u\_1\} \{z : ι → ℂ\} \{G θ γ b : ℝ\} (k : ℝ) (hg : 0 < G) (hθ : 0 < θ)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hr : HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3)) (ha : HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60))\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(ht : ∀ (i : ι), 3 / 2 ≤ (z i).im) (hs : ∀ (i : ι), 0 ≤ (z i).re ∧ (z i).re ≤ 1)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hv : HasProd (fun i => 1 + 2 / Zohre.q (z i)) ↑(4 * G / Real.pi)) (hd : HasSum (fun i => (Zohre.q (z i))⁻¹) ↑b)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(hb : b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ) (line : ∀ (i : ι), (z i).re = 1 / 2) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.quantity k = Real.exp γ * Zohre.P z\par
+\endgroup
+\fine{The algebraic lower coefficient is named \code{Zohre.Sharp.coeff}. Projection in the formalisation is defined through the product \code{Zohre.P}. The printed comparison theorem has the stated real nonnegativity hypothesis.}
+\clearpage\section{The seven beta results and their domains}
+\fine{The new statements identify the continued function, keep the occurrence indices and state the reduction. Domain definitions below them come from Lean. The underlying character is defined from $\mathrm{ZMod}.\chi_4$ by extension of scalars to $\mathbb C$.}
+\begingroup\sigfont\fontsize{8.1}{10.6}\selectfont\setlength{\parskip}{0pt}\raggedright
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.mathlib\_beta} : Zohre.Beta.IsBeta (DirichletCharacter.LFunction Zohre.Beta.χ)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.identify} \{F : ℂ → ℂ\} (h : Zohre.Beta.IsBeta F) : F = DirichletCharacter.LFunction Zohre.Beta.χ\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.multiplicities} \{F : ℂ → ℂ\} (h : Zohre.Beta.IsBeta F) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}∃ e,\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}∀ (i : Zohre.Beta.Occ F), Zohre.Beta.point F i = Zohre.Beta.point (DirichletCharacter.LFunction Zohre.Beta.χ) (e i)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.completed\_zeros} \{F : ℂ → ℂ\} (hf : Zohre.Beta.IsBeta F) \{s : ℂ\} (hs : 0 < s.re) :\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}((Zohre.Beta.normalizer * F) s = 0 ↔ DirichletCharacter.LFunction Zohre.Beta.χ s = 0) ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}analyticOrderNatAt (Zohre.Beta.normalizer * F) s = analyticOrderNatAt (DirichletCharacter.LFunction Zohre.Beta.χ) s\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.specialize} (h : Zohre.Beta.AllDirichlet) : Zohre.Beta.Line\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.heights} (h : Zohre.Beta.Line) : Zohre.Beta.TemperatureProduct\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.reduce} (h : Zohre.Beta.AllDirichlet) : Zohre.Beta.Result\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}structure Zohre.RangeData.\{u\_1\}} \{ι : Type u\_1\} (z : ι → ℂ) : Prop\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}number of parameters: 2\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}fields:\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.RangeData.large : ∀ (i : ι), 9 ≤ Zohre.Y (z i)\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.RangeData.strip : ∀ (i : ι), Zohre.B (z i) ≤ 1\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.RangeData.finiteMass : Summable fun i => 1 / Zohre.Y (z i)\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}constructor:\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.RangeData.mk.\{u\_1\} \{ι : Type u\_1\} \{z : ι → ℂ\} (large : ∀ (i : ι), 9 ≤ Zohre.Y (z i))\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}(strip : ∀ (i : ι), Zohre.B (z i) ≤ 1) (finiteMass : Summable fun i => 1 / Zohre.Y (z i)) : Zohre.RangeData z\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.IsBeta} : (ℂ → ℂ) → Prop :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}fun F => Differentiable ℂ F ∧ ∀ (s : ℂ), 1 < s.re → HasSum (Zohre.Beta.term s) (F s)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.Occ} : (ℂ → ℂ) → Type :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}fun F => (s : \{ s // 0 < s.re ∧ s.re < 1 ∧ 0 < s.im ∧ F s = 0 \}) × Fin (analyticOrderNatAt F ↑s)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.AllDirichlet} : Prop :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}∀ (N : ℕ) [inst : NeZero N] (ψ : DirichletCharacter ℂ N) (s : ℂ),\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}0 < s.re → s.re < 1 → DirichletCharacter.LFunction ψ s = 0 → s.re = 1 / 2\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.Line} : Prop :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}∀ (F : ℂ → ℂ), Zohre.Beta.IsBeta F → ∀ (s : ℂ), 0 < s.re → s.re < 1 → F s = 0 → s.re = 1 / 2\par
+\endgroup
+\fine{The type \code{Occ} indexes a zero by a point in the upper open strip and a member of a finite type recording its analytic order. No assumption of simple zeros is required. The linked proof uses the exact proposition \code{AllDirichlet} expanded above.}
+\clearpage\section{The exact target of the linked check}
+\fine{The conditional thermodynamic statement and the conjunction proved by the final application are printed below. In particular, \code{Line} is a conjunct of \code{Result}. The hypotheses inside \code{TemperatureProduct} remain visible.}
+\begingroup\sigfont\fontsize{8.1}{10.6}\selectfont\setlength{\parskip}{0pt}\raggedright
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.TemperatureProduct} : Prop :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}∀ (F : ℂ → ℂ),\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}Zohre.Beta.IsBeta F →\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}∀ (k G θ γ b : ℝ),\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}0 < G →\par
+\noindent\hangindent=24.48pt\hangafter=1\hspace*{16.48pt}0 < θ →\par
+\noindent\hangindent=28.6pt\hangafter=1\hspace*{20.6pt}HasSum Zohre.rad (2 * Real.pi \textasciicircum{} 2 * G / 3) →\par
+\noindent\hangindent=32.72pt\hangafter=1\hspace*{24.72pt}HasSum Zohre.ang (Real.pi \textasciicircum{} 4 * θ \textasciicircum{} 8 / 60) →\par
+\noindent\hangindent=36.84pt\hangafter=1\hspace*{28.84pt}(∀ (i : Zohre.Beta.Occ F), 3 / 2 ≤ (Zohre.Beta.point F i).im) →\par
+\noindent\hangindent=40.96pt\hangafter=1\hspace*{32.96pt}HasProd (fun i => 1 + 2 / Zohre.q (Zohre.Beta.point F i)) ↑(4 * G / Real.pi) →\par
+\noindent\hangindent=45.08pt\hangafter=1\hspace*{37.08pt}HasSum (fun i => (Zohre.q (Zohre.Beta.point F i))⁻¹) ↑b →\par
+\noindent\hangindent=49.2pt\hangafter=1\hspace*{41.2pt}b = γ / 2 + Real.log (4 / Real.pi) / 2 - 4 * Real.log θ →\par
+\noindent\hangindent=53.32pt\hangafter=1\hspace*{45.32pt}Zohre.quantity k = Real.exp γ * Zohre.P (Zohre.Beta.point F)\par
+\par\vspace{5pt}
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}def Zohre.Beta.Result} : Prop :=\par
+\noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}Zohre.Beta.IsBeta (DirichletCharacter.LFunction Zohre.Beta.χ) ∧\par
+\noindent\hangindent=12.120000000000001pt\hangafter=1\hspace*{4.12pt}(∀ (F : ℂ → ℂ), Zohre.Beta.IsBeta F → F = DirichletCharacter.LFunction Zohre.Beta.χ) ∧\par
+\noindent\hangindent=16.240000000000002pt\hangafter=1\hspace*{8.24pt}(∀ (F : ℂ → ℂ),\par
+\noindent\hangindent=24.48pt\hangafter=1\hspace*{16.48pt}Zohre.Beta.IsBeta F →\par
+\noindent\hangindent=28.6pt\hangafter=1\hspace*{20.6pt}∃ e,\par
+\noindent\hangindent=32.72pt\hangafter=1\hspace*{24.72pt}∀ (i : Zohre.Beta.Occ F),\par
+\noindent\hangindent=36.84pt\hangafter=1\hspace*{28.84pt}Zohre.Beta.point F i = Zohre.Beta.point (DirichletCharacter.LFunction Zohre.Beta.χ) (e i)) ∧\par
+\noindent\hangindent=20.36pt\hangafter=1\hspace*{12.36pt}(∀ (F : ℂ → ℂ),\par
+\noindent\hangindent=28.6pt\hangafter=1\hspace*{20.6pt}Zohre.Beta.IsBeta F →\par
+\noindent\hangindent=32.72pt\hangafter=1\hspace*{24.72pt}∀ (s : ℂ),\par
+\noindent\hangindent=36.84pt\hangafter=1\hspace*{28.84pt}0 < s.re →\par
+\noindent\hangindent=40.96pt\hangafter=1\hspace*{32.96pt}((Zohre.Beta.normalizer * F) s = 0 ↔ DirichletCharacter.LFunction Zohre.Beta.χ s = 0) ∧\par
+\noindent\hangindent=45.08pt\hangafter=1\hspace*{37.08pt}analyticOrderNatAt (Zohre.Beta.normalizer * F) s =\par
+\noindent\hangindent=49.2pt\hangafter=1\hspace*{41.2pt}analyticOrderNatAt (DirichletCharacter.LFunction Zohre.Beta.χ) s) ∧\par
+\noindent\hangindent=24.48pt\hangafter=1\hspace*{16.48pt}Zohre.Beta.Line ∧ Zohre.Beta.TemperatureProduct\par
+\endgroup
+\subsection*{The last application}
+The formal object applied in S17 has type \code{AllDirichlet} after unfolding the external proposition. There is no all-height assumption left to supply in \code{Result}. The displayed implication for the temperature product still requires the analytic inputs listed on this page.
+\fine{\textbf{Record.} \code{logs/statements.txt} contains the machine-readable signatures. The six source modules define all quantities. \code{logs/linked.log} records the checked application.}
+\end{document}

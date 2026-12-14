@@ -1,0 +1,319 @@
+% Compile twice with XeLaTeX. Text and mathematics use Latin Modern.
+\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
+\usepackage{fontspec,unicode-math,booktabs,xcolor}
+\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\sigfont{DejaVu Sans}
+\colorlet{marine}{black}
+\usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{reference}{HTML}{056161}
+\hypersetup{pdftitle={A sharp projection bound for compensated products},pdfauthor={Ali Reza Motavalli},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\setlength\parindent{12pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.4em}
+\setlength\topskip{10pt}
+\raggedbottom
+\makeatletter
+\def\papertitle{A sharp projection bound for compensated products}
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@opening{%
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\frontmatterZ}[1]{%
+ \thispagestyle{opening}\pdfbookmark[0]{\papertitle}{opening}%
+ \begingroup\centering
+ \fontsize{12}{16.28}\selectfont
+ \vspace*{-.21pt}{\bfseries\papertitle\par}
+ Ali Reza Motavalli\par
+ \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.3.0\par
+ \endgroup
+ \vspace{17.13pt}
+ \begingroup\fontsize{9}{11}\selectfont
+ \leftskip=36pt\rightskip=36pt
+ \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \vspace{14.70pt}}
+
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hd}[1]{\subsection*{#1}}
+\newcommand{\lead}[1]{\noindent #1\par}
+\newcommand{\fine}[1]{\par\smallskip{\small\noindent #1\par}}
+\newcommand{\rref}[2]{\href{#1}{#2}}
+\newcommand{\sref}[2]{\par\noindent\hangindent=2.3em\hangafter=1\makebox[2.3em][l]{[#1]}\ignorespaces#2\par}
+\newcommand{\Tnote}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\jump}[2]{\href{#1}{#2}}
+\newcommand{\fin}{\unskip\nobreak\hfill\qedsymbol\par}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\kb}{k_{\mathrm B}}\newcommand{\sq}{S_{\mathrm Q}}\newcommand{\ga}{\gamma_{\!E}}
+\newcommand{\tht}{\vartheta}\newcommand{\F}{\mathcal F}\newcommand{\B}{\mathcal B}
+\newcommand{\GAP}{\mathcal L}\newcommand{\nrm}[1]{\left|#1\right|}
+\newcommand{\hts}{\mathcal Z_+}\newcommand{\bp}{\beta}
+\newcommand{\RR}{R_0}\newcommand{\AAng}{A_0}\providecommand{\half}{\tfrac12}
+\newcommand{\tc}{T_*}\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\rowgap}{\renewcommand{\arraystretch}{1.23}}
+\providecommand{\supp}[1]{\textsf{S#1}}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\Ang}{\mathcal A}
+\newcommand{\etaI}{\eta(\ii)}
+\newcommand{\disc}{\mathcal E}
+\newcommand{\var}{\xi}
+\newcommand{\wgt}{\omega}
+\newcommand{\cut}{\lambda}
+\newcommand{\ttm}[1]{{\fontsize{9.0}{12}\selectfont\ttfamily #1}}
+\begin{document}
+\frontmatterZ{At the temperature for which the thermal length equals twice the separation of two perfect conductors, we evaluate the entropy and a linear combination of entropy and heat capacity. A chosen normalisation pairs the two values into a product over the complex zeros of Dirichlet beta. This identity requires no hypothesis on their real parts. For arbitrary point multisets in a strip, we give sharp bounds for the logarithmic error of projection onto the centre line, including a refinement that retains both coordinates. An external machine-checked Dirichlet theorem makes this error zero for beta. We treat that input as unrefereed and state separately what follows from finite computations.}
+\section{The identity and its scope}
+\begin{theorem}[Evaluation without a line hypothesis]
+Let $a>0$ be the gap between infinite perfectly conducting plates, $L=2a$ and $\tc=\hbar c/(L\kb)$. For the equilibrium free Maxwell field, $S$ and $C$ denote entropy and fixed-gap heat capacity per unit area multiplied by $L^2$, retaining the bulk radiation. Set $s=S/\kb$, $v=C/\kb$. At $\tc$,
+\begin{equation}\label{eval}
+s=\frac{2G}{3},\qquad 2v-3s=\frac{\pi^2\tht^8}{20}.
+\end{equation}
+Write $\beta(z)=\sum_{n\ge0}(-1)^n(2n+1)^{-z}$ for $\re z>0$ and continue analytically. Let $G=\beta(2)$, $\tht=\sum_{n\in\Z}\ee^{-\pi n^2}$ and let $\ga$ be Euler's constant. If $\hts$ is the multiset of nontrivial zeros of $\beta$ in the upper half-plane, then, with $q_\rho=\rho(1-\rho)$,
+\[
+\F:=\frac{30}{\pi^2}s(2v-3s)=G\tht^8
+ =\ee^{\ga}\prod_{\rho\in\hts}
+ \left(1+\frac2{q_\rho}\right)\ee^{-2/q_\rho}.
+\]
+The product, denoted by $D$ before multiplication by $\ee^{\ga}$, converges absolutely and is positive. Numerically $\F=1.7779049634640736107780419539722951\ldots$.
+\end{theorem}
+
+\subsection*{Notation and argument}\mbox{}\par\smallskip
+\begin{center}\fontsize{9.5}{12}\selectfont\rowgap
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+$r=\tc/T$, $\Phi(r)$ & Inverse temperature ratio and scaled log partition function\\
+$\RR,\AAng$ & Radial and fourth angular sums on the square lattice\\
+$\B(z)=F(z(z-1))$, $b$ & Completed beta and its logarithmic derivative at one\\
+$\rho=\frac12+\delta+\ii t$, $a_t=t^2+\frac14$ & Strip point, displacement, height and projected $q$\\
+$D_\lambda,P_\lambda,W$ & Complex product, projected product and weighted displacement\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\fine{Sections 2–3 prove Theorem 1. Sections 4–6 give the sharp bounds. Section 7 separates the evidence for the height formula. Labels S1–S18 refer to the supplementary proofs and verification record.}
+
+\medskip\fine{\textbf{MSC 2020.}\quad 11M26, 11M06, 11E45, 81T55.\par\noindent\textbf{Keywords.}\quad Critical strip, Epstein zeta, thermal radiation.}
+
+\clearpage\section{Temperature inversion and two lattice sums}
+\lead{Reflection of the two lattice directions fixes the entropy at the self-dual point. The second derivative also resolves the angular dependence.}
+\subsection{Plate modes}
+For planar wave vector $\symbf\kappa$, the mode frequencies are $c\sqrt{|\symbf\kappa|^2+(n\pi/a)^2}$. A positive normal index gives two polarisations and the zero index gives one, so $n\in\Z$ counts the modes. The isolated static mode is excluded. Bose occupation and the planar continuum limit give the thermal log partition function, scaled by $L^2$, as
+\[
+g(r)=-\sum_{n\in\Z}\int_{\R^2}
+\log\big(1-\ee^{-r\sqrt{|p|^2+(2\pi n)^2}}\big)\frac{d^2p}{(2\pi)^2},
+\qquad p=L\symbf\kappa .
+\]
+Expand the logarithm, integrate in polar coordinates and sum the normal modes by Poisson summation. The Fourier coefficient at $m$ of the $2\pi$-periodised planar integral for thermal index $j\ge1$ is $jr/[\pi^2((jr)^2+m^2)^2]$. Restoring the $j=0$ row adds $\pi^2r/90$, the usual Casimir contribution to $\log Z$. Thus [1–3, S1]
+\[
+\Phi(r)=g(r)+\frac{\pi^2r}{90}
+=\frac r{2\pi^2}f(r^2),\qquad
+f(u)=\sum_{m,j\in\Z}'(m^2+uj^2)^{-2},
+\]
+where the prime excludes the origin. Exchanging $m$ and $j$ gives $\Phi(1/r)=r^2\Phi(r)$, hence $\Phi'(1)=-\Phi(1)$. It follows that $s=\Phi-r\Phi'=2\Phi(1)$ at $r=1$. With this choice of vacuum energy, the internal energy equals minus the Helmholtz free energy there. A change linear in $r$ leaves $s$ and $v=-r\,ds/dr$ unchanged.
+
+\subsection{Radial and fourth angular components}
+Put $R=m^2+j^2$, $\RR=\sum'R^{-2}$ and $\AAng=\sum'\re(m+\ii j)^{-4}$. The latter weights $R^{-2}$ by $\cos(4\arg(m+\ii j))$. Quarter-turn symmetry kills the second harmonic. On $u\ge1/2$ the summands of $f,f',f''$ are bounded by $4,16,96$ times $R^{-2}$, respectively. Differentiation and coordinate exchange give
+\[
+f'(1)=-\RR,\qquad f''(1)=6\sum' j^4/R^4=(9\RR+3\AAng)/4.
+\]
+It follows that $s=\RR/\pi^2$ and $v=3(\RR+\AAng)/(2\pi^2)$. Up to scale, $2v-3s$ is the unique linear combination cancelling the radial coefficient. This explains the choice in Theorem 1.
+
+Gaussian integer factorisation gives $\RR=4\zeta(2)\beta(2)=2\pi^2 G/3$. Hurwitz's square period gives $\AAng=\varpi^4/15$, where $\varpi=2\int_0^1(1-x^4)^{-1/2}\,dx=\pi\tht^2/\sqrt2$ [4]. This proves \eqref{eval}. Sections S2–S4 derive both evaluations. In particular $\Phi(1)=G/3$.
+
+\section{Why the same constants occur}
+\subsection{The square lattice and the logarithmic derivative}
+Define $\eta(\tau)=\ee^{\pi\ii\tau/12}\prod_{n\ge1}(1-\ee^{2\pi\ii n\tau})$. For the normalised Eisenstein series $E_k$ of constant term one, $E_6(\ii)=0$ by rotation. The discriminant identity $E_4^3-E_6^2=1728\eta^{24}$ and positivity give $E_4(\ii)=12\etaI^8$. Since $\AAng=2\zeta(4)E_4(\ii)$, one obtains [4–7]
+\[
+\tht^8=16\etaI^8,\qquad 2v-3s=\frac{4\pi^2}{5}\etaI^8.
+\]
+The first Kronecker limit formula at the same lattice reads
+\[
+4\zeta(z)\beta(z)=\sum'(m^2+j^2)^{-z}
+ =\frac\pi{z-1}+2\pi(\ga-\log2-2\log\etaI)+O(z-1).
+\]
+Matching constant terms gives $\beta'(1)/\beta(1)=\ga-2\log2-4\log\etaI$. Set
+\[
+\B(z)=(4/\pi)^{(z+1)/2}\Gamma((z+1)/2)\beta(z),\qquad
+ b=\B'(1)/\B(1).
+\]
+Using $\Gamma'(1)=-\ga$ and $\beta(1)=\pi/4$ now gives $\ee^{\ga-2b}=4\pi\etaI^8$. Thus, with $\sq=\pi\kb/6$ used solely as a normalising constant,
+\begin{equation}\label{pair}
+\frac{S}{\sq}=\frac{4G}{\pi}=\B(2),\qquad
+\frac{5(2C-3S)}{6\sq}=4\pi\etaI^8=\ee^{\ga-2b}.
+\end{equation}
+The factors and prefactor were chosen to give these equalities. Sections S3–S8 also give a proof independent of modular special-value tables.
+
+\subsection{The compensated product}
+The completed function is entire, is symmetric under $z\mapsto1-z$, has $\B(0)=\B(1)=1$ and has only nonreal zeros in the open strip (S5). The even Taylor series about $1/2$ gives $\B(z)=F(w)$ with $w=z(z-1)$. Its growth satisfies $\log^+M_F(R)=O(\sqrt R\log R)$, so the genus-zero product is
+\[
+F(w)=\prod_{\rho\in\hts}(1+w/q_\rho),\qquad
+ F'(0)=b=\sum_{\rho\in\hts}q_\rho^{-1}.
+\]
+Here $w$ identifies $\rho$ with $1-\rho$ and preserves the order of vanishing since $2\rho-1\ne0$. Section S6 proves convergence and removes any exponential ambiguity. Conjugate factors pair and real factors are positive for $w\ge0$. Consequently
+\[
+\log D=\log F(2)-\log F(0)-2(\log F)'(0).
+\]
+This is exactly the first-order Taylor remainder. Multiplying \eqref{pair} proves Theorem 1.\fin
+
+
+\section{Projecting an arbitrary multiset}
+\begin{theorem}[Both optimal coefficients]
+Take any multiset $\mathcal M$ of points $\rho=\frac12+\delta+\ii t$ with $|\delta|\le\frac12$, $t\ge H\ge3/2$ and $\sum_{\mathcal M}t^{-2}<\infty$. For $0<\lambda\le H^2-1/4$ set $m_\lambda(z)=(1+\lambda/z)\ee^{-\lambda/z}$ and
+\[
+D_\lambda=\prod_{\mathcal M}m_\lambda(q_\rho),\qquad
+P_\lambda=\prod_{\mathcal M}m_\lambda(a_t),\qquad
+W=\sum_{\mathcal M}\frac{\delta^2}{t^6}.
+\]
+Since $\re q_\rho=t^2+1/4-\delta^2\ge t^2$, the logarithms converge absolutely. No symmetry is required. Writing $Y=4H^2$, one has
+\[
+c_\lambda(H)W\ \le\ \log\frac{|D_\lambda|}{P_\lambda}\ \le\ 5\lambda^2 W,
+\]
+\[
+c_\lambda(H)=4H^6\left[\frac{12\lambda}{(Y+1)(Y+4)}+
+\frac12\log\frac{(Y+1)^2[(Y+4\lambda)^2+4Y]}
+{(Y+1+4\lambda)^2Y(Y+4)}\right]>0.
+\]
+The constants are best possible on this class, even for reflection-symmetric pairs. Additional points below $H$ on the centre line may be included whenever the products converge, since they contribute zero discrepancy.
+
+\end{theorem}
+
+\par\noindent\textit{Proof of Theorem 2.}\enspace\textbf{A positive integral for each discrepancy.}\enspace
+For one point define $g_\rho(u)=\log|q_\rho+u|-\log(a_t+u)$. Then
+\begin{align*}
+E_\lambda
+&=\log\frac{|m_\lambda(q_\rho)|}{m_\lambda(a_t)}
+=g_\rho(\lambda)-g_\rho(0)-\lambda g_\rho'(0)\\
+&=\int_0^\lambda(\lambda-u)\left[\frac1{(a_t+u)^2}
+             -\re\frac1{(q_\rho+u)^2}\right]du .
+\end{align*}
+Put $\xi=t^{-2},\,r_0=\delta^2\xi,\,x=(1/4+u)\xi$. Writing $B=(1+x)^2+2(1-x)r_0+r_0^2$, we have $|q_\rho+u|^2=t^4B$. Expanding the real part gives
+\begin{align}
+K(x,r_0)&=\frac{2-2x+r_0}{(1+x)^2B}+\frac8{B^2},\nonumber\\
+E_\lambda&=\frac{\delta^2}{t^6}I_\lambda(\xi,r_0),&
+ I_\lambda(\xi,r_0)&=\int_0^\lambda(\lambda-u)K((1/4+u)\xi,r_0)\,du .\label{kernel}
+\end{align}
+Indeed the bracket equals $(|z|^2-a^2)/(a^2|z|^2)+2(\im z)^2/|z|^4$ for $z=q_\rho+u$, $a=a_t+u$. Here $|z|^2-a^2=2\delta^2(t^2-1/4-u)+\delta^4$. Thus \eqref{kernel} includes $\delta=0$ without division by the displacement.
+
+\section{Sharpness and sensitivity}
+\subsection{Locating both extrema}
+Work on the rectangle $0\le\xi\le H^{-2}$, $0\le r_0\le1/9$. Since $0\le x\le1$ and $B_x=2(1+x-r_0)>0$, $K$ is positive and strictly decreasing in $x$. Thus $I_\lambda$ decreases with $\xi$.
+
+Increase $r_0$ by $h>0$ inside this rectangle and denote the two denominators by $B_-,B_+$. The first term of $K$ increases by at most $h$, since $B_+\ge B_-\ge1$. The second term cannot increase. On $0\le u\le\lambda/4$, we have $x\le(1+\lambda)/(4H^2)\le1/3$, $B_+\le(13/9)^2$ and $B_+-B_-\ge4h/3$. Therefore
+\[
+\frac8{B_-^2}-\frac8{B_+^2}
+=\frac{8(B_+-B_-)}{B_-B_+}\left(\frac1{B_-}+\frac1{B_+}\right)
+\ge\frac{64}3(9/13)^6h .
+\]
+The weights on the first quarter and on the whole interval integrate to $7\lambda^2/32$ and $\lambda^2/2$. Hence the increase in $I_\lambda$ is at most $-(\lambda^2/4)(266614/4826809)h$. Sections S9–S10 give the exact maximum derivative for $\lambda=2$.
+
+For actual strip points $r_0\le\xi/4$. The minimum is therefore $I_\lambda(H^{-2},H^{-2}/4)$, attained when $t=H$, $|\delta|=1/2$. Substituting $q_\rho=H^2\mp\ii H$ yields $c_\lambda(H)$. The supremum $I_\lambda(0,0)=5\lambda^2$ is approached with fixed nonzero displacement as $t\to\infty$. Summing proves the bound. Reflection leaves the ratio unchanged and the edge is approachable from the open strip.\fin
+
+\subsection{What the compensation costs}
+For $\lambda=2$ write $E=E_2$, $c(H)=c_2(H)$, $x_t=2/a_t$, and define
+\[
+R_\rho=\frac{|1+2/q_\rho|^2}{(1+x_t)^2},\quad
+J_\rho=x_t-2\re(1/q_\rho),\quad E=J_\rho+\tfrac12\log R_\rho.
+\]
+The two nonnegative discrepancies $-\frac12\log R_\rho$ and $J_\rho$ both equal $6\delta^2/t^4+O(\delta^2/t^6)$ uniformly in the strip at large $t$. Their difference is $20\delta^2/t^6+O(\delta^2/t^8)$ by \eqref{kernel} (S9). The product is less sensitive to horizontal shifts than either constituent. For example, using $c(300)$ from S11, moving a reflected pair at height $300$ by $\pm0.1$ changes the log product by about $5.49\cdot10^{-16}$. Raising the height tenfold divides the upper bound by a million.
+
+The estimate also runs backwards. If the log ratio is at most $\varepsilon$, then each point up to height $T$ satisfies $|\delta|\le T^3\sqrt{\varepsilon/c_\lambda(H)}$. The cubic dependence severely limits inference at large height. A low-height counterexample is given in S9.
+
+\section{How close is the bound to equality?}
+\lead{A sharper estimate separates the cost of raising a point above the cutoff from the cost of moving it in from the edge of the strip.}
+\begin{theorem}[Sharp bounds that retain both coordinates]
+Keep the hypotheses and variables of Theorem 2. Abbreviate $I=I_\lambda$, $h=H^{-2}$, $r=r_0=\delta^2/t^2$, $\xi=t^{-2}$. Let
+\[
+C_0=I(0,0)=5\lambda^2,\qquad C_1=I(h,0),\qquad C_2=I(h,h/4)=c_\lambda(H).
+\]
+At $(h,h/4)$ define $\kappa=-I_r$ and $\alpha=-I_\xi-I_r/4$. Both are positive. For $0\le\xi\le h$ and $0\le r\le \xi/4$ one has
+\begin{equation}\label{stability}
+\begin{aligned}
+C_2+\alpha(h-\xi)+\kappa(\xi/4-r)&\ \le\ I(\xi,r)\\
+&\ \le\ C_0-\frac{C_0-C_1}{h}(\xi-4r)-\frac{C_0-C_2}{h}\,4r.
+\end{aligned}
+\end{equation}
+All four coefficients of the nonnegative correction terms are individually as large as possible. Multiplying by $\delta^2/t^6$ and summing gives the corresponding refinement of Theorem 2 with the same sharp constants.
+
+\end{theorem}
+
+\pf
+Section S10 proves $I_{\xi\xi}>0$, $I_{\xi r}>0$ and $I_{rr}\ge19\lambda^2/640$ by rational bounds on the integral. Thus $I$ is convex on each line segment whose two coordinates increase weakly together. The segment from $(\xi,r)$ to $(h,h/4)$ has this property. The tangent at its upper endpoint gives the first inequality, since
+\[
+-I_\xi(h-\xi)-I_r(h/4-r)=\alpha(h-\xi)+\kappa(\xi/4-r)
+\]
+with the derivatives evaluated at that endpoint. For $\xi>0$, bound $I$ above by the chord from $(0,0)$ to $(h,hr/\xi)$. At the latter point bound the value by the vertical chord between $(h,0)$ and $(h,h/4)$. The resulting weights on the three vertices are $1-\xi/h$, $(\xi-4r)/h$ and $4r/h$. This proves the upper estimate, including the origin by continuity.
+
+Take $r=\xi/4$ and let $\xi$ increase to $h$ to force the lower coefficient $\alpha$. Fix $\xi=h$ and let $r$ increase to $h/4$ to force $\kappa$. The two upper coefficients are forced by taking $\xi=h$ with $r\downarrow0$ through positive values and with $r=h/4$, respectively. In each test the factor $\delta^2/t^6$ is positive before taking a limit. One point or a reflected pair suffices.\fin
+
+\subsection{What three weighted sums can tell us}
+The two estimates need only $W$, $\sum\delta^2/t^8$ and $\sum\delta^4/t^8$. A nearly minimal positive discrepancy per unit weight forces most of that weight near the cutoff and the strip edges (S10). The number of points with tiny weights can still be large.
+
+For $\lambda=2$, $H=3/2$, the coefficients are $\alpha=11.1740527752\ldots$, $\kappa=7.5656009389\ldots$ (S9) and $C_1=729/125$ by the limit at zero displacement. At the synthetic point $t=H$, $|\delta|=1/4$, (4) gives $C_2+\kappa/12\le I\le(3C_1+C_2)/4$. The original interval $[4.90500\ldots,20]$ narrows to $[5.53546\ldots,5.60025\ldots]$. Its width shrinks by a factor between $233$ and $233.02$ (\code{example.py}). This example illustrates the gain at one point. The factor depends on the point. S6 excludes a beta zero at this height.
+
+\section{What follows for beta zeros}
+\subsection{Three levels of evidence}
+For $\mathcal M=\hts$ and $\lambda=2$ put $P=P_2$ and $\GAP=\log(D/P)$. Sections S5–S6 give $t>3/2$ and $\sum t^{-2}<\infty$. Thus $c(3/2)W\le\GAP\le20W$, where $c(3/2)=4.9050010247\ldots$. For $H\ge300$, completeness through $H$ on the line implies $\GAP\le5\sum_{t>H}t^{-6}$. The first two rows also use the published zero count estimate [12]. Both numerical bounds are rounded upwards.
+\begin{center}\fontsize{9.5}{12}\selectfont\rowgap
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Input & Extent & Bound on $\GAP$\\
+\midrule
+Interval count and isolation (S12) & $203$ zeros through $300$ & $4.68\cdot10^{-13}$\\
+Platt [11, Thm.\ 7.1] & Through $25\,000\,000$ & $2.74\cdot10^{-37}$\\
+External Dirichlet theorem [15–16] & All heights & $0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These bounds measure projection, not truncation. The first $203$ compensated factors give $0.9982216245649287\ldots$, while $D=0.9982216026175406\ldots$ (S13–S14).
+
+\begin{corollary}[The height formula with its external input]
+Invoking \code{LFunction\_eq\_zero\_re} from [15] gives
+\[
+\F=\ee^{\ga}P
+=\ee^{\ga}\prod_{\rho\in\hts}(1+x_t)\ee^{-x_t},\qquad x_t=\frac8{1+4t^2}.
+\]
+\end{corollary}
+\pf Take $N=4$ and the character vanishing on even numbers and taking $(-1)^k$ on $2k+1$. Its $L$-series equals beta on $\re z>1$, hence everywhere by continuation. The completion factor is analytic and nonzero in the strip. The cited theorem gives $\re\rho=1/2$ there, so $q_\rho=a_t$ with all multiplicities retained. Apply Theorem 1.\fin
+The linked proof and its precise analytic premises are recorded in S16–S18. The all-height claim rests solely on this recent machine-checked input. The two single-factor equalities are consequences under the same input (S9). Related criteria and zero sums appear in [8–10, 17].
+
+\subsection{Physical scope}
+At $\tc$, $d\log S/d\log T=C/S=2.2842982280\ldots$ at fixed gap. A gap of $1\,\mu{\rm m}$ gives about $1145$ K, and $300$ K requires about $3.82\,\mu{\rm m}$. Subtracting free-space radiation changes $\F$ to $-0.1872117362\ldots$ (S2). Real conductors require material response, for which thermal Drude and plasma treatments differ [13]. Force measurements do not directly measure the total photon entropy and heat capacity. No zero is identified with a photon mode. The constants $\hbar,c,\kb$ set the scale and none is inferred from the product.
+
+
+\section*{Contributions and reproducibility}
+Ali Reza Motavalli posed the question of relating an identity over zeros to a physical quantity. OpenAI's ChatGPT assisted with the derivations, drafting, verification programs and computational checks. No priority claim is made.
+The \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Supplement.pdf}{supplement} gives the detailed proofs and the formal hypotheses. The \href{https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0}{version 1.3.0 release} includes the source files, proof records and reproduction instructions. The external all-height theorem enters in Corollary 4.
+
+\clearpage\section*{References}
+\begingroup\fontsize{9.5}{12.5}\selectfont\setlength{\parskip}{3.5pt}
+\sref{1}{L. S. Brown and G. J. Maclay, \rref{https://doi.org/10.1103/PhysRev.184.1272}{Vacuum stress between conducting plates. An image solution}, \emph{Phys. Rev.} \textbf{184} (1969), 1272.}
+\sref{2}{F. Ravndal and D. Tollefsen, \rref{https://doi.org/10.1103/PhysRevD.40.4191}{Temperature inversion symmetry in the Casimir effect}, \emph{Phys. Rev. D} \textbf{40} (1989), 4191.}
+\sref{3}{F. Alessio and G. Barnich, \rref{https://arxiv.org/abs/2007.13334}{Modular invariance in finite temperature Casimir effect}, \emph{JHEP} 10 (2020), 134, §§2–3. See the bulk convention following (2.6).}
+\sref{4}{A. Hurwitz, Über die Entwicklungscoefficienten der lemniscatischen Functionen, \emph{Math. Ann.} \textbf{51}, 196–226. See also \rref{https://arxiv.org/pdf/1006.3339}{Y. Komori, K. Matsumoto and H. Tsumura, arXiv:1006.3339} for period normalisation.}
+\sref{5}{L. Kronecker, \rref{https://books.google.com/books?id=U2Arjmdcx64C}{Zur Theorie der elliptischen Functionen} (1889). The first limit formula in our convention at $\tau=\ii$ appears in \rref{https://www2.math.upenn.edu/~chai/notes_clc_courses/621s2015_elliptic_functions.pdf}{C.-L. Chai, elliptic functions notes, p.\ 56}.}
+\sref{6}{A. Selberg and S. Chowla, \rref{https://doi.org/10.1515/crll.1967.227.86}{On Epstein's zeta-function}, \emph{J. reine angew. Math.} \textbf{227} (1967), 86–110.}
+\sref{7}{S. C. F. Rose, \rref{https://arxiv.org/abs/1407.1262}{Introduction to modular forms}. NIST, \emph{DLMF}, \rref{https://dlmf.nist.gov/5.5}{§5.5}, \rref{https://dlmf.nist.gov/5.11}{§5.11}, \rref{https://dlmf.nist.gov/19.8}{§19.8}, \rref{https://dlmf.nist.gov/20.9}{§20.9}, \rref{https://dlmf.nist.gov/23.3}{§23.3}, \rref{https://dlmf.nist.gov/23.15}{§23.15}.}
+\sref{8}{K. Mazhouda and L. Smajlović, \rref{https://arxiv.org/pdf/1511.04603}{On relations equivalent to the generalized Riemann hypothesis for the Selberg class}, arXiv:1511.04603, Corollary 5.}
+\sref{9}{X.-J. Li, \rref{https://doi.org/10.1006/jnth.1997.2137}{The positivity of a sequence of numbers and the Riemann hypothesis}, \emph{J. Number Theory} \textbf{65} (1997), 325–333.}
+\sref{10}{J. Sondow and C. Dumitrescu, \rref{https://arxiv.org/abs/1005.1104}{A monotonicity property of Riemann's xi function and a reformulation of the Riemann hypothesis}, \emph{Period. Math. Hungar.} \textbf{60} (2010), 37–40.}
+\sref{11}{D. J. Platt, \rref{https://arxiv.org/pdf/1305.3087}{Numerical computations concerning the GRH}, \emph{Math. Comp.} \textbf{85} (2016), 3009–3027. Theorem 7.1 in the linked version.}
+\sref{12}{M. A. Bennett, G. Martin, K. O’Bryant and A. Rechnitzer, \rref{https://arxiv.org/pdf/2005.02989}{Counting zeros of Dirichlet $L$-functions}, arXiv:2005.02989, Theorem 1.1.}
+\sref{13}{G. L. Klimchitskaya and V. M. Mostepanenko, \rref{https://arxiv.org/abs/2204.06290}{Current status of the problem of thermal Casimir force}, arXiv:2204.06290.}
+\sref{14}{L. Alpöge, \rref{https://alpo.ge/remark.pdf}{announcement}, 20 November 2026. A. V. Sutherland, \rref{https://math.mit.edu/~drew/grh/}{original verification records}. Historical context only.}
+\sref{15}{L. Sernau and collaborators, \rref{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{GRH for Dirichlet L-functions, compact Lean edition}, 25 November 2026, commit \ttm{72fead102f663d5c7a407964a13dc0cf9d977207}, \code{src/Main.lean}.}
+\sref{16}{A. V. Sutherland, MIT, \rref{https://math.mit.edu/~drew/shortgrh/}{shorter proof verification files}, updated 27 November 2026. Compact solution export for Lean 4.35.0. Sources [14–16] accessed 14 December 2026. Hashes in S16.}
+\sref{17}{A. Voros, \rref{https://doi.org/10.1007/978-3-642-05203-3}{Zeta Functions over Zeros of Zeta Functions}, Lecture Notes of the Unione Matematica Italiana \textbf{8}, Springer (2010).}
+\endgroup
+\end{document}

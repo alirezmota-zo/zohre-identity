@@ -1,0 +1,3 @@
+'Zohre.Sharp.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zohre.Sharp.sharp_interval {r v w : ℝ} (hv : 0 ≤ v) (h : v ≤ w) (hw : w ≤ 4 / 9) (hr : 0 ≤ r) (hrv : r ≤ v / 4) :
+  mean w (w / 4) ≤ mean v r ∧ mean v r ≤ 20

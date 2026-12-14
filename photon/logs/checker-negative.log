@@ -1,0 +1,16 @@
+con-ron: parse done: 54695 fold records — the file's 54695, 0 built-in prelude records synthesised; store 6756499 expression, 2526 level, 347701 name nodes t=3.962s (parse 3.962s)
+con-ron: install 0/54695 inductive Eq t=3.993s
+con-ron: install 10000/54695 theorem Nat.find_min' t=4.550s
+con-ron: install 20000/54695 theorem Homeomorph.vadd._proof_1 t=4.993s
+con-ron: install 30000/54695 def Encodable.encodeSigma.match_1 t=5.524s
+con-ron: install 40000/54695 theorem Composition.ofFn_blocksFun t=6.082s
+con-ron: install 50000/54695 theorem InnerProductSpace.Core.inner_smul_right t=6.652s
+con-ron: install done: 54695/54695 declarations installed, 53670 checks pending; store 7215017 expression (7215017 persistent), 3461 level, 349601 name nodes t=7.056s (install 3.094s)
+con-ron: check 10000/53670 theorem add_right_comm t=7.808s
+con-ron: check 20000/53670 theorem ContinuousLinearEquiv.continuous_invFun t=8.907s
+con-ron: check 30000/53670 theorem OrderDual.instMulAction_1._proof_2 t=10.153s
+con-ron: check 40000/53670 theorem Asymptotics.isBigOWith_of_eq_mul t=12.010s
+con-ron: check 50000/53670 theorem ContinuousMap.instNormedRing._proof_14 t=14.268s
+con-ron: check failed at fold position 54694 t=15.850s (check 8.794s)
+con-ron: done: parse 3.962s, install 3.094s, check 8.794s, 4 workers t=15.851s
+con-ron: rejected: type mismatch in theorem [at theorem Zohre.Beta.height_from_external, fold position 54694] (--verified) t=15.860s

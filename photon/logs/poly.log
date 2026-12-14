@@ -1,0 +1,4 @@
+h = 9 c = 4 lower polynomial coefficients at d=1: [37765728, 50977184, 19209664, 3337280, 301792, 13856, 256]
+h = 121 c = 17 lower polynomial coefficients at d=1: [32356852000, 1340974430816, 54577626608, 888841216, 7238208, 29472, 48]
+h = 144 c = 17 lower polynomial coefficients at d=1: [72783209299968, 5657496408064, 142669086464, 1722343552, 11008368, 36096, 48]
+All integer polynomial certificates passed.

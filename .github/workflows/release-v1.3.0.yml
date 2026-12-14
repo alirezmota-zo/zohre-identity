@@ -1,0 +1,87 @@
+name: Publish Zohre v1.3.0
+'on':
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.3.0.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Only the original transition from the v1.2.0 documentation update on this repository.
+    if: github.repository == 'alirezmota-zo/zohre-identity' && github.event.before == '27ac912c9a2f39108b0f4ae15ea58b4cd3db9fcc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the complete source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
+          (cd photon && sha256sum --check SHA256SUMS)
+          python3 photon/package.py
+          echo 'd51797807eccc7ab2d6d8485579809225e452b427776a8d54f6763276cb44af1  Photon-Verification-v1.3.0.zip' | sha256sum --check -
+          unzip -tq Photon-Verification-v1.3.0.zip
+      - name: Publish the verified commit and editions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v1.3.0 Zohre-Papers-v1.3.0.pdf Zohre-Reader-v1.3.0.html \
+            papers/Photon.pdf papers/Photon-Supplement.pdf Photon-Verification-v1.3.0.zip SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'The Zohre Identity and companion papers · v1.3.0' \
+            --notes 'Ali Reza Motavalli · 14 December 2026
+
+          **A sharp projection bound for compensated products** joins the original three papers. The ideal-conductor evaluation and the sharp projection bounds in Theorems 1–3 are unconditional. Corollary 4 invokes a separate machine-checked theorem for Dirichlet characters. The supplement lists the analytic hypotheses of the formal reductions.
+
+          Download Photon.pdf for the paper, Photon-Supplement.pdf for the proofs or the verification ZIP for the working files. The 26-page collection and the offline phone edition contain all four papers. The three earlier texts retain their v1.2.0 version labels.
+
+          [Paper resources](https://github.com/alirezmota-zo/zohre-identity/tree/v1.3.0/photon) · [Software Heritage visit history](https://archive.softwareheritage.org/browse/origin/visits/?origin_url=https://github.com/alirezmota-zo/zohre-identity)
+
+          SHA256SUMS covers the full tagged source. The verification ZIP has its own internal manifest. Its SHA-256 digest is `d51797807eccc7ab2d6d8485579809225e452b427776a8d54f6763276cb44af1`.'
+  archive:
+    name: Save the published revision in Software Heritage
+    needs: release
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Request one Git visit and check the archived revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          api='https://archive.softwareheritage.org/api/1'
+          origin="https://github.com/$GITHUB_REPOSITORY"
+          request() {
+            curl --silent --show-error --fail --max-time 35 \
+              --header 'Accept: application/json' \
+              --user-agent "Zohre-Papers/1.3.0 (+$origin)" "$@"
+          }
+          request --request POST --data '' "$api/origin/save/git/url/$origin/" > request.json
+          id=$(jq -er '.id | select(type == "number")' request.json)
+          echo "Save Code Now receipt $api/origin/save/$id/"
+          for attempt in $(seq 1 17); do
+            jq -c '{id,origin_url,save_request_status,save_task_status,visit_status,snapshot_swhid}' request.json
+            status=$(jq -r .save_task_status request.json)
+            state=$(jq -r .save_request_status request.json)
+            if [[ "$state" == rejected || "$status" == failed ]]; then exit 1; fi
+            if [[ "$status" == succeeded ]]; then
+              request "$api/revision/$GITHUB_SHA/" > revision.json
+              jq -e --arg sha "$GITHUB_SHA" '.id == $sha' revision.json
+              echo "Archived swh:1:rev:$GITHUB_SHA"
+              exit 0
+            fi
+            if [[ "$state" == pending || "$attempt" == 17 ]]; then
+              echo "Request $id is awaiting review or ingestion."
+              exit 0
+            fi
+            sleep 18
+            request "$api/origin/save/$id/" > request.json
+          done
