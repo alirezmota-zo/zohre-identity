@@ -1,0 +1,15 @@
+name = "tensor_geometry"
+version = "0.1.0"
+defaultTargets = ["Geometry"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[require]]
+name = "tensor_limits"
+path = ".."

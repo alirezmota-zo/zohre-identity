@@ -1,0 +1,21 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Build completed successfully (15 jobs).
+Checking Geometry.Lifts
+Checking Geometry.Rates
+Checking Geometry.Limit
+Checking Geometry.Grid
+Checking Geometry.Faces
+Checking Geometry.Border
+Checking Geometry.Histories
+Checking Geometry.Weights
+Checking Geometry.Compression
+Checking Geometry.Profiles
+Checking Geometry.Normalize
+Checking Geometry.Product
+Checking Geometry.Tails
+Checking Geometry.Cancellation
+Checking Geometry.Exact
+Checking Geometry.Binomial
+stdlib: 470 public theorems checked
+geometry: 138 public theorems checked
+Lean checks complete

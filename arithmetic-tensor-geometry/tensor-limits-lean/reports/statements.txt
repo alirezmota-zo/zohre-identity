@@ -1,0 +1,279 @@
+TensorLimits.Blocks.power_block_obstruction {C : TensorLimits.Blocks.Catalogue}
+  (base : TensorLimits.Blocks.FixedPowerBound C) {side : ℕ → ℕ}
+  (bs : (n : ℕ) → List (TensorLimits.Blocks.Block C (side n)))
+  (sumBound :
+    ∃ K n₀, ∀ n ≥ n₀, TensorLimits.Blocks.mass TensorLimits.Blocks.Block.square (bs n) ≤ K * (side n * side n))
+  (tight : TensorLimits.Blocks.Tight side bs)
+  (bounded :
+    ∀ (A : ℕ),
+      TensorLimits.Blocks.Subquadratic side fun n =>
+        TensorLimits.Blocks.mass (TensorLimits.Blocks.Block.small A) (bs n)) :
+  TensorLimits.Blocks.Subquadratic side fun n => TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble (bs n))
+TensorLimits.Blocks.witness_escape {C : TensorLimits.Blocks.Catalogue} (base : TensorLimits.Blocks.FixedPowerBound C)
+  {p q u v : ℕ} (hp : p > 0) (hv : v > 0) (I : ℕ) :
+  ∃ N₀, ∀ N ≥ N₀, ∀ (b : TensorLimits.Blocks.Block C N), TensorLimits.Blocks.Witness p q u v N b → I < b.idx
+TensorLimits.Blocks.controlled_catalogue {C : TensorLimits.Blocks.Catalogue} {N u v D n : ℕ}
+  (bs : List (TensorLimits.Blocks.Block C N)) (hv : 0 < v) (count : bs.length ≤ n)
+  (cert : ∀ b ∈ bs, TensorLimits.Blocks.Certified b u v D) :
+  TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble bs) ^ v ≤ n ^ v * (N ^ u * (D * D) ^ v)
+TensorLimits.Decode.System.reading_from_leading {β : Type} {n : ℕ}
+  (A : TensorLimits.Decode.System (TensorLimits.Decode.Bits n) β) (V₀ : TensorLimits.Decode.Bits n → β → ℤ)
+  (hl : A.Leading V₀) (hc : A.Congruent V₀) {w K : ℤ} (hw : 0 < w) (hk : 0 < K) (hs : w * K * 2 ^ (A.h + n) ≤ 2 ^ A.P)
+  (T : TensorLimits.Decode.Bits n → ℤ) :
+  ∃ c,
+    ∀ (x : TensorLimits.Decode.Bits n),
+      A.readout w c x * 2 ^ A.b = ↑(w * TensorLimits.Decode.Bits.eval (A.coeff c) x) ∧
+        ∃ k, 0 ≤ ↑(T x) - A.readout w c x - ↑w * ↑k ∧ ↑(T x) - A.readout w c x - ↑w * ↑k ≤ 1 / ↑K
+TensorLimits.Depth.Expr.compile_of_record {ι : Type} {m n : ι → ℤ} {B : ℤ} {r : ℕ} (x : TensorLimits.Depth.Expr ι)
+  (u : ι → ℚ) (hl : ↑r < B) (h : TensorLimits.Depth.Expr.Record m n B x)
+  (hm : -↑r ≤ TensorLimits.Depth.Expr.minimum m x) (hm' : TensorLimits.Depth.Expr.minimum m x ≤ 0)
+  (hn : -↑r ≤ TensorLimits.Depth.Expr.minimum n x) (hn' : TensorLimits.Depth.Expr.minimum n x ≤ 0) :
+  x.compile m u = x.compile n u
+TensorLimits.Depth.Expr.masked_polynomials {ι : Type} (x : TensorLimits.Depth.Expr ι) (f : ι → ℚ) :
+  ∃ m z,
+    (∀ (i : ι), TensorLimits.Depth.Local (z i)) ∧
+      (∀ (i : ι), f i = TensorLimits.Depth.support f i * (2 ^ m i * (1 + 2 * z i))) ∧
+        ∀ (u : ι → ℚ),
+          (∀ (i : ι), TensorLimits.Depth.Local (u i)) →
+            TensorLimits.Depth.Agree
+              (TensorLimits.Depth.Poly.eval z (x.compile m fun i => u i * TensorLimits.Depth.support f i))
+              (TensorLimits.Depth.Expr.eval (fun i => u i * f i) x)
+TensorLimits.Depth.Expr.rounded_congruence {ι : Type} {x y : TensorLimits.Depth.Expr ι} {m n : ι → ℤ} {u v z t : ι → ℚ}
+  (hu : ∀ (i : ι), TensorLimits.Depth.Local (u i)) (hv : ∀ (i : ι), TensorLimits.Depth.Local (v i))
+  (hz : ∀ (i : ι), TensorLimits.Depth.Local (z i)) (ht : ∀ (i : ι), TensorLimits.Depth.Local (t i)) (b : ℕ)
+  (hx : TensorLimits.Depth.Grid b (TensorLimits.Depth.Expr.eval (fun i => u i * (2 ^ m i * (1 + 2 * z i))) x))
+  (hy : TensorLimits.Depth.Grid b (TensorLimits.Depth.Expr.eval (fun i => v i * (2 ^ n i * (1 + 2 * t i))) y))
+  (he : TensorLimits.Depth.Poly.eval z (x.compile m u) = TensorLimits.Depth.Poly.eval t (y.compile n v)) :
+  TensorLimits.Depth.roundedParity (TensorLimits.Depth.Expr.eval (fun i => u i * (2 ^ m i * (1 + 2 * z i))) x) =
+    TensorLimits.Depth.roundedParity (TensorLimits.Depth.Expr.eval (fun i => v i * (2 ^ n i * (1 + 2 * t i))) y)
+TensorLimits.Division.two_places {p : TensorLimits.Division.Prime} {z v : TensorLimits.Division.Reg ℚ}
+  {ss : List TensorLimits.Division.Step} {a : TensorLimits.Division.Leaves} {i r b : ℕ}
+  {u : TensorLimits.Division.Reg ℚ} {c : TensorLimits.Division.Leaves} (h : TensorLimits.Division.Legal ss v)
+  (ha : TensorLimits.Division.Encoding TensorLimits.Division.two z v a) (hc : TensorLimits.Division.Encoding p u v c)
+  (hd : TensorLimits.Division.Depth TensorLimits.Division.two z ss a i r)
+  (he : TensorLimits.Division.Depth p u ss c i r)
+  (hg : TensorLimits.Division.Grid b (TensorLimits.Division.run ss v i)) :
+  TensorLimits.Division.clearCost ss ≤ 4 * ss.length ∧
+    TensorLimits.Division.Grid (min b r) (TensorLimits.Division.run ss v i) ∧
+      TensorLimits.Division.Accurate TensorLimits.Division.two z r
+          (TensorLimits.Division.approximate TensorLimits.Division.two ss a i r) (TensorLimits.Division.run ss v i) ∧
+        TensorLimits.Division.Accurate p u r (TensorLimits.Division.approximate p ss c i r)
+          (TensorLimits.Division.run ss v i)
+TensorLimits.LocalRatios.module_of_digits {p : ℤ} {a : ℕ} {ρ κ : Type} (hp : TensorLimits.LocalRatios.Prime p)
+  {V W : (ρ → ℚ) → Prop} {J : List κ} {row : κ → ρ} {c d : ρ → κ → ℚ} (hV : TensorLimits.LocalRatios.Pivots V J row c)
+  (hW : TensorLimits.LocalRatios.Pivots W J row d) (hc : ∀ (i : ρ) (j : κ), TensorLimits.LocalRatios.Integral p (c i j))
+  (hg :
+    ∀ (i : ρ) (j : κ),
+      TensorLimits.LocalRatios.Cong p 1 (TensorLimits.LocalRatios.gate p (c i j))
+        (TensorLimits.LocalRatios.gate p (d i j)))
+  (hz :
+    ∀ (i : ρ) (j : κ),
+      ∀ l < a,
+        TensorLimits.LocalRatios.Cong p 1 (TensorLimits.LocalRatios.digit p (TensorLimits.LocalRatios.code p (c i j)) l)
+          (TensorLimits.LocalRatios.digit p (TensorLimits.LocalRatios.code p (d i j)) l))
+  (r : ρ → ℚ) : TensorLimits.LocalRatios.InModule p a V r ↔ TensorLimits.LocalRatios.InModule p a W r
+TensorLimits.Obstruction.collection_I {m d B s b L H h : ℕ} {w : ℤ} {T g z : TensorLimits.Obstruction.Vec}
+  (hd : 4 * d = m) (hh : h = m / 128) (hm : 512 ≤ m) (hL : 8 ≤ L) (hl : H ≤ 8 * L) (hw : 2 ≤ w)
+  (hB : 128 * B ≤ m * max H 64) (hs : 128 * (b * s) ≤ m * H) (hsmall : 128 * s ≤ m) {f : TensorLimits.Obstruction.Form}
+  (hf : TensorLimits.Obstruction.hom d f) (hsf : TensorLimits.Obstruction.sf m f)
+  (hz : TensorLimits.Obstruction.lowDegree f z s) (hn : TensorLimits.Obstruction.eval f T = 1)
+  (hp :
+    TensorLimits.Obstruction.projected
+      (fun u =>
+        TensorLimits.Obstruction.hom (d - h) u ∧
+          TensorLimits.Obstruction.lowDegree u z s ∧
+            (TensorLimits.Obstruction.eval u (TensorLimits.Obstruction.gridError b w T g z)).natAbs ^ 8 *
+                2 ^ (8 * (L * (d - h))) ≤
+              2 ^ (8 * m + 5 * B + 8 * (b * (d - h))))
+      m (TensorLimits.Obstruction.gridError b w T g z) h f) :
+  False
+TensorLimits.Obstruction.unrestricted_I {m d G s b H j : ℕ} {w : ℤ} {T g z : TensorLimits.Obstruction.Vec}
+  (hd : 4 * d = m) (hj : j = m / 128 + 2) (hm : 512 ≤ m) (hg : 4 * m ≤ G) (hH : G ≤ H) (hw : 2 ≤ w)
+  (hs : 128 * (b * s + H * s) ≤ m * H) (hsmall : 128 * s ≤ m) {f : TensorLimits.Obstruction.Form}
+  (hf : TensorLimits.Obstruction.hom d f) (hsf : TensorLimits.Obstruction.sf m f)
+  (hz : TensorLimits.Obstruction.lowDegree f z s) (hn : TensorLimits.Obstruction.eval f T = 1)
+  (hp :
+    TensorLimits.Obstruction.projected
+      (fun u =>
+        TensorLimits.Obstruction.hom j u ∧
+          TensorLimits.Obstruction.lowDegree u z s ∧
+            (TensorLimits.Obstruction.eval u (TensorLimits.Obstruction.gridError b w T g z)).natAbs ^ 8 *
+                2 ^ (8 * (H * j)) ≤
+              2 ^ (8 * m + 5 * G + 8 * (b * j)))
+      m (TensorLimits.Obstruction.gridError b w T g z) (d - j) f) :
+  False
+TensorLimits.Persistence.dyadic_bounds {C : TensorLimits.Blocks.Catalogue} {mode : TensorLimits.Persistence.Mode}
+  (base : TensorLimits.Blocks.FixedPowerBound C) (test : TensorLimits.Persistence.FiniteTest mode)
+  (bs : (n : ℕ) → List (TensorLimits.Blocks.Block C (2 ^ n)))
+  (ordered : ∀ (n : ℕ), List.Pairwise (fun x y => x.idx < y.idx) (bs n)) (start : ∀ (n : ℕ), ∀ b ∈ bs n, 0 < b.idx)
+  (slot : ∀ (n : ℕ), ∀ b ∈ bs n, 2 ^ b.idx * b.width ≤ 2 ^ n)
+  (binary : ∀ (n : ℕ), TensorLimits.Blocks.Binary (TensorLimits.Blocks.assemble (bs n)))
+  (full : TensorLimits.Persistence.FullSlots fun n => TensorLimits.Blocks.assemble (bs n)) :
+  (TensorLimits.Blocks.Subquadratic (fun n => 2 ^ n) fun n =>
+      TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble (bs n))) ∧
+    ∀ (u v : ℕ),
+      TensorLimits.Persistence.Below u v →
+        ∃ n₀,
+          ∀ n ≥ n₀,
+            ∀ (q : ℕ),
+              0 < q →
+                TensorLimits.Persistence.Coupled mode (TensorLimits.Blocks.assemble (bs n)) q 0
+                    (TensorLimits.Blocks.rank (TensorLimits.Blocks.assemble (bs n))) ∧
+                  ∀ (b M : ℕ),
+                    TensorLimits.Persistence.Coupled mode (TensorLimits.Blocks.assemble (bs n)) q b M →
+                      2 ^ (u * n) * (q + 3 * n) ^ v ≤ (M * (q + 3 * n + b)) ^ v
+TensorLimits.RatioDegree.ratio_tests {ι : Type} {p : ℤ} {d : ℕ} {x : ℚ} {f : TensorLimits.RatioDegree.Pair ι}
+  {z : ι → ℚ} (hp : TensorLimits.LocalRatios.Prime p) (h : f.Bound d) (ha : f.At z x) (i : ℕ) :
+  (TensorLimits.RatioDegree.Pair.test p f).Bound (2 * d) ∧
+    (TensorLimits.RatioDegree.Pair.test p f).At z (TensorLimits.LocalRatios.gate p x) ∧
+      (TensorLimits.RatioDegree.Pair.extract p (TensorLimits.RatioDegree.Pair.compress p f) i).Bound
+          (2 * d * p.toNat ^ i) ∧
+        (TensorLimits.RatioDegree.Pair.extract p (TensorLimits.RatioDegree.Pair.compress p f) i).At z
+          (TensorLimits.LocalRatios.digit p (TensorLimits.LocalRatios.code p x) i)
+TensorLimits.Scores.maximum_score {s l : ℕ} (hl : 0 < l) (hs : l ≤ 2 ^ s) :
+  (∃ t, t.size = l ∧ t.score = TensorLimits.Scores.optimum s l) ∧
+    ∀ (t : TensorLimits.Scores.Tree s),
+      t.size = l →
+        t.score ≤ TensorLimits.Scores.optimum s l ∧
+          (t.score = TensorLimits.Scores.optimum s l ↔
+              TensorLimits.Scores.Tree.adjacent (s - TensorLimits.Scores.ceilLog l) t ∧ t.mass = 2 ^ s) ∧
+            (t.score = TensorLimits.Scores.optimum s l →
+              t.count (s - TensorLimits.Scores.ceilLog l) = 2 * l - 2 ^ TensorLimits.Scores.ceilLog l ∧
+                t.count (s - TensorLimits.Scores.ceilLog l + 1) = 2 ^ TensorLimits.Scores.ceilLog l - l)
+TensorLimits.Scores.spacing {s q J : ℕ} (hs : TensorLimits.Scores.ceilLog q + 1 ≤ s) (hJ : s ≤ J) (t H P : ℕ) :
+  TensorLimits.Scores.position s q H P J t + P ≤ TensorLimits.Scores.position s q H P J (t + 1)
+TensorLimits.Seeds.parity_capacity_lower (D S r : ℕ) (hs : 4 ≤ S) :
+  ∃ R C,
+    0 < C ∧
+      R + 1 + (C - 1) + 1 ≤ S ∧
+        min D (S * min S (2 + r).log2) ≤ 21 * min D (R * C) ∧
+          (∀ j < C, ∀ (p : TensorLimits.Seeds.Tree j), p.den ≤ r) ∧
+            ∀ (f : ℕ → Bool),
+              ∃ a,
+                (∀ (i : ℕ), 0 ≤ a i ∧ a i < 2 ^ C) ∧
+                  (∀ x < min D (R * C), TensorLimits.Seeds.output 2 R C a x % 2 = TensorLimits.Seeds.bit (f x)) ∧
+                    (∀ (x : ℕ), R * C ≤ x → TensorLimits.Seeds.output 2 R C a x = 0) ∧
+                      ∀ (x j : ℕ),
+                        j < C →
+                          have t := TensorLimits.Seeds.inputSeed R C a x;
+                          TensorLimits.Seeds.trace 2 t j * (TensorLimits.Seeds.trace 2 t j - 1) =
+                            2 * TensorLimits.Seeds.trace 2 t (j + 1)
+TensorLimits.Seeds.parity_gate_upper (n r : ℕ) (hn : 2 ≤ n) :
+  ∃ a b,
+    a + b = n ∧
+      ((TensorLimits.Seeds.sharedGates a b * TensorLimits.Seeds.tradeoff n r ≤ 120 * 2 ^ n ∧
+          ∀ (f : ℕ → Bool),
+            ∃ wire,
+              (∀ (i : ℕ), wire i < 2 ^ 2 ^ b) ∧
+                ∀ x < 2 ^ n, TensorLimits.Seeds.sharedOutput a b wire x = TensorLimits.Seeds.bit (f x)) ∨
+        TensorLimits.Seeds.gateCount a b * TensorLimits.Seeds.tradeoff n r ≤ 36 * 2 ^ n ∧
+          (∀ j < 2 ^ b, ∀ (p : TensorLimits.Seeds.Tree j), p.den ≤ r) ∧
+            ∀ (f : ℕ → Bool),
+              ∃ data,
+                (∀ (i : ℕ), 0 ≤ data i ∧ data i < 2 ^ 2 ^ b) ∧
+                  ∀ x < 2 ^ n,
+                    TensorLimits.Seeds.binaryOutput 2 a b data x % 2 = TensorLimits.Seeds.bit (f x) ∧
+                      ∀ (j : ℕ),
+                        j + 1 < 2 ^ b →
+                          have t := TensorLimits.Seeds.binaryInput a b data x;
+                          TensorLimits.Seeds.trace 2 t j * (TensorLimits.Seeds.trace 2 t j - 1) =
+                            2 * TensorLimits.Seeds.trace 2 t (j + 1))
+TensorLimits.Signatures.signature_bound {X A : Type} {s : List X} {f : A → X → Bool} {p : ℤ} {v : ℕ} {g : List (X → ℤ)}
+  {cs : List A} (hd : (List.map (TensorLimits.Signatures.word f cs) s).Nodup) (hp : 1 < p)
+  (hl : TensorLimits.Signatures.Lifts f s g p v) (hr : g.length < 2 ^ v) : s.length ≤ g.length
+TensorLimits.Signatures.strict_count {X : Type} {s : List X} (t : List (X → ℤ)) (h : TensorLimits.Signatures.Strict s t)
+  (B : ℕ) (hb : ∀ a ∈ t, ∀ x ∈ s, (a x).natAbs ≤ B) : 2 ^ t.length ≤ (2 * (t.length * B) + 1) ^ s.length
+TensorLimits.Signatures.weighted_parity_bound {X A : Type} {s : List X} {f : A → X → Bool} {v : ℕ} {I : Type}
+  {W : (I → ℕ) → ℕ → Prop} {is : List I} {u : X → I → ℚ} {P : A → X → ℚ} {cs : List A}
+  (hW : TensorLimits.Signatures.WeightRules W) (hP : ∀ (a : A), TensorLimits.Signatures.Weighted W is u 1 (P a))
+  (h : ∀ (a : A), ∀ x ∈ s, TensorLimits.Signatures.Parity (P a x) (if f a x = true then 1 else 0))
+  (hd : (List.map (TensorLimits.Signatures.word f cs) s).Nodup) (E : List (I → ℕ)) (hE : ∀ (e : I → ℕ), W e v → e ∈ E)
+  (hv : s.length ≤ 2 ^ v) : s.length ≤ E.length
+TensorLimits.Simulation.fixed_predictor {X C : Type} (gs : List TensorLimits.Simulation.Gate)
+  (v : C → X → TensorLimits.Division.Reg Bool) (out target : ℕ) (xs : List X) (truth : X → Bool) (cs : List C)
+  (hne : cs ≠ [])
+  (h :
+    cs.length * target ≤
+      (List.map
+          (fun c =>
+            TensorLimits.Simulation.hits xs truth fun x =>
+              TensorLimits.Simulation.bit (TensorLimits.Simulation.execute gs (v c x) out))
+          cs).sum) :
+  ∃ c p,
+    c ∈ cs ∧
+      p.length ≤ 3 * gs.length ∧
+        (∀ (x : X),
+            TensorLimits.Division.Legal p (TensorLimits.Simulation.liftInput (v c x)) ∧
+              TensorLimits.Division.run p (TensorLimits.Simulation.liftInput (v c x)) (out + 3) =
+                TensorLimits.Simulation.bit (TensorLimits.Simulation.execute gs (v c x) out)) ∧
+          target ≤
+            TensorLimits.Simulation.hits xs truth fun x =>
+              TensorLimits.Division.run p (TensorLimits.Simulation.liftInput (v c x)) (out + 3)
+TensorLimits.Signatures.quotient_choose {A X I : Type} {f : A → X → Bool} {s : List X} {u : X → I → ℚ} {p : ℤ}
+  {is : List I} {P Q : A → X → ℚ} {cs : List A} {a : ℕ} (hp : 1 < p) (hi : ∀ (i : I), i ∈ is)
+  (hP : ∀ (b : A), TensorLimits.Signatures.Weighted (TensorLimits.Signatures.ordinary is a) is u 1 (P b))
+  (hQ : ∀ (b : A), TensorLimits.Signatures.Weighted (TensorLimits.Signatures.ordinary is a) is u 1 (Q b))
+  (hn : ∀ (b : A), ∀ x ∈ s, Q b x ≠ 0)
+  (h : ∀ (b : A), ∀ x ∈ s, TensorLimits.Signatures.Residue p (P b x / Q b x) (if f b x = true then 1 else 0))
+  (hd : (List.map (TensorLimits.Signatures.word f cs) s).Nodup) :
+  s.length ≤ (is.length + a * cs.length).choose is.length
+TensorLimits.ComplexBorder.border_iff {n : ℕ} (T : TensorLimits.Blocks.Cube n) (r : ℕ) :
+  TensorLimits.Persistence.Border T r ↔ TensorLimits.ComplexBorder.EuclideanBorder T r
+TensorLimits.Products.prediction {k N : ℕ} (hk : 0 < k) (hn : 0 < N) (U R : ℕ) {η : ℝ} (hη : 0 ≤ η) (hh : η ≤ 1 / 2)
+  (hb : ↑(14 * k * N * U) + ↑R ≤ 2 * η ^ 2 * ↑N ^ k) :
+  ↑(TensorLimits.Tails.covered (TensorLimits.Products.labels k N U).toFinset η).card * 2 ^ R ≤ 2 ^ N ^ k
+TensorLimits.Weights.lemma_9_2 {I X A : Type} [Fintype I] {K : I → ℝ} {u : X → I → ℚ} {P : A → X → ℚ} {f : A → X → Bool}
+  [Fintype A] (hk : ∀ (i : I), 1 ≤ K i)
+  (hp :
+    ∀ (a : A),
+      TensorLimits.Signatures.Weighted (TensorLimits.Weights.allowed K) (TensorLimits.Weights.allIndices I) u 1 (P a))
+  (ha : ∀ (a : A) (x : X), TensorLimits.Signatures.Parity (P a x) (if f a x = true then 1 else 0))
+  (hh : 1 ≤ (TensorLimits.Weights.words f).ncard) :
+  Real.log ↑(TensorLimits.Weights.words f).ncard / Real.log 2 ≤ 2 * ∑ i, Real.log (12 * K i) / Real.log 2
+TensorLimits.Products.corollary_9_4 {k N : ℕ} (hk : 0 < k) (hn : 0 < N) (U : ℕ) :
+  (TensorLimits.Products.exactClass k N U).ncard ≤ 2 ^ (14 * k * N * U)
+TensorLimits.Products.hard_labelling {k N U : ℕ} (hk : 0 < k) (hn : 0 < N) {s : ℕ} (h : 14 * k * N * U < s)
+  (pos : Fin s → TensorLimits.Products.Address k N) :
+  ∃ b, ∀ f ∈ TensorLimits.Products.exactClass k N U, ¬∀ (i : Fin s), f (pos i) = b i
+TensorLimits.Faces.sparse_faces {d : ℕ} {ι : Type} (a : ι → Fin d → ℤ) (b : ι → ℝ) [Fintype ι] (s : ℕ)
+  (ha : ∀ (i : ι), TensorLimits.Faces.radius (a i) ≤ s) :
+  {A | ∃ x, TensorLimits.Faces.feasible a b x ∧ TensorLimits.Faces.active a b x = A}.ncard ≤ 2 ^ ((s + 2) * d)
+TensorLimits.Faces.lemma_9_3 {d : ℕ} {ι : Type} (a : ι → Fin d → ℤ) (b : ι → ℝ) [Fintype ι]
+  (ha : ∀ (i : ι), TensorLimits.Faces.radius (a i) ≤ 3) :
+  {A | ∃ x, TensorLimits.Faces.feasible a b x ∧ TensorLimits.Faces.active a b x = A}.ncard ≤ 2 ^ (8 * d)
+TensorLimits.Lifts.coupled_minimum_nonzero {α : Type} {T : TensorLimits.Lifts.Cube α} {q : ℕ} [Fintype α] (n : ℕ)
+  (hq : 0 < q) (ht : ∃ x y z, T x y z = 1) :
+  IsLeast (TensorLimits.Lifts.costs T n q) ↑(TensorLimits.Lifts.tableRank T (2 ^ q))
+TensorLimits.Lifts.boundary_entry {h : ℕ} (w : ℤ) (hh : 0 < h) :
+  TensorLimits.Lifts.Entry 0 w (2 ^ h) h (1 / 2 ^ h) ∧ ¬∃ a, ↑a = 1 / 2 ^ h
+TensorLimits.Lifts.minimum_rate {β : Type} {q : ℕ} {S : TensorLimits.Lifts.Cube β} [Fintype β]
+  (hs : ∃ x y z, S x y z = 1) (hq : 0 < q) (n : ℕ → ℕ) :
+  ∃ a,
+    (∀ (m : ℕ), IsLeast (TensorLimits.Lifts.costs (TensorLimits.Lifts.power S m) (n m) q) (a m)) ∧
+      Filter.Tendsto (fun m => a m ^ (↑m)⁻¹) Filter.atTop (nhds (TensorLimits.Lifts.rate S 2))
+TensorLimits.Histories.projection_deletion_bound.{u_1, u_2, u_3, u_4, u_5, u_6} {F : Type u_1} {E : Type u_2}
+  {W : Type u_3} {I : Type u_4} [Field F] [AddCommGroup E] [Module F E] [AddCommGroup W] [Module F W]
+  [FiniteDimensional F W] [Fintype F] [Fintype E] [Fintype (E ≃ₗ[F] E)] [FiniteDimensional F E] {Y : Type u_5}
+  {Z : Type u_6} [AddCommGroup Y] [Module F Y] [AddCommGroup Z] [Module F Z] {p n h r Δ : ℕ} (hp : 2 ≤ p)
+  (hd : Module.finrank F E = p) (he : n + 1 = 2 * (h + 1)) (hΔ : Δ ≤ p ^ h) (f : ℕ → I → W →ₗ[F] E)
+  (sep : ∀ (j : ℕ) (y : W), (∀ (i : I), (f j i) y = 0) → y = 0) (v : E) (hv : v ≠ 0) (V : Submodule F W)
+  (hV : Module.finrank F ↥V ≤ r) (proj : (Fin (n + 1) → E ≃ₗ[F] E) → ↥V →ₗ[F] Y)
+  (del : (Fin (n + 1) → E ≃ₗ[F] E) → ↥V →ₗ[F] Z)
+  (hpj : ∀ (w : Fin (n + 1) → E ≃ₗ[F] E) (y : ↥V), ↑y ∈ TensorLimits.Histories.axis (f 0) ((w 0) v) → (proj w) y = 0)
+  (hdel :
+    ∀ (w : Fin (n + 1) → E ≃ₗ[F] E) (y : ↥V),
+      (del w) y = 0 → ∀ (j : Fin (n + 1)), ↑y ∈ TensorLimits.Histories.axis (f ↑j) ((w j) v)) :
+  {w | r - Δ ≤ Module.finrank F ↥(proj w).range ∧ ¬Function.Injective ⇑(del w)}.card * Fintype.card F ^ (h + 1) ≤
+    2 ^ n * Fintype.card (E ≃ₗ[F] E) ^ (n + 1)
+TensorLimits.Lifts.integral_lift {α : Type} {w : ℤ} {r : ℕ} {S A : TensorLimits.Lifts.Cube α} [Fintype α]
+  (ha : TensorLimits.Lifts.Cong w S A) (hr : TensorLimits.Lifts.CP A r) (v q : ℕ) :
+  ∃ B,
+    TensorLimits.Lifts.Cong (w ^ q) (TensorLimits.Lifts.power S v) B ∧
+      TensorLimits.Lifts.CP B (∑ i ∈ Finset.range q, v.choose i * r ^ (v - i) * (Fintype.card α ^ 2) ^ i)
+TensorLimits.Lifts.rate_pow {α : Type} [Fintype α] (S : TensorLimits.Lifts.Cube α) (w : ℤ) {q : ℕ} (hq : 0 < q) :
+  TensorLimits.Lifts.rate S (w ^ q) = TensorLimits.Lifts.rate S w
+TensorLimits.Lifts.tendsto_root {α : Type} [Fintype α] (S : TensorLimits.Lifts.Cube α) (w : ℤ) :
+  Filter.Tendsto (TensorLimits.Lifts.root S w) Filter.atTop (nhds (TensorLimits.Lifts.rate S w))
+TensorLimits.Tails.record_bound {α : Type} [Fintype α] [DecidableEq α] (C : Finset (α → Bool)) {L R : ℕ} {η : ℝ}
+  (hη : 0 ≤ η) (hhalf : η ≤ 1 / 2) (hcodes : C.card ≤ 2 ^ L) (hbudget : ↑L + ↑R ≤ 2 * η ^ 2 * ↑(Fintype.card α)) :
+  ↑(TensorLimits.Tails.covered C η).card * 2 ^ R ≤ 2 ^ Fintype.card α

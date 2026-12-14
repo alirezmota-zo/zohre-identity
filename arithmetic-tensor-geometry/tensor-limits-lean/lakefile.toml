@@ -1,0 +1,6 @@
+name = "tensor_limits"
+version = "0.1.0"
+defaultTargets = ["TensorLimits"]
+
+[[lean_lib]]
+name = "TensorLimits"
