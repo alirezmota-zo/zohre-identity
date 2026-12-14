@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the relevant paper from CITATION.bib and identify the version of the code used."
 title: "The Zohre Identity and companion papers"
 type: software
-version: "1.3.0"
-date-released: "2026-12-14"
+version: "1.4.0"
+date-released: "2026-12-15"
 authors:
   - family-names: "Motavalli"
     given-names: "Ali Reza"

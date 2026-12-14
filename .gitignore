@@ -15,4 +15,5 @@ lean/combined.ndjson
 !reconstruction/certificate/*.log
 reconstruction/certificate/readable-solution.ndjson.zst*
 photon/build/
-Photon-Verification-revised.zip
+/Photon-Verification-*.zip
+/dist/

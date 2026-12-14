@@ -1,14 +1,16 @@
 # The Zohre Identity
 
-**Ali Reza Motavalli** · Working revision of 15 December 2026
+**Ali Reza Motavalli** · [v1.4.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · 15 December 2026
+
+[Collected papers and proofs](Zohre-Papers-v1.4.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Zohre-Verification-v1.4.0.zip) · [Arithmetic tensor geometry](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0)
 
 ## The first two zeta zeros from twenty products
 
 Under the Riemann hypothesis, the [twenty-product certificate](papers/Two-Zeros.pdf) separates the first two ordinates counted with multiplicity. It gives $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The certificate uses sixteen distinct indices. Its ten strict inequalities can be checked by [rational intervals](checks/check_two_zeros.py) or [Arb](checks/second_zero.py) without a zero table. The contribution is the short input list and its sign proof. The [general rank algorithm](papers/Recovery.pdf) is separate and computationally prohibitive.
 
-[Revised mobile edition](Zohre-Reader-revised.html) · [Numerical checks](checks/README.md) · [Corrected projection theorem](papers/Photon.pdf) · [Proof supplement](papers/Photon-Supplement.pdf)
+[Revised mobile edition](Zohre-Reader-v1.4.0.html) · [Numerical checks](checks/README.md) · [Corrected projection theorem](papers/Photon.pdf) · [Proof supplement](papers/Photon-Supplement.pdf)
 
-Theorem 2 of the projection paper now permits only finitely many extra centre-line points with $0<t<H$. This working revision retains the original proof supplement and all contribution disclosures. The [v1.3.0 tag](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0) identifies the published collection and its checksums. Both versioned PDF and HTML pairs in this tree are historical editions. For citations to those texts use the [release bibliography](CITATION.bib).
+Theorem 2 of the projection paper now permits only finitely many extra centre-line points with $0<t<H$. The [proof supplement](papers/Photon-Supplement.pdf) retains its original date and version. The [bibliography](CITATION.bib) identifies the editions of each paper. Earlier collections and their verification records remain available at [v1.2.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.2.0) and [v1.3.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0).
 
 ## The identity at complex zeros
 
@@ -31,7 +33,11 @@ The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$
 | [The first two zeta zeros from twenty products](papers/Two-Zeros.pdf) | Under RH, $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The intervals separate the first two ranks, so the first zero is simple under this assumption. | [LaTeX](papers/Two-Zeros.tex) · [Scripts](checks/README.md) · [Integer weights](checks/weights) |
 | [A sharp projection bound for compensated products](papers/Photon.pdf) | The ideal-conductor evaluation and the two sharp comparison theorems are unconditional. Corollary 4 uses an external Dirichlet theorem. | [Overview and code](photon) · [LaTeX](papers/Photon.tex) · [Supplement](papers/Photon-Supplement.pdf) |
 
-For a phone, save the [revised HTML file](Zohre-Reader-revised.html) and open it in a browser with MathML support. All text and formulas are embedded.
+For a phone, save the [revised HTML file](Zohre-Reader-v1.4.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
+
+### What changed in v1.4.0
+
+The collection brings together the four papers and their proof supplement. It includes the corrected projection theorem and an independent rational interval check for the two-zero certificate. The [download checksums](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/SHA256SUMS) cover the individual PDFs, collected editions, bibliography, verification archives and provenance files. To rebuild the release assets from a clean Git checkout, run `python3 release/package.py main dist`.
 
 ### What changed in v1.3.0
 
@@ -49,7 +55,7 @@ The [release](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.
 
 ## Reproduction
 
-Verify a checkout or an extracted source archive against its own [SHA-256 manifest](SHA256SUMS). The [release manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/SHA256SUMS) covers the tagged source. Run the following commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
+Verify a checkout or an extracted source archive against its own [SHA-256 manifest](SHA256SUMS). The [source manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/SOURCE-SHA256SUMS) covers the Zohre files in the tagged source. The tensor project has its own manifest. Run the following commands from the repository root with Python 3.10 or later. The script for the second zero also checks the first. See the [instructions and recorded output](checks/README.md) for details.
 
 ```sh
 sha256sum --check SHA256SUMS

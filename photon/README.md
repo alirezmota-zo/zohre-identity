@@ -2,7 +2,7 @@
 
 **Ali Reza Motavalli** · Revised 15 December 2026 · Mathematical physics and analytic number theory
 
-[Paper](../papers/Photon.pdf) · [Supplement](../papers/Photon-Supplement.pdf) · [Archived v1.3.0 code and proofs](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip) · [Original publication](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0)
+[Paper](../papers/Photon.pdf) · [Supplement](../papers/Photon-Supplement.pdf) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Photon-Verification-v1.4.0.zip) · [Archived v1.3.0 code and proofs](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip) · [Original publication](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0)
 
 ## The projection bound
 
@@ -111,7 +111,7 @@ The only theorem application needed is `Zohre.Beta.reduce LFunction_eq_zero_re`.
 
 ## 5. Rebuild the PDFs and the ZIP
 
-Use XeLaTeX with Latin Modern Roman, Latin Modern Math, Latin Modern Mono and DejaVu Sans. The sources list the required packages. Run the first command before retypesetting to build the working archive, `Photon-Verification-revised.zip`. Use a checkout of the v1.3.0 tag to reproduce the historical ZIP. A new TeX build can change PDF metadata and therefore the digests.
+Use XeLaTeX with Latin Modern Roman, Latin Modern Math, Latin Modern Mono and DejaVu Sans. The sources list the required packages. Run the first command before retypesetting to build the release archive, `Photon-Verification-v1.4.0.zip`. Use a checkout of the v1.3.0 tag to reproduce the historical ZIP. A new TeX build can change PDF metadata and therefore the digests.
 
 ```bash
 python3 package.py
