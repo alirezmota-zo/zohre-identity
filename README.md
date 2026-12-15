@@ -37,7 +37,7 @@ For a phone, save the [revised HTML file](Zohre-Reader-v1.4.0.html) and open it 
 
 ### Identity paper v1.2.1 (16 December 2026, not yet a tagged release)
 
-[Appendix A](papers/Identity.pdf) gives a geometric proof of the two-family classification. Each progression of squares is a right triangle, and the weight of the zero product is minus the hypotenuse-leg defect. Cancellation fixes the defect at 2 or 3. The rows are then Plato's family of Pythagorean triples and three times Pythagoras' family. [pythagorean.py](anc/pythagorean.py) checks the enumeration with the standard library ([output](anc/pythagorean_out.txt)). The collected PDF and the mobile edition still contain v1.2.0 of this paper.
+[Appendix A](papers/Identity.pdf) gives a geometric proof of the two-family classification. Each progression of squares is a right triangle, and the weight of the zero product is minus the hypotenuse-leg defect. Cancellation fixes the defect at 2 or 3. The rows are then Plato's family of Pythagorean triples and three times Pythagoras' family. [pythagorean.py](anc/pythagorean.py) checks the enumeration with the standard library ([output](anc/pythagorean_out.txt)). [Zohre/Geometry.lean](lean/Zohre/Geometry.lean) formalises the appendix against the definitions of the families module, ending in `Zohre.Geometry.classify_geometric`. It was written without a Lean toolchain and has not yet been compiled. It is not imported by `Zohre` or `Audit`. To check it, run `lake build +Zohre.Geometry` and then `lake env lean GeometryAudit.lean` in `lean`. The collected PDF and the mobile edition still contain v1.2.0 of this paper.
 
 ### What changed in v1.4.0
 
