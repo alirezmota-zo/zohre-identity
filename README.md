@@ -22,7 +22,7 @@ $$
 =\frac{8}{15}.
 $$
 
-The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$, the factorization $(x+1)(x+49)=(x+25)^2-24^2$ turns the product over zeros into $X(1)X(4)/X(3)^2$. Its factors of $\pi$ and $\zeta(3)$ cancel those of the Euler product. This is an expository application of classical formulas. No claim of priority is made.
+The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$, the factorization $(x+1)(x+49)=(x+25)^2-24^2$ turns the product over zeros into $X(1)X(4)/X(3)^2$. Its factors of $\pi$ and $\zeta(3)$ cancel those of the Euler product. This is an expository application of classical formulas.
 
 ## The papers
 
