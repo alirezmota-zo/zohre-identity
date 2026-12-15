@@ -1,0 +1,4 @@
+progressions through c = 2000: 1813
+Lemmas A.1 and A.2 hold for every progression
+cancellations: 55, by defect: {2: 31, 3: 24}
+progressions with defect 1, 2, 3: 42, 31, 24
