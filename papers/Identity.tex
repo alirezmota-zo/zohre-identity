@@ -225,7 +225,7 @@ Index & \((a,b,c)\) & \(e\) & \(n\)\\
 \end{tabular*}
 \end{center}
 \end{theorem}
-In the second row, \(j=2r-1\) and \(j=2r\) both give \(n=12r^2-1\). Appendix~\ref{app:geometry} gives a second proof, in which the rows are Plato's family of Pythagorean triples and three times Pythagoras' family. The first three examples in order of increasing \(c\) are
+In the second row, \(j=2r-1\) and \(j=2r\) both give \(n=12r^2-1\). The first three examples in order of increasing \(c\) are
 \[
  P_2^2 W_{0,3,4}=\frac8{15},\qquad
  P_{11} W_{2,8,11}=\frac{86375}{93184},\qquad
@@ -303,6 +303,7 @@ The full upstream source build exceeded the memory budget here. The source build
 
 \subsection{Contributions} Ali Reza Motavalli conceived the project and asked for an identity linking primes and zeta zeros. OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. This revision used Codex (GPT-6) on 14 December 2026. Claude (Anthropic) found the geometric proof in Appendix~\ref{app:geometry} and wrote it, its check script and its Lean module on 16 December 2026. Motavalli takes responsibility for this paper.
 
+\newpage
 \appendix
 \section{A geometric proof of Theorem~\ref{thm:family}}\label{app:geometry}
 This appendix gives a second proof of Theorem~\ref{thm:family}. It shows why both families are classical families of Pythagorean triples. The weight of \S~4.2 is linear in the square roots of the shifts, while the progression is quadratic in them. Throughout, \(a<b<c\) is a progression as in \S~4.
@@ -326,42 +327,51 @@ For \((0,3,4)\) the triangle has legs \(4,3\) and hypotenuse \(5\). Its area \(6
 This recovers the sign \(w(W_{a,b,c})<0\) of \S~4.2. The grading itself is forced up to scale. Give \(\pi\) weight \(\alpha\) and each odd \(\zeta(s)\) weight \(\beta_s\), and require \(w(X(s))\) to be linear in \(s\) on the index set \(\{0,2,3,4,\ldots\}\). The even values give \(w(X(s))=\alpha s/2\). For odd \(s\ge3\) this requires \(-\alpha(s-1)/2+\beta_s=\alpha s/2\), so \(\beta_s=\alpha(2s-1)/2\). With \(\alpha=2\), the weight of \(\zeta(s)\) is \(2s-1=\sqrt{q_s}\).
 
 \subsection{Cancellation fixes the defect}
-\begin{lemma}\label{lem:cancel} The product \(P_n^eW_{a,b,c}\) has formal cancellation exactly in the following cases:
-\begin{enumerate}
-\item[(i)] \(n\) is even, \(e=2\), \(b=n+1\), both endpoints are even and \(k=2\);
-\item[(ii)] \(n\) is odd, \(e=1\), \(b\) is even, one endpoint equals \(n\), the other is even and \(k=3\).
-\end{enumerate}
+\begin{lemma}\label{lem:cancel} The product \(P_n^eW_{a,b,c}\) has formal cancellation exactly in the following two cases.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Case & \(n\) & \(e\) & \(b\) & Endpoints & \(k\)\\
+\midrule
+(i) & even & \(2\) & \(n+1\) & both even & \(2\)\\
+(ii) & odd & \(1\) & even & \(n\) and an even index & \(3\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
 \end{lemma}
-\begin{proof} When every odd zeta exponent vanishes, the weight is twice the exponent of \(\pi\). Formal cancellation is therefore equivalent to vanishing odd zeta exponents together with zero total weight. As in \S~4.2, the odd zeta exponents vanish exactly under the index conditions in (i) and (ii). The weight is then \(2\cdot1-k\) in case (i) and \(3-k\) in case (ii), by Lemma~\ref{lem:weight}.\end{proof}
+\begin{proof} When every odd zeta exponent vanishes, the weight is twice the exponent of \(\pi\). Formal cancellation is therefore equivalent to vanishing odd zeta exponents together with zero total weight. As in \S~4.2, the odd zeta exponents vanish exactly under the index conditions in (i) and (ii). The weight is then \(2-k\) in case (i) and \(3-k\) in case (ii), by Lemma~\ref{lem:weight}.\end{proof}
 
 \subsection{The two parabolas} If \(B=v+k\), then \(u^2=(B-v)(B+v)\), so
 \begin{equation}\label{eq:parabola}
  u^2=k(2v+k).
 \end{equation}
+In the coordinates of \S~4.2, \eqref{eq:parabola} reads \(d^2=2n\) for \(k=2\) and \((c-a)^2=12b-15\) for \(k=3\).
 
-\begin{proof}[Second proof of Theorem~\ref{thm:family}] Suppose \(k=2\). Then \(u^2=4(v+1)\), so \(u=2m\), \(v=m^2-1\) and \(B=m^2+1\) with \(m\ge2\). Since \(B\) is odd, \(m=2r\) with \(r\ge1\). Then \(A=v-u=4r^2-4r-1\) and \(C=v+u=4r^2+4r-1\), so
+\subsection{Second proof of Theorem~\ref{thm:family}} By Lemma~\ref{lem:cancel}, every cancellation has \(k\in\{2,3\}\).
+
+\smallskip
+\noindent\textit{Defect \(2\).} Here \(u^2=4(v+1)\), so \(u=2m\), \(v=m^2-1\) and \(B=m^2+1\) with \(m\ge2\). Since \(B\) is odd, \(m=2r\) with \(r\ge1\). Then \(A=v-u=4r^2-4r-1\) and \(C=v+u=4r^2+4r-1\), so
 \[
  (a,b,c)=(2r(r-1),\,2r^2+1,\,2r(r+1)),\qquad n=b-1=2r^2.
 \]
 Both endpoints are even, so case (i) of Lemma~\ref{lem:cancel} holds.
 
-Suppose \(k=3\). Then \(u^2=3(2v+3)\), so \(3\mid u\). Writing \(u=3w\) gives \(2v=3(w^2-1)\), so \(w\) is odd. With \(w=2j+1\) we get \(v=6j(j+1)\) and \(B=6j(j+1)+3\). Then \(A=6j^2-3\) and \(C=6j^2+12j+3\), so
+\smallskip
+\noindent\textit{Defect \(3\).} Here \(u^2=3(2v+3)\), so \(3\mid u\). Writing \(u=3w\) gives \(2v=3(w^2-1)\), so \(w\) is odd. With \(w=2j+1\) we get \(v=6j(j+1)\) and \(B=6j(j+1)+3\). Then \(A=6j^2-3\) and \(C=6j^2+12j+3\), so
 \[
  (a,b,c)=(3j^2-1,\,3j(j+1)+2,\,3(j+1)^2-1).
 \]
 The value \(j=0\) gives \(a=-1\), so \(j\ge1\). The middle index is even and the endpoints have opposite parity. Case (ii) holds with \(n\) the odd endpoint.
 
-By Lemma~\ref{lem:cancel}, every cancellation has \(k\in\{2,3\}\), and these are the two rows of Theorem~\ref{thm:family}. In the opposite direction, each listed progression has defect \(2\) or \(3\) and satisfies the corresponding index conditions. Positivity and rationality follow as in \S~4.2.\end{proof}
+These are the two rows of Theorem~\ref{thm:family}. Conversely, each listed progression has defect \(2\) or \(3\) and satisfies the corresponding index conditions. Positivity and rationality follow as in \S~4.2.\qed
 
-In the paper's coordinates, \eqref{eq:parabola} reads \(d^2=2n\) for \(k=2\) and \((c-a)^2=12b-15\) for \(k=3\).
+\subsection{Remarks} The triangles lie on the cone \(u^2+v^2=B^2\). By Lemma~\ref{lem:weight}, the weight is the restriction of the linear form \(v-B\). This form is nonpositive on the cone and vanishes exactly on the ruling \(u=0\) of degenerate triangles. Its level sets \(B-v=k\) are therefore parallel to the tangent plane along that ruling, and they meet the cone in the parabolas \eqref{eq:parabola} [9]. The families are infinite because the weight of \(P_n\) depends only on the parity of \(n\).
 
-\subsection{Remarks} The triangles lie on the cone \(u^2+v^2=B^2\). By Lemma~\ref{lem:weight}, the weight is the restriction of the linear form \(v-B\). This form is nonpositive on the cone and vanishes exactly on the ruling \(u=0\) of degenerate triangles. Its level sets \(B-v=k\) are therefore parallel to the tangent plane along that ruling, and they meet the cone in the parabolas \eqref{eq:parabola} [9]. The families are infinite because the weight of \(P_n\) depends only on the parity of \(n\). Changing \(n\) moves along a single parabola.
-
-The rows are classical [10]. The first row is Plato's family \((m^2-1,2m,m^2+1)\) with \(m\) even. The second is Pythagoras' family \((2j+1,\,2j(j+1),\,2j(j+1)+1)\) scaled by \(3\). Pythagoras' family itself has defect \(1\). It requires weight \(1\) on the prime side, so \(n\) even and \(e=1\). Case (i) of Lemma~\ref{lem:cancel} excludes \(e=1\), so defect \(1\) never cancels.
+The rows are classical [10]. The first row is Plato's family \((m^2-1,2m,m^2+1)\) with \(m\) even. The second is Pythagoras' family \((2j+1,\,2j(j+1),\,2j(j+1)+1)\) scaled by \(3\). Pythagoras' family itself has defect \(1\), which needs \(e=1\) with \(n\) even. Case (i) of Lemma~\ref{lem:cancel} excludes this.
 
 The same argument applies to any Euler product \(E\) whose odd zeta exponents cancel those of \(W_{a,b,c}\). Formal cancellation then forces \(k=w(E)\), so the progression lies on the parabola of defect \(w(E)\).
 
-The script \texttt{anc/pythagorean.py} uses only the Python standard library. Through \(c=2000\), it confirms Lemmas~\ref{lem:triangle} and~\ref{lem:weight} for all 1,813 progressions. The 55 cancellations are exactly the 31 progressions of defect \(2\) and the 24 of defect \(3\). Defect \(1\) occurs 42 times.
+Through \(c=2000\), the script \texttt{anc/pythagorean.py} confirms Lemmas~\ref{lem:triangle} and~\ref{lem:weight} for all 1,813 progressions. The 55 cancellations are exactly the 31 progressions of defect \(2\) and the 24 of defect \(3\).
 
 \begin{zrefs}
 \iv{1} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chs. II, III and IX. See also NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.2}{\S~25.2}, \href{https://dlmf.nist.gov/25.4}{\S~25.4}, \href{https://dlmf.nist.gov/25.6}{\S~25.6} and \href{https://dlmf.nist.gov/25.10}{\S~25.10}.
