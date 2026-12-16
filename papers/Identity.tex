@@ -29,7 +29,7 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ \fontsize{10.95}{17}\selectfont December 16, 2026\quad\textperiodcentered\quad v1.2.1\par
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -291,7 +291,7 @@ The following values were rounded from 128-bit Arb interval computations [4].
 
 \newpage
 \section{Verification and provenance}
-\subsection{Local mathematics} This revision, \releaseZ, uses the proofs distributed with version 1.1.0 [4]. The Lean development constructs the multiset of zeros from the analytic divisor of \(X\) and proves the paired product, the special values, absolute convergence and positivity. It proves \eqref{eq:1}, \eqref{eq:6}, the two-family classification and \eqref{eq:9}. Corollary~\ref{cor:formal} retains its explicit independence hypothesis. The local proof of \(M=8/15\) takes RH as an input. The illustration in \S~2.4 and the comparisons in \S\S~3.1--3.2 are analytic additions to this revision.
+\subsection{Local mathematics} This revision, \releaseZ, uses the proofs distributed with version 1.1.0 [4]. The Lean development constructs the multiset of zeros from the analytic divisor of \(X\) and proves the paired product, the special values, absolute convergence and positivity. It proves \eqref{eq:1}, \eqref{eq:6}, the two-family classification and \eqref{eq:9}. Corollary~\ref{cor:formal} retains its explicit independence hypothesis. The local proof of \(M=8/15\) takes RH as an input. The illustration in \S~2.4 and the comparisons in \S\S~3.1--3.2 are analytic additions to this revision. Version 1.2.1 adds Appendix~\ref{app:geometry} and changes nothing else. Its enumeration is checked by \texttt{anc/pythagorean.py}. The module \texttt{Zohre/Geometry.lean} formalises Lemmas~\ref{lem:triangle}--\ref{lem:cancel}, \eqref{eq:parabola} and the second proof, using the definitions of \texttt{Zohre/Families.lean}. It was written without a Lean toolchain and had not been compiled for this version. The verified build does not import it.
 
 The local build used Lean 4.35.0 and Mathlib at commit \texttt{56a00585}. All 15 local modules passed Lean kernel replay. The audit reports 40 declarations using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The enumeration through \(c=2000\) found 1,813 progressions and 55 cancellations, split as 31 and 24. The accompanying rational calculation verifies the three fractions in \S~4.
 
@@ -301,7 +301,77 @@ The full upstream source build exceeded the memory budget here. The source build
 
 \subsection{Scope} Only the height specialization uses the external RH proof. The algebraic independence assertion in [6] remains a hypothesis in Corollary~\ref{cor:formal}. No claim of priority or peer review is made.
 
-\subsection{Contributions} Ali Reza Motavalli conceived the project and asked for an identity linking primes and zeta zeros. OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. This revision used Codex (GPT-6) on 14 December 2026. Motavalli takes responsibility for this paper.
+\subsection{Contributions} Ali Reza Motavalli conceived the project and asked for an identity linking primes and zeta zeros. OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. This revision used Codex (GPT-6) on 14 December 2026. Claude (Anthropic) found the geometric proof in Appendix~\ref{app:geometry} and wrote it, its check script and its Lean module on 16 December 2026. Motavalli takes responsibility for this paper.
+
+\newpage
+\appendix
+\section{A geometric proof of Theorem~\ref{thm:family}}\label{app:geometry}
+This appendix gives a second proof of Theorem~\ref{thm:family}. It shows why both families are classical families of Pythagorean triples. The weight of \S~4.2 is linear in the square roots of the shifts, while the progression is quadratic in them. Throughout, \(a<b<c\) is a progression as in \S~4.
+
+\subsection{The triangle of a progression} Put \(A=2a-1\), \(B=2b-1\) and \(C=2c-1\). Then \(q_a=A^2\), \(q_b=B^2\) and \(q_c=C^2\). The index \(0\) gives \(A=-1\). Since \(q_x\) increases on \(x\ge1\), we have \(|A|<B<C\).
+
+\begin{lemma}\label{lem:triangle} Put \(u=(C-A)/2\) and \(v=(C+A)/2\). Then \(u\) and \(v\) are positive integers, \(u^2+v^2=B^2\) and \(D=2uv\).\end{lemma}
+\begin{proof} The integers \(A\) and \(C\) are odd, so \(u,v\) are integers. They are positive because \(C>|A|\). Next, \(u^2+v^2=(A^2+C^2)/2=q_b=B^2\). Finally \(D=C^2-B^2=(C^2-A^2)/2=2uv\).\end{proof}
+
+Thus each progression is a right triangle with legs \(u,v\), hypotenuse \(B\) and area \(\Delta=D/4\). This is Fibonacci's congruum [8]. With circumradius \(R=B/2\), each factor in \eqref{eq:8} depends only on the area and the circumradius:
+\[
+ 1-\frac{D^2}{(4z_\rho^2+q_b)^2}=1-\left(\frac{\Delta}{z_\rho^2+R^2}\right)^{\!2}.
+\]
+For \((0,3,4)\) the triangle has legs \(4,3\) and hypotenuse \(5\). Its area \(6\) and \(R^2=25/4\) give the factor in \eqref{eq:1}, since \(z_\rho^2+25/4=6+\rho(1-\rho)\).
+
+\subsection{Weight is a defect} Call \(k=B-v\) the defect of the progression. It is positive because \(u>0\).
+
+\begin{lemma}\label{lem:weight} \(w(W_{a,b,c})=-k\).\end{lemma}
+\begin{proof} \(a+c-2b=(A+C-2B)/2=v-B\).\end{proof}
+
+This recovers the sign \(w(W_{a,b,c})<0\) of \S~4.2. The grading itself is forced up to scale. Give \(\pi\) weight \(\alpha\) and each odd \(\zeta(s)\) weight \(\beta_s\), and require \(w(X(s))\) to be linear in \(s\) on the index set \(\{0,2,3,4,\ldots\}\). The even values give \(w(X(s))=\alpha s/2\). For odd \(s\ge3\) this requires \(-\alpha(s-1)/2+\beta_s=\alpha s/2\), so \(\beta_s=\alpha(2s-1)/2\). With \(\alpha=2\), the weight of \(\zeta(s)\) is \(2s-1=\sqrt{q_s}\).
+
+\subsection{Cancellation fixes the defect}
+\begin{lemma}\label{lem:cancel} The product \(P_n^eW_{a,b,c}\) has formal cancellation exactly in the following two cases.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Case & \(n\) & \(e\) & \(b\) & Endpoints & \(k\)\\
+\midrule
+(i) & even & \(2\) & \(n+1\) & both even & \(2\)\\
+(ii) & odd & \(1\) & even & \(n\) and an even index & \(3\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\end{lemma}
+\begin{proof} When every odd zeta exponent vanishes, the weight is twice the exponent of \(\pi\). Formal cancellation is therefore equivalent to vanishing odd zeta exponents together with zero total weight. As in \S~4.2, the odd zeta exponents vanish exactly under the index conditions in (i) and (ii). The weight is then \(2-k\) in case (i) and \(3-k\) in case (ii), by Lemma~\ref{lem:weight}.\end{proof}
+
+\subsection{The two parabolas} If \(B=v+k\), then \(u^2=(B-v)(B+v)\), so
+\begin{equation}\label{eq:parabola}
+ u^2=k(2v+k).
+\end{equation}
+In the coordinates of \S~4.2, \eqref{eq:parabola} reads \(d^2=2n\) for \(k=2\) and \((c-a)^2=12b-15\) for \(k=3\).
+
+\subsection{Second proof of Theorem~\ref{thm:family}} By Lemma~\ref{lem:cancel}, every cancellation has \(k\in\{2,3\}\).
+
+\smallskip
+\noindent\textit{Defect \(2\).} Here \(u^2=4(v+1)\), so \(u=2m\), \(v=m^2-1\) and \(B=m^2+1\) with \(m\ge2\). Since \(B\) is odd, \(m=2r\) with \(r\ge1\). Then \(A=v-u=4r^2-4r-1\) and \(C=v+u=4r^2+4r-1\), so
+\[
+ (a,b,c)=(2r(r-1),\,2r^2+1,\,2r(r+1)),\qquad n=b-1=2r^2.
+\]
+Both endpoints are even, so case (i) of Lemma~\ref{lem:cancel} holds.
+
+\smallskip
+\noindent\textit{Defect \(3\).} Here \(u^2=3(2v+3)\), so \(3\mid u\). Writing \(u=3w\) gives \(2v=3(w^2-1)\), so \(w\) is odd. With \(w=2j+1\) we get \(v=6j(j+1)\) and \(B=6j(j+1)+3\). Then \(A=6j^2-3\) and \(C=6j^2+12j+3\), so
+\[
+ (a,b,c)=(3j^2-1,\,3j(j+1)+2,\,3(j+1)^2-1).
+\]
+The value \(j=0\) gives \(a=-1\), so \(j\ge1\). The middle index is even and the endpoints have opposite parity. Case (ii) holds with \(n\) the odd endpoint.
+
+These are the two rows of Theorem~\ref{thm:family}. Conversely, each listed progression has defect \(2\) or \(3\) and satisfies the corresponding index conditions. Positivity and rationality follow as in \S~4.2.\qed
+
+\subsection{Remarks} The triangles lie on the cone \(u^2+v^2=B^2\). By Lemma~\ref{lem:weight}, the weight is the restriction of the linear form \(v-B\). This form is nonpositive on the cone and vanishes exactly on the ruling \(u=0\) of degenerate triangles. Its level sets \(B-v=k\) are therefore parallel to the tangent plane along that ruling, and they meet the cone in the parabolas \eqref{eq:parabola} [9]. The families are infinite because the weight of \(P_n\) depends only on the parity of \(n\).
+
+The rows are classical [10]. The first row is Plato's family \((m^2-1,2m,m^2+1)\) with \(m\) even. The second is Pythagoras' family \((2j+1,\,2j(j+1),\,2j(j+1)+1)\) scaled by \(3\). Pythagoras' family itself has defect \(1\), which needs \(e=1\) with \(n\) even. Case (i) of Lemma~\ref{lem:cancel} excludes this.
+
+The same argument applies to any Euler product \(E\) whose odd zeta exponents cancel those of \(W_{a,b,c}\). Formal cancellation then forces \(k=w(E)\), so the progression lies on the parabola of defect \(w(E)\).
+
+Through \(c=2000\), the script \texttt{anc/pythagorean.py} confirms Lemmas~\ref{lem:triangle} and~\ref{lem:weight} for all 1,813 progressions. The 55 cancellations are exactly the 31 progressions of defect \(2\) and the 24 of defect \(3\).
 
 \begin{zrefs}
 \iv{1} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chs. II, III and IX. See also NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.2}{\S~25.2}, \href{https://dlmf.nist.gov/25.4}{\S~25.4}, \href{https://dlmf.nist.gov/25.6}{\S~25.6} and \href{https://dlmf.nist.gov/25.10}{\S~25.10}.
@@ -311,5 +381,8 @@ The full upstream source build exceeded the memory budget here. The source build
 \iv{5} L. Alpöge, \href{https://alpo.ge/remark.pdf}{announcement}. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification statement}, the \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shorter proof}, commit \texttt{72fead10}, and A. Sutherland's \href{https://math.mit.edu/~drew/shortgrh/}{verification files and readable export}.
 \iv{6} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382} (algebraic independence) and \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{family 384} (RH), Lean statement documentation.
 \iv{7} D. Valianatos and Lucia, \href{https://mathoverflow.net/questions/285328/is-this-equivalent-to-rh-riemann-hypothesis}{MathOverflow 285328} (2017), on \(X(2)\). K. Mazhouda and L. Smajlović, \href{https://arxiv.org/abs/1511.04603}{arXiv:1511.04603}, Theorem 3(i), Eq.~(23), on the first Li coefficient. J. Guillera, \href{https://arxiv.org/abs/1307.5723}{arXiv:1307.5723}, on sums over zeros.
+\iv{8} Leonardo Pisano (Fibonacci), \emph{The Book of Squares} (1225), annotated translation by L. E. Sigler, Academic Press, Boston, 1987.
+\iv{9} T. L. Heath (ed.), \emph{Apollonius of Perga: Treatise on Conic Sections}, Cambridge University Press, 1896.
+\iv{10} T. L. Heath, \emph{A History of Greek Mathematics}, Vol.~I, Clarendon Press, Oxford, 1921.
 \end{zrefs}
 \end{document}
