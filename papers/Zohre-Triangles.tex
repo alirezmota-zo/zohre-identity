@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}\definecolor{MidnightBlue}{cmyk}{0.98,0.13,0,0.43}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The Zohre identity and Pythagorean triples},pdfauthor={Ali Reza Motavalli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{W_{a,b,c}}
+\newcommand{\E}{E_0}
+\newcommand{\eqr}{\doteq}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{The Zohre identity and Pythagorean triples\\
+\large The rules of Plato and Pythagoras in Euler product cancellation}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The three odd squares $1,25,49$ in the Zohre identity come from the right triangle with sides $3,4,5$. The two classical rules attributed to Plato and Pythagoras both give this triangle. They select different legs, however, and that distinction affects the cancellation of zeta values. We study the product over zeros attached to any admissible progression of three odd squares. Earlier work classified its formal cancellation against powers of a single adjacent zeta ratio. We allow arbitrary finite products of such ratios with nonnegative integral exponents. If $B$ is the hypotenuse and $v$ the leg selected by the progression, a cancelling product exists exactly when $B-v>1$. Thus the sole obstruction is the unscaled rule of Pythagoras in its prescribed orientation. We determine every cancelling product, including the freedom to insert pairs of ratios whose product is a rational multiple of $\pi^2$. Removing all such pairs leaves precisely five families, with differences $2,3,5,6,8$. The first two recover the single-ratio theorem. We count the exceptions exactly and show that the proportion admitting cancellation tends to one, whereas the proportion admitting cancellation without an inserted pair tends to zero. All assertions concern formal exponents. The resulting rational identities are unconditional.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann zeta function, Euler products, Pythagorean triples, arithmetic progressions of squares, congrua.\\
+\textbf{MSC 2020:} 11M26, 11M06, 11D09.
+
+\section{Introduction}
+The Zohre identity \cite{Z} pairs the primes with the multiset $\U$ of nontrivial zeros $\rho$ of $\zeta$ in the upper half-plane, counted with multiplicity,
+\begin{equation}\label{zohre}
+ \prod_p\left(1-\frac1{p^2+p+1}\right)^2
+ \prod_{\rho\in\U}\left|1-\frac{36}{(6+\rho(1-\rho))^2}\right|=\frac8{15}.
+\end{equation}
+The numerator $36$ is the square of the shift $6$. The shift is the area of the smallest integral right triangle. The first question is why that area enters a product over zeros. The second is what determines whether another triangle gives a rational identity of the same kind.
+
+Appendix A of \cite{Z} identifies the two families obtained with one prime product. Here we keep the same zero product and vary the allowed prime products. Theorem~\ref{main} answers the existence question, Theorem~\ref{five} isolates the five reduced families and Theorem~\ref{density} counts the two kinds of exceptions.
+\newpage
+\subsection{Two rules for one triangle}
+Proclus, in his commentary on Euclid I.47, reports two constructions \cite{H}. We use the names as historical attributions. In the order $(u,v,B)$, with $u$ the starting leg, the rules are
+\begin{align*}
+ \text{Plato}\qquad &(2m,m^2-1,m^2+1), &&m\ge2,\\
+ \text{Pythagoras}\qquad &(w,(w^2-1)/2,(w^2+1)/2), &&w\ge3\text{ odd}.
+\end{align*}
+Taking $m=2$ gives $(4,3,5)$ and taking $w=3$ gives $(3,4,5)$. In the first case $B-v=2$, in the second $B-v=1$. The area is unchanged. How can a symmetric area formula distinguish these two readings of the same triangle?
+
+\subsection{Signed roots and the choice of leg}
+Write $q_s=(2s-1)^2$ and $I=\{0,2,3,4,\ldots\}$. Call $a<b<c$ in $I$ admissible if $q_b-q_a=q_c-q_b=D>0$. Put
+\begin{equation}\label{roots}
+ A=2a-1,\quad B=2b-1,\quad C=2c-1,\qquad
+ u=\frac{C-A}{2},\quad v=\frac{C+A}{2}.
+\end{equation}
+Then $u^2+v^2=B^2$, $D=2uv$ and $B-v=2b-a-c$. Conversely take any positive integral right triangle with odd hypotenuse. Its legs have opposite parity. Order them so that $A=v-u$ is positive unless the legs differ by one, in which case take $A=-1$. Set $C=v+u$. The inverse indices are $(A+1,B+1,C+1)/2$. This gives a bijection, since $|A|<B<C$ and $A=1$ alone is excluded among positive odd roots.
+
+The convention represents the square $1$ once. The completed function satisfies $X(0)=X(1)=1$, so the two signs give the very same analytic value. The weight calculation below uses the representative $0$. In particular $(3,4,5)$ in the second ordering above would give $a=1$. It is excluded, and the same triangle enters through $(4,3,5)$. This boundary case matters when counting exceptions.
+
+\subsection{The area in the zero factor}
+Let $X(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ by continuation and set $z_\rho^2=\rho(1-\rho)-1/4$. For area $\Delta=uv/2$ and circumradius $R=B/2$ one has
+\begin{equation}\label{area}
+ \W=\frac{X(a)X(c)}{X(b)^2}
+ =\prod_{\rho\in\U}\left|1-\left(\frac{\Delta}{z_\rho^2+R^2}\right)^2\right|.
+\end{equation}
+Indeed the paired Hadamard product for $X(s)$ has factors $1+s(s-1)/(\rho(1-\rho))$ \cite{Z,T}. Pairing $\rho$ with $1-\rho$ leaves a possible exponential of a linear polynomial. Reflection makes it constant and $X(0)=1$ fixes it. The zero count $O(T\log T)$ ensures absolute convergence of the paired factors. In the quotient, the numerator shifts are $B^2\pm D$ about $4z_\rho^2+B^2$. Their product gives a difference of squares. Taking moduli is valid since the quotient is positive. For $(4,3,5)$, $R^2-1/4=6=\Delta$, giving the zero factor of \eqref{zohre}.
+\newpage
+\section{All cancelling products}
+For $n\ge2$ put
+\[
+ P_n=\frac{\zeta(n+1)}{\zeta(n)}
+ =\prod_p\left(1-\frac1{1+p+\cdots+p^n}\right).
+\]
+We seek $E=\prod_{n\ge2}P_n^{e_n}$ with finitely many nonzero $e_n\in\Z_{\ge0}$ for which $E\W$ cancels formally. Evaluate even zeta values and gamma factors, then record the exponents of $\pi$ and each odd $\zeta(s)$, $s\ge3$, as distinct symbols. Formal cancellation means that every exponent vanishes. This suffices for rationality. A failure of this test says nothing conclusive about irrationality.
+
+\subsection{The compulsory factors}
+Write $\eqr$ for equality up to a nonzero rational factor. The classical special values \cite{T} give, for $s\in I$ and odd $j\ge3$,
+\[
+ X(s)\eqr\begin{cases}\pi^{s/2}&s\text{ even},\\
+ \pi^{-(s-1)/2}\zeta(s)&s\text{ odd},\end{cases}
+ \quad P_{j-1}\eqr\pi^{1-j}\zeta(j),\qquad P_j\eqr\pi^{j+1}/\zeta(j).
+\]
+Let $d$ be $1$ if $b$ is odd and $0$ otherwise. Let $S$ be the set of odd endpoints among $a,c$, and write $h=|S|$. Define
+\begin{equation}\label{base}
+ \E=P_{b-1}^{2d}\prod_{s\in S}P_s,\quad
+ L=2d+3h,\quad k=B-v,\qquad Q_j=P_{j-1}P_j=\frac{\zeta(j+1)}{\zeta(j-1)}.
+\end{equation}
+Omit the first factor when $d=0$, including when $b=2$.
+
+\begin{theorem}\label{main}
+For an admissible progression, every formally cancelling exponent vector is given exactly once by
+\begin{equation}\label{normal}
+ E=\E\prod_{\substack{j\ge3\\j\ {\rm odd}}} Q_j^{t_j},
+ \qquad t_j\in\Z_{\ge0},\qquad \sum_j t_j=\frac{k-L}{4}.
+\end{equation}
+Such a vector exists if and only if $k>1$.
+\end{theorem}
+\begin{proof}
+The exponent of $\zeta(j)$ in $E$ is $e_{j-1}-e_j$. It must equal $2$ at an odd middle index, $-1$ at an odd endpoint and zero elsewhere. Each difference fixes the two exponents up to their common minimum $t_j$. This proves the factorisation in \eqref{normal} and its uniqueness at the level of exponent vectors.
+
+Give $\pi$ weight $2$ and $\zeta(j)$ weight $2j-1$ as in \cite{Z}. The displayed special values give $X(s)$ weight $s$, $P_{j-1}$ weight $1$ and $P_j$ weight $3$. Hence $\W$ has weight $-k$, $\E$ weight $L$ and $Q_j$ weight $4$. Once odd zeta values cancel, the weight is twice the remaining exponent of $\pi$. This proves the sum condition. It remains to determine when the right side is a nonnegative integer.
+\renewcommand{\qedsymbol}{}\end{proof}
+\newpage
+\subsection{The obstruction}
+\noindent\textit{Completion of the proof of Theorem~\ref{main}.}
+Exactly one leg is even, and that leg is divisible by four since odd squares agree modulo eight. If $v$ is even then $a,c$ have opposite parity. If $u$ is even then $a,c$ have the same parity, both odd precisely when $v\equiv1\pmod4$. Reading $b$ from $B$ gives the complete table.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$v\bmod4$ & $B\bmod4$ & $d$ & $h$ & $L$ & $k\bmod4$\\
+\midrule
+0&1&1&1&5&1\\
+0&3&0&1&3&3\\
+1&1&1&2&8&0\\
+1&3&0&2&6&2\\
+3&1&1&0&2&2\\
+3&3&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $k\equiv L\pmod4$. For the even cases use
+\begin{equation}\label{par}
+ u^2=k(2v+k),\qquad v=\frac{u^2-k^2}{2k}.
+\end{equation}
+Writing $u=4r$ excludes $k=4$ since $v=2r^2-2$ would be even. For $k=2$ we obtain $v=4r^2-1\equiv3\pmod4$. This excludes the only possible shortfalls in the even rows. Consequently $k-L$ is nonnegative except at $k=1$. In that case $L=5$, and the required sum is $-1$. This completes the proof.\hfill$\square$
+
+\begin{corollary}\label{exception}
+The exceptions are exactly
+\[
+ (u,v,B)=\left(w,\frac{w^2-1}{2},\frac{w^2+1}{2}\right),\qquad
+ w=5,7,9,\ldots .
+\]
+No positive power of their zero product admits formal cancellation by the allowed products.
+\end{corollary}
+\begin{proof}
+Setting $k=1$ in \eqref{par} gives the formula, with $w=1$ degenerate and $w=3$ excluded by \eqref{roots}. For $\W^r$ with $r\ge1$, all prescribed differences and the weight of the zero product scale by $r$. Thus the required sum becomes $-r$.
+\end{proof}
+The sign restriction is essential. Allowing inverse ratios would permit the correction $Q_3^{-1}$ for every exception. With nonnegative exponents each extra pair increases the exponent of $\pi$ by two.
+
+\subsection{The first obstruction}
+Take $(5,12,13)$, so $(a,b,c)=(4,7,9)$. The two factors $P_6^2$ supply the missing $\zeta(7)^2$ and $P_9$ removes $\zeta(9)$. This leaves
+\[
+  P_6^2P_9 W_{4,7,9}\eqr\pi^2 .
+\]
+Every remaining choice multiplies by a nonnegative power of $\pi^2$ up to a rational factor. The first obstruction thus appears already at hypotenuse $13$. It persists along the whole family even though the area increases without bound.
+\newpage
+\section{Five families without adjacent pairs}
+Call a product \emph{reduced} if $e_{j-1}e_j=0$ for every odd $j\ge3$. This is exactly the condition $t_j=0$ for all $j$ in \eqref{normal}. It distinguishes products by the factors actually used, even when different products agree up to a rational constant.
+
+\begin{theorem}\label{five}
+The reduced cancellations are precisely the following five rows. In each row take the indices from \eqref{roots} and the multiplier $\E$ from \eqref{base}. Write $F(w)=(w,(w^2-1)/2,(w^2+1)/2)$ and $G(m)=(2m,m^2-1,m^2+1)$.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+$k$ & $(u,v,B)$ & parameter & $\E$\\
+\midrule
+2 & $G(m)$ & $m\ge2$ even & $P_{b-1}^2$\\
+3 & $3F(w)$ & $w\ge3$ odd & $P_s$, $S=\{s\}$\\
+5 & $5F(w)$ & $w\ge3$ odd & $P_{b-1}^2P_s$, $S=\{s\}$\\
+6 & $3G(m)$ & $m\ge4$ even & $P_aP_c$\\
+8 & $(4m,m^2-4,m^2+4)$ & $m\ge7$ odd & $P_{b-1}^2P_aP_c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Reduced cancellation requires $k=L>0$. The parity table gives the five candidates. For $k=3$ or $5$, primality and \eqref{par} imply $k\mid u$. Put $u=kw$. Then $2v=k(w^2-1)$, so $w$ is odd and at least $3$. Conversely these multiples have $4\mid v$ and $B\equiv k\pmod4$, and $v-u\ge k$.
+
+For $k=2$, equation \eqref{par} gives $u=2m$ and $v=m^2-1$. The odd hypotenuse forces $m$ even. The first value gives $A=-1$ and all later ones give $A\ge7$. For $k=6$, $u^2=12(v+3)$ implies $6\mid u$. Putting $u=6m$ gives $v=3(m^2-1)$ with $m$ even. Now $m=2$ gives $A=-3$ and is excluded. For $k=8$, $u^2=16(v+4)$ gives $u=4m$ and $v=m^2-4$ with $m$ odd. The values $1,3,5$ give respectively a negative leg, $A=-7$ and $A=1$. All odd $m\ge7$ work. The residues of $(v,B)$ in these three even cases are respectively $(3,1),(1,3),(1,1)$ modulo four, verifying the converse and the stated multipliers.
+\end{proof}
+
+\subsection{What the two rules explain}
+Only the first two rows use a single distinct $P_n$, recovering \cite[Theorem 4.1]{Z}. The third and fourth rows are dilations of the same classical constructions. The fifth is Euclid's parametrisation with second parameter $2$. It is primitive since $m$ is odd. It cannot be a dilation of either classical rule. Indeed a primitive dilation by an integral factor must have factor one, and neither leg is one or two below the hypotenuse for $m\ge7$.
+
+\subsection{Odd multiples of the $3,4,5$ triangle}
+At scale $g=1$ the signed convention selects $(4,3,5)$. For every odd $g\ge3$ it selects $(3g,4g,5g)$, so $k=g$. The endpoints have opposite parity and the middle index is $(5g+1)/2$. Hence the number of compulsory extra pairs is
+\[
+ \frac{g-L}{4}=\begin{cases}(g-3)/4&g\equiv3\pmod4,\\
+ (g-5)/4&g\equiv1\pmod4.\end{cases}
+\]
+Every odd multiple therefore works. Exactly the scales $1,3,5$ work in reduced form, and each positive pair count occurs at two scales.
+\newpage
+\section{How often does cancellation occur?}
+Let $N(H)$ count admissible progressions with $B\le H$, and let $F_H$ and $R_H$ count respectively the exceptions and the reduced successes. Each progression is counted once, regardless of how many exponent vectors represent a successful cancellation.
+
+\begin{theorem}\label{density}
+For $H\ge1$,
+\[
+ F_H=\max\left(0,\floor{\frac{\sqrt{2H-1}-3}{2}}\right),
+ \quad R_H=\left(1+\frac1{\sqrt6}+\frac1{\sqrt{10}}+\frac1{2\sqrt3}\right)\sqrt H+O(1).
+\]
+Moreover $N(H)=H\log H/(4\pi)+O(H)$. Thus both $F_H/N(H)$ and $R_H/N(H)$ tend to zero.
+\end{theorem}
+\begin{proof}
+Count the odd integers $5\le w\le\sqrt{2H-1}$ in Corollary~\ref{exception}. In Theorem~\ref{five} the five hypotenuses are $m^2+1$, $3(w^2+1)/2$, $5(w^2+1)/2$, $3(m^2+1)$ and $m^2+4$. Taking every second parameter gives the five leading coefficients $1/2,1/\sqrt6,1/\sqrt{10},1/(2\sqrt3),1/2$.
+
+For completeness, let $M(Y)$ count primitive integral right triangles up to hypotenuse $Y$. Euclid's parametrisation counts coprime $m>n>0$ of opposite parity with $m^2+n^2\le Y$. Indeed for odd leg $x$ and hypotenuse $B$ the coprime integers $(B+x)/2,(B-x)/2$ multiply to the square of half the even leg, so are squares $m^2,n^2$. The converse follows by coprimality and parity.
+
+The sector has area $\pi Y/8$. The two opposite-parity classes together count $\pi Y/16+O(\sqrt Y)$ points for $Y\ge1$, by tiling with squares of side two and bounding the cells meeting the boundary. Common divisors are odd. M\"obius inversion therefore gives
+\[
+ M(Y)=\frac{\pi Y}{16}\sum_{\substack{d\le\sqrt Y\\d\ {\rm odd}}}
+ \frac{\mu(d)}{d^2}+O(\sqrt Y\log(2Y))
+ =\frac{Y}{2\pi}+O(\sqrt Y\log(2Y)).
+\]
+Here the infinite sum is $1/((1-2^{-2})\zeta(2))=8/\pi^2$, and its tail is $O(Y^{-1/2})$. Each primitive triangle has precisely its odd multiples available. Hence
+\[
+ N(H)=\sum_{\substack{g\le H\\g\ {\rm odd}}}M(H/g)
+ =\frac H{2\pi}\left(\frac12\log H+O(1)\right)+O(H).
+\]
+Indeed on $H/2^{j+1}<g\le H/2^j$ the errors sum to $O(H(j+1)2^{-j/2})$, summable over $j\ge0$. The signed convention in \eqref{roots} counts the consecutive-leg triangles exactly once.
+\end{proof}
+Thus for almost every triangle a cancelling product exists and every such product must contain at least one adjacent pair. The two single-ratio families together account for $(1/2+1/\sqrt6)\sqrt H+O(1)$ progressions, by the same parameter count.
+\newpage
+\section{Examples and reproducibility}
+\subsection{Three readings of the same shape}
+For $(4,3,5)$ the indices are $(0,3,4)$. Here $X(3)=3\zeta(3)/\pi$ and $X(4)=2\pi^2/15$. As $P_2=6\zeta(3)/\pi^2$, the factors in \eqref{zohre} cancel exactly. Multiplying the side lengths by three or five changes the selected order. The positive differences $3$ and $5$ are allowed roots, so the leg $v$ now corresponds to the longer side. The resulting identities are
+\[
+ P_{11}W_{2,8,11}=\frac{86375}{93184},\qquad
+ P_3P_{12}^2 W_{3,13,18}=\frac{7187169280}{11675842893}.
+\]
+The second identity needs both the odd endpoint $3$ and the odd middle index $13$. The fifth family gives a different shape. At $m=7$ it gives $(28,45,53)$ and
+\[
+ P_9 P_{26}^2 P_{37} W_{9,27,37}=\frac{49347265917331520}{436519291731009903}.
+\]
+For comparison, $(60,91,109)$ gives $(16,55,76)$ and $k=18$, $L=2$. Exactly four pairs are required. One choice is $P_{54}^2 Q_3^4$. Replacing a single $Q_3$ by $Q_5$ multiplies the answer by $10/7$, since $Q_3=\pi^2/15$ and $Q_5=2\pi^2/21$.
+
+\subsection{An exact check}
+The accompanying \texttt{check\_triangles.py} generates triples by primitive parameters and odd dilation. Through $B=2001$ it also enumerates the indices directly by testing whether $2q_b-q_a$ is a square. It evaluates the residual exponent of $\pi$ from the special values before comparing with the weight test. The rational examples use Bernoulli numbers and exact fractions. No zero table is used.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$H$ & $N(H)$ & $N(H)-F_H$ & $k=2$ & $3$ & $5$ & $6$ & $8$\\
+\midrule
+100 & 32 & 27 & 4 & 3 & 2 & 1 & 2\\
+1\,000 & 495 & 475 & 15 & 12 & 9 & 8 & 13\\
+10\,000 & 6\,790 & 6\,721 & 49 & 40 & 31 & 27 & 47\\
+100\,000 & 86\,240 & 86\,018 & 158 & 128 & 99 & 90 & 155\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last five columns count reduced cancellations only. The finite check supplements the proofs and does not test independence of zeta values.
+
+\begin{thebibliography}{9}\small
+\bibitem{H} T. L. Heath, \emph{The Thirteen Books of Euclid's Elements}, vol.~I, Cambridge University Press, 1908, \href{https://geometor.github.io/euclid/heath/volume_I/book_i/propositions/47/commentary.html}{commentary on I.47}, quoting Proclus, pp.~428--429 (Friedlein).
+\bibitem{Z} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/54ad02b7b45431ff6f2b1622c292366be0256cdb/papers/Identity.pdf}{\emph{The Zohre Identity}}, v1.2.1, 2026, Sections 2 and 4 and Appendix A.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986. See also NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.2}{25.2}, \href{https://dlmf.nist.gov/25.4}{25.4}, \href{https://dlmf.nist.gov/25.6}{25.6} and \href{https://dlmf.nist.gov/25.10}{25.10}.
+\end{thebibliography}
+\end{document}
