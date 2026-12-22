@@ -1,0 +1,3 @@
+Exact CUE calculation checked all 27 label vectors and eight secondary-mark patterns.
+Total mass 1. First, same-group pair and distinct-group pair moments verified.
+Multiplier and rational factor of the profile constant checked.

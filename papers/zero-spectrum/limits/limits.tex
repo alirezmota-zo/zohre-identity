@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\DeclareMathSizes{10}{10}{7}{6}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Limits of pair-correlation estimates for consecutive Voros coefficients},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Voros coefficients, pair correlation, critical-line spectra}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\V}{\mathcal V}
+\newcommand{\mean}{\mathop{\rm mean}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vM}{\Lambda_{\mathrm{vM}}}
+\newcommand{\Nplus}{N_+}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Limits of pair-correlation estimates\\ for consecutive Voros coefficients}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How accurately must pair statistics be known to control two consecutive Voros coefficients? We construct even entire products of order one with simple imaginary zeros, the Riemann--von Mangoldt main term and the leading low-frequency pair law. Their centred, scaled two-term errors fail to tend to zero. One list has pair discrepancy $O(T/\log^2 T)$ throughout $T^{1+\varepsilon}\le X\le\exp(T^D)$ for every fixed $\varepsilon,D>0$. We compute its limiting discrepancy profile. For any one prescribed $C>0$ a second list has a power saving up to $\exp(C\log^2 T)$.
+
+A signed difference of four values of an averaged pair function measures a nonnegative integral. A little-oh bound at the first error scale, up to the second range for every fixed $C$, controls this difference. For zeta, under the Riemann hypothesis, such control would imply the pointwise prediction. We also determine the precise displacement condition for stability of the scaled errors. The comparison products have no assumed arithmetic explicit formula. The prediction for zeta remains open here.
+\end{abstract}
+\noindent\textbf{Keywords:} Voros coefficients, Riemann zeta function, pair correlation, point processes.\\
+\textbf{MSC 2020:} 11M26, 11L20, 60G55.
+
+\section{The question and the comparison theorem}
+Write $L=\log n$ and use natural logarithms. For the completed function
+$2\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ define
+\[
+ \Lambda_n=4^{-n}\sum_{j=1}^n
+ \frac{(-1)^{n-j}}{2j-1}\binom{2n+2j}{n+j}\binom{n+j}{2j}\log(2\xi(2j)).
+\]
+In the notation of Voros \cite[eqs.~(35)--(36), (88)]{Voros} put
+\[
+ \delta_n=\Lambda_n-\log n-\frac{\gamma_{\rm E}-1-\log\pi}{2},
+ \qquad r_n=\frac n2(\delta_n+\delta_{n-1})-\frac14 .
+\]
+The question is whether $r_n\to0$ under the Riemann hypothesis (RH). Here $\gamma_{\rm E}$ is Euler's constant and $n\ge2$ in $r_n$. A weighted mean-square asymptotic holds under RH \cite{mean}. It allows exceptional subsequences. Our aim is to determine what specified estimates on pairs of ordinates can exclude.
+
+Given a locally finite list $\Gamma$ of positive ordinates, finite below each height and repeated with multiplicity, write
+\[
+ N_\Gamma(t)=\#\{\gamma\le t\},\qquad
+ F_\Gamma(X,t)=\sum_{\gamma,\gamma'\le t}
+ \frac{4X^{i(\gamma-\gamma')}}{4+(\gamma-\gamma')^2}.
+\]
+We use the unnormalised function, with ordered pairs including the diagonal. We suppress $\Gamma$ for the Riemann zeros or when the list is fixed. A unit count means $O(\log(2+t))$ points in $[t,t+1]$ for $t\ge0$.
+
+Lagarias and Rodgers \cite{LR1,LR2} study which spacing restrictions can coexist with prescribed correlation data and which processes agree on band-limited tests. Here the observable is a finite sum of logarithms of product values. We impose uniform error estimates on a growing range of frequencies. The main device is to bias the first intensity in a direction selected by the coefficient formula, while cancelling the quadratic effect of the bias for closely spaced points.
+
+\subsection{Four values of an averaged pair function}
+For $N\le n<2N$ set $\ell=\log N$, and fix
+\[
+ \ell^{32}\le A\le \exp(\sqrt\ell),\qquad B=N^{8/19},
+ \qquad \ell^5\le H\le A^{1/4},\qquad h=1/H .
+\]
+Take a smooth $0\le\eta\le1$ supported in $[A,B]$, equal to one on $[2A,B/2]$, with $|t^j\eta^{(j)}(t)|\ll_j1$. We use the same cutoff across the dyadic interval. Set
+\begin{align}
+ J_n(z)&=\int_A^B\frac{\eta(t)}{t^2}F(2ne^z/t,t)\dd t,\label{J}\\
+ V_n(h)&=J_n(h)-J_n(-h)-\tfrac12\{J_n(2h)-J_n(-2h)\}.\label{V}
+\end{align}
+We write $v_+=\max(0,v)$.
+
+The difference cancels all even parts and the linear term of the average. It uses only pair data. There is no four-level correlation hypothesis.
+
+\subsection{Two comparison spectra}
+For the comparison theorem and its proof we use the original finite coefficient formula with $2\xi(2j)$ replaced by $\mathcal P(2j-1/2)$, where
+\[
+ \mathcal P(z)=\prod_{\gamma\in\Gamma}
+ \frac{z^2+\gamma^2}{1/4+\gamma^2}.
+\]
+We keep the centring constants unchanged. In particular the comparison uses actual coefficients of an entire function. No prime formula is assumed for these products.
+
+\begin{theorem}[Obstruction]\label{model}
+There exist simple lists of positive ordinates with
+\begin{equation}\label{count}
+ N_\Gamma(T)=M(T)+O(\log T),\qquad
+ M(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e},
+\end{equation}
+whose even order-one products have only imaginary zeros and satisfy
+$\limsup_{n\to\infty}|r_n(\mathcal P)|>0$.
+One can impose either of the following two estimates.
+\begin{enumerate}
+ \item With the improved counting error $O(\log T/\log\log T)$, for every fixed $D>0$ and $\varepsilon>0$,
+ \begin{equation}\label{strength}
+ F_\Gamma(X,T)=N_\Gamma(T)+O_{D,\varepsilon}(T/\log^2 T),
+ \quad T^{1+\varepsilon}\le X\le\exp(T^D).
+ \end{equation}
+ \item For any one prescribed $C>0$ and every $\varepsilon>0$,
+ \begin{equation}\label{range}
+ F_\Gamma(X,T)=N_\Gamma(T)+O_{C,\varepsilon}(T^{1-\kappa}),
+ \quad T^{1+\varepsilon}\le X\le\exp(C\log^2 T)
+ \end{equation}
+ with $\kappa=\min(1/20,\varepsilon/4)$. The list may depend on $C$.
+\end{enumerate}
+Each list also satisfies, uniformly for $0\le y\le\log T$,
+\begin{equation}\label{low}
+ F_\Gamma(e^y,T)=\frac{T}{2\pi}
+ \left(e^{-2y}\log^2 T+y\right)+O\big(T(1+e^{-2y}\log T)\big).
+\end{equation}
+Moreover, for some fixed $0<\delta<1$ and infinitely many $n=N$, putting $A=\exp(\delta\sqrt\ell)$, both lists give
+\begin{equation}\label{fail}
+ V_n(h)\gg h^2\ell,\qquad A^{-1/4}\le h\le\ell^{-5}.
+\end{equation}
+\end{theorem}
+For a given $C$ the two constructions may use a common sequence of indices in \eqref{fail}. The sign of the bias will be chosen using the coefficients themselves. Failure of a sufficient test by itself could not establish the assertion about $r_n$. Proposition~\ref{shape} identifies the size and shape of the discrepancy in the first example.
+
+\subsection{A sufficient estimate and the zeta application}
+\begin{theorem}\label{suff}
+Assume the unit count. Suppose that for every fixed $C>0$ one has, uniformly,
+\begin{equation}\label{precise}
+ F_\Gamma(X,t)=N_\Gamma(t)+o_C(t/\log^2 t),
+ \qquad t^{11/8}\le X\le\exp(C\log^2 t).
+\end{equation}
+Then for each fixed $0<\delta<1$, with $A=\exp(\delta\sqrt\ell)$,
+\[
+ \sup_{\substack{N\le n<2N\\\ell^5\le H\le A^{1/4}}}
+ \frac{|V_n(1/H)|}{H^{-2}\ell}\longrightarrow0 .
+\]
+\end{theorem}
+Theorem~\ref{model} shows that replacing the little-oh by a big-oh, or imposing the range for only one fixed $C$, can each invalidate this conclusion. This sharpness concerns the statistic on the class of lists. We make no necessity claim for zeta.
+
+For the actual Riemann zeros the companion paper \cite[Theorem~5.1]{point} gives under RH
+\begin{equation}\label{prime}
+ S(n)=\sum_{p\le n/L} e^{-pL^2/n}\cos(2n/p),\qquad
+ (-1)^n r_n=\frac{S(n)}{2\sqrt{\pi n}}+O\left(\frac{(\log L)^2}{L}\right).
+\end{equation}
+
+\begin{theorem}\label{main}
+Under RH, uniformly in these parameters,
+\begin{equation}\label{four}
+ \boxed{\displaystyle
+ \frac{|S(n)|}{\sqrt n}\ll
+ \frac{(\log A)^2}{\ell}+
+ \sqrt{\frac{(V_n(h))_+}{h^2\ell}}+\frac1\ell .}
+\end{equation}
+For any list with $O(\log(2+t))$ points per unit interval, one has
+\begin{equation}\label{mean}
+ V_n(h)\ge -O(h^2/\ell),\qquad
+ \frac1N\sum_{N\le n<2N}\frac{|V_n(h)|}{h^2\ell}\ll \ell^{-2}
+\end{equation}
+for each common $h$. The second estimate holds without RH.
+\end{theorem}
+
+For example take $A=\exp(\ell^{1/3})$. Proving that for every $n$ some admissible $h$ satisfies $(V_n(h))_+=o(h^2\ell)$ would settle the prediction under RH. One can also take $A=\exp(\delta\sqrt\ell)$ and require the estimate for each fixed $0<\delta<1$, then send $\delta$ to zero. Conversely, failure at any fixed positive level on a subsequence forces
+\[
+ V_n(h)\gg h^2\ell\quad\text{for every admissible }h
+\]
+on that subsequence, for sufficiently small fixed $\delta$. This is a necessary consequence of failure. A large difference alone would not disprove the prediction.
+
+In particular, RH and \eqref{precise} for the Riemann zeros imply $r_n\to0$ by Theorems~\ref{suff} and~\ref{main}. The converse is not asserted. The comparison theorem will be proved in Sections~4--6. Section~7 studies a separate perturbation of the zeta spectrum.
+
+\section{The nonnegative integral behind the difference}
+For the moment the only assumption on $\Gamma$ is the unit count in Theorem~\ref{main}. Put
+\[
+ \phi_n(x)=x\log(2en/x),\qquad \omega_n(x)=\log(2n/x)=\phi_n'(x),
+ \qquad f(x)=\eta(x)/x
+\]
+with $f$ extended by zero. We use the Fourier transform $\widehat K(u)=\int K(x)e^{-ixu}\dd x$.
+
+\subsection{A compact kernel for the four values}
+Let $c=(2\cosh(2h))^{-1}$, $\nu_h=\mathbf1_{[-h,h]}-c\mathbf1_{[-2h,2h]}$ and $g_h=e^{-2|\cdot|}*\nu_h$. Direct integration gives
+\[
+ g_h(y)=
+ \begin{cases}
+  1-c-c\cosh(2y),& |y|\le h,\\
+  c\{\cosh(4h-2|y|)-1\},& h<|y|\le 2h,\\
+  0,& |y|>2h .
+ \end{cases}
+\]
+These pieces agree in value and first derivative. In particular $g_h\ge0$, $g_h(0)=1-2c\sim2h^2$, and $(1-\partial_y^2/4)g_h=\nu_h$. Define
+\[
+ k(u)=\sqrt{g_h(hu)/g_h(0)},\qquad
+ \widehat K=k,\qquad K_H(v)=H^{-1}K(v/H),\qquad w=K*K .
+\]
+The even continuous function $k$ has support $[-2,2]$ and $k(0)=1$. Its first two derivatives on each smooth piece are uniformly bounded. The outer square root is proportional to $\sinh(2h-h|u|)/\sqrt{g_h(0)}$, and the inner radicand is bounded away from zero. Two integrations by parts give $|K(v)|\ll(1+|v|)^{-2}$, including the effects of endpoint derivative jumps. Thus $\int K_H=1$.
+
+\begin{lemma}\label{energy}
+With $P(x)=\sum_{\gamma>0}K_H(x-\gamma)e^{i\phi_n(\gamma)}$,
+\begin{equation}\label{E}
+ \mathcal I_n(H):=\int f(x)|P(x)|^2\dd x
+ =\frac{V_n(h)}{2\pi g_h(0)}
+   +O\left(\frac{\ell^4}{H}+\frac{\ell^3 H}{\sqrt A}\right).
+\end{equation}
+In particular the error is $O(1/\ell)$.
+\end{lemma}
+\begin{proof}
+Let $t=\max(\gamma,\gamma')$, $d=\gamma-\gamma'$ and $R=\sqrt A$. We first show
+\begin{equation}\label{lin}
+ \mathcal I_n(H)
+ =\frac1H\sum_{\gamma,\gamma'>0} f(t)e^{id\omega_n(t)}w(d/H)
+   +O\left(\ell^3H/R\right).
+\end{equation}
+Truncate $K_H$ to $[-R,R]$. On $[A,B]$ the full sum is $O(\log(2x))$ and the removed tail is $O((H/R)\log(2x))$ by unit counts. Thus the square integral changes by $O(\ell^3 H/R)$. In the truncated product we need only $t\ge A-R$, $|d|\le2R$, $|x-t|\le R$. The replacement $f(x)\mapsto f(t)$ costs $O(R/t^2)$. The phase replacement costs $O(d^2/t)$ before multiplication by $f(t)$, since $\phi_n''(t)=-1/t$. The integral of the absolute kernel product is
+$\ll H^{-1}(1+|d|/H)^{-2}$ by separating the larger distance. The total replacement cost is bounded by
+\[
+ \ll \sum_{t\ge A-R}\frac{\log(2t)}{t^2 H}
+ \sum_{0\le j\le2R+1}\frac{R+j^2}{(1+j/H)^2}
+ \ll \frac{(1+H)R\log^2(2A)}{A},
+\]
+where the outer sum uses ordinates with multiplicity, and the inner sum uses integer gap bins. Restoring the full correlation costs $O(\ell^3 H/R)$ as well. Indeed for each larger ordinate $t$ the sum of the absolute kernels over smaller ordinates is $O(\log(2t))$ at every point, and their summed tail is $O((H/R)\log(2t))$. Integrate the other kernel or its tail, then sum with weight $f(t)$. This proves \eqref{lin}.
+
+Let $Z(y,t)=|\sum_{0<\gamma\le t}e^{iy\gamma}|^2$ and
+\[
+ G(y,t)=\sum_{0<\gamma,\gamma'\le t} e^{iyd}w(d/H)
+       =\frac1{2\pi}\int k(u)^2 Z(y+hu,t)\dd u .
+\]
+The identity $F(e^\cdot,t)=e^{-2|\cdot|}* Z(\cdot,t)$ follows from the Fourier transform of $e^{-2|y|}$. Consequently
+\[
+ G(y,t)=\frac{1}{2\pi h g_h(0)}
+ \int_{-2h}^{2h}\nu_h(v)F(e^{y+v},t)\dd v .
+\]
+Each pair enters $G$ at the jump $t=\max(\gamma,\gamma')$ at fixed $y$. Integrating between successive jumps, including ties, the raw double sum in \eqref{lin} multiplied by $1/H$ is exactly
+\[
+ -\frac1H\int f'(t)G(\omega_n(t),t)\dd t+
+ \frac1H\int\frac{f(t)}t G_y(\omega_n(t),t)\dd t .
+\]
+The second term is
+$\{\Delta_hJ_n-c\Delta_{2h}J_n\}/(2\pi g_h(0))$,
+where $\Delta_hJ=J(h)-J(-h)$.
+
+The first term costs $O(\ell^4/H)$. Indeed, uniformly in $z$,
+\[
+ \int_A^B t^{-2} Z(\omega_n(t)+z,t)\dd t\ll \ell^4.
+\]
+After expansion each pair costs at most $2/(\max(A,\gamma,\gamma')\sqrt{1+d^2})$ by integrating $t^{-2-id}$. For a larger ordinate of size $T$, summing $(1+d^2)^{-1/2}$ over smaller ones costs $O(\log^2(2T))$. Sum dyadically and use $|f'|\ll t^{-2}$ and the nonnegative kernel for $G$.
+
+Finally $|\partial_y F(e^y,t)|\le2 F(e^y,t)$ by the positive convolution and $F(e^y,t)\ll t\log^2(2t)$ by the unit count. Hence $|J'_n|\ll\ell^3$. Replacing $c$ by $1/2$ costs $O(h\ell^3)$ after division by $g_h(0)$. This proves the lemma.
+\end{proof}
+
+\subsection{Mean bound and transfer to primes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{E} and nonnegativity of $\mathcal I_n(H)$ we have the stated lower bound and
+\[
+ |V_n(h)|/h^2\ll \mathcal I_n(H)+\ell^4/H+\ell^3 H/\sqrt A.
+\]
+Thus it suffices to average the integral before estimating its linearised double sum. To average \eqref{lin}, note that for $|d|\le B$,
+\[
+ \frac1N\left|\sum_{N\le n<2N} n^{id}\right|\ll (1+|d|)^{-1}.
+\]
+Indeed the corresponding integral has this bound and the normalised sum-integral error is $O((1+|d|)/N)$, sufficient since $B^2<N$. Use $|w|\ll1$ and sum over gaps with the same unit-count estimate as in the proof of the lemma. We obtain
+\begin{equation}\label{meanplus}
+ \frac1N\sum_{N\le n<2N}\frac{|V_n(h)|}{h^2\ell}
+ \ll \ell^3/H+\ell^2 H/\sqrt A .
+\end{equation}
+This proves \eqref{mean}. For $H=A^{1/4}$ the right side is $O(\ell^3 A^{-1/4})$.
+
+For the prime bound we use RH and the reduction proved in Appendix~\ref{app}. The primes through a smooth cutoff at $n^{29/50}$ cost $O(\sqrt n/\log n)$ by \cite[Theorem~8.1]{point}. For larger primes, Mellin inversion and the explicit formula put the remaining dyadic blocks on the zeros. The resulting inequality is
+\begin{equation}\label{block}
+ \frac{|S(n)|}{\sqrt n}\ll
+ \frac{1+(\log A)^2}{\ell}+
+ \frac1\ell\sum_{16A\le U\le 2n^{21/50}}
+ \frac1U\sup_a\left|\sum_\gamma a(\gamma)e^{i\phi_n(\gamma)}\right|.
+\end{equation}
+Here $U$ runs over powers of two, $a$ is supported in $[U/4,10U]$ and $|a|+U|a'|\le1$. In this application blocks below $16A$ cost $O(\log(2U)/\ell)$ each and have been summed. The important strict inequality is $21/50<8/19$, ensuring that the displayed supports lie inside $[2A,B/2]$ eventually.
+
+For any such amplitude, by truncation at $R=\sqrt A$ as before,
+\begin{equation}\label{commute}
+ \frac1U\sum_\gamma a(\gamma)e^{i\phi_n(\gamma)}
+ =\frac1U\int a(x)P(x)\dd x
+   +O\left((R/U+H/R)\log(2U)\right).
+\end{equation}
+Indeed each nearby ordinate incurs an error $O(R/U+H/R)$ by the derivative bound and the omitted mass of $K_H$. More distant ordinates are covered by the tail bound on $P$. The total normalised error in \eqref{block} is $O(\ell(R/A+H/R))\ll1/\ell$. Cauchy--Schwarz, first for each integral with measure $\dd x/x$, then over $O(\ell)$ bands of bounded overlap, bounds the remaining term by $O(\sqrt{\mathcal I_n(H)/\ell})$. Apply \eqref{E}.
+\end{proof}
+
+\paragraph{What this proves on RH.}
+For $A=\exp(\delta\sqrt\ell)$, $H=A^{1/4}$ and each fixed $\tau>0$, the fraction of indices where $|V_n(h)|>\tau h^2\ell$ is $O_\tau(\ell^3 e^{-\delta\sqrt\ell/4})$. This estimate on the pair statistic itself uses only the counting law. The implication for the prime sum uses RH. The bound for the number of possible exceptions still grows with $N$.
+
+\section{A sufficient pair estimate}
+We give a local bound which will serve both for Theorem~\ref{suff} and for a quantitative zeta application. Write $I_U=[U/4,10U]$. Fix a real even smooth function $k_0$ supported in $[-1,1]$, equal to one on $[-1/2,1/2]$. Let $\widehat K_0=k_0$, $w_0=K_0*K_0$. For $a$ supported in $I_U$ with $|a|+U|a'|\ll1$ and $2\log U\le H_0\le\log^3 U$, put
+\[
+ P_0=\sum_{\gamma,\gamma'}a(\gamma)\overline{a(\gamma')}
+  e^{i(\phi_n(\gamma)-\phi_n(\gamma'))}
+  w_0((\gamma-\gamma')/H_0).
+\]
+Thus $P_0/H_0$ is the squared $L^2(\R)$ norm of
+$P_a(x)=\sum_\gamma a(\gamma)e^{i\phi_n(\gamma)}H_0^{-1}K_0((x-\gamma)/H_0)$.
+
+\begin{lemma}\label{smooth}
+Suppose the unit count holds. For $t$ in the support of $a$, assume
+\[
+ |F_\Gamma(e^y,t)-C_n(t)|\le E_U,\quad
+ |y-\omega_n(t)|\le1/H_0,\qquad |C_n(t)|\ll U\log U ,
+\]
+where $C_n$ is measurable. Uniformly,
+\[
+ \frac{P_0}{UH_0}\ll
+ \frac{\log U}{H_0}+\frac{H_0^2\log^2 U}{U}+\frac{H_0^2 E_U}{U}.
+\]
+\end{lemma}
+\begin{proof}
+For $t=\max(\gamma,\gamma')$, $d=\gamma-\gamma'$, set $f_0=|a|^2$. Replace the two amplitudes by $f_0(t)$ and the phase by $d\omega_n(t)$. At $|d|\le U/8$ the cost per pair before the kernel weight is $O((|d|+d^2)/U)$ by Taylor's theorem, extending $a$ by zero. Unit counts and rapid decay give total error $O(H_0^3\log^2 U)$. The larger gaps cost $O_B(U^{-B})$ for every fixed $B>0$, since all relevant ordinates are at most $10U$.
+
+
+Write $W_0(y)=H_0|k_0(H_0y)|^2/(2\pi)$. The corresponding sum $G_0(y,t)$ over pairs up to $t$ with weight $e^{iyd}w_0(d/H_0)$ is
+\[
+ G_0(y,t)=(W_0-W_0''/4)*F_\Gamma(e^\cdot,t)(y).
+\]
+The factor $1+d^2/4$ cancels the denominator of the pair weight. Integration between jumps at fixed frequency as in Lemma~\ref{energy} gives
+\[
+ P_0=-\int_{I_U}\{f'_0(t)G_0(\omega_n(t),t)+f_0(t)\omega'_n(t)
+       \partial_y G_0(\omega_n(t),t)\}\dd t+O(H_0^3\log^2 U).
+\]
+Subtract the reference level only now. Its contribution to $G_0$ is $w_0(0)C_n(t)$ and to $\partial_yG_0$ is zero. No derivative of $C_n$ occurs. The convolution kernel and its derivative have $L^1$ norms $O(H_0^2)$ and $O(H_0^3)$. Since $|f'_0|+|\omega'_n|\ll1/U$ on the support, the two contributions are $O(U\log U)$ for the reference and $O(E_U H_0^3)$ for the remainder. Division by $UH_0$ proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{suff}]
+Consider $J=[U,2U]\cap[A,B]$ for dyadic $A/2\le U\le B$. Choose a smooth $a$ equal to one within distance $U/50$ of $J$, supported on $[U/2,4U]\cap(0,1.1B]$, with $|a|+U|a'|\ll1$. Multiplying the summands in $P$ by $a(\gamma)$ changes $P(x)$ on $J$ by $O(H\log(2U)/U)$ by the quadratic tail and unit counts. For fixed $M\ge3$ take $H_0=M\log U$. For large $N$ one has $2/H<1/(2H_0)$, so $|k(Hy)|\le |k_0(H_0 y)|$ everywhere. Plancherel, applied to the same restricted measure for both multipliers, gives
+\[
+ \int_J f(x)|P(x)|^2\dd x
+ \ll \frac{P_0}{UH_0}+\left(\frac{H\log(2U)}{U}\right)^2 .
+\]
+On the enlarged support, $2ne^{-1/H_0}/t^{19/8}\ge2e^{-1/H_0}/1.1^{19/8}>1$ eventually. Also $\log t\ge\delta\sqrt\ell-O(1)$, so a fixed $C$ depending on $\delta$ suffices in \eqref{precise}. Use Lemma~\ref{smooth} with $C_n(t)=N_\Gamma(t)$ and $E_U=\varepsilon_N U/\log^2 U$ for some $\varepsilon_N\to0$ uniform over the pieces. The result per piece is
+\[
+ O(1/M+M^2\varepsilon_N)+o_M(1).
+\]
+Sum over $O(\ell)$ pieces, divide by $\ell$, take $N\to\infty$, then $M\to\infty$. Lemma~\ref{energy} proves the assertion.
+\end{proof}
+
+\subsection{A quantitative application for zeta}
+Assume RH and the following two additional hypotheses on the actual pair function.
+\begin{itemize}
+\item[(C)] For some $\nu>0$ one has $F(X,t)=N_\Gamma(t)+O(t^{1-\nu})$ throughout $t^{5/4}\le X\le t^3$.
+\item[(G)] For some fixed $b>0$ one has $|F(vX,t)-F(X,t)|\ll t/\log^5t$ throughout $t^2\le X\le\exp(t^{1/b})$, $1/2\le v\le2$.
+\end{itemize}
+These are restricted forms of conjectural estimates discussed by Ford, Soundararajan and Zaharescu \cite[p.~5]{FSZ} and Goldston and Suriajaya \cite[Conjecture~2, (2.12)]{GS}. For the latter take $\beta(t)=\log^3 t$, $L(t)=\log t$ and $W(X)=(\log X)^b$ for a sufficiently large fixed $b$.
+
+\begin{corollary}\label{rate}
+Under RH, (C) and (G), $S(n)\ll\sqrt{n/\log n}$ and $r_n\ll(\log n)^{-1/2}$.
+\end{corollary}
+\begin{proof}
+Take $A=\exp(\ell^{1/4})$ in \eqref{block}. On the supports, $4A\le t\le B$. For $X_0=2n/t\le t^2$ use (C) with reference $N_\Gamma(t)$ throughout $|y-\log X_0|\le1/\log t$. Indeed $t^{5/4}\le e^y\le t^3$ there. For $X_0>t^2$ use (G) with reference $F(X_0,t)$. The upper range holds since $t^{1/b}\ge\log(2n)$ eventually. Starting at $t^2$ with (C), reach $X_0$ by $O(\ell)$ steps of (G), so $|F(X_0,t)|\ll t\log t+\ell t/\log^5t\ll t\log t$. Both references give $E_U\ll U/\log^5 U$ with $H_0=\log^2 U$.
+
+In the notation of Lemma~\ref{smooth}, $\int_\R P_a(x)\dd x=\sum_\gamma a(\gamma)e^{i\phi_n(\gamma)}$. Outside $[-20U,20U]$ its absolute integral is $O(U^{-2})$ by rapid decay. Cauchy--Schwarz inside gives the square of the normalised sum in \eqref{block} bounded by $O(P_0/(UH_0)+U^{-6})\ll1/\log U$. Summing $k^{-1/2}$ for $k=\log_2 U\ll\ell$ and using \eqref{prime} yields the result.
+\end{proof}
+
+\section{Construction of the comparison lists}
+We give the details of Theorem~\ref{model}. In both constructions we place a small oscillatory bias in the density, with its phase chosen from the coefficient formula. The first construction makes the bias invisible to the quadratic part of the two-point density for nearby ordinates. The second places its frequency beyond the specified range.
+
+\subsection{Finite random blocks}
+Start at a sufficiently large power of two, filling the finite initial part arbitrarily with distinct positive points. For each dyadic $R$ partition $[R,2R)$ into equal blocks $I=[u,u+b)$ of length $b$, taking
+\[
+ \left\lceil R\exp(-\sqrt{\log R})\right\rceil
+ \quad\text{blocks in case 1},\qquad
+ \lceil R^{4/5}\rceil\quad\text{in case 2}.
+\]
+Thus $b$ exceeds every fixed power of $\log R$ eventually and $b\ll R^{1/5}$. Put
+\[
+ q=\lfloor M(u+b)\rfloor-\lfloor M(u)\rfloor,\qquad
+ d=q/b=\frac{\log(u/(2\pi))}{2\pi}+O(1/b+b/R).
+\]
+Write $p=\log R$ in both cases. Independently on each block start with the probability density
+\begin{equation}\label{cue}
+ \frac1{q!}\left|\det\big(b^{-1/2} e^{2\pi i r x_j/b}\big)_{
+ 0\le r<q,\ 1\le j\le q}\right|^2
+ \quad \text{on } I^q.
+\end{equation}
+Expanding the determinants and using orthogonality gives mass one and ordered $j$-point intensities $\det(D(x_a-x_c))_{a,c\le j}$, where
+\[
+ D(v)=b^{-1}\sum_{0\le r<q}e^{2\pi i r v/b}.
+\]
+Indeed integrating out $q-j$ coordinates forces equal frequencies there in the two permutations, leaving the determinant of the projection kernel on the remaining coordinates. The intensities count ordered choices of distinct indices. They are bounded by $d^j$ by the Gram determinant inequality. The first two are $d$ and $d^2-|D(x-z)|^2$. As a function of any one coordinate, \eqref{cue} has angular frequencies of magnitude at most $2\pi(q-1)/b$.
+
+\subsection{The frequencies to be favoured}
+Choose integers $n_j$ with $L_j=\log n_j$ and $L_{j+1}>\exp(5L_j)$, starting sufficiently far out. With $n=n_j$, $L=L_j$, call a whole dyadic interval active if it is contained in
+\[
+ [n^{1/5},n^{1/4}]\quad\text{in case 1},\qquad
+ [\exp(a\sqrt L),\exp(2a\sqrt L)]\quad\text{in case 2}.
+\]
+Here $a>0$ is fixed with $32(C+1)a^2<1/10$ in case 2. Use one sign $\sigma_j=\pm1$ on the active intervals belonging to $n_j$. The choice will be made later. Outside those intervals use \eqref{cue} unchanged.
+
+On an active block with midpoint $x_0$ let $\kappa_I$ be the nearest multiple of $2\pi/b$ to $\phi_n'(x_0)$ and put
+\[
+ \psi_I(x)=\phi_n(x_0)-\pi/4+\kappa_I(x-x_0),\qquad s_I(x)=\sin\psi_I(x).
+\]
+Thus $\kappa_I\ge (3-o(1))\log R$ in case 1 and $\kappa_I\sim L$ in case 2. The phase error relative to $\phi_n(x)-\pi/4$ is a linear term of slope at most $\pi/b$ in absolute value plus $O(b^2/R)$. In particular
+\begin{equation}\label{sinc}
+ b^{-1}\int_I\cos(\phi_n(x)-\pi/4-\psi_I(x))\dd x
+ \ge 2/\pi-o(1)
+\end{equation}
+by the integral of the centred linear phase.
+
+\subsection{The lighter bias in case 1}\label{light}
+Write $p=\log R$. Choose a smooth function $0\le v\le1$ supported in $(1/4,3/4)$, with $\bar v=\int_0^1v>0$. Divide the circle of length $b$ into $m_0$ equal cells, with $m_0$ nearest to $b/p$, so $l=b/m_0=p+O(p^2/b)$. Shift the cell origin uniformly in $[0,l)$, independently on each block. Use as preliminary marking probabilities the bump $v$ scaled to each cell, zero outside it. Retain a residual label 0 for the unused probability.
+
+We require band-limited probabilities. Convolve each bump on the circle with the periodisation of $p\,\mathcal K(px)$, where $\mathcal K$ is a fixed even nonnegative Schwartz probability density with Fourier support in $[-1/10,1/10]$. For instance square a real even Schwartz function of half that bandwidth and normalise. The resulting probabilities $p_g(x)$ still sum to at most one, with $p_0$ the remainder. Each has angular bandwidth at most $p/10$. The sum of the absolute changes over all labels at a point is $O(p^{-4})$. Indeed the sum of absolute second derivatives of the preliminary probabilities is $O(l^{-2})$ at every point. Taylor's formula with integral remainder, evenness and the second moment $O(p^{-2})$ give this bound.
+
+In this preliminary law, given the positions, mark them independently with these probabilities. Indices refer to the labelled coordinates in $I^q$ before any sorting by position. This order is essential when integrating a coordinate on its circle. For each nonzero label take the following law on $m=\lceil100p^2\rceil$ signs $\epsilon_i\in\{-1,1\}$, independently for different labels. Relative to fair independent signs use density
+\[
+ 1+\sigma_j\,\sgn(\epsilon_1+\cdots+\epsilon_m),\qquad \sgn(0)=0.
+\]
+Use the signs for the points with that label in index order and discard any extras. For an overfull label use fair independent signs instead. Assign sign zero to label 0. In the tilted group
+\[
+ \mathbb E\epsilon_i=\sigma_j c_m,\quad
+ c_m=\mathbb E_0|\epsilon_1+\cdots+\epsilon_m|/m\asymp m^{-1/2},
+ \qquad \mathbb E\epsilon_i\epsilon_k=0\quad(i\ne k).
+\]
+Here $\mathbb E_0$ uses fair signs. The first identity follows by symmetry and the second-moment and fourth-moment bounds, and the last by global sign reversal.
+
+Finally multiply this joint law on positions, labels and signs by
+\begin{equation}\label{tilt}
+ \prod_{i=1}^q(1+\epsilon_i s_I(x_i)).
+\end{equation}
+Normalisation is for the resulting joint measure, after integration over positions. The displayed multiplier need not have conditional mean one at fixed positions. In case 2 omit marking and simply take all $\epsilon_i=\sigma_j$ in \eqref{tilt}.
+
+\paragraph{Exact normalisation.}
+For fixed labels and signs, integrate any set of unobserved coordinates in the joint density. In each such coordinate every term containing its sine has zero integral by periodic orthogonality, since
+\[
+ \kappa_I>2\pi(q-1)/b+2p/10.
+\]
+This remains true after inserting one additional marking probability of bandwidth $p/10$ in each coordinate. The sign law depends only on the labels. Consequently the total mass is one, the distribution of all labels is unchanged, and each $j$-point intensity is bounded by $2^j$ times the original intensity. For the last claim, after integration over unobserved coordinates bound the surviving factors by two and sum the conditional probabilities.
+
+\paragraph{The resulting intensities.}
+The probability of any overfull cell is $O_J(R^{-J})$ for every fixed $J$. Indeed the expectation of the binomial coefficient of order $m$ of a cell count is at most $(dl)^m/m!$ by the original intensity bound, and $edl/m<1/10$. Sum over cells. In computing first and second intensities one may therefore use the non-overflow sign moments, with error $O_J(R^{-J})$ in total variation. More explicitly, after the unobserved coordinates are integrated as above, the absolute error for bounded tests is at most a constant times $q^2$ times the original overflow probability.
+
+Compute the following marking probabilities in the preliminary law at fixed positions, averaging over the cell origin. The probability of a nonzero mark is $\bar v$. For two positions at separation $z$, the probability of different nonzero marks is an even periodic function $B_I(z)$ of period $b$. For $|z|\le b/2$,
+\begin{equation}\label{Bker}
+ B_I(z)=B_0(z/l)+O(p^{-4}),\qquad
+ B_0(t)=\int_{\R}v(s)\sum_{k\in\Z\setminus\{0\}}v(s+t-k)\dd s .
+\end{equation}
+Indeed this is the random-origin integral before convolution, with the smoothing error just proved. The function $B_0$ is smooth with all derivatives bounded and vanishes for $|t|\le1/2$. Ignoring only the stated overflow error, the first intensity in case 1 is
+\[
+ d(1+\sigma_j c_m\bar v s_I(x)).
+\]
+The second is $d^2-|D(x-z)|^2$ multiplied by
+\begin{equation}\label{second}
+ 1+\sigma_j c_m\bar v(s_I(x)+s_I(z))
+       +c_m^2 B_I(x-z)s_I(x)s_I(z).
+\end{equation}
+In case 2 the same formulas hold with $c_m,\bar v,B_I$ replaced by one. These identities explain the different sizes of the first and second effects.
+
+\subsection{Counting and uniformity}
+We justify \eqref{count} for both choices in every active band, almost surely. For a prefix $E\subset I$ convolve $\mathbf1_E$ with the same periodic probability kernel to get $P_E$. Mark each position a second time, independently conditional on the positions, with probability $P_E(x)$. By the bandwidth observation the count of secondary marks has its unmodified distribution. Its probability generating function under \eqref{cue} is
+\[
+ \det(1+(z-1)Q),\qquad
+ Q_{rs}=b^{-1}\int_I P_E(x)e^{2\pi i(r-s)x/b}\dd x,\quad 0\le r,s<q,
+\]
+by determinant expansion. The eigenvalues belong to $[0,1]$, so this count has the law of a sum of independent Bernoulli variables with mean $d|E|$. Its variance is $O(\log(2q))$. For a sharp prefix this follows from
+\[
+ \operatorname{tr}(Q-Q^2)=\int_{E\times(I\setminus E)}|D(x-z)|^2\dd x\dd z,
+ \qquad |D(v)|\ll\min(d,1/\|v\|_b),
+\]
+where $\|v\|_b$ is distance to $b\Z$. For a shift of size $s\le b/2$ the crossing set has length at most $2s$. Smoothing changes the variance by $O(d\int_I |P_E-\mathbf1_E|)=O(1)$ by expanding the trace integral and using $\int_I|D|^2=d$. The last $L^1$ error is $O(1/p)$ by the first absolute moment of the smoothing kernel.
+
+The number of mismatches between the secondary marks and true membership has $k$th binomial moment bounded by $(2d\int_I |P_E-\mathbf1_E|)^k/k!$ using the intensity bound. Its exponential moment at 1 is thus bounded. The centred mark count has exponential moments at $\pm1$ bounded by $\exp(O(\log(2q)))$ by the variance bound and Taylor's inequality for Bernoulli variables. Thus the chance that the true count differs from $d|E|$ by more than $C_1\log R$ is $O(R^{-10})$ for a large fixed $C_1$. Apply this on a height mesh of spacing at most $1/p$ in each block, including its endpoints, and for both prospective choices of sign. There are $O(Rp)$ mesh points in the dyadic interval, so the bounds are summable. The deterministic block counts telescope and the interpolation error for $M$ within a block is $O(1+b^2/R)$. Monotonicity and the $O(1)$ variation of $M$ across one mesh interval prove \eqref{count}. In case 1 we can replace the error by $O(p/\log p)$. Indeed the variance is now $O(\sqrt p)$ since $\log q=O(\sqrt p)$. At $s=(\log p)/4$ the log moment generating function of either sign of the centred mark count is $O(s^2 e^s\sqrt p)=o(p)$, by Taylor's inequality. The log moment generating function of the mismatches is $O(e^s)$ by the binomial moments. The exponential inequality at $s$ then gives the same summable probability at a sufficiently large multiple of $p/\log p$, on the same mesh. The joint laws are absolutely continuous, hence there are almost surely no ties.
+
+For later use, keep independently generated full realisations of both signs on every active band and choose between them only after the estimates are made. In a dyadic interval $[R,2R)$ consider all prefixes of whole blocks. The within-block pair sums, including the diagonal, are independent for fixed sign, real and bounded by $q^2$. The exponential inequality for sums of independent bounded variables gives
+\[
+ \PP\big(|\text{sum}-\E\text{sum}|>R^{9/10}\big)
+ \le 2\exp(-c_1 R^{1/5}/\log^4 R),
+\]
+since $\sum q^4\ll R^{8/5}\log^4 R$. This inequality also follows by applying the exponential moment bound for a centred variable of range length $b_0$, $\E e^{sX}\le e^{s^2b_0^2/8}$, and optimising $s$. Use a mesh of spacing $R^{-3}$ in $0\le y=\log X\le R^D$ for any fixed positive integer $D$, and sum over the mesh, the prefixes and both signs. Each pair has $y$ derivative of modulus at most one. The mesh error tends to zero by the crude bound $O(R^2\log^2 R)$ on the number of pairs. Summability and a countable intersection give uniform concentration for all fixed $D$.
+
+For a general $T$, discard the portion below the first dyadic boundary above $\sqrt T$ and the final incomplete block, at cost $O(\sqrt T\log^2 T)$ by unit counts. Discard pairs from different blocks at cost $O(T^{4/5}\log^3 T)$ in case 2 and $O_J(T/\log^J T)$ for every fixed $J>0$ in case 1. Indeed at any boundary at most $O((1+j)\log^2 T)$ pairs cross with gap in $[j,j+1)$, and the weight is $O((1+j)^{-2})$. The boundary counts follow from the two prescribed block lengths. The retained dyadic intervals have $R\ge\sqrt T$, so increasing the fixed mesh exponent covers $y\le T^D$. We may therefore replace the pair sum by the sum of its block expectations with total error $O_D(T^{9/10})$ in case 2 and $O_{D,J}(T/\log^J T)$ for each fixed $J$ in case 1, simultaneously for all later choices of signs.
+
+\section{Pair estimates for the two lists}
+Let $W(z)=4/(4+z^2)$. We first record the unmodified contributions on a block. The constant part $d^2$ of the pair intensity contributes
+\[
+ 2\pi b d^2 e^{-2y}+O(d^2\log(2b))
+\]
+for $y\ge0$ by replacing $(b-|z|)_+ W(z)$ by $bW(z)$ in the difference variable. For the subtracted kernel $|D(z)|^2$, replace it on $|z|\le b/2$ by $(\sin(\pi d z)/(\pi z))^2$, with uniform error $O(b^{-2})$ by the sine formula for $D$. The outer part costs $O(d^2)$ using $W(z)\ll b^{-2}$. Extending the new kernel to the line and replacing the overlap by $b$ costs $O(1+\log(2d))$ by the bound $\min(d,1/|z|)^2$. The transform per unit length is
+\[
+ \int_\R e^{-2|s|}\big(d-|y+s|/(2\pi)\big)_+\dd s
+ =\big(d-y/(2\pi)\big)_++O(1)
+\]
+by convolution of two intervals. Adding the diagonal $bd$ and summing yields \eqref{low} for the unmodified list, since
+$\sum b|2\pi d-\log T|\ll T$ and
+$\sum b|(2\pi d)^2-\log^2T|\ll T\log T$.
+
+\subsection{The power-saving range}
+For $y\ge(1+\varepsilon)\log T$ use instead the finite kernel exactly. If
+$J_m(v)=\int_I e^{i v x+2\pi i mx/b}\dd x$, the off-diagonal expectation under \eqref{cue} is
+\begin{equation}\label{baseintegral}
+ \int_\R e^{-2|s|}\left\{
+ d^2|J_0(y+s)|^2-b^{-2}\sum_{r,r'<q}|J_{r-r'}(y+s)|^2\right\}\dd s,
+\end{equation}
+where $0\le r,r'<q$. For $|s|\le\varepsilon\log T/2$, every frequency has modulus $\gg_\varepsilon\log T$ for large $T$, so the contribution is $O_\varepsilon(1)$ per block. On the tail use $\int_\R|J_m(v)|^2\dd v=2\pi b$ to get $O(bd^2 T^{-\varepsilon})$.
+
+In case 2 replace $J_m(v)$ throughout by the integral with factor $1+\sigma_j s_I(x)$ on active blocks. The two extra frequencies differ by $\pm\kappa_I$ from the original one. In the retained range $R\ge\sqrt T$ for such a block, $\log T\le4a\sqrt{L_j}$. Thus $y\le C\log^2 T<L_j/10$ by the choice of $a$. The added frequencies stay separated from zero by $\gg L_j$ for $|s|\le3\log T$. The same proof with $\min(1,\varepsilon)$ gives \eqref{range} after summing, allowing for the concentration error. For $y\le\log T$ the added integrals are $O(1/L_j)$ on $|s|\le3\log T$ and have squared integral $O(b)$ on the line. By Cauchy--Schwarz the change in \eqref{baseintegral} is $O(d^2(\sqrt b/L_j+L_j^{-2}+bT^{-6}))$ per block. This preserves \eqref{low}.
+
+\subsection{The logarithmic error in case 1}
+Only the two extra terms in \eqref{second} need to be bounded. For fixed difference $z$ of the coordinates, the linear terms integrate along their overlap to $O(1/\kappa_I)$, uniformly in $z$. The part of the product of sines involving the sum of the two phases has the same bound. All these parts together cost $O(d^2/\kappa_I)$ per block by integrability of $W$. The remaining contribution is
+\[
+ \frac{c_m^2}2\int_{-b}^b(b-|z|)W(z)e^{iyz}
+ \big(d^2-|D(z)|^2\big) B_I(z)\cos(\kappa_I z)\dd z .
+\]
+The portion $|z|>b/2$ costs $O(1)$ and replacing $B_I$ in the rest by $B_0(z/l)$ costs $O(bp^{-4})$, since $c_m^2 d^2\ll1$. The kernel $|D(z)|^2$ there costs $O(bc_m^2 l^{-3})$ since $B_0$ vanishes for $|z|\le l/2$. Replacing the overlap by $b$ and extending the integral to the line costs $O(\log(2b))$. For any fixed $j\ge1$,
+\[
+ \left|\int_{\R} W(z) B_0(z/l)e^{ivz}\dd z\right|
+       \ll_j l^{-1}(1+l|v|)^{-j}.
+\]
+Indeed the $j$th derivative has $L^1$ norm $O_j(l^{-1-j})$ by the gap around zero, the bounded derivatives of $B_0$ and the decay of the derivatives of $W$.
+
+It follows that the main part of each block costs
+\[
+ \ll \frac b p (1+p|y-\kappa_I|)^{-2},
+\]
+using $y\ge0$. Throughout $I$, $|\kappa_I-\log(2n_j/x)|=O(1/b+b/R)$, much smaller than $1/p$. Sum this bound over a dyadic interval or any block prefix. The result is
+\[
+ \ll \frac1p\int_R^{2R}
+ (1+p|y-\log(2n_j/x)|)^{-2}\dd x
+ \ll R/p^2
+\]
+by the change of variable $\log(2n_j/x)$. This second factor of $1/p$ comes from the variation in the selected frequency across the different blocks. In a dyadic interval the accumulated errors are
+$O(Rp^{-4}+(R/b)(1+\log(2b)+p^2/\min_I\kappa_I))=o(R/p^2)$
+on the active blocks, since $b$ exceeds every fixed power of $p$. This also shows that these errors do not enter the limiting profile. Summing dyadically proves \eqref{strength}, and the same bound preserves \eqref{low}.
+
+\section{The excess and the coefficient obstruction}
+We finish the proof of Theorem~\ref{model}. Use the two cases together, writing $\lambda_R=c_m\bar v$ in case 1 and $\lambda_R=1$ in case 2. Thus $d\lambda_R\asymp1$ and $d\lambda_R\asymp\log R$ respectively. The first intensity on every active block, to negligible total variation error, is
+\[
+ d(1+\sigma_j\lambda_R \sin\psi_I(x)).
+\]
+
+\subsection{The four values}
+Let $\chi$ be a fixed nonnegative smooth function supported in $(1,2)$ and positive on an interval. For every sufficiently late active dyadic interval and either prospective sign, almost surely
+\begin{equation}\label{signal}
+ \sigma_j\sum_{\gamma\in[R,2R)}\chi(\gamma/R)
+          \sin(\phi_n(\gamma)-\pi/4)\gg R(\log R)\lambda_R .
+\end{equation}
+Indeed the unmodulated sine integrates to $O(1/\log n)$ on each block by the first derivative bound. For the modulated product use the product-to-sum formula. The sum of the phases gives the same small integral. For the difference use \eqref{sinc}, freezing the weight at the midpoint at cost $O(b^2/R)$ in the integral on each block. This proves the expectation bound. The variance is $O(\sum_I q^2)\ll R^{6/5}\log^2 R$ by independence. Chebyshev's inequality and summability over dyadic $R$ prove \eqref{signal} for both choices.
+
+Take $N=n_j$ and $A=\exp(\delta\sqrt{\ell})$ with $0<\delta<\min(a,1)$ in case 2 and any fixed $0<\delta<1$ in case 1. The active bands lie in $[2A,B/2]$ for all sufficiently large $j$. Apply \eqref{commute} with $U=R$ and $a(x)=\chi(x/R)$, allowing a fixed constant in the amplitude bounds. The truncation radius in that formula is $\sqrt A$. Its error is $o(1)$ uniformly in $H$. Taking the rotated imaginary part and using Cauchy--Schwarz yields
+\[
+ \int_R^{2R}|P(x)|^2\frac{\dd x}{x}\gg ((\log R)\lambda_R)^2 .
+\]
+In case 1 there are $\asymp L$ active dyadic intervals, each contributing $\gg1$. In case 2 there are $\asymp_a\sqrt L$, each contributing $\gg_a L$. Thus \eqref{E} forces \eqref{fail}, with the stronger lower bound $\gg_a h^2\ell^{3/2}$ in case 2.
+
+\subsection{The actual Voros coefficients}
+By \eqref{count} the product converges normally and is real and even, with zeros exactly at $\pm i\gamma$. Summing $\log(1+r^2/\gamma^2)$ by parts gives an upper bound $O(r\log(2r))$ for the logarithm of its maximum modulus, up to a fixed constant. Evaluating on the positive real axis and using $\gamma\in[r/2,r]$ gives the matching lower order. The product is of order one.
+
+Let $V^{\rm ord}_n(x)$ denote the contribution of the single pair $\pm ix$ to $(-1)^nr_n$ before adding deterministic centring terms. Write
+\[
+ a_k=2k-\tfrac12,\qquad
+ \theta_n(x)=\sum_{k<n}2\arctan(x/a_k)+\arctan(x/a_n),
+ \qquad A_n(x)=\frac{2nx}{(x^2+1/4)\sqrt{a_n^2+x^2}}.
+\]
+The exact derivative is
+\begin{equation}\label{ord}
+ (V^{\rm ord}_n)'(x)=A_n(x)\cos\theta_n(x).
+\end{equation}
+For clarity let $g_n(z)=\prod_{k\le n}(z+a_k)/(z-a_k)$. Direct multiplication gives
+\[
+ \Res_{z=a_k}g_n(z)=
+ \frac{2(-1)^{n-k}\Gamma(n+k+1/2)}
+ {\Gamma(k+1/2)(k-1)!(n-k)!}.
+\]
+Dividing by $a_k^2-1/4=2k(2k-1)$ gives exactly the binomial weight of Section~1. Thus we sum the residues of $g_n(z)\log\mathcal P(z)/(z^2-1/4)$ at those nodes, using the real logarithm on the positive axis. The derivative of the logarithmic quotient for one pair is $-2x/((x^2+1/4)(z^2+x^2))$. Partial fractions and the residues at $\pm ix$ give $2\Ima g_n(ix)/(x^2+1/4)$ for the derivative of that pair's $\Lambda_n$. Since $(-1)^n g_n(ix)=\exp(i\sum_{k\le n}2\arctan(x/a_k))$, combining two consecutive terms proves \eqref{ord}.
+
+On the active bands $A_n(x)=(1+o(1))/x$, $|A'_n(x)|\ll x^{-2}$ and
+\begin{equation}\label{phase}
+ e^{i\theta_n(x)}=e^{i(\phi_n(x)-\pi/4)}+o(1).
+\end{equation}
+Indeed the exact gamma product for $(-1)^n g_n(ix)$ is
+\[
+ \frac{\Gamma(n+3/4+ix/2)}{\Gamma(n+3/4-ix/2)}
+ \frac{\Gamma(3/4-ix/2)}{\Gamma(3/4+ix/2)} .
+\]
+The first ratio is $n^{ix}(1+o(1))$ uniformly for $x\le n^{1/4}$ by Stirling. The second has phase $-x\log(x/2)+x-\pi/4+O(1/x)$ modulo $2\pi$ \cite{DLMF}. Subtracting $\arctan(x/a_n)$ gives \eqref{phase}. Also $\theta_n'$ is decreasing and $\asymp\log n$ on the bands by comparison of $\sum_{k<n}2a_k/(a_k^2+x^2)$ with its integral. Thus for every $x$ in a block starting at $u$,
+\[
+ |V^{\rm ord}_n(x)-V^{\rm ord}_n(u)|\ll1/(R\log n)
+\]
+by integration by parts or the first derivative estimate with amplitude $A_n$.
+
+The expected difference of the two prospective signed errors on this block, taking the plus choice minus the minus choice, is, up to negligible overflow error,
+\[
+ 2d\lambda_R\int_I
+   (V^{\rm ord}_n(x)-V^{\rm ord}_n(u))\sin\psi_I(x)\dd x.
+\]
+The subtraction is allowed since each block contains exactly $q$ points. Integration by parts makes the integral
+\[
+ \frac{1}{\kappa_I}\int_I A_n(x)\cos\theta_n(x)\cos\psi_I(x)\dd x
+       +O\left(\frac1{R\kappa_I\log n}\right)
+ \gg\frac b{R\log n}.
+\]
+Here \eqref{phase} and \eqref{sinc} give the lower bound for the difference of the phases after freezing the amplitude. The sum of the phases integrates to $O(1/(R\log n))$ by the first derivative estimate. The expected difference on a full active dyadic interval is therefore $\gg(\log R)\lambda_R/\log n$. The variance of that difference is
+\[
+ \ll\sum_I \left(\frac{q}{R\log n}\right)^2
+ \ll R^{-4/5}\frac{\log^2 R}{\log^2 n}.
+\]
+The squared ratio of the standard deviation to the lower bound is $O(R^{-4/5}/\lambda_R^2)$, summable over dyadic $R$. Almost surely the differences eventually exceed a fixed positive multiple of their lower bounds. Summing over the active intervals of each $n_j$ gives a separation bounded below by a positive constant in both cases. Indeed the number of active dyadic intervals is of order $L$ in case 1 with $(\log R)\lambda_R\asymp1$, and of order $\sqrt L$ in case 2 with $(\log R)\lambda_R\asymp_a\sqrt L$.
+
+Fix a realisation satisfying all the simultaneous conclusions. Starting with any choices on the bands, choose the sign on each successive band so that $|r_{n_j}|$ is at least half the separation, leaving all earlier choices fixed. Future replacements are above $n_j^3$ and pair up points within blocks of length $O(x^{1/5})$. By \eqref{ord}, $A_n(x)\ll n/x^2$ there. Their total effect on $r_{n_j}$ is
+\[
+ \ll n_j\int_{n_j^3}^\infty x^{-9/5}\log x\dd x=o(1).
+\]
+The limiting choice proves the asserted positive limsup. All pair estimates and \eqref{signal} were simultaneous for both choices, so they survive this selection. This completes the proof of Theorem~\ref{model}.
+
+\subsection{The limiting profile at the logarithmic threshold}
+The error scale in case 1 is attained on the very strip sampled by the test. This also gives an independent check on the distinction between $O$ and $o$ in \eqref{strength}. Write
+\[
+ Q(v)=B_0(v)/v^2,\quad Q(0)=0,\qquad
+ \Phi(s)=\int_\R Q(v)e^{isv}\dd v,\qquad c_*=\frac{1}{200\pi^3}.
+\]
+The smooth even function $Q$ vanishes in a neighbourhood of zero and has integrable derivatives of all orders. In particular $\Phi$ is continuous, real, even and rapidly decreasing at infinity. 
+\begin{proposition}\label{shape}
+For $n=n_j$, uniformly for $n^{0.21}\le T\le n^{0.24}$ and bounded $u$, the first construction gives
+\begin{equation}\label{profile}
+ \frac{\log^2T}{T}\left[
+ F_\Gamma\left(\frac{2n}{T}\exp(u/\log T),T\right)-N_\Gamma(T)\right]
+ =c_*\int_{-\infty}^{u}\Phi(s)\dd s+o(1).
+\end{equation}
+
+\end{proposition}
+\begin{proof}
+The retained heights are in $[\sqrt T,T]$. By $L_{j+1}>\exp(5L_j)$ this interval meets at most the $j$th active band in the range considered. Inactive blocks have no bias term. Set $y=\log(2n/T)+u/\log T$. This is well above $(1+\varepsilon)\log T$ for some fixed $\varepsilon>0$. In the block calculation for \eqref{second}, all terms except the difference of the two sine phases contribute $o(T/\log^2 T)$ in total, including the unmodified error after the diagonal. The same is true of the accumulated errors in reducing the remaining integral to the line. We may replace $W(z)$ by $4/z^2$ there at cost $O(b/l^3)$ per block since $|z|\ge l/2$. The resulting expression from a block is exactly
+\[
+ \frac{b\,d^2 c_m^2}{l}
+ \{\Phi(l(y-\kappa_I))+\Phi(l(y+\kappa_I))\}.
+\]
+The second summand is negligible by rapid decay. Also
+$d^2c_m^2\to c_*$ by $d\sim p/(2\pi)$, $m\sim100p^2$ and $c_m\sim\sqrt{2/(\pi m)}$. The latter follows by summing the binomial probabilities, giving $c_m=2^{1-m}\binom{m-1}{\lfloor(m-1)/2\rfloor}$, and applying Stirling.
+
+Write each factor $b$ as integration over its block. Set $P_0=\log T$ and change variables to $r=P_0\log(T/x)$. For fixed bounded $r\ge0$, all corresponding full blocks are active for large $j$, $l/P_0\to1$ and
+\[
+ l(y-\kappa_I)=l(u-r)/P_0+O(l/b+lb/R)=u-r+o(1).
+\]
+The incomplete block at the upper endpoint has $r$-length $O(b\log T/T)=o(1)$, so it is immaterial after integration. On retained blocks $l/P_0$ stays between two positive constants. The scaled integrand is dominated by $O((1+r)^{-2})$ for bounded $u$, using $\dd x=-(T/P_0)e^{-r/P_0}\dd r$ and the rapid decay. Passing first on compact intervals and then in the tail gives \eqref{profile}.
+\end{proof}
+
+By Fourier inversion $\int_{\R}\Phi(s)\dd s=2\pi Q(0)=0$, while $\Phi(0)>0$ since $Q$ is nonnegative and nonzero. Thus the limiting profile vanishes at the centre and has strictly positive derivative there. In particular the discrepancy in this strip cannot be reduced to little-oh on average just by changing the reference level. Uniformly in constants $C_n(t)$,
+\[
+ \int_{|y-\log(2n/t)|\le1/\log t}
+ |F_\Gamma(e^y,t)-C_n(t)|\dd y\gg t/\log^3 t
+ \qquad (n^{0.21}\le t\le n^{0.24}),
+\]
+because the continuous nonconstant limiting profile has positive $L^1[-1,1]$ distance from the constants. Integrating with weight $\log^3 t/(t^2\log n)$ gives a positive lower bound independent of $j$.
+
+\section{How accurately must individual ordinates be known?}
+We now start from the actual zeta spectrum under RH. These new perturbations are separate from the two constructions of Theorem~\ref{model}. We impose no pair estimate on the perturbations. In this section $F(z)$ denotes $2\xi(1/2+z)$, and for distinct signed ordinates of multiplicity $m_\gamma$ the earlier mean-square theorem \cite[Theorem~1.1]{mean} gives
+\begin{equation}\label{old}
+ \lim_{N\to\infty}(\log N)\sum_{n\ge N}\frac{r_n^2}n
+ =\frac14\sum_\gamma\frac{m_\gamma^2\gamma^2}{(\gamma^2+1/4)^2}.
+\end{equation}
+Write the even product in the form
+\begin{equation}\label{even}
+ F(z)=\prod_{\gamma>0}\frac{z^2+\gamma^2}{1/4+\gamma^2}.
+\end{equation}
+In this section the product and all sums over the list of positive ordinates repeat an ordinate according to its multiplicity, except where distinct locations are specified. Replace each occurrence by $\widetilde\gamma>0$ and denote the resulting function by $\widetilde F$. Use the original definitions of $\Lambda_n,\delta_n,r_n$ with this function, keeping the centring constants unchanged. These are comparison functions. No Euler product is assumed for them.
+
+\begin{theorem}[Stability under displacement]\label{stability}
+Let $\eta:[e,\infty)\to[0,\infty)$ be nonincreasing with limit zero. Define
+\[
+ I(L)=\int_1^L u\min\{1/L,\eta(e^u)\}\dd u .
+\]
+Then $\widetilde r_n-r_n\to0$ for \emph{every} choice of $|\widetilde\gamma-\gamma|\le\eta(\gamma)$ if and only if $I(L)\to0$.
+
+When the condition fails one may arrange $\limsup|\widetilde r_n|>0$ and $\limsup|\widetilde r_n-r_n|>0$ for the same comparison function, preserving any fixed finite initial segments of the zero list and of the coefficients. One may also require that \eqref{old} holds for $\widetilde r_n$ with exactly the original right side, and that
+\begin{equation}\label{rightcontrol}
+ \log(\widetilde F(z)/F(z))=O(1/\Re z)\qquad(\Re z\ge2).
+\end{equation}
+\end{theorem}
+
+For example, all displacements of size $o(1/((\log\gamma)^2\log\log\gamma))$ preserve the two-term prediction up to $o(1)$. At the corresponding big-$O$ scale one can force persistent exceptions. For displacements of size $O(1/(\log\gamma)^2)$ one can even force $\limsup|\widetilde r_n|=\infty$. We give details below.
+
+\subsection{An exact derivative}
+The ordinary count
+\[
+ N_+(x)=\frac{x}{2\pi}\log\frac{x}{2\pi e}+O(\log x)
+\]
+holds for the original list \cite{Titch}. Bounded displacements preserve this estimate by comparison at the endpoints. In particular the products converge normally, are real even entire functions of order one, and are positive on the real axis. For the upper order bound sum $\log(1+R^2/\gamma^2)$ by partial summation to get $O(R\log(2R))$. The count gives the reverse order bound.
+
+Use \eqref{ord} for each labelled pair, keeping all other occurrences fixed. Thus for the contribution of the moving pair,
+\begin{equation}\label{variation}
+ \begin{aligned}
+ \partial_x[(-1)^n r_n]&=A_n(x)\cos\theta_n(x),\\
+ A_n(x)&=\frac{2nx}{(x^2+1/4)\sqrt{a_n^2+x^2}},\\
+ \theta_n(x)&=\sum_{j<n}2\arctan(x/a_j)+\arctan(x/a_n).
+ \end{aligned}
+\end{equation}
+For $x\ge1$, $A_n(x)\ll\min(1/x,n/x^2)$ and $|A_n'(x)|\ll A_n(x)/x$. For each fixed $n$ we may sum the integrals of \eqref{variation} over all displacements by absolute convergence.
+
+\subsection{The upper bound}
+For $L=\log n$ and $x\le \sqrt n+1$, summing $2a_j/(a_j^2+x^2)$ by integral comparison gives
+\[
+ \theta_n'(x)=\log(n/(1+x))+O(1)\gg L .
+\]
+It is decreasing. The integral of \eqref{variation} for one displacement starting at $\gamma\le\sqrt n$ is therefore $O(\min(\eta(\gamma),1/L)/\gamma)$ outside a fixed initial segment. Use direct integration for short moves and the first derivative estimate, or integration by parts, for the others. Every fixed finite set of moves costs $o(1)$ by the same estimate on compact positive intervals. The sum through $\sqrt n$ is $O(I(L))+o(1)$, by the unit count and comparison with the integral on the preceding unit interval using monotonicity.
+
+If $I(L)\to0$, then
+\[
+ I(L)\ge (L^2-1)\min\{1/L,\eta(e^L)\}/2
+ \quad\Longrightarrow\quad L^2\eta(e^L)\longrightarrow0.
+\]
+The sum beyond $\sqrt n$ costs $O(L^2\eta(\sqrt n)+L\eta(n))=o(1)$ by splitting at $n$ and using the bounds for $A_n$. This proves sufficiency.
+
+\subsection{Forcing an exception}
+Suppose $I(L)\ge\delta>0$ along an unbounded sequence. Fix one such large $L$ and a sufficiently large absolute constant $H$. Divide the band
+\[
+ e^{L^{1/3}}\le x\le e^L
+\]
+into consecutive blocks of length $H$, discarding an incomplete final block. Write $b$ for the right endpoint of a block. Its first and last thirds each contain $\gg H\log b$ occurrences by the counting formula, taking $H$ large compared to the absolute constant in the remainder. Pair as many as possible from opposite thirds, with unused ordinates left alone. For a pair $x,y$ use displacements of opposite signs and common magnitude
+\[
+ \tau_b=c_1\min\{1/L,\eta(b)\}
+\]
+with a sufficiently small fixed $c_1>0$. These obey the envelope. The available total weight satisfies
+\begin{equation}\label{available}
+ W_L:=\sum_{\rm pairs}\frac{\tau_b}{b}\gg c_1(I(L)-o(1)).
+\end{equation}
+Indeed, in the variable $x=e^u$ the part of $I(L)$ below the band is $O(L^{-1/3})$. Each complete block supplies a lower bound up to a constant for the integral on the \emph{next} block, multiplied by $c_1$, since $\eta$ is nonincreasing. The first and any discarded endpoint blocks cost $o(1)$. This argument permits discontinuous envelopes.
+
+Take $N=\lceil e^{3L}\rceil$ and average over the integers $N\le n<2N$. Uniformly on the band,
+\[
+ \theta_n(x)=\theta_N(x)+x\log(n/N)+O(e^{-2L}).
+\]
+Indeed $\theta_{k+1}(x)-\theta_k(x)=\arctan(x/a_k)+\arctan(x/a_{k+1})=x/k+O(x/k^2+x^3/k^3)$, and we sum from $N$ to $n-1$. For real $\omega$,
+\[
+ \frac1N\sum_{N\le n<2N} e^{i\omega\log(n/N)}
+ \ll(1+|\omega|)^{-1}+|\omega|/N
+\]
+by comparison with $\int_1^2 t^{i\omega}dt$. Since $|x-y|\ge H/3$, the mean square of $\cos\theta_n(x)-\cos\theta_n(y)$ is $1+O(1/H)+o(1)$, by the product-to-sum formulas. As $A_n(x),A_n(y)=(1+o(1))/b$ uniformly and the cosines are bounded, this gives
+\[
+ \frac1N\sum_{N\le n<2N}
+ |A_n(x)\cos\theta_n(x)-A_n(y)\cos\theta_n(y)|\gg 1/b .
+\]
+Multiplying by $\tau_b$ and summing over pairs selects a \emph{single} $n$ at which the weighted sum of absolute differences is at least $c_2 W_L$ with $c_2>0$ absolute.
+
+For every pair choose the orientation so that its linear change in $(-1)^n r_n$ is nonnegative. Reversing all orientations gives another allowed choice. The two linear changes are $\pm D$ with $D\ge c_2W_L$. Since the derivative in $x$ of the right side of \eqref{variation} is $O(L/b)$ throughout the moves, the total Taylor error for each choice is
+\[
+ O\left(\sum_{\rm pairs}L\tau_b^2/b\right)=O(c_1W_L).
+\]
+Choose $c_1$ small enough that this is at most $D/4$. Either choice changes the modulated error by at least $3D/4$ in absolute value. At least one gives a resulting absolute value of at least $3D/4$ as well, since the two values differ by at least $3D/2$. Use that choice.
+
+Repeat for a subsequence $L_j\to\infty$ with disjoint bands. At step $j$ require every $n$ in the new averaging range to have total change from earlier moves below $1/j$, possible by the fixed finite displacement estimate. Also start the next band above $n_j^3$, where $n_j$ is the selected index at step $j$. Future moves together then affect $r_{n_j}$ by
+\[
+ O\left(n_j\sum_{\gamma\ge n_j^3}\gamma^{-2}\right)=o(1).
+\]
+This proves both lower assertions, with unbounded limsup when $I(L_j)\to\infty$.
+
+\subsection{Preserving the finite data and the mean-square constant}
+Put $d_\gamma=\widetilde\gamma-\gamma$, ordered by original height. Every completed block has zero total displacement, and the partial sums inside each block are $O(H\log b/L)=O(H)$. For fixed $b_0=1/2$ and $b_k=a_k$ for $1\le k\le M$, the sums
+\begin{equation}\label{constraints}
+ \sum_{\gamma>0}\log\frac{\widetilde\gamma^2+b_k^2}{\gamma^2+b_k^2}
+ \qquad(0\le k\le M)
+\end{equation}
+converge and are arbitrarily small if the first band starts sufficiently high. Indeed the linear terms follow by partial summation against $2x/(x^2+b_k^2)$ and the quadratic errors are absolutely summable. The change in the spectral sum in \eqref{old} before its factor $1/4$ is also arbitrarily small. Even if multiplicities change, both tails are dominated by the summable unit bounds $O(\log^2(2+k)/(1+k^2))$.
+
+Use $M+2$ fixed distinct locations above any prescribed low zeros but below the first band to set these $M+2$ discrepancies equal to zero. Move each chosen location with all its multiplicity $m$. After division by $2mx$ the columns of the Jacobian at a candidate height $x$ have entries
+\[
+ \frac1{x^2+b_k^2}\quad(0\le k\le M),\qquad
+ \frac{2m(1/4-x^2)}{(x^2+1/4)^3}.
+\]
+The first rows are independent as rational functions of $x^2$ on the infinite set of high locations. If the last row were dependent, $m$ there would agree with a rational function of $x^2$. As $m$ is a positive integer of order $O(\log x)$, the rational function has a finite limit and $m$ must eventually be constant. This is impossible since the resulting last row has a triple pole at $x^2=-1/4$ while the others have only simple poles. Thus an invertible submatrix exists. Fix the locations first, then take the bands sufficiently high and apply the inverse function theorem locally, avoiding collisions at the adjustable locations. Failure of $I(L)\to0$ ensures $\eta$ is strictly positive at every finite argument. The finite corrections respect the envelope, leave both limsup conclusions unchanged and match the values at the prescribed nodes by \eqref{constraints}.
+
+It remains to justify that the same mean-square proof applies. For $z=u+it$, $u\ge 3/2$, expand the changes of $\log(z\pm i\gamma)$ to first order in $d_\gamma$, all moves taken smaller than $1/2$. The normalisation change is zero by \eqref{constraints} at $k=0$. The linear terms are $O(1/u)$ by partial summation, using the bounded displacement sums and $\int_\R(u^2+(t-y)^2)^{-1}dy=\pi/u$. The quadratic errors are bounded by a constant times
+\[
+ \sum_{\gamma>0}d_\gamma^2
+ \left(\frac1{u^2+(t-\gamma)^2}+\frac1{u^2+(t+\gamma)^2}\right)
+ \ll 1/u .
+\]
+Indeed the squared moves in each unit interval have bounded sum since $|d_\gamma|\ll1/\log\gamma$ and the unit count holds. This proves \eqref{rightcontrol} and, by Cauchy's estimate, controls the logarithmic derivative at $u=2$.
+
+For clarity, the forward proof of \cite[Sections~2--4]{mean} uses the Euler expansion to obtain the Stirling comparison in $u\ge2$ and the logarithmic derivative bound at $u=2$. These two bounds have just been transferred. To make the remaining inputs explicit, use the same smooth model
+$M_0(z)=(\log(z+2)-1-\log(2\pi))/(2(z+2))$. Put
+$H_*(z)=z(\log\widetilde F(z)/(z^2-1/4)-M_0(z))$ and $q(z)=z/(z^2-1/4)$. Uniformly for $0<u\le2$, with distinct signed new locations $\tau$ and multiplicities $\widetilde m_\tau$, the required bounds are
+\[
+ \int_k^{k+1}|H_*(u+it)|^2\dd t\ll
+ \frac{\log^2(2+|k|)}{1+k^2},
+ \qquad \sup_u\|B_u\|_2<\infty ,
+\]
+\[
+ H_*'(u+it)=\sum_{|t-\tau|<1}
+ \frac{\widetilde m_\tau q(i\tau)}{u+i(t-\tau)}+B_u(t).
+\]
+Indeed subtract the logarithmic derivatives at $u+it$ and $2+it$ in the paired product. The distant differences cost $O(\log(2+|t|))$ by the inverse square bound and unit counts. Integrating the local poles horizontally costs $O(1+|\log|t-\tau||)$ per occurrence. Their sum has $L^2$ norm $O(\log(2+|k|))$ on each unit interval. Once the smooth term is removed, multiplication by $q$ gives the first bound. In the derivative the quotient $(q(z)-q(i\tau))/(z-i\tau)$ is $O(|t|^{-2})$ at large height. The rest has local $L^2$ norm $O(\log(2+|k|)/(1+|k|))$, square summable over $k$. At compact heights use local factorisation and removability at $1/2$, as in \cite[Section~3]{mean}. The half-plane Fourier argument then gives the tail constant with the new multiplicities. The moment identity and the Legendre projection argument use only the same nodes and the smooth model. Hence \eqref{old} holds with the matched numerical constant, completing Theorem~\ref{stability}.
+
+\subsection{The logarithmic threshold}
+For $\eta(e^u)=u^{-2}$, $I(L)=\tfrac12\log L+\tfrac12-1/(2L)$. For $\eta(e^u)=1/(u^2\log u)$ at large $u$, extended monotonically at small $u$, let $r^2\log r=L$. The part through $r$ is $O(1/\log r)$ and the rest is $\log(\log L/\log r)\to\log 2$. A fixed positive multiple gives the correspondingly scaled limit. For pointwise little-oh displacements, take the nonincreasing majorant given by the supremum of the absolute moves over the remaining tail. It is still little-oh of this decreasing envelope. Comparison with arbitrarily small multiples gives $I(L)\to0$.
+
+The perturbation argument shows why a proof relying only on the critical line, the ordinary zero count, finite checks, the right-hand bound \eqref{rightcontrol} and the mean-square constant cannot resolve the question. The altered functions have no known arithmetic interpretation. The argument supplies no counterexample for the actual zeta function.
+
+\section{What remains for the zeta function}
+In the zeta problem the height integral \eqref{J} samples frequencies above the basic range $0\le\log X\le\log t$ of Montgomery's theorem \cite{Mont}. Indeed, for $t\le N^{8/19}$ and $|z|\le2h$ one has $2ne^z/t\ge t^{11/8}$ eventually. The estimates \eqref{mean} and \eqref{meanplus} give cancellation in the signed difference for almost all indices. They allow sparse exceptions. In particular a bound for an average over $n$ cannot simply be used at an exceptional $n$.
+
+The models address two possible shortcuts. Keeping a uniform big-oh at the logarithmic threshold leaves room for a persistent excess. So does allowing very high precision only up to one preassigned $\exp(C\log^2 T)$. These obstructions hold despite \eqref{low} and the critical-line location of all zeros. The lists are not claimed to satisfy the arithmetic identities of $\zeta$. In particular Theorem~\ref{model} does not show that RH is logically insufficient for the assertion about $\zeta$.
+
+The outstanding sufficient estimate is
+\[
+ \lim_{N\to\infty}
+ \max_{N\le n<2N}\ 
+ \inf_{A^{-1/4}\le h\le\ell^{-5}}
+ \frac{(V_n(h))_+}{h^2\ell}=0
+ \qquad (A=e^{\delta\sqrt\ell},\ 0<\delta<1\ \text{fixed})
+\]
+for the actual zeta ordinates, for each fixed $\delta$. This sufficient estimate remains unproved for zeta here.
+
+\appendix
+\section{Reduction of the prime sum to sums over ordinates}\label{app}
+We prove \eqref{block} here to specify where the arithmetic of zeta enters. Write $I_U=[U/4,10U]$, $A_U=\sum_{\gamma>0}a(\gamma)e^{i\phi_n(\gamma)}$ with multiplicities, and $a$ as in \eqref{block}. In this appendix $B_p$ denotes a cutoff for primes, distinct from the height $B$ in Section~1.
+In this section assume RH. Let $Y=n/L^2$, $B_p=n^{29/50}$ and let $c$ be a smooth nondecreasing function vanishing up to $1$ and equal to one from $2$ onwards. Theorem~8.1 of \cite{point} with $29/50<\alpha<18/31$ permits insertion of $c(p/B_p)$ at a cost $O(\sqrt n/L)$, by the sharp interval estimate and partial summation. Extending the upper limit to infinity costs $O((1+Y)e^{-L})$ by summation over integers. Adding the powers $p^j$, $j\ge2$, with weights $1/j$ costs $O(\sqrt n/L)$ by Chebyshev's estimate up to $n/L$ and the same tail bound above it.
+
+The continuous integral of $c(x/B_p)e^{-x/Y+2in/x}/\log x$ on $x\ge2$ is $O(\sqrt n/L)$. To see this, begin at $\sqrt n$ without $c$ and rotate the ray down to argument $-\pi/4$ with the principal logarithm. The inner joining arc costs $O(\sqrt n/L)$ and the outer arc tends to zero. At radius $r$ the modulus of the exponential becomes
+\[
+ \exp(-(r/Y+2n/r)/\sqrt2)\le
+ e^{-r/(2\sqrt2 Y)}e^{-\sqrt2 L}.
+\]
+The integral along the ray is $O(Yn^{-\sqrt2}/L)$. Introducing $c$ changes only $[\sqrt n,2B_p]$, at cost $O(B_p^2/(nL))$ by the first derivative estimate for $2n/x$ and the variation of the amplitude. Thus
+\begin{equation}\label{measure}
+ S(n)=\Rea\int c(x/B_p)e^{-x/Y+2in/x}\dd W(x)+O(\sqrt n/L),
+ \quad
+ \dd W(x)=\sum_{p,\,j\ge1}\frac{\delta_{p^j}(\dd x)}{j}
+ -\mathbf1_{x\ge2}\frac{\dd x}{\log x}.
+\end{equation}
+Here $\delta_{p^j}$ denotes a point mass.
+
+\subsection{The phase and its differentiable amplitude}
+Use a smooth dyadic partition of unity in $x$ and denote one piece of $c(x/B_p)e^{-x/Y+2in/x}$ by $h$, supported on $[D/2,2D]$. We can take $D=n2^{-k}$, $k\ge0$, $D\ge B_p/2$, losing at most $O((1+Y)e^{-L^2})$ from $x\ge n$. Write $U=n/D=2^k$.
+For $\widehat h(s)=\int_0^\infty h(x)x^{s-1}\dd x$, Mellin inversion gives
+\begin{align}
+ \int h(x)\dd W(x)&=-\int_0^1\sum_\rho\widehat h(\rho-v)\dd v
+   + O\left(1+\frac{\sqrt U\log^2(2U)}{\sqrt D\log D}\right).
+ \label{explicit}
+\end{align}
+Here and below the sum includes both signs of the ordinates. Indeed, first evaluate $\int h(x)x^{-v}\log x\dd W(x)$ on the line $\Re s=2$ with multiplier
+\[
+ -\zeta'(s)/\zeta(s)-2^{1-s}/(s-1).
+\]
+The pole at $1$ cancels. Moving to $\Re s=-1/2$ gives the negative zero residues. On this line and along suitable horizontal edges the multiplier is $O(\log^2(2+|\Ima s|))$ by the usual local expansion for $\zeta'/\zeta$ \cite[Ch.~IX]{Titch}. Rapid decay removes the edges. Integrating from $v=0$ to $1$ leaves an $x^{-1}$ correction of size $O(1)$. The new line is bounded by the transform estimate below, proving \eqref{explicit}.
+
+Uniformly for $-3/2\le\sigma\le1/2$, write $x=De^u$ to obtain
+\[
+ \widehat h(\sigma+it)=D^{\sigma+it}
+ \int a_0(u)\exp(i(tu+2Ue^{-u}))\dd u .
+\]
+The amplitude, including $e^{\sigma u}$ and all cutoffs, is supported on $|u|\le\log2$ with uniformly bounded derivatives of each fixed order. For damping this follows from the boundedness of $v^j e^{-v}$ on $v\ge0$. The second derivative test bounds the integral by $O(U^{-1/2})$. Outside $[U/2,8U]$ integration by parts gives $O_j((U+|t|)^{-j})$ for any fixed $j$. These bounds yield the stated line estimate after integration in $v$.
+
+Insert a smooth cutoff $\chi(t/U)$ supported on $I_U$ in the variable $t$ and equal to one on $[U/2,8U]$. On its support use $u=\log(2U/t)+z$ to get exactly
+\begin{align*}
+ \chi(t/U)\widehat h(\sigma+it)&=D^\sigma U^{-1/2} e^{i\phi_n(t)}a(t),\\
+ a(t)&=\sqrt U\,\chi(t/U)\int
+ a_0(\log(2U/t)+z)e^{it(z+e^{-z}-1)}\dd z .
+\end{align*}
+Here $|a|+U|a'|\ll1$. The $z$ support stays bounded and the second derivative test controls $a$. The derivative of the phase in $t$ introduces $q(z)=z+e^{-z}-1$. Integrate once by parts using the smooth quotient $q/q'$ across zero. This gains $1/t$ before a further second derivative estimate. Differentiating the cutoff or translation directly gains the same factor. In particular no differentiated asymptotic remainder is needed.
+
+\subsection{Summation over the blocks}
+For $U\ge 2$, after division by $\sqrt n$, the contribution of the zero sum in \eqref{explicit} is bounded by
+\begin{equation}\label{dyadprime}
+ \ll \frac1L\left(\sup_a\frac{|A_U|}{U}+U^{-2}\right)
+\end{equation}
+with the supremum as in \eqref{block}. Indeed, on RH $\sigma=1/2-v$, $\log D\asymp L$ and $\int_0^1D^{-v}\dd v\le1/\log D$. The omitted ordinates give the second term by the nonstationary bound with $j=5$ and the unit zero count. For any $U\ge1$ the bound from absolute values is $O(\log(2U)/L)$. The errors in \eqref{explicit} summed over $O(L)$ blocks and divided by $\sqrt n$ are $o(1/L)$, since $D\ge B_p/2$.
+
+Summing the absolute bounds for $U<16A$ gives $O((1+\log^2 A)/\ell)$, and $D\ge B_p/2$ ensures $U\le 2n^{21/50}$. Summing \eqref{dyadprime} on the remaining blocks proves \eqref{block}.
+
+\paragraph{Checks and status.}
+The supplement checks the compact kernel, the sign moments, a finite determinant law with additional marks, and the single-pair derivative. These finite tests do not certify the limiting estimates. This is an unrefereed preprint. The author posed the research questions. OpenAI Codex developed the arguments, drafted the manuscript, wrote the checks and assisted with the mathematical review. No formal verification or claim of priority is made.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Voros} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} \textbf{29} (2020), 452--469. Numbering follows \arxiv{1703.02844v3}.
+\bibitem{mean} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25522639}{Consecutive Voros coefficients and the Riemann zeros}, preprint, 2026.
+\bibitem{point} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25544700}{Pointwise smoothing and dyadic moments of Voros coefficients}, companion preprint, 2026, Theorems 5.1 and 8.1.
+\bibitem{LR1} J. C. Lagarias and B. Rodgers, Higher correlations and the Alternative Hypothesis, \arxiv{1905.12123}.
+\bibitem{LR2} J. C. Lagarias and B. Rodgers, Band-limited mimicry of point processes by point processes supported on a lattice, \arxiv{1907.03391}.
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986.
+\bibitem{FSZ} K. Ford, K. Soundararajan and A. Zaharescu, On the distribution of imaginary parts of zeros of the Riemann zeta function, II, \arxiv{0805.2745v3}, remarks after Conjecture 5.
+\bibitem{GS} D. A. Goldston and A. I. Suriajaya, The prime number theorem and pair correlation of zeros of the Riemann zeta-function, \arxiv{2205.06503}, Conjecture 2.
+\bibitem{Mont} H. L. Montgomery, The pair correlation of zeros of the zeta function, \emph{Proc. Sympos. Pure Math.} \textbf{24} (1973), 181--193. See also the discussion of the classical range in \arxiv{2306.04799}.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/5.11}{Digital Library of Mathematical Functions}, Section 5.11.
+\end{thebibliography}
+\end{document}

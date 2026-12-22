@@ -1,0 +1,12 @@
+Bilinear, height and sampling exponents verified exactly.
+Iteration for samples of exponent 7/3: 4/7 -> 373/700 -> 17867/35000 -> 1/2
+Fourier multiplier, ties and nonunit reference normalisation checked.
+Triangular identity and denominators checked through 103.
+Dirichlet convolution checked through 256.
+m= 2  q=1,2,4,8,16  pass fail fail fail fail
+m= 3  q=1,2,4,8,16  pass pass fail fail fail
+m= 5  q=1,2,4,8,16  pass pass pass pass pass
+m= 8  q=1,2,4,8,16  pass pass fail fail fail
+m=12  q=1,2,4,8,16  pass pass pass fail fail
+m=16  q=1,2,4,8,16  pass pass pass pass fail
+Finite failures are compatible with an eventual bound. No limit is tested.

@@ -1,0 +1,7 @@
+Green kernel, maximum absolute discrepancy 2.36e-16
+Four-point multiplier, maximum absolute discrepancy 9.78e-14
+Third difference cancels degrees 0, 1, 2 and all even test powers.
+Exact sign moments and binomial formula through group size 12 verified.
+Finite circular ensemble and secondary marks checked on a 96 x 96 grid.
+Single-pair derivative verified exactly for 188 parameter pairs.
+Finite checks passed. No statement about all indices is inferred.

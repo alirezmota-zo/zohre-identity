@@ -1,0 +1,850 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Pointwise smoothing and dyadic moments of Voros coefficients},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Voros coefficients, prime sums, dyadic moments, sparse sampling}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\V}{\mathcal V}
+\newcommand{\vM}{\Lambda_{\mathrm{vM}}}
+\newcommand{\eps}{\varepsilon}
+\title{Pointwise smoothing and dyadic moments of Voros coefficients}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\delta_n=\Lambda_n-\log n-(\gamma_{\rm E}-1-\log\pi)/2$ be the error in the discretised coefficients of Voros. Voros predicted that $(\delta_n+\delta_{n-1})/2\sim1/(4n)$ under the Riemann hypothesis (RH). We prove a pointwise result after one more averaging step, without any hypothesis on the zeros,
+\[
+ \boxed{\displaystyle\frac{\delta_n+2\delta_{n-1}+\delta_{n-2}}4
+   =\frac1{4n}+O\left(\frac{\log^2 n}{n^{3/2}}\right).}
+\]
+For the original two-term average put $r_n=n(\delta_n+\delta_{n-1})/2-1/4$. Under RH, every fixed normalised $L^p$ norm of $r_n$ on $[N,2N)$ has order $1/\log N$ for $1\le p<\infty$. The limit $r_n\to0$ then holds along $\lfloor q^j\rfloor$ for all real $q>1$ outside a set of Hausdorff dimension zero.
+
+A cosine transform over prime powers gives a different sampling result. Without assuming RH, convergence of $r_n$ to zero is equivalent to convergence to zero along any one fixed increasing sequence with gaps $O(n^\alpha)$ for some $\alpha<18/31$. This includes the squares and $\lfloor j^{7/3}\rfloor$. We do not establish the limit on those sequences.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann zeta function, Voros coefficients, prime sums, dyadic moments, sparse sampling.\\
+\textbf{MSC 2020:} 11M26, 11M06, 11L07, 28A78.
+
+\section{The pointwise question}
+The two-term average in the numerical work of Voros \cite{Voros,survey} is small compared with the fluctuations of the individual coefficients. We ask how strongly a third coefficient constrains this average and how large the remaining fluctuations are on each dyadic interval.
+
+Put $s=1/2+z$ and define
+\[
+ F(z)=2\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ J(z)=\frac{\log F(z)}{z^2-1/4}.
+\]
+The alternating eta series gives $\zeta(s)<0$ on $0<s<1$. Together with the functional equation and positivity for $s>1$, this gives $F(z)>0$ for real $z$. Use the real logarithm there, with removable values for $J$ at $\pm1/2$. With $a_j=2j-1/2$, set
+\[
+ g_n(z)=\prod_{j=1}^n\frac{z+a_j}{z-a_j},\quad p_n=(-1)^n g_n,\quad
+ \V_n(U)=\sum_{j=1}^n U(a_j)\Res_{z=a_j}g_n(z),\quad
+ \Lambda_n=\V_n(J).
+\]
+These are the coefficients of Voros \cite[eqs.~(29), (35)--(36)]{Voros}. Define, using natural logarithms,
+\begin{equation}\label{def}
+ c=\frac{\gamma_{\rm E}-1-\log\pi}{2},\qquad
+ \delta_n=\Lambda_n-\log n-c,\qquad
+ r_n=\frac n2(\delta_n+\delta_{n-1})-\frac14\quad(n\ge2).
+\end{equation}
+Here $\gamma_{\rm E}$ is Euler's constant. The question in \cite[Fig.~7 and eq.~(88)]{Voros} is whether $r_n\to0$ under the Riemann hypothesis (RH).
+
+Under RH, write $\gamma$ for a distinct signed ordinate and $m_\gamma$ for its multiplicity. The earlier mean-square result \cite[Theorem~1.1]{mean} gives
+\begin{equation}\label{old}
+ \lim_{N\to\infty}(\log N)\sum_{n\ge N}\frac{r_n^2}n
+ =\frac14\sum_\gamma\frac{m_\gamma^2\gamma^2}{(\gamma^2+1/4)^2}.
+\end{equation}
+The difference of the two leading tail terms at $N$ and $2N$ has order $1/\log^2 N$, smaller than the precision in \eqref{old}. A bounded change at powers of two would even preserve \eqref{old}, by Cauchy--Schwarz. We therefore return to the individual coefficients.
+
+\begin{theorem}\label{three}
+Without assuming RH,
+\[
+ r_n+r_{n-1}=O(n^{-1/2}\log^2 n),\qquad
+ \frac n4(\delta_n+2\delta_{n-1}+\delta_{n-2})
+ =\frac14+O(n^{-1/2}\log^2 n).
+\]
+\end{theorem}
+In particular the additional averaging suppresses alternating fluctuations which the two-term question must still control. We have $(-1)^m r_m=(-1)^n r_n+o(1)$ uniformly for $|m-n|=o(\sqrt n/\log^2 n)$.
+
+\begin{theorem}\label{prime}
+Define the absolutely convergent difference
+\[
+ \Delta(y)=\sum_{p,\ j\ge1}\frac{\cos(y/p^j)-1}{j}
+  -\int_2^\infty(\cos(y/x)-1)\frac{\dd x}{\log x},
+\]
+where $p$ runs over primes. Unconditionally,
+\begin{equation}\label{primeform}
+ (-1)^n\left(r_n-\frac{\delta_n}4\right)
+ =\frac{\Delta(2n)}{2\sqrt{\pi n}}+O(n^{-1/14}\log n).
+\end{equation}
+Under RH the pointwise prediction is equivalent to
+\begin{equation}\label{target}
+ \sum_{p>\sqrt n}\big(\cos(2n/p)-1\big)
+ -\int_{\sqrt n}^\infty\big(\cos(2n/x)-1\big)\frac{\dd x}{\log x}
+ =o(\sqrt n).
+\end{equation}
+\end{theorem}
+The continuous comparison accounts for the mean density of primes. A related reciprocal phase occurs in the weighted Landau--Gonek formula of Durkan, Hughes and Pearce-Crump \cite[Theorem~5]{DHP}. Our transform starts from the consecutive average and retains the correction $-\delta_n/4$ before assuming RH.
+
+Sections~2 and 3 prove the two theorems. Under RH, Sections~4--7 give a truncation over the zeros, a finite prime sum, matching dyadic moment bounds (Theorem~\ref{lower}) and an exceptional-set estimate (Theorem~\ref{cover}). Section~\ref{small} gives an unconditional reciprocal exponential sum estimate. Sections~\ref{arith} and \ref{samples} apply the preceding results to a comparison of finite products and to sparse sampling (Theorem~\ref{sampling}).
+
+\section{The contour on the right}
+Let
+\[
+ M(z)=\frac{\log(z+2)-1-\log(2\pi)}{2(z+2)},\quad
+ G(z)=J(z)-M(z),\quad e_n=\V_n(G),\quad H(z)=zG(z).
+\]
+We use the elementary model estimate \cite[Section~2]{mean}
+\[
+ \V_n(M)=\log n+c+\frac1{4n}+O(n^{-2}\log n).
+\]
+It involves only the rational kernel and the model. In particular
+\begin{equation}\label{approx}
+ \delta_n=e_n+\frac1{4n}+O(n^{-2}\log n),\qquad
+ r_n=\frac n2(e_n+e_{n-1})+O(n^{-1}\log n).
+\end{equation}
+Write $\int_{(\sigma)}^*$ for the upward line integral divided by $2\pi i$. For $1/2<\sigma<1$, closing to the right gives
+\begin{equation}\label{right}
+ (-1)^n e_n=-\int_{(\sigma)}^*p_n G\,dz,\qquad
+ (-1)^n r_n=-\int_{(\sigma)}^*\frac{n p_n(z)}{z+a_n}H(z)\,dz
+       +O(n^{-1}\log n).
+\end{equation}
+Indeed the closure is clockwise, $G(z)=O_\sigma(\log |z|/|z|^2)$ there at infinity by Stirling's formula and the Euler product, and $p_n-p_{n-1}=2zp_n/(a_n+z)$.
+
+\subsection{Uniform bounds for oscillatory integrals}
+Set $L=\log n$ and take $\sigma=1/2+1/L$ for large $n$. We record the estimates also for fixed $\sigma=2/3$. Throughout $D\le t\le2D$ with $D\ge 2$. For $-1\le x\le 2/3$,
+\begin{equation}\label{pmag}
+ |p_n(x+it)|\ll(1+n/D)^x,\qquad
+ \left|\frac{d}{dt}\log |p_n(x+it)|\right|\ll D^{-1}.
+\end{equation}
+The log modulus of one factor is $2xa_j/(a_j^2+t^2)+O(a_j^{-3})$. Compare the unimodal main term with its integral. For the derivative, sum the bounds $O(Da_j/(D^2+a_j^2)^2)$ over $j$. At bounded heights $|p_n(x+it)|\ll n^x$ by the same expansion. For the phase $\phi_n(t)=\arg p_n(\sigma+it)$ we have
+\[
+ -\phi_n''(t)=2t\sum_{j\le n}\sum_{\pm}
+ \frac{a_j\pm\sigma}{((a_j\pm\sigma)^2+t^2)^2}
+ \asymp D^{-1}\min(1,n^2/D^2).
+\]
+For $D\le n$ use indices $j\asymp D$ for the lower bound and split at $D$ for the upper bound. For $D>n$ sum the numerators. Hence for every subinterval $I$ of the block and real $\omega$,
+\begin{equation}\label{osc}
+ \left|\int_I e^{i(\phi_n(t)-\omega t)}dt\right|
+ \ll \sqrt D\max(1,D/n).
+\end{equation}
+Indeed if the lower curvature bound is $\lambda$, remove the interval where the absolute phase derivative is below $\sqrt\lambda$. Its length is at most $2/\sqrt\lambda$. On the remaining intervals integrate by parts using monotonicity. For an amplitude multiply the bound by its supremum plus total variation.
+
+On our right line split
+\[
+ G(z)=G_0(z)+\frac{\log\zeta(s)}{s(s-1)}.
+\]
+Stirling and its differentiated form \cite{DLMF} give $G_0=O(\log(2D)/D^2)$ and $dG_0/dt=O(\log(2D)/D^3)$. Indeed $\log(s(s-1)\pi^{-s/2}\Gamma(s/2))$ differs from $s(s-1)M(z)$ by $O(\log(2D))$, with derivative $O(1/D)$, by expanding both logarithms at $s$. The Euler series for $\log\zeta$ is a sum of linear phases $e^{-it\log(p^j)}$ whose absolute coefficients sum to $\log\zeta(1/2+\sigma)\ll\log(2L)$. Thus the cost of a block of either integral in \eqref{right} is at most
+\begin{equation}\label{block}
+ \ll (1+n/D)^\sigma \frac{\log(2D)+\log(2L)}{\sqrt D}.
+\end{equation}
+For the second integral the amplitude before applying \eqref{osc} has a factor $\min(1,n/D)/D$ in addition to the product and logarithms. For the first it has $1/D^2$. Each rational factor satisfies the same bounds for total variation, by differentiating on the block. Negative heights are conjugate. At bounded heights the original $G$ is bounded uniformly even as $\sigma\downarrow1/2$, by removability and zero-freeness on $\Re s=1$. In particular $r_n=O(\sqrt n\log(2L))$.
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Subtract the second formulas of \eqref{right} at $n$ and $n-1$ on the same line. The multiplier of $H$ in the difference, before the outer minus sign, is
+\[
+ p_{n-1}(z)\left(\frac n{a_n-z}-\frac{n-1}{a_{n-1}+z}\right)
+ =p_{n-1}(z)\frac{(2n-1)z-1/2}{(a_n-z)(a_{n-1}+z)}.
+\]
+The rational factor has supremum plus variation $O(nD/(n+D)^2)$. For $D\le n$ this gains $D/n$ in \eqref{block}, giving $O((\log(2D)+\log(2L))/\sqrt n)$ per block since $(n/D)^{1/L}\le e$. For $D>n$ sum \eqref{block} as it stands. The bounded-height integral is $O(n^{-1/2})$. This proves the first assertion. For the second use
+\[
+ \frac n4(\delta_n+2\delta_{n-1}+\delta_{n-2})-\frac14
+ =\frac{r_n+r_{n-1}}2+\frac{r_{n-1}+1/4}{2(n-1)}.\qedhere
+\]
+\end{proof}
+
+\section{A criterion involving only primes}
+\begin{proof}[Proof of Theorem~\ref{prime}]
+Put
+\[
+ \mathcal C(z)=\frac{\Gamma(3/4+z/2)}{\Gamma(3/4-z/2)},\qquad T=n^{4/7}.
+\]
+For $\sigma=1/2+1/L$ truncate both integrals of \eqref{right} at $|t|=T$. The cost is $O(\sqrt n\,L/T)$ by \eqref{block}. On the truncated segment,
+\begin{equation}\label{gamma}
+ p_n(z)=\frac{1}{\mathcal C(z)}
+ \frac{\Gamma(n+3/4+z/2)}{\Gamma(n+3/4-z/2)}
+ =\frac{n^z}{\mathcal C(z)}
+ \left(1+O\left(\frac{1+|t|}n+\frac{(1+|t|)^3}{n^2}\right)\right).
+\end{equation}
+The product gives the first equality. In the logarithm of the quotient expand symmetrically at $n+3/4$, using $\psi(n+3/4)=\log n+O(n^{-1})$ and $|\psi''|\ll n^{-2}$ along the segment by the polygamma series. Here $\psi=\Gamma'/\Gamma$.
+
+Combine the two formulas in \eqref{right} for $(-1)^n(r_n-e_n/4)$, replace $p_n$ by \eqref{gamma} and $n/(a_n+z)$ by $1/2$. On a block $D\le T$ the absolute error is
+\[
+ \ll L\sqrt{n/D}\left(D/n+D^3/n^2\right).
+\]
+The compact range costs $O(n^{-1/2})$. Dyadic summation gives $O(n^{-1/14}L)$, as does the initial truncation. The remaining factor is
+\[
+ (z/2-1/4)G(z)=\frac{\log F(z)-s(s-1)M(z)}{2s}.
+\]
+Write the numerator as $D_W(s)+Q(s)$, where for $\Re s>1$,
+\begin{align*}
+ E(s)&=\int_{\log 2}^\infty e^{-(s-1)y}\frac{\dd y}y,\qquad
+ D_W(s)=\log\zeta(s)-E(s),\\
+ Q(s)&=\log\big(s(s-1)\pi^{-s/2}\Gamma(s/2)\big)+E(s)-s(s-1)M(z).
+\end{align*}
+The function $\log(s-1)+E(s)$ extends to an entire function since its derivative is $(1-2^{1-s})/(s-1)$. Hence $Q$ is holomorphic for $\Re s>0$. In the strip $-1/4\le\Re z\le\sigma$ it is $O(\log(2+|t|))$ by Stirling and horizontal integration of $E'(s)=-2^{1-s}/(s-1)$ at large height, starting at $\Re s=2$. As $|\mathcal C(z)^{-1}|\ll (1+|t|)^{-\Re z}$ there, moving only the truncated $Q$ integral to $\Re z=-1/4$ costs
+\[
+ O\left(L(T/n)^{1/4}+L(n/T)^\sigma/T\right)=O(n^{-1/14}L)
+\]
+including the horizontal edges.
+
+Extend the $D_W$ integral to infinite height. The measure
+\[
+ dW(x)=\sum_{p,j\ge1}\frac{\delta_{p^j}(dx)}j-
+ \mathbf 1_{x\ge2}\frac{dx}{\log x}
+\]
+uses unit point masses, and $D_W(s)=\int x^{-s}dW(x)$. The absolute mass after weighting by $x^{-1/2-\sigma}$ is $O(\log(2L))$. By differentiated Stirling the phase of $n^z/\mathcal C(z)$ has second derivative $-1/t+O(t^{-2})$ at positive large heights, unchanged by $x^{-it}$. Its modulus divided by $|s|$ has supremum plus variation $O((n/D)^\sigma/D)$ on a block. Thus the same second derivative argument bounds the added tails by $O(\sqrt n\log(2L)/T)$.
+
+Finally for $0<\Re s<2$,
+\[
+ \int_0^\infty(\cos u-1)u^{-s-1}du
+ =-\frac{\Gamma(1-s)\cos(\pi s/2)}s
+ =-\frac{2^{-s}\sqrt\pi}{s\mathcal C(z)} .
+\]
+Integrate by parts first in $0<\Re s<1$, use the sine integral obtained by exponential damping, and continue across $s=1$. The last equality uses reflection and duplication. Mellin inversion is absolutely integrable on the chosen line, giving
+\[
+ -\int_{(\sigma)}^*\frac{n^zD_W(s)}{2s\mathcal C(z)}\,dz
+ =\frac{\Delta(2n)}{2\sqrt{\pi n}} .
+\]
+Now \eqref{approx} proves \eqref{primeform}.
+
+Under RH, $\delta_n=O(1/\log n)$ by \cite[Section~7]{spectrum}. The terms from $x\le\sqrt n$ cost $O(\sqrt n/\log n)$ by Chebyshev's estimate and elementary integration. Prime powers with exponent at least two have total weight $O(\sqrt X/\log X)$ up to $X$, by counting squares separately. Apply this through $n$, and then dyadically with $|\cos(2n/x)-1|\le2n^2/x^2$. Their total cost is also $O(\sqrt n/\log n)$, proving the equivalence.
+\end{proof}
+
+\section{The two-term error at a single index}
+We assume RH through the end of Section~7. Write
+\[
+ q(z)=\frac z{z^2-1/4},\qquad
+ b(z)=q(z)/\mathcal C(z),\qquad b_\gamma=b(i\gamma),\qquad
+ |b_\gamma|=\frac{|\gamma|}{\gamma^2+1/4}.
+\]
+\begin{theorem}\label{individual}
+Under RH, uniformly for $N\le n<2N$,
+\begin{equation}\label{exp}
+ (-1)^n r_n=\Rea\sum_{0<\gamma\le N^{3/5}}
+ \frac{m_\gamma b_\gamma n^{i\gamma}}{\log(2n/\gamma)}
+ +O((\log N)^{-2}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $\sigma=2/3$ in \eqref{right} and truncate at a height $T\in[N^{3/5},N^{3/5}+1]$ at distance $\gg 1/\log N$ from every ordinate. The unit-interval zero count $O(\log(2+|t|))$ \cite{Titch} permits the choice. By \eqref{block} the cost is $O(N^{-1/30}\log N)$. This step acts on the paired integral. Multiplying a remainder estimate for a single $\Lambda_n$ by $n$ could lose the whole saving.
+
+Continue $\log F$ to the rectangle down to $\Re z=-1$ by horizontal cuts to the left from each $i\gamma$. At $\pm1/2$ the branch has value zero by $F(\pm1/2)=1$ and positivity on the real axis. On the horizontal edges $H\ll\log^2 T/T$, and off the cuts
+\[
+ H(-1+it)\ll\frac{\log(2+|t|)}{1+|t|}.
+\]
+To see this, subtract $F'/F(2+it)$ from $F'/F(x+it)$ by the canonical product. The distant terms with $|t-\gamma|\ge1$ cost $O(\log(2+|t|))$ by the unit count with weight $(1+(t-\gamma)^2)^{-1}$. On the top and bottom, the local terms cost $O(\log^2 T)$. For the left side integrate each local simple pole horizontally from $2+it$ to $-1+it$. The logarithm difference is bounded per occurrence, since the endpoints stay away from the pole and the argument changes by at most $\pi$. At $2+it$ use Stirling, and subtract $(z^2-1/4)M(z)$ whose horizontal derivative is $O(\log(2+|t|))$. Compact heights are bounded on either side of each cut. Thus \eqref{pmag} bounds the horizontal contributions by $O((n/T)^{2/3}\log^2 T/T)$ and the left integral by $O(T\log T/n)$.
+
+The upper minus lower jump on a cut is $2\pi i m_\gamma$. With the sign in \eqref{right} its contribution is
+\[
+ m_\gamma\int_{-1}^0\frac{n p_n(z)}{a_n+z}q(z)\,dx,\qquad z=x+i\gamma.
+\]
+Both signs are included. Small circles about the endpoints vanish by logarithmic integrability. Formula \eqref{gamma} holds on these segments by the same proof. Hence the integrand without multiplicity is
+$\tfrac12 n^z b(z)(1+O(T/n+T^3/n^2))$. The logarithmic derivative of $b$ gives
+\[
+ b(x+i\gamma)=b_\gamma(|\gamma|/2)^{-x}
+                 (1+O(|x|/|\gamma|)).
+\]
+Indeed the two digammas have cancelling leading imaginary parts, and $q'/q=O(1/|\gamma|)$. The ordinates stay away from zero. Thus the integral of $|n^z b(z)|$ is $O(1/(|\gamma|\log N))$. By the zero count, the gamma quotient replacement costs $O((T/n+T^3/n^2)\log N)$ in total. The term involving $|x|$ costs $O((\log N)^{-2}\sum m_\gamma/\gamma^2)$. Extending the elementary exponential integral in $x$ to $-\infty$ costs $O(T/n)$ in total. Pairing conjugates and removing the last unit of heights at cost $O(1/T)$ gives \eqref{exp}.
+\end{proof}
+
+We can also recover the RH estimate for $\delta_n$ used in Section~3. Apply the same truncation and shift to the first integral of \eqref{right}. The horizontal and vertical errors are no larger. On each cut the absolute value of the integrand after removing multiplicity and jump normalisation is
+\[
+ \left|\frac{p_n(z)}{z^2-1/4}\right|\ll |\gamma|^{-2}(2n/|\gamma|)^x .
+\]
+Integration and summation give $O((\log N)^{-1}\sum_{\gamma}m_\gamma/\gamma^2)=O(1/\log N)$. Now use \eqref{approx}.
+
+\section{A finite prime sum with no comparison integral}\label{finite}
+The continuous term in \eqref{target} can be removed by a simultaneous change of weight. This also shortens the prime sum.
+
+\begin{theorem}\label{damped}
+Under RH, let $L=\log n$ and put
+\[
+ S(n)=\sum_{p\le n/L}e^{-pL^2/n}\cos(2n/p).
+\]
+Then
+\begin{equation}\label{simple}
+ \boxed{\displaystyle (-1)^n r_n=\frac{S(n)}{2\sqrt{\pi n}}
+                  +O\left(\frac{(\log L)^2}{L}\right).}
+\end{equation}
+In particular $r_n\to0$ if and only if $S(n)=o(\sqrt n)$, under this hypothesis.
+\end{theorem}
+
+\begin{proof}
+Write $T=L^2$, $Y=n/T$. We first bound the integral against $dW$ of
+\[
+ h_0(x)=(1-e^{-x/Y})\cos(2n/x)-1.
+\]
+The part below $\sqrt n$ costs $O(\sqrt n/L)$ in absolute value. Insert a smooth cutoff vanishing below $\sqrt n/2$ and equal to one above $\sqrt n$, at the same cost. Split the rest by a smooth partition of unity into dyadic pieces $h$ supported on $[X/2,2X]$. Such a partition is obtained by differencing two successive dilates of a smooth cutoff.
+
+Let $\widehat h(s)=\int_0^\infty h(x)x^{s-1}dx$. For $0\le v\le1$,
+\begin{equation}\label{Wform}
+ \int h(x)x^{-v}\log x\,dW(x)
+ =-\sum_\rho\widehat h(\rho-v)+
+ \int_{(-1/2)}^*\widehat h(s-v)
+ \left(-\frac{\zeta'}\zeta(s)-\frac{2^{1-s}}{s-1}\right)ds.
+\end{equation}
+Here $\rho$ runs over the nontrivial zeros with multiplicity. We record why \eqref{Wform} itself holds \emph{without RH}, as needed later. For any smooth $h$ of compact support in $(0,\infty)$, Mellin inversion first gives the line $2$. The two poles at one cancel and the multiplier is regular at zero. In shifting to $-1/2$ we therefore pick up the displayed negative residues. For $-1/2\le\Re s\le2$ and $|t|=|\Im s|\ge 3$, logarithmic differentiation of the Hadamard product at $s$ and $5/2+it$ gives
+\[
+ \frac{\zeta'}{\zeta}(s)=\sum_{|t-\Im\rho|<1}\frac{1}{s-\rho}
+                  +O(\log(2+|t|))
+\]
+away from the poles. Indeed the difference of the distant pole terms is summable with weight $(1+(t-\Im\rho)^2)^{-1}$ by the unit count, and the gamma factors cost $O(\log(2+|t|))$. On the left edge the local poles are at distance at least $1/2$. On horizontal edges chosen at distance $\gg1/\log |t|$ from the ordinates the local terms cost $O(\log^2 |t|)$ altogether. The horizontal integrals tend to zero by rapid decay of $\widehat h$. Integration in $v$ recovers $\int h\,dW$ up to $\int h(x)x^{-1}dW(x)$, which costs $O(\|h\|_\infty)$ on each dyadic support.
+
+For $X\le 2n$ put $U=\max(1,n/X)$, $B=\min(1,X/Y)$. Uniformly for $-3/2\le\sigma\le1/2$ and fixed $A\ge4$,
+\[
+ |\widehat h(\sigma+it)|\ll_A X^\sigma
+ \left[(1+|t|)^{-A}+B U^{-1/2}(1+|t|/U)^{-A}\right].
+\]
+In the variable $x=Xe^w$ the constant term has smooth compact amplitude. For the other terms the amplitude and its derivatives are $O_A(B)$ after removing $X^\sigma$. The phases $tw\pm(2n/X)e^{-w}$ have absolute second derivative comparable to $U$. Use the second derivative estimate up to $10U$ and repeated integration by parts beyond that point, where the first derivative dominates. For $X>2n$ the entire test and each fixed derivative in $w$ are $O_A((n/X)^2)$, giving instead the bound $O_A(X^\sigma(n/X)^2(1+|t|)^{-A})$.
+
+Under RH the zero sum in \eqref{Wform}, after integration in $v$, therefore costs
+\[
+ \ll \frac{\sqrt X}{\log X}\left(1+B\sqrt U\log(2U)\right)
+ \qquad(X\le2n)
+\]
+by the zero count and $\int_0^1 X^{-v}dv\le1/\log X$. The line integral has the same bound with $X^{-1/2}$ in place of $\sqrt X$ and $\log^2(2U)$ in place of $\log(2U)$. For the oscillating terms $\sqrt{XU}\ll\sqrt n$, and
+\[
+ \sum_{X\le 2n}B\log(2U)\ll \log^2(2T)
+\]
+over the indicated dyadic scales. Indeed for $X\ge Y$ sum an arithmetic progression, and below $Y$ use geometric decay. For $X>2n$ the factor $(n/X)^2$ gives a geometric tail. The $x^{-1}$ remainders cost $O(L)$ altogether. This proves
+\[
+ \Delta(2n)=\int_2^\infty e^{-x/Y}\cos(2n/x)\,dW(x)
+        +O\left(\frac{\sqrt n\log^2(2T)}L\right).
+\]
+
+The continuous term with the new weight is small. Up to $\sqrt n$ this follows by absolute values. Above $\sqrt n$ rotate the path of
+$\exp(-z/Y+2in/z)/\log z$ to argument $-\pi/4$, using the principal logarithm. The joining arc at $\sqrt n$ costs $O(\sqrt n/L)$ and the outer arc tends to zero. On the new ray, with $r=|z|$,
+\[
+ \left|\exp(-z/Y+2in/z)\right|
+ =\exp\left(-\frac{r/Y+2n/r}{\sqrt2}\right)
+ \le e^{-r/(2\sqrt2 Y)}e^{-\sqrt2 L}
+\]
+by the arithmetic-geometric mean inequality. Integration gives $O(Yn^{-\sqrt2}/L)$. Thus the integral can be discarded at the stated precision. Finally the terms above $n/L$ cost $O((1+Y)e^{-L})$ by summation over integers, and higher prime powers below this cutoff cost $O(\sqrt n/L)$ as before. Theorem~\ref{prime} and $\delta_n=O(1/L)$ give \eqref{simple}.
+\end{proof}
+
+
+\section{The size on each dyadic interval}
+Write $L_n=\log n$, $Z_n=(-1)^n L_n r_n$. For $Y\ge 16$ define $P_Y(v)=\Rea\sum_{0<\gamma\le Y}m_\gamma b_\gamma e^{i\gamma v}$. Uniformly for $16\le Y\le N^{3/5}$,
+\begin{equation}\label{local23}
+ \left(\frac1N\sum_{N\le n<2N}|Z_n-P_Y(\log n)|^2\right)^{1/2}
+ \ll \frac1{\log N}+\frac{\log Y}{\sqrt Y}.
+\end{equation}
+The same estimate holds with the polynomial on the left replaced by the real part of the sum on the right of \eqref{exp} through $Y$, multiplied by $L_n$.
+
+\paragraph{Proof of the approximation.} For a finite $P(v)=\sum c_\gamma e^{i\gamma v}$ supported on $0<\gamma\le T$, write $A_k=\sum_{k\le\gamma<k+1}|c_\gamma|$. On any interval of length two,
+\[
+ \int|P|^2\ll\sum_k A_k^2,\qquad
+ \int|P'|^2\ll T^2\sum_k A_k^2 .
+\]
+Majorise the interval by a translated smooth compactly supported function. The Fourier kernel between bins is $O((1+|j-k|)^{-2})$, so summation proves the assertions without any zero spacing assumption. Around the points $\log n$ take disjoint intervals of radius $1/(8N)$. By the fundamental theorem of calculus and Cauchy--Schwarz on each interval,
+\[
+ N^{-1}\sum_{N\le n<2N}|P(\log n)|^2\ll
+ (1+T^2/N^2)\sum_k A_k^2 .
+\]
+For $L=\log N$, $v=\log(n/N)$, $a=\log(\gamma/2)$, the multiplier in \eqref{exp} after scaling is
+\[
+ \frac{L+v}{L+v-a}=1+\sum_{j\ge0}\frac{a(-v)^j}{(L-a)^{j+1}}.
+\]
+Here $L-a\ge2L/5$ and $0\le v\le\log 2$. For the correction terms the bin masses before multiplication by $(-v)^j$ are bounded by $O(\log^2(2+k)/(1+k))$ times $(5/(2L))^{j+1}$. Their discrete root mean squares therefore sum to $O(1/L)$. The unweighted polynomial above $Y$ has squared bin mass sum $O(\log^2(Y)/Y)$. This proves \eqref{local23}, including the alternative truncation.
+
+There are absolute constants $c,C>0$ such that for $u\ge0$,
+\begin{equation}\label{local24}
+ \frac1N\#\{N\le n<2N:|Z_n|>u\}\le C e^{-c\sqrt u}.
+\end{equation}
+Indeed, the low frequencies through $Y$ in the scaled form of \eqref{exp} are bounded absolutely by $C_1\log^2 Y$. For large $u$ take $Y=\min(N^{3/5},e^{c_1\sqrt u})$ with $c_1$ small. The low part and the uniform error are smaller than $u/2$. If a high part remains, the proof of \eqref{local23} applied only to those frequencies bounds its root mean square by $O(\log Y/\sqrt Y)$, without the $1/L$ error. Indeed on these bins the correction terms have combined root mean square $O(\log^2 Y/(L\sqrt Y))$ and $\log Y\le 3L/5$. Chebyshev proves \eqref{local24}. The proof also applies to each $P_Y$ with $Y\le N^{3/5}$.
+
+Consequently every fixed positive moment of $Z_n$ is uniformly bounded on dyadic intervals, with the $p$-norm $O(p^2)$ for $p\ge1$. For any subset $E\subset[N,2N)$ of size $H\ge1$, integration of $\min(1,CNe^{-c\sqrt u}/H)$ gives
+\begin{equation}\label{local25}
+ \left(\frac1H\sum_{n\in E}|r_n|^p\right)^{1/p}
+ \ll\frac{(p+\log(2N/H))^2}{\log N},\qquad p\ge1.
+\end{equation}
+In particular, all fixed moments tend to zero uniformly whenever $\log(N/H)=o(\sqrt{\log N})$. For each fixed $\varepsilon>0$ there are $O(N\exp(-c\sqrt{\varepsilon\log N}))$ exceptions to $|r_n|\le\varepsilon$ on a dyadic interval. This does not exclude a sparse sequence of exceptions.
+
+\subsection{A matching lower bound on every dyadic interval}
+
+\begin{theorem}\label{lower}
+Under RH, for every fixed $1\le p<\infty$,
+\begin{equation}\label{local26}
+ \left(\frac1N\sum_{N\le n<2N}|r_n|^p\right)^{1/p}
+ \asymp_p \frac1{\log N}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We isolate the first positive frequency on a fixed interval in the logarithmic variable. A triangular weight reduces the combined contribution of the other frequencies to less than the modulus of this first term. Our numerical input consists of enclosures for the first twelve positive ordinates and a lower bound for the thirteenth. For $x=\gamma_1$ and $h=\log 2$ let $w$ be the probability density obtained by convolving two uniform densities on $[-h/4,h/4]$ and translating the result to centre $h/2$. Then $|\widehat w(t)|=\operatorname{sinc}^2(ht/4)$, where $\operatorname{sinc} z=\sin(z)/z$. The key inequality with both signs counted is
+\begin{equation}\label{local27}
+ \sum_{\gamma\ne x}m_\gamma\frac{|b_\gamma|}{|b_x|}
+ \operatorname{sinc}^2((\gamma-x)h/4)<0.95.
+\end{equation}
+Thus for $Y\ge16$,
+\[
+ \left|\int_0^h P_Y(\log N+v)e^{-ixv}w(v)\,dv\right|\ge 0.025|b_x|.
+\]
+For fixed $Y$ the Riemann sum with $v=\log(n/N)$ and weights $1/n$ differs by $o_Y(1)$, uniformly in the phases since the summand as a function of $v$ has bounded Lipschitz constant depending only on $Y$. Replace $P_Y(\log n)$ in the sum by $Z_n$ using \eqref{local23} and Cauchy--Schwarz. Taking $Y$ sufficiently large and then $N$ large gives $N^{-1}\sum|Z_n|\gg1$. This proves \eqref{local26} by \eqref{local25} and monotonicity of the normalised norms. In particular a positive proportion of every sufficiently large dyadic interval has $|r_n|\ge c_2/\log N$ for some $c_2>0$, by \eqref{local26} for $p=1,2$ and Cauchy--Schwarz.
+
+For reproducibility, the inputs to \eqref{local27} are Platt's verified ordinates \cite{LMFDB}. Each of the first twelve positive ordinates lies within $0.001$ of the respective entry
+\[
+ \begin{gathered}14.135,\ 21.022,\ 25.011,\ 30.425,\ 32.935,\ 37.586,\\40.919,\ 43.327,\ 48.005,\ 49.774,\ 52.970,\ 56.446.\end{gathered}
+\]
+Also $\gamma_{13}>59$. All twelve are simple. For $\gamma>0$ use the even product of $F$ at $3/2$ and $1/2$ to obtain
+\[
+ 2\sum_{\gamma>0}\frac{m_\gamma}{\gamma^2+1/4}
+ \le\frac{F(3/2)}{F(1/2)}-1=\frac\pi3-1<\frac1{21}.
+\]
+If $\mathcal T$ denotes the twelve displayed numbers, the positive tail without the factor two is bounded by
+\[
+ \frac1{42}-\sum_{t\in\mathcal T}\frac1{(t+0.001)^2+1/4}<0.00961.
+\] With $G=59$ the tail of \eqref{local27} is bounded by
+\[
+ \frac{14.16\cdot0.00961}{0.17328^2}
+ \left(\frac G{(G-14.136)^2}+\frac G{(G+14.134)^2}\right)<0.184,
+\]
+since $y/(y\pm x)^2$ decreases for $y>x$. For the finite part take $a=0.17328$, $d=0.001$, $x_0=14.135$, and let $t$ run over the twelve entries with both signs, excluding $x_0$. The following upper bound is below $0.765$ by rational arithmetic.
+\[
+ \sum_t\frac{14.16}{|t|-d}
+ \left(\frac{\min(1,\operatorname{dist}(a(t-x_0),3.14159\mathbb Z)+2d)}
+ {a(|t-x_0|-2d)}\right)^2.
+\]
+Indeed $0.17328<h/4<0.17329$, $3.14159<\pi<3.14160$, and the nearest integer in the distance computation has modulus at most four. The possible error in each argument relative to the indicated multiple is at most $0.00001\cdot71+0.17329\cdot2d+4\cdot0.00001<2d$. These bounds prove \eqref{local27}.
+\end{proof}
+
+\section{Where exceptions could occur}
+\begin{theorem}\label{cover}
+Assume RH and fix $\eps>0$. For all large $N$, the numbers $\log n$ with $N\le n<2N$ and $|r_n|\ge\eps$ are contained in $O_\eps(\log^2 N)$ intervals of length
+$2\exp(-c_0\sqrt{\eps\log N})$, with $c_0>0$ an absolute constant.
+Consequently
+\[
+ \dim_{\rm H}\{q>1:\limsup_{j\to\infty}|r_{\lfloor q^j\rfloor}|>0\}=0
+\]
+with the convention $\dim_{\rm H}\varnothing=0$.
+\end{theorem}
+\begin{proof}
+Take $L=\log N$, $Y=\exp(c_0\sqrt{\eps L})$. In \eqref{exp}, the zeros up to $Y$ cost $O(\log^2 Y/L)$ by absolute values. With $c_0$ small this and the uniform remainder cost at most $\eps/2$. Take a maximal $1/Y$-separated subset of the exceptional logarithms, of size $K$.
+
+For one band $U<\gamma\le 2U$, $U\ge Y$, truncated if necessary at $N^{3/5}$, consider the sum in \eqref{exp} on these $K$ points. The unnormalised Euclidean norm of its values is $O(\log(2U)/L)$. Indeed around each selected point take disjoint intervals of radius $1/(8U)$. The same Sobolev estimate as for \eqref{local23} bounds the sum of squares of values of a polynomial with these frequencies by $O(U\sum A_k^2)$. For the denominator expand
+\[
+ (L+v-\log(\gamma/2))^{-1}
+ =\sum_{j\ge0}\frac{(-v)^j}{(L-\log(\gamma/2))^{j+1}} .
+\]
+For each $j$ the bin masses before multiplication by $(-v)^j$ are $O((\log(2U)/U)(5/(2L))^{j+1})$. There are $O(U)$ bins and $0\le v\le\log2$. Summing the norms gives the claim.
+
+Sum over the dyadic bands by the triangle inequality. Then $\eps\sqrt K/2\ll L$, so $K\ll_\eps L^2$. Maximality gives the cover. To pass to bases, work on $0<a\le\log q\le b<\infty$. At step $j$, only $O_{a,b}(j)$ dyadic blocks occur and their logarithms are comparable with $j$. Also
+\[
+ |j\log q-\log\lfloor q^j\rfloor|\ll e^{-aj}.
+\]
+Hence $O_{\eps,a,b}(j^3)$ intervals of length $O_{\eps,a,b}(e^{-c_{\eps,a}\sqrt j}/j)$ cover the relevant values of $\log q$. For every $s>0$ the sum over $j$ of the $s$th powers of these lengths converges. The limsup has zero $s$-dimensional Hausdorff measure. Exponentiation is Lipschitz on the compact interval. Take a countable exhaustion and $\eps=1/k$.
+\end{proof}
+
+\begin{corollary}
+If the two-term prediction fails under RH, the set of exceptional bases in Theorem~\ref{cover} is residual in $(1,\infty)$ despite its Hausdorff dimension zero.
+\end{corollary}
+\begin{proof}
+Suppose $|r_n|\ge\eps$ for an unbounded set of integers $n$. For every $J$ take the union of $(n^{1/j},(n+1)^{1/j})$ over these integers and all $j\ge J$. This open set is dense. Indeed, in $1<u<v$ we need only an integer $j$ strictly between $\log(n+1)/\log v$ and $\log n/\log u$, and the difference tends to infinity. The intersection over $J$ is contained in the exceptional set.
+\end{proof}
+
+\section{A bound for reciprocal exponential sums over primes}\label{small}
+We now drop the standing RH assumption. To recover the two-term limit from sparse samples, we will compare the prime discrepancy at nearby arguments. The small prime powers have a rapidly changing phase. We control their oscillatory sums at the two endpoints separately. For related estimates of bilinear forms with reciprocal phases see Liu, Wu and Yang \cite[Proposition~3.1]{LWY}.
+
+Let $e(x)=\exp(2\pi i x)$ and write $\vM$ for the von Mangoldt function. 
+\begin{theorem}\label{smallth}
+For every fixed $1/2<\alpha<18/31$ there is a $\delta>0$ such that for all sufficiently large real $n$, uniformly for $\sqrt n\le D\le n^\alpha$ and every interval $I\subset[D,2D]$,
+\begin{equation}\label{sharp}
+ \left|\sum_{r\in I}\Lambda_{\rm vM}(r)e^{2in/r}\right|
+ \ll_\alpha \sqrt n\,D^{-\delta}. 
+\end{equation}
+This bound is unconditional.
+
+Consequently for any real $Y>0$,
+\[
+ \sum_{p\le n^\alpha} e^{-p/Y} e^{2in/p}\ll_\alpha \sqrt n/\log n.
+\]
+\end{theorem}
+For the second assertion, Chebyshev bounds the range through $\sqrt n$. On each remaining block remove the prime powers of exponent at least two at cost $O(\sqrt D\log^2 D)$ and use partial summation with the decreasing weight $e^{-x/Y}/\log x$. The block savings absorb the number of blocks. In particular any fixed smooth nondecreasing cutoff $\chi$ vanishing on $[0,1]$ and equal to one on $[2,\infty)$ gives, for $1/2<\beta<18/31$,
+\[
+ \sum_p(1-\chi(p/n^\beta))e^{-p/Y}e^{2in/p}
+       \ll_{\beta,\chi}\sqrt n/\log n.
+\]
+One applies \eqref{sharp} with an exponent strictly between $\beta$ and $18/31$ and uses the same partial summation. We prove \eqref{sharp} in the following subsections.
+
+\subsection{A bilinear estimate}
+
+Put $A=n/\pi$ and $R=D^2/n$. Then $1\le R\le D^{5/18-\sigma}$ where $\sigma=1/\alpha-31/18>0$. Consider
+\[
+ S=\sum_{m\asymp M}\sum_{k\asymp K}a_m b_k\,e(A/(mk)),
+ \qquad MK\asymp D,\qquad D^{1/3}\ll M\ll K,
+\]
+with coefficients bounded by one. We show that $|S|^2/D^2\ll D^{-c}/R$ for some $c=c(\sigma)>0$. An interval restriction on $mk$ costs only $O(\log D)$ before squaring. To see this, choose half-integral endpoints selecting the desired integers and insert the indicator on $\log m+\log k$ smoothed by convolution with a smooth probability density supported on $[-D^{-2},D^{-2}]$. This changes no relevant value. Its Fourier transform has $L^1$ norm $O(\log D)$ by the bound $O(\min(1,1/|t|)(1+|t|/D^2)^{-2})$. The factors $m^{it}k^{it}$ separate into the two bounded sequences.
+
+Set $H=\lceil R D^\eta\rceil$ for sufficiently small fixed $\eta>0$ depending on $\sigma$. Thus $H=o(M)$ and $J=H/R\asymp D^\eta$. Split the $m$ interval into blocks of length $H$. Cauchy--Schwarz over the block and $k$ together gives
+\[
+ |S|^2\ll\frac{MK}{H}\sum_{\mathcal B}\sum_{x,y\in\mathcal B}
+ a_x\overline{a_y}\sum_{k} w(k/K)e\!\left(\frac{A(1/x-1/y)}{k}\right).
+\]
+Here $w$ is a nonnegative smooth compactly supported majorant of the $k/K$ interval on $(0,\infty)$. We can enlarge the $k$ range because the sum inside each block after Cauchy--Schwarz is a squared modulus. After division by $D^2$ the diagonal costs $O(1/H)$.
+
+\subsection{Poisson summation off the diagonal}
+
+Take $y>x$, the other case following by conjugation. Write $Z=A(1/x-1/y)/K\asymp K(y-x)/R$. In particular $Z\gg K/R\gg D^{2/9}$. Poisson summation gives the normalised kernel
+\[
+ \frac1K\sum_k w(k/K)e(A(1/x-1/y)/k)
+ =\sum_{j\in\mathbb Z}\int w(v)e(Z/v+jKv)\,dv .
+\]
+For $j\le0$ or $j>0$ with $Z/(jK)$ outside a fixed compact subinterval of $(0,\infty)$ containing all possible stationary values, the phase derivative dominates $Z+|j|K$ in modulus. Repeated integration by parts disposes of the sum of these terms at cost $O_B(D^{-B})$ for every fixed $B$. Use a smooth cutoff equal to one on the stationary range and supported in a slightly larger such interval. The retained terms have $1\le j\ll J$ and are of the form
+\begin{equation}\label{kernel}
+ (jK)^{-1/2} W_{jK}\!\left(\frac{A(1/x-1/y)}{jK^2}\right)
+ e\big(\Phi_j(x,y)\big),\qquad
+ \Phi_j(x,y)=2\sqrt{jA}\,(y-x)^{1/2}x^{-1/2}y^{-1/2}. 
+\end{equation}
+All $W_{jK}$ have fixed compact support in $(0,\infty)$ and uniformly bounded derivatives of every fixed order. In fact, for $\lambda=Z/(jK)$ on the cutoff support change variables to $u=(v-\sqrt\lambda)/\sqrt v$. Then $v+\lambda/v=u^2+2\sqrt\lambda$, and the transformed amplitude is smooth with uniformly compact support in $u$. After factoring out $e(2jK\sqrt\lambda)$, any fixed number of $\lambda$ derivatives acts on the amplitude only. The integral and all these derivatives are $O((jK)^{-1/2})$ by the second derivative test. This gives \eqref{kernel} without a stationary-phase remainder.
+
+\subsection{The matrix of oscillatory terms}
+
+Fix a block and $j$. Write $P=jR$ and let $B_{xy}$ be the amplitude times the exponential in \eqref{kernel} with the prefactor $(jK)^{-1/2}$ omitted, setting entries with $y\le x$ to zero. Its support has $y-x\asymp P$ and $P\ll H=o(M)$. The amplitude has first derivative in $y$ of size $O(1/P)$. We claim
+\begin{equation}\label{operator}
+ \|B\|_{2\to2}\ll P\left(P^{-1/2}+(jK)^{1/12}P^{-1/4}+(jK)^{-1/12}\right). 
+\end{equation}
+
+For the $(x,x')$ entry of $BB^*$ the diagonal bound is $O(P)$. Off diagonal put $s=|x-x'|$. Nonzero terms require $s\ll P$ and $y-x,y-x'\asymp P$. On this interval of length $O(P)$,
+\[
+ \left|\partial_y^3(\Phi_j(x,y)-\Phi_j(x',y))\right|
+ \asymp \frac{jK\,s}{P^4}.
+\]
+Indeed for any intermediate $x''$ the mixed derivative $\partial_{x''}\partial_y^3\Phi_j(x'',y)$ has fixed sign and magnitude comparable to $jK/P^4$. The leading term differentiates $(y-x'')^{1/2}$ four times, with nonzero coefficient. Every term with a derivative falling on $x''^{-1/2}y^{-1/2}$ is smaller by $O(P/M)$. Also $\Phi_j\asymp jK$ in this range. The assertion follows by the mean value theorem.
+
+On an interval of length $O(P)$ with $|f'''|\asymp\lambda$, the usual third derivative bound is
+\[
+ \sum e(f(k))\ll P\lambda^{1/6}+P^{1/2}\lambda^{-1/6}.
+\]
+For completeness the second derivative estimate for $|g''|\asymp v$ is $O(P\sqrt v+1/\sqrt v)$ by splitting the monotone derivative into unit periods, removing distance $\sqrt v$ from each integer and telescoping on the rest. For $P^{-3}\le\lambda\le1$ apply the van der Corput differencing inequality on the original interval with shifts through $Q\asymp\lambda^{-1/3}$ (equivalently average translates of its zero extension before applying Cauchy--Schwarz). The bound for the squared sum is
+\[
+ \ll P^2/Q+P^2\sqrt{Q\lambda}+P/\sqrt{Q\lambda}
+\]
+by the second derivative estimate on the $h$th difference with $v=h\lambda$. The other cases use the trivial bound. Partial summation allows the smooth amplitudes since their total variation is bounded.
+
+With $\lambda=jK s/P^4$, summation over $1\le s\ll P$ gives a row sum for $BB^*$ bounded by
+\[
+ \ll P+P^2\left((jK)^{1/6}P^{-1/2}+(jK)^{-1/6}\right).
+\]
+Taking square roots by the row-sum bound for a Hermitian matrix proves \eqref{operator}.
+
+For each $j$ the quadratic forms over all blocks are bounded by $\|B\|$ (using the maximum over blocks) times $\sum_m|a_m|^2\ll M$. Therefore
+\begin{align*}
+ \frac{|S|^2}{D^2}&\ll
+ \frac1H+
+ \sum_{j\ll J}\frac{jR}{H\sqrt{jK}}
+ \left((jR)^{-1/2}+(jK)^{1/12}(jR)^{-1/4}+(jK)^{-1/12}\right)+D^{-10}\\
+ &\ll\frac1H+D^\eta
+ \left(K^{-1/2}R^{-1/2}+K^{-5/12}R^{-1/4}+K^{-7/12}\right)+D^{-10}.
+\end{align*}
+Multiplying by $R$ and using $K\gg D^{1/2}$, $R\le D^{5/18-\sigma}$, the three terms in parentheses become $O(D^{-1/9})$, $O(D^{-3\sigma/4})$, and $O(D^{-1/72-\sigma})$, respectively. Choose $0<\eta<\min(1/100, \sigma/4)$. This proves the bilinear assertion with a power saving.
+
+\subsection{From bilinear sums to primes}
+
+Use Dirichlet convolution, write $A_0=\Lambda_{\rm vM}$ and restrict $\mu,A_0$ to small and large indices ($s,\ell$) at $D^{1/3}$. Vaughan's identity is
+\[
+ A_0=\mu_s*\log-\mu_s*A_{0,s}*\mathbf1+A_{0,s}
+       +(\mu_\ell*\mathbf1)*A_{0,\ell}.
+\]
+The last term has both variables $\gg D^{1/3}$, so apply the bilinear bound to its dyadic pieces, taking the shorter variable first. The same applies to the second term when the product $m$ of the two small variables is at least $D^{1/3}$, since $m\le D^{2/3}$ and the remaining variable is $\gg D^{1/3}$. The coefficient sizes are $O_\varepsilon(D^\varepsilon)$ by the divisor bound, absorbable into the fixed power saving. The third term vanishes on the interval in question.
+
+In the first term and the rest of the second, $m\le D^{1/3}$. For each $m$ the phase on the other variable $k\asymp D/m$ has second derivative comparable to $(n/D)(m/D)^2$. By the second derivative estimate, removing logarithms by partial summation, these terms cost
+\[
+ \ll(\log(2D))^3\left(D^{1/3}\sqrt{n/D}+D/\sqrt{n/D}\right)
+ =o(\sqrt n)
+\]
+with a power saving, since the two terms divided by $\sqrt n$ are $D^{-1/6}$ and $R/\sqrt D$. This proves \eqref{sharp}.
+
+\subsection{A limitation of arbitrary coefficients}
+
+The restriction $R\le D^{5/18-\sigma}$ is imposed by the term $K^{-5/12}R^{-1/4}$ at $K\asymp\sqrt D$. Independently, the Cauchy--Schwarz diagonal alone needs $H\gg R$, whereas $H\le M\ll\sqrt D$. The method cannot reach the required scale once $D\ge n^{2/3}$, even with perfect off-diagonal cancellation. 
+
+
+This barrier can be made intrinsic for arbitrary bounded coefficients. In a rectangular box with $\asymp M$ and $\asymp K$ integers on its respective sides, $m\asymp M$, $k\asymp K$ with $MK\asymp D$, $M\le K$, let $a_m$ be independent random signs. For each $k$ the random sum $Z_k=\sum_m a_m e(A/(mk))$ has $\mathbb E|Z_k|^2\asymp M$ and $\mathbb E|Z_k|^4\ll M^2$ by pairing. Hölder therefore gives $\mathbb E|Z_k|\gg\sqrt M$. Choose signs attaining $\sum_k|Z_k|\gg K\sqrt M$, and choose the phases of $b_k$ to align all these sums. Thus the general bilinear form can be $\gg D/\sqrt M$. For $M\asymp D^{1/3}$ this already exceeds $\sqrt n$ at $D>n^{3/5}$ by a fixed power if the exponents are separated. For balanced variables the threshold is $D>n^{2/3}$. This lower bound concerns arbitrary coefficients only, and gives no counterexample for primes.
+
+\section{An equivalent comparison of finite products}\label{arith}
+There is a different way to express the remaining question. In this section and Section~\ref{samples} $\|t\|$ denotes distance to the nearest integer, $a_+=\max(a,0)$, and the discrepancy functions $F$ and $H$ below use new notation independent of the functions of a complex variable in Sections~1--7.
+\begin{theorem}\label{products}
+For integers $N\ge 1$ put
+\[
+ P_N=\prod_{p\le4N} p^{(4\|N/p\|-1)_+},\qquad C_N=\binom{2N}N.
+\]
+Under RH the estimate $S(n)=o(\sqrt n)$, equivalently $r_n\to0$, holds if and only if
+\begin{equation}\label{product}
+ \log(P_N/C_N)=o(\sqrt N\log N).
+\end{equation}
+It suffices to require \eqref{product} at perfect squares, as will follow from Theorem~\ref{sampling}. Equivalently, let $D_m=\prod_{p\le4m^2}p$ and $J_m=P_{m^2}^{D_m}$, an integer since all weights have denominator dividing the corresponding prime. For every integer $q\ge1$ and all sufficiently large $m$, require the two integer comparisons
+\begin{equation}\label{integers}
+ C_{m^2}^{qD_m} < m^{mD_m}J_m^q,\qquad
+ J_m^q < m^{mD_m}C_{m^2}^{qD_m}.
+\end{equation}
+The quantifier over $q$ absorbs the factor two between $\log m$ and $\log N$.
+
+In fact \eqref{product} itself implies RH, as does $r_n\to0$. Thus \eqref{product} and \eqref{integers} are each equivalent to $r_n\to0$ without prior assumptions.
+\end{theorem}
+We make no converse claim from the damped sum alone to RH.
+
+\subsection{Removing the logarithmic weights by an operator}
+
+Let $A=\Lambda_{\mathrm{vM}}$ be the von Mangoldt function, $K(t)=1-\cos(2\pi t)$,
+\[
+ dW(u)=\sum_{k\ge2}\frac{A(k)}{\log k}\delta_k(du)
+          -{\mathbf1}_{u\ge2}\frac{du}{\log u},
+\]
+\[
+ D(x)=\int K(x/u)dW(u),\qquad
+ E(x)=\int K(x/u)\log u\,dW(u).
+\]
+Both functions are even, twice continuously differentiable with bounded second derivatives, and vanish at zero. By splitting at $u=x$ and differentiating, $D'(x)=O(\log(2+x))$ for $x\ge 0$. By definition $D(n/\pi)=-\Delta(2n)$. Thus \eqref{primeform} gives
+\[
+ (-1)^n(r_n-\delta_n/4)=-\frac{D(n/\pi)}{2\sqrt{\pi n}}+O(n^{-1/14}\log n).
+\]
+Under RH $\delta_n=O(1/\log n)$ by Section~4. Hence $r_n\to0$ is equivalent to $D(x)=o(\sqrt x)$ as real $x\to\infty$. The derivative bound permits interpolation on the fixed mesh.
+
+We first prove the unconditional equivalence
+\begin{equation}\label{loglift}
+ D(x)=o(\sqrt x)\quad\Longleftrightarrow\quad E(x)=o(\sqrt x\log x).
+\end{equation}
+Indeed, the Frullani integral gives
+\[
+ E(x)-\log(2\pi)D(x)=
+ \int_0^\infty\left[\tfrac12(D(x+t)+D(x-t))-D(t)-e^{-t}D(x)\right]\frac{dt}{t}.
+\]
+The integrand inside brackets on a single frequency equals $K(x/u)(\cos(2\pi t/u)-e^{-t})$. Its scalar integral after removing $K(x/u)$ is $\log(u/(2\pi))$, by exponential damping and then passage to the limit. Truncations of the scalar integral are $O(1+\log u)$ uniformly by splitting at $t=1,u$ and integrating the cosine by parts in the last range. This justifies the interchange by dominated convergence.
+
+Assume $D(x)=o(\sqrt x)$. The range $0<t<1$ costs $O(1+|D(x)|)$ by the second derivative bound. The range $1<t<2x$ costs $o(\sqrt x\log x)$ by the uniform bound on $[0,3x]$. For $t>2x$ reindex the translated terms by $v=t\pm x$. The boundary range $x\le v\le3x$ costs $o(\sqrt x)$, and above $3x$ the combined kernel is $O(x^2/v^3)$ by the second difference of $1/v$. This gives $o(\sqrt x)$ again. Reindexing can be done first at a finite upper endpoint $R$, where the endpoint contribution is $O(x\sup_{|v-R|\le x}|D(v)|/R)=o(1)$ as $R\to\infty$ for fixed $x$.
+
+Conversely suppose $E(x)=o(\sqrt x\log x)$. For $0<v\le1$ put
+\[
+ c_v=\left(\int_0^\infty K(t)t^{-1-v}dt\right)^{-1}\ll v,\qquad
+ E_v(x)=\int u^{-v} K(x/u)\log u\,dW(u).
+\]
+The bound on $c_v$ follows by integration on middle halves of successive unit intervals. The identity
+\[
+ E_v(x)=c_v\int_0^\infty
+ \left[E(x)+E(t)-\tfrac12(E(x+t)+E(x-t))\right]\frac{dt}{t^{1+v}}
+\]
+is absolutely justified since each frequency gives $K(x/u)K(t/u)$. For $t<x^{1/5}$ the bracket is $O(t^2)$ by the bounded second derivative. This part is $O(x^{2/5})$ uniformly. For $x^{1/5}\le t\le 2x$, the bound is $o(\sqrt x\log x)x^{-v/5}$ after integration with $c_v$. For $t>2x$ the $E(x)$ term costs $O(x^{-v}|E(x)|)$. Reindex the other three terms as before. The second difference of the kernel is $O(x^2 t^{-3-v})$ beyond $3x$, uniformly in $v$, so the result is $o(\sqrt x\log x)x^{-v}$, including the lower transition. Integrating over $0<v<1$ gains a factor $O(1/\log x)$ on the last two ranges. Finally
+\[
+ D(x)-\int_0^1 E_v(x)dv=\int u^{-1}K(x/u)\,dW(u)=O(\log(2+x)).
+\]
+This proves \eqref{loglift}.
+
+\subsection{Removing the trigonometric kernel}
+
+Put
+\[
+ H(x)=\sum_{k\ge2} A(k)K(x/k)-\pi^2 x,\qquad
+ F(x)=\sum_{k\ge2} A(k)\|x/k\|^2-x\log2
+\]
+for $x>0$. The identity $\int_0^\infty K(x/u)du=\pi^2x$ gives $H(x)=E(x)+O(1)$. Under RH the standard bound $\psi(t)-t\ll\sqrt t\log^2(2t)$ gives $H(x)\ll x^{2/3}\log^2 x$ for $x\ge2$. Indeed split at $x^{2/3}$, use Chebyshev's bound below, then partial summation using the derivative bound $2\pi x/u^2$ above. The stated RH bound for $\psi$ is classical \cite[Ch.~XIV]{Titch}.
+
+The Fourier series of the squared distance yields
+\[
+ \|t\|^2=\frac1{\pi^2}\sum_{k\ge1}\frac{(-1)^{k-1}}{k^2}K(kt).
+\]
+The partial sums are uniformly $O(\min(1,t^2))$. For small $t$ write $K(kt)/k^2=t^2 h(kt)$, $h(y)=K(y)/y^2$ of bounded total variation on $[0,\infty)$, and use alternating summation. Thus integration with $dt/t^2$ gives $\int_0^\infty\|t\|^2dt/t^2=\log2$, and summing the identity over $A$ gives
+\[
+ F(x)=\pi^{-2}\sum_{k\ge1}(-1)^{k-1}k^{-2} H(kx).
+\]
+The identity holds by dominated convergence without RH, using the partial sums above for both the discrete measure and the integral. Under RH the last series converges absolutely by the rough bound for $H$. The inverse sequence for $(-1)^{k-1}$ under Dirichlet convolution is $b=\mu*c$ with $c(2^j)=2^j$ for $j\ge0$ and $c=0$ elsewhere, since $(-1)^{k-1}=1-2\,{\mathbf1}_{2\mid k}$. We have $\sum |b(k)| k^{-\sigma}<\infty$ for every $\sigma>1$. Therefore under RH
+\[
+ H(x)=\pi^2\sum_{k\ge1} b(k)k^{-2}F(kx)
+\]
+by absolute rearrangement. The bound $o(\sqrt x\log x)$ transfers in either direction since both sequences are absolutely summable with weight $(1+\log k)/k^{3/2}$.
+
+Set $f(t)=(4\|t\|-1)_+$. Exactly $f(t)=4\|t\|^2-\|2t\|^2$, so
+\[
+ B(x)=\sum_{m\le4x}A(m)f(x/m)-2x\log2=4F(x)-F(2x).
+\]
+Conversely $F(x)=\sum_{j\ge0}4^{-j-1}B(2^j x)$, since $F(x)=O(x)$ by Chebyshev's estimate. Thus $B=o(\sqrt x\log x)$ is equivalent. Dropping powers $p^a$ with $a\ge2$ costs $O(\sqrt x)$, by Chebyshev for squares and an elementary estimate for larger powers. As $f$ has Lipschitz constant $4$, the prime-only sum varies by $O(\log(2+x))$ over unit intervals, using $\sum_{p\le X}\log p/p\ll\log(2X)$. Stirling's formula $\log C_N=2N\log2+O(\log N)$ finishes \eqref{product}.
+
+\subsection{RH is a consequence of the arithmetic estimate}
+
+This is only a converse. For $1<\Re s<2$,
+\[
+ \int_0^\infty\sum_{m\ge2} A(m) f(x/m)\,x^{-s-1}dx
+ = -\frac{\zeta'}{\zeta}(s) \widehat f(s),\qquad
+ \widehat f(s)=\int_0^\infty f(u)u^{-s-1}du .
+\]
+The raw left integral can be taken from $1/2$ upwards. More generally, if $B(x)\ll x^\theta\log^j(2x)$ for $x\ge1$, $1/2\le\theta<1$ and fixed $j\ge0$, subtracting the linear term above $1$ gives a meromorphic continuation to $\Re s>\theta$ with only a possible pole at one. The bounded periodic function $f$ vanishes on $[0,1/4]$, so $\widehat f$ is holomorphic on $\Re s>0$. On $0<\Re s<1$ the Fourier series above gives, by absolute integration since $\sum k^{\Re s-2}<\infty$,
+\[
+ \widehat f(s)=
+ \frac{(4-2^s)(1-2^{s-1})\zeta(2-s)}{\pi^2}
+ \frac{(2\pi)^s\Gamma(1-s)\cos(\pi s/2)}s .
+\]
+Every factor is nonzero there. Hence the continued product has a pole at any zeta zero in $\theta<\Re s<1$, a contradiction. In particular \eqref{product} gives this growth bound with $\theta=1/2$, $j=1$ by unit interpolation. It implies RH by the functional equation. In the other direction $r_n\to0$ implies $\delta_n+\delta_{n-1}=O(1/n)$, thus $\delta_n=O(\log n)$ by alternating telescoping. Hence $\Lambda_n=O(\log n)$ and the finite interpolation argument of \cite[Section~5]{mean} gives RH.
+
+This proves the all-integer part of Theorem~\ref{products}. We use RH for the inverse Dirichlet convolution only when it is assumed or already follows from the product estimate. No estimate of the required precision for the product has been assumed as a consequence of RH.
+
+\section{How far apart may the samples be?}\label{samples}
+We now show how a bound on the gaps between samples allows recovery of the pointwise limit. In \cite[Section~7]{mean} sparse samples concerned differences of consecutive coefficients. Here the observable is their centred average. For another use of spaced samples in a criterion involving weighted prime powers, see Adriazola \cite{Adriazola}.
+
+\begin{theorem}\label{sampling}
+Let $n_j$ be a strictly increasing unbounded sequence of positive integers with $n_{j+1}-n_j=O(n_j^\alpha)$ for some $\alpha<18/31$. The following are equivalent without assuming RH in advance.
+\begin{enumerate}
+ \item $r_n\to0$ through all integers.
+ \item $r_{n_j}\to0$.
+ \item $\log(P_{n_j}/C_{n_j})=o(\sqrt{n_j}\log n_j)$.
+\end{enumerate}
+Each implies RH. Under RH these assertions are also equivalent to $S(n_j)=o(\sqrt{n_j})$. In particular one may take $n_j=\lfloor j^b\rfloor$ for $1\le b<31/13$, including $b=2$ and $b=7/3$.
+\end{theorem}
+
+\begin{proof}
+By increasing the exponent in the gap hypothesis if necessary, fix
+\[
+ 1/2<\alpha<\beta<18/31.
+\]
+We first establish a variation bound under an adjustable restriction on the zeros. The restriction will initially follow from the sample data, and we will improve it in finitely many steps.
+
+\subsection*{A variation bound in a zero-free half-plane}
+Suppose all nontrivial zeros satisfy $\Re\rho\le\theta$, where $1/2\le\theta\le\alpha$, and put
+\[
+ \lambda=\beta(3/2-\theta)>\beta(3/2-\beta)>1/2 .
+\]
+For $x$ large and $|h|\le x/2$ we claim
+\begin{align}
+ |H(x+h)-H(x)|+|B(x+h)-B(x)|
+    &\ll \sqrt x\left(1+ |h|x^{-\lambda}\log x\right),\label{varB}\\
+ |D(x+h)-D(x)|
+    &\ll \sqrt x\left((\log x)^{-1}+ |h|x^{-\lambda}\log x\right).
+ \label{varD}
+\end{align}
+Here $D,H,B$ are the discrepancies of Section~\ref{arith}. Use $Z=x^\beta$ and freeze the same cutoff $\chi(u/Z)$ of Section~\ref{small} for all arguments $s$ between $x$ and $x+h$. For $H$ the measure is $\dd\psi(u)-\dd u$ on $(0,\infty)$, where $\psi(u)=\sum_{m\le u}\vM(m)$. For $D$ it is $\dd W(u)$.
+
+In the piece with factor $1-\chi(u/Z)$ the constant part of $K$ cancels on subtraction. For the cosine part the discrete sum at either endpoint is $O(\sqrt x)$ for $H$ and $O(\sqrt x/\log x)$ for $D$. Indeed use Chebyshev through $\sqrt{\pi s}$, then Theorem~\ref{smallth} with frequency parameter $\pi s$ and any exponent strictly between $\beta$ and $18/31$. Its proof works for real parameters. Partial summation handles both the smooth endpoint and $1/\log u$. The continuous integrals cost $O(Z^2/x)$ by the first derivative estimate for $2\pi s/u$, using the bounded variation of the weights and taking a limit at zero for $H$. This is smaller than either claimed bound.
+
+Differentiate the remaining piece in $s$. The differentiated kernel is $(2\pi/u)\sin(2\pi s/u)$ and the tail converges absolutely. On a smooth dyadic block $u\asymp Q$ with $Q\ge Z/2$, put $V=\max(1,s/Q)$. The block of the derivative costs
+\begin{equation}\label{derblock}
+ \ll Q^{\theta-1}\sqrt V\log(2V).
+\end{equation}
+For clarity, the Mellin transform of this block on $\sigma+it$ is bounded, for fixed $\ell\ge 5$, by
+\[
+ C_\ell Q^{\sigma-1}V^{-1/2}(1+|t|/V)^{-\ell},
+ \qquad -3/2\le\sigma\le1 .
+\]
+For $s\ge Q$ use $u=Qe^w$. The phases $tw\pm2\pi s e^{-w}/Q$ have second derivative of magnitude comparable to $V$. The second derivative estimate for $|t|\le 20V$ and repeated integration by parts beyond it give the bound on supports $Q/2\le u\le 2Q$. For $s<Q$ the derivatives of the rescaled sine are bounded to every fixed order. These arguments do not use RH. For $H$ use the multiplier $-\zeta'/\zeta$ and subtract the residue at one using the continuous term. The sum over zeros costs \eqref{derblock} by the unit count. The integral at $\Re z=-1/2$ costs $O(Q^{-3/2}\sqrt V\log^2(2V))$, which is absorbed since $Q\gg x^\beta$. For $D$ use the unconditional identity \eqref{Wform} and integrate in $v$. The same bounds hold because $Q^{-v}\le1$, and the $u^{-1}$ correction is $O(1/Q)$ here.
+
+Summing \eqref{derblock} for $Q\le s$ gives $O(\sqrt x Z^{\theta-3/2}\log x)$. For $Q>s$ the sum is $O(x^{\theta-1})$, also within this bound. Integration over the increment proves \eqref{varD} and the assertion for $H$ in \eqref{varB}. To pass to $F$ take differences of finite Fourier sums in Section~\ref{arith} before letting their length increase. The difference series is absolutely convergent by the bound for $H$, since
+\[
+ \sum_{k\ge1} k^{-3/2}<\infty,\qquad
+ \sum_{k\ge1} (1+\log k)k^{-1/2-\lambda}<\infty .
+\]
+Here the increments are $kh$ at arguments $kx$. Use $B(x)=4F(x)-F(2x)$ to finish \eqref{varB}.
+
+\subsection*{Starting from the product samples}
+Suppose assertion 3 holds. Restoring the higher powers and using Stirling as above gives $B(n_j)=o(\sqrt{n_j}\log n_j)$. The Lipschitz bound for $f$ and $\sum_{m\le 8x}\vM(m)/m\ll\log x$ first give $B(x)\ll x^\alpha\log x$ by choosing a sample within $O(x^\alpha)$. Thus $\Re\rho\le\alpha$ by the Mellin argument of Section~\ref{arith}, without RH.
+
+Whenever $\Re\rho\le\theta$ is available, \eqref{varB} and the same choice of a nearby sample give $B(x)\ll x^{\theta'}\log x$ with
+\begin{equation}\label{update}
+ \theta'=\tfrac12+\max(0,\alpha-\beta(3/2-\theta)).
+\end{equation}
+Hence $\Re\rho\le\theta'$. Unless $\theta'=1/2$, the exponent decreases by
+\[
+ \theta-\theta'=(1-\beta)(\theta-1/2)+\beta-\alpha\ge\beta-\alpha>0 .
+\]
+After finitely many steps RH follows. Now $\lambda=\beta>\alpha$ in \eqref{varB}, so the interpolation error is $O(\sqrt x)=o(\sqrt x\log x)$. This proves \eqref{product} for all indices and therefore assertion 1. The converse follows from Section~\ref{arith}. This also proves the square and integer-comparison assertions of Theorem~\ref{products}.
+
+\subsection*{Starting from the coefficient samples}
+Suppose assertion 2 holds. Set $u_n=(-1)^nr_n$ and $v_n=(-1)^n\delta_n$. By Theorems~\ref{three} and \ref{prime}, unconditionally,
+\begin{align*}
+ u_n-u_{n-1}&=O(n^{-1/2}\log^2 n),\\
+ u_n-v_n/4&=-D(n/\pi)/(2\sqrt{\pi n})+O(n^{-1/14}\log n).
+\end{align*}
+Summing the first estimate from a sample gives $u_n\ll n^{\alpha-1/2}\log^2 n$. The exact recurrence
+\[
+ v_n-v_{n-1}=2(u_n+(-1)^n/4)/n
+\]
+then yields $v_n\ll n^{\alpha-1/2}\log^2 n$ and, for $|m-n|\ll n^\alpha$,
+\[
+ |v_n-v_m|\ll n^{2\alpha-3/2}\log^2 n=o(1).
+\]
+In particular $\Lambda_n\ll n^{\alpha-1/2}\log^2 n$. More generally a bound $\Lambda_n\ll n^{\theta-1/2}\log^j(2n)$ implies $\Re\rho\le\theta$. Indeed the interpolation series of \cite[Section~5]{mean} has coefficients $(-1)^n(\Lambda_n-\Lambda_{n-1})$ up to sign and basis functions $O_K(n^{-1-\Re z})$ on compact subsets of $\Re z>0$. It continues $\log(2\xi(1/2+z))/(z^2-1/4)$ to $\Re z>\theta-1/2$ by normal convergence. Exponentiation excludes zeros there. We may therefore start at $\theta=\alpha$.
+
+For a nearby sample $m$, the second formula for $u_n$ and \eqref{varD} now imply
+\[
+ |u_n-u_m|\ll (\log n)^{-1}+n^{\alpha-\lambda}\log n+o(1).
+\]
+Changing the square-root denominator costs $O(n^{2\alpha-3/2}\log^2 n)$ by the initial bounds for $u_m,v_m$. We get $u_n\ll n^{\theta'-1/2}\log n$ with \eqref{update}, hence $\Lambda_n\ll n^{\theta'-1/2}\log^2 n$ by the recurrence. Iteration gives RH exactly as before. With $\lambda=\beta$, the difference tends to zero and $u_m\to0$ at the samples. This proves assertion 1.
+
+Assertion 1 trivially implies assertion 2. Under RH, \eqref{simple} gives the sample equivalence for $S$. Finally the gaps for the stated powers are $O(n_j^{1-1/b})$, which gives the claimed range.
+\end{proof}
+
+\begin{corollary}\label{persistent}
+Under RH, for any fixed $\alpha<18/31$ and $|m-n|\ll n^\alpha$,
+\[
+ \left|(-1)^m r_m-(-1)^n r_n\right|\ll_\alpha 1/\log n,\qquad
+ \left|\frac{S(m)}{\sqrt m}-\frac{S(n)}{\sqrt n}\right|
+   \ll_\alpha \frac{(\log\log n)^2}{\log n}.
+\]
+The constants can also depend on the fixed gap multiplier.
+\end{corollary}
+\begin{proof}
+Under RH, $v_n=O(1/\log n)$ and $D(n/\pi)\ll\sqrt n\log n$ by \eqref{primeform} and \eqref{exp}. Indeed the zero sum is bounded by $O((\log n)^{-1}\sum_{0<\gamma\le n^{3/5}}m_\gamma/\gamma)=O(\log n)$ by the unit count. Apply \eqref{varD} at $\theta=1/2$ with $\max(1/2,\alpha)<\beta<18/31$ and then \eqref{simple}.
+\end{proof}
+For the strict range of Corollary~\ref{persistent}, a failure of fixed size persists in absolute value over intervals of length $n^\alpha$ for every fixed $\alpha<18/31$. The sampling theorem does not assert that any one of the sample sequences satisfies the limit.
+
+\section{Verification and scope}
+The accompanying \texttt{check.py} uses rational arithmetic for the consecutive rational kernel identities in Section~2. It gives upper bounds $0.763681$ and $0.182838$ for the finite and tail portions of \eqref{local27}. With the optional numerical flag it evaluates the original residue sums using 1120 decimal digits. Write $t_n=n(\delta_n+2\delta_{n-1}+\delta_{n-2})/4-1/4$. To compare the two sides of \eqref{primeform} let $U_n=(-1)^n(r_n-\delta_n/4)$ and $V_n=\Delta(2n)/(2\sqrt{\pi n})$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $r_n$ & $t_n$ & $U_n$ & $V_n$\\
+\midrule
+16 & $0.022664$ & $0.111751$ & $0.021553$ & $-0.090131$\\
+32 & $-0.021855$ & $0.003078$ & $-0.025529$ & $-0.020943$\\
+64 & $0.091042$ & $0.032544$ & $0.090609$ & $0.083783$\\
+65 & $-0.084216$ & $0.006078$ & $0.085057$ & $0.059704$\\
+127 & $-0.010389$ & $0.008806$ & $0.010298$ & $-0.012518$\\
+128 & $0.012023$ & $0.001760$ & $0.010908$ & $-0.038924$\\
+255 & $0.061692$ & $0.015548$ & $-0.061227$ & $-0.014579$\\
+256 & $-0.047192$ & $0.007861$ & $-0.047123$ & $-0.019684$\\
+511 & $0.035021$ & $0.007181$ & $-0.034988$ & $-0.063284$\\
+512 & $-0.048983$ & $-0.006702$ & $-0.049146$ & $-0.075592$\\
+1023 & $-0.008585$ & $0.003720$ & $0.008161$ & $0.021128$\\
+1024 & $0.017700$ & $0.004675$ & $0.017144$ & $0.024137$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the numerical estimate of $V_n$, sum the prime powers through $10^6$ and include the quadratic term beyond the cutoff using $\sum_{p,j}1/(jp^{2j})=\log\zeta(2)$. For the integral use Gauss--Legendre quadrature in $u=2n/x$, with dyadic panels near zero. This part uses floating-point arithmetic. At these indices the discrepancy between $U_n$ and $V_n$ can exceed either term in magnitude. The asymptotic error bound in \eqref{primeform} does not guarantee relative accuracy. These finite checks cannot certify a limit.
+
+\paragraph{Status.}
+This is an unrefereed preprint. The author posed the research questions. OpenAI Codex developed the arguments, drafted the manuscript, wrote the checks and assisted with the mathematical review. No formal verification or claim of priority is made.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Voros} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} \textbf{29} (2020), 452--469. Equation numbers follow \arxiv{1703.02844v3}.
+\bibitem{survey} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann hypothesis, \arxiv{2204.01036}.
+\bibitem{mean} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25522639}{Consecutive Voros coefficients and the Riemann zeros}, preprint, 2026, Sections 1--5 and 7.
+\bibitem{spectrum} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25511689}{Triangle products and the full positivity criterion of Voros}, preprint, 2026, Section 7.
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II, IX and XIV.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/}{Digital Library of Mathematical Functions}, Sections 5.5, 5.11 and 5.15.
+\bibitem{DHP} B. Durkan, C. Hughes and A. Pearce-Crump, Generalisations of the Landau--Gonek theorem and applications to mean values of zeta, \arxiv{2601.18025}, Theorem 5.
+\bibitem{LMFDB} D. Platt, \href{https://www.lmfdb.org/zeros/zeta/list?N=1&limit=15}{First ordinates of the Riemann zeta function}, LMFDB. See \href{https://www.lmfdb.org/zeros/zeta/Reliability}{completeness and precision} and \href{https://doi.org/10.1090/S0025-5718-2014-02884-6}{the computational method}.
+\bibitem{LWY} K. Liu, J. Wu and Z. Yang, A variant of the prime number theorem, \arxiv{2105.10844}.
+\bibitem{Adriazola} J. Adriazola, An arithmetic criterion for the Riemann hypothesis, \arxiv{2612.19682}, Introduction.
+\end{thebibliography}
+\end{document}

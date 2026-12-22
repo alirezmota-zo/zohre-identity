@@ -6,7 +6,7 @@
 
 ## Triangle products and the Riemann zeros
 
-Five AI-assisted preprints, 22 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
+Seven AI-assisted preprints, 22 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
 
 | Preprint | Scope | Zenodo |
 | --- | --- | --- |
@@ -15,12 +15,16 @@ Five AI-assisted preprints, 22 December 2026. These papers await independent rev
 | [The minimum of the Voros coefficients](papers/zero-spectrum/minimum/minimum.pdf) | The first coefficient is the unique minimum. An exact criterion recovers the supremum of the horizontal distances of the zeros from the critical line. A separate finite argument covers indices through $10^{59}$. | [10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) |
 | [Consecutive Voros coefficients and the Riemann zeros](papers/zero-spectrum/consecutive/voros.pdf) | A mean-square form of Voros’s second prediction under RH and a converse from series convergence. The pointwise limit remains open. | [10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) |
 | [Small values of rational Bernoulli products and the Riemann zeros](papers/zero-spectrum/bernoulli/bernoulli.pdf) | A typical exponent outside a set of finite reciprocal sum and a two-sided rational criterion for RH. | [10.5281/zenodo.25522672](https://doi.org/10.5281/zenodo.25522672) |
+| [Pointwise smoothing and dyadic moments of Voros coefficients](papers/zero-spectrum/smoothing/smoothing.pdf) | An unconditional three-term asymptotic, sharp dyadic moment bounds under RH and a sparse sampling theorem. Convergence of the original two-term average remains open. | [10.5281/zenodo.25544700](https://doi.org/10.5281/zenodo.25544700) |
+| [Limits of pair-correlation estimates for consecutive Voros coefficients](papers/zero-spectrum/limits/limits.pdf) | Two comparison spectra satisfy strong pair estimates while the scaled Voros error fails to tend to zero. A separate displacement theorem and a sufficient test identify the scope of the obstruction. The question for zeta remains open. | [10.5281/zenodo.25544734](https://doi.org/10.5281/zenodo.25544734) |
 
 [Sources and reproduction instructions](papers/zero-spectrum) · [Internal proof audit](papers/zero-spectrum/AUDIT.md) · [Integer certificate](papers/zero-spectrum/positivity.py) · [Second calculation](papers/zero-spectrum/crosscheck.py)
 
 [Minimum theorem audit](papers/zero-spectrum/minimum/AUDIT.md) · [Source and reproducible checks](papers/zero-spectrum/minimum)
 
 [Consecutive coefficients and audit](papers/zero-spectrum/consecutive) · [Bernoulli products and audit](papers/zero-spectrum/bernoulli)
+
+[Smoothing, sampling and audit](papers/zero-spectrum/smoothing) · [Pair-correlation limits and audit](papers/zero-spectrum/limits)
 
 ## The first two zeta zeros from twenty products
 

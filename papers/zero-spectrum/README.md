@@ -4,6 +4,18 @@ Ali Reza Motavalli · 22 December 2026 · Preprints v1
 
 The author posed the research question. OpenAI’s Codex developed the arguments, drafted the manuscripts, wrote code and assisted with the checks. These preprints have not been peer reviewed. None gives an independent proof of the Riemann hypothesis. The [audit of the first two papers](AUDIT.md) describes the reasoning checked, corrections made and remaining limitations.
 
+## Pointwise smoothing and dyadic moments of Voros coefficients
+
+[Paper](smoothing/smoothing.pdf) · [DOI 10.5281/zenodo.25544700](https://doi.org/10.5281/zenodo.25544700) · [LaTeX](smoothing/smoothing.tex) · [Audit](smoothing/AUDIT.md) · [Verification](smoothing/README.md)
+
+An unconditional three-term asymptotic, sharp dyadic moment bounds under RH and a sparse sampling theorem. Convergence of the original two-term average remains open.
+
+## Limits of pair-correlation estimates for consecutive Voros coefficients
+
+[Paper](limits/limits.pdf) · [DOI 10.5281/zenodo.25544734](https://doi.org/10.5281/zenodo.25544734) · [LaTeX](limits/limits.tex) · [Audit](limits/AUDIT.md) · [Verification](limits/README.md)
+
+Two comparison spectra satisfy strong pair estimates while the scaled Voros error fails to tend to zero. A separate displacement theorem and a sufficient test identify the scope of the obstruction. The question for zeta remains open.
+
 ## Consecutive Voros coefficients and the Riemann zeros
 
 [Paper](consecutive/voros.pdf) · [DOI 10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) · [LaTeX](consecutive/voros.tex) · [Audit](consecutive/AUDIT.md) · [Verification](consecutive/README.md)

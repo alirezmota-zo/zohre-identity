@@ -1,0 +1,2 @@
+First twelve ordinates within 0.001 and thirteenth above 59.
+Largest input rounding difference, rounded up to 9 decimals 0.000321478
