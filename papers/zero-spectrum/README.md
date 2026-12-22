@@ -4,6 +4,18 @@ Ali Reza Motavalli · 22 December 2026 · Preprints v1
 
 The author posed the research question. OpenAI’s Codex developed the arguments, drafted the manuscripts, wrote code and assisted with the checks. These preprints have not been peer reviewed. None gives an independent proof of the Riemann hypothesis. The [audit of the first two papers](AUDIT.md) describes the reasoning checked, corrections made and remaining limitations.
 
+## Consecutive Voros coefficients and the Riemann zeros
+
+[Paper](consecutive/voros.pdf) · [DOI 10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) · [LaTeX](consecutive/voros.tex) · [Audit](consecutive/AUDIT.md) · [Verification](consecutive/README.md)
+
+A mean-square version of the second prediction of Voros under RH, a converse from convergence of the weighted series, and local recovery of the extremal real part from consecutive differences. Pointwise convergence remains open.
+
+## Small values of rational Bernoulli products and the Riemann zeros
+
+[Paper](bernoulli/bernoulli.pdf) · [DOI 10.5281/zenodo.25522672](https://doi.org/10.5281/zenodo.25522672) · [LaTeX](bernoulli/bernoulli.tex) · [Audit](bernoulli/AUDIT.md) · [Verification](bernoulli/README.md)
+
+A typical exponent for the distance from one of rational Bernoulli products at square indices, with exceptions of finite reciprocal sum. A sparse criterion for RH requires both rational comparisons.
+
 ## The minimum of the Voros coefficients
 
 [Paper](minimum/minimum.pdf) · [DOI 10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) · [Audit](minimum/AUDIT.md) · [Verification](minimum/README.md)

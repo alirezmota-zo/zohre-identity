@@ -6,17 +6,21 @@
 
 ## Triangle products and the Riemann zeros
 
-Three AI-assisted preprints, 22 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
+Five AI-assisted preprints, 22 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
 
 | Preprint | Scope | Zenodo |
 | --- | --- | --- |
 | [Triangle products and the full positivity criterion of Voros](papers/zero-spectrum/spectrum.pdf) | A proposed proof of Voros’s all-index criterion, an unconditional positivity bound through coefficient index $10^{30}$ and recovery of zeros from exact rational data. | [10.5281/zenodo.25511689](https://doi.org/10.5281/zenodo.25511689) |
 | [When sparse triangle products fail to determine the zeta spectrum](papers/zero-spectrum/ambiguity.pdf) | A sharp sampling condition for a class of entire functions. The construction at the Riemann Xi function assumes RH. The abstract counterexample is unconditional. | [10.5281/zenodo.25511769](https://doi.org/10.5281/zenodo.25511769) |
 | [The minimum of the Voros coefficients](papers/zero-spectrum/minimum/minimum.pdf) | The first coefficient is the unique minimum. An exact criterion recovers the supremum of the horizontal distances of the zeros from the critical line. A separate finite argument covers indices through $10^{59}$. | [10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) |
+| [Consecutive Voros coefficients and the Riemann zeros](papers/zero-spectrum/consecutive/voros.pdf) | A mean-square form of Voros’s second prediction under RH and a converse from series convergence. The pointwise limit remains open. | [10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) |
+| [Small values of rational Bernoulli products and the Riemann zeros](papers/zero-spectrum/bernoulli/bernoulli.pdf) | A typical exponent outside a set of finite reciprocal sum and a two-sided rational criterion for RH. | [10.5281/zenodo.25522672](https://doi.org/10.5281/zenodo.25522672) |
 
 [Sources and reproduction instructions](papers/zero-spectrum) · [Internal proof audit](papers/zero-spectrum/AUDIT.md) · [Integer certificate](papers/zero-spectrum/positivity.py) · [Second calculation](papers/zero-spectrum/crosscheck.py)
 
 [Minimum theorem audit](papers/zero-spectrum/minimum/AUDIT.md) · [Source and reproducible checks](papers/zero-spectrum/minimum)
+
+[Consecutive coefficients and audit](papers/zero-spectrum/consecutive) · [Bernoulli products and audit](papers/zero-spectrum/bernoulli)
 
 ## The first two zeta zeros from twenty products
 

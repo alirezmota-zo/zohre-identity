@@ -1,0 +1,24 @@
+Fixed-point scale 2^480, 162 positive-series terms.
+Bounds on log(S) / (-log(P)), multiplied by 10^6 and rounded outward
+ m       n        lower        upper    P < S    S < 1/P
+ 2       4        -9968        -9967     True       True
+ 3       9         2389         2390     True       True
+ 4      16         -932         -931     True       True
+ 5      25          501          502     True       True
+ 6      36         -195         -194     True       True
+ 7      49         -147         -146     True       True
+ 8      64          274          275     True       True
+ 9      81           12           13     True       True
+10     100         -227         -226     True       True
+11     121          -73          -72     True       True
+12     144          157          158     True       True
+13     169          176          177     True       True
+14     196           12           13     True       True
+15     225         -148         -147     True       True
+16     256         -176         -175     True       True
+17     289          -76          -75     True       True
+18     324           64           65     True       True
+19     361          157          158     True       True
+20     400          161          162     True       True
+Direct rational product comparisons agree for m = 2, 3.
+Rational constants in the conditional margin checked.

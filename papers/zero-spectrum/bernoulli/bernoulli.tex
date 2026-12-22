@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Small values of rational Bernoulli products and the Riemann zeros},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Bernoulli numbers, finite differences, small values}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\DeclareMathSizes{10}{10}{7}{6}
+\raggedbottom
+\title{Small values of rational Bernoulli products\\and the Riemann zeros}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ordinary alternating binomial sum of the logarithms of completed zeta at positive even integers is the logarithm of a positive rational number $S_n$. How close is $S_n$ to one? Write $\theta$ for the supremum of the real parts of the nontrivial zeta zeros. We prove that there is a set $E$ with $\sum_{m\in E}1/m<\infty$ such that
+\[
+ \boxed{\displaystyle
+ \lim_{\substack{m\to\infty\\m\notin E}}
+ \frac{\log|S_{m^2}-1|}{\log m}=\theta-2.}
+\]
+For a fixed loss in the exponent we give a quantitative count of the exceptions, with a power saving when the supremum is attained. In the other case a determinant of averaged monomials isolates the contribution of a cluster of zeros without a spacing assumption. We deduce a criterion for the Riemann hypothesis using the reciprocal sum of the indices passing two rational comparisons.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann zeta function, Bernoulli numbers, finite differences, small values, zero density.\\
+\textbf{MSC 2020:} 11M26, 11B68, 30D35.
+
+\section{Products and small values}\label{sec:main}
+Write $t/(e^t-1)=\sum_{j\ge0}B_jt^j/j!$ near zero. For $n\ge2$ put
+\begin{equation}\label{products}
+ b_{k+1}=\frac{2^{2k+1}k!\,|B_{2k+2}|}{(2k)!},\qquad
+ S_n=\prod_{k=0}^n b_{k+1}^{(-1)^k\binom nk},\qquad
+ P_n=\prod_{k=0}^n(4k+3)^{(-1)^k\binom nk}.
+\end{equation}
+Both products are positive and rational. With $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$, Euler's formula \cite{D} gives
+\[
+ b_{k+1}=2(2k+1)(k+1)!\,\pi^{-2k-2}\zeta(2k+2)=2\pi^{-k-1}\xi(2k+2).
+\]
+Since an alternating binomial sum of order $n$ annihilates affine functions,
+\[
+ \log S_n=\sum_{k=0}^n(-1)^k\binom nk\log \xi(2k+2).
+\]
+Voros \cite[Section 3.1, Eqs.~(24)--(26)]{V} already uses finite differences of $\log(2\xi)$ at positive even arguments, with weights chosen for a discretization of the Keiper--Li coefficients. Here the weights are ordinary binomial coefficients. We study the frequency of unusually small values of this particular difference.
+
+Throughout, $\rho=\beta+i\gamma$ runs over the nontrivial zeros of $\zeta$, with both signs of the ordinate and with multiplicity unless specified. Set $\theta=\sup_\rho\beta$. The functional equation gives $1/2\le\theta\le1$ and identifies $\theta=1/2$ with the Riemann hypothesis (RH). All logarithms of positive numbers are natural.
+
+\begin{theorem}\label{typical}
+For $m\ge2$ let $D_m$ denote either $|\log S_{m^2}|$ or $|S_{m^2}-1|$. Then
+\begin{equation}\label{mainbounds}
+ D_m\ll\frac{m^{\theta-2}}{\log m},\qquad
+ \#\{2\le m\le X:D_m<m^{\theta-2-\eps}\}
+ \ll_\eps X\exp\big(-(\log X)^\eta\big)
+\end{equation}
+for some $\eta>0$ and every fixed $\eps>0$. If a zero has real part $\theta$, the count is $O_\eps(X^{1-c_\eps})$ for some $c_\eps>0$. There is a single set $E$ of finite reciprocal sum such that for both choices
+\[
+ \lim_{\substack{m\to\infty\\m\notin E}}\frac{\log D_m}{\log m}=\theta-2.
+\]
+\end{theorem}
+
+\begin{theorem}\label{criteria}
+Define
+\[
+ \mathcal T=\{m\ge2:P_{m^2}< S_{m^2}<P_{m^2}^{-1}\}.
+\]
+The following statements are equivalent.
+\begin{enumerate}
+\item RH holds.
+\item Every sufficiently large integer belongs to $\mathcal T$.
+\item $\displaystyle\sum_{m\in\mathcal T}1/m=\infty$.
+\item For some fixed $A>0$ and arbitrarily large $X$, at least $X/(\log X)^A$ members of $\mathcal T$ lie in $[X,2X)$.
+\item $P_{m^2}<S_{m^2}$ for every sufficiently large $m$.
+\end{enumerate}
+\end{theorem}
+
+The last assertion requires eventual success. In contrast, (3) and (4) allow sparse success but require both comparisons. For example, the single lower comparison holds automatically whenever $S_{m^2}\ge1$, however large the positive logarithm. Our count of small absolute values cannot be applied to that comparison alone. Section~\ref{sec:criteria} proves the distinction using oscillation. We use classical results on zeta and no all-height theorem placing the zeros on the critical line. These equivalences give no independent arithmetic proof of any sufficient condition.
+
+\section{From rational products to a holomorphic function}
+For integers $r\ge1$ and real $h>0$ define
+\[
+ I_r(h)=\int_0^\infty e^{-ht}(1-e^{-t})^r\frac{\dd t}{t}.
+\]
+Frullani's formula for $\log(k+h)$ gives $\sum_{k=0}^r(-1)^k\binom rk\log(k+h)=-I_r(h)$. For the factorial in $b_{k+1}$ take one difference first, using $\log((k+1)!)-\log((k+2)!)=-\log(k+2)$. Expanding $\log\zeta(2k+2)$ by its absolutely convergent Euler product now yields
+\begin{equation}\label{exact}
+ -\log P_n=I_n(3/4),\qquad
+ \log S_n=\sum_{d=p^j}\frac{(1-d^{-2})^n}{j d^2}-I_n(1/2)+I_{n-1}(2).
+\end{equation}
+Here $p$ ranges over primes and $j\ge1$. For fixed $h>0$ we have
+\begin{equation}\label{iasymp}
+ I_n(h)\sim \Gamma(h)\frac{n^{-h}}{\log n}.
+\end{equation}
+Indeed, for $t\le(\log n)/2$ reserve one factor $1-e^{-t}\le t$ and bound the remaining power by $e^{-(n-1)/\sqrt n}$. On the rest set $q=ne^{-t}$. After multiplication by $n^h\log n$, the integrand on $(0,\sqrt n]$ is
+$q^{h-1}(1-q/n)^n\log n/\log(n/q)$, bounded by $2q^{h-1}e^{-q}$ and converging pointwise to $q^{h-1}e^{-q}$.
+
+Put $a=\pi/4$, $g(z)=e^{2z}\exp(-e^{2z})$ and define a signed measure on the real line by
+\[
+ \dd W(u)=\sum_{d=p^j}\frac{\delta_{\log d}(\dd u)}{j}
+       -\mathbf1_{u\ge\log 2}\frac{e^u}{u}\dd u,\qquad
+ V(z)=\int_{\R} g(z-u)\dd W(u).
+\]
+Here $\delta_y$ is a unit point mass at $y$. The measure $e^{-u}\dd |W|(u)$ has bounded mass on unit intervals by comparison with a sum of $1/d$ over integers. On closed substrips of $|\Im z|<a$, the functions $e^{-z}g(z)$ and $e^{-z}g'(z)$ decay exponentially at both ends. Consequently $V$ is holomorphic there, with $|V(z)|+|V'(z)|\ll e^{\Re z}$ on each such substrip. As $\Re z\to-\infty$, the support of $W$ gives $V(z)=O(e^{2\Re z})$.
+
+\begin{lemma}\label{comparison}
+For integers $m\to\infty$,
+\[
+ V(\log m)=m^2\log S_{m^2}+O(m^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Write $n=m^2$. Setting $t=2\log y$ expresses $I_n(1/2)$ as the integral of $(1-y^{-2})^n/(y^2\log y)$ over $y>1$. The part below $2$ is $O((3/4)^{n-1})$ by retaining a single factor to cancel the singularity. In this integral over $y\ge2$ and in the prime power sum, replace $(1-y^{-2})^n$ by $e^{-n/y^2}$. The difference in modulus is $O(n y^{-4}e^{-n/y^2})$ since $-\log(1-v)-v=O(v^2)$ for $0\le v\le1/4$. Both the integral and the sum over integers of $y^{-6}e^{-n/y^2}$ on this range are $O(m^{-5})$, by scaling $y=mv$ and bounding the sum by the integral plus twice the maximum of the unimodal function. The replacements therefore cost $O(m^{-3})$. The last term of \eqref{exact} is $O(m^{-4})$ by \eqref{iasymp}. The resulting expression is exactly $m^{-2}V(\log m)$.
+\end{proof}
+
+\section{The explicit formula}\label{sec:formula}
+Write
+\[
+ G(s)=\tfrac12\Gamma(1-s/2),\qquad
+ M(s)=-\frac{\zeta'}{\zeta}(s)-\frac{2^{1-s}}{s-1}.
+\]
+The pole at one cancels. We use the classical functional equation and order-one Hadamard product of $\xi$ \cite{T}, together with Stirling's formula \cite{D}. There are no real nontrivial zeros, as follows from the alternating eta series.
+
+\begin{lemma}\label{formula}
+For $x=\Re z\ge1$ and $|\Im z|\le a/2$,
+\begin{equation}\label{zero}
+ V(z)=-\sum_\rho\int_0^1 G(\rho-v)e^{(\rho-v)z}\dd v+O(1).
+\end{equation}
+The series converges absolutely and locally uniformly, and the error is holomorphic in the interior.
+\end{lemma}
+
+\begin{proof}
+For $0\le v\le1$ let $F_v=g*(u e^{-vu}\dd W)$, using additive convolution. The substitution $q=e^{2y}$ gives $\int_{\R}e^{-sy}g(y)\dd y=G(s)$ for $\Re s<2$. On $\Re s=3/2$, absolute convergence gives
+\[
+ \int_{\R}e^{-sy}F_v(y)\dd y=G(s)M(s+v).
+\]
+Indeed the atomic terms of the transformed measure contribute $\sum_{p,j}(\log p)p^{-j(s+v)}$, and the continuous part contributes $-\int_{\log 2}^\infty e^{-(s+v-1)u}\dd u$. Fourier inversion on this line gives the inverse integral with factor $e^{sz}$. Stirling decay permits holomorphic continuation into the strip.
+
+Here are details for shifting to $\Re s=-1/2-v$. At $w_0=3+it$ the real part of $\xi'/\xi$ is $O(\log(2+|t|))$ by Stirling and Euler convergence. From the logarithmic derivative of the canonical product we obtain
+\begin{equation}\label{localcount}
+ \sum_\rho\frac{1}{1+(t-\gamma)^2}\ll\log(2+|t|).
+\end{equation}
+Indeed the terms $\Re(1/\rho)$ have finite sum by order one, and $\Re(1/(w_0-\rho))\asymp (1+(t-\gamma)^2)^{-1}$. In the strip $-1/2\le\Re w\le3$, subtract the logarithmic derivative at $w_0$ from the one at $w$ of the same height. The terms with $|t-\gamma|>1$ cost $O(\log(2+|t|))$ by \eqref{localcount}. In each unit height interval there are $O(\log(2+|t|))$ nearby ordinates, so one can choose horizontal edges tending to both infinities a distance $\gg1/\log(2+|t|)$ from them. Thus on these edges $M(w)=O(\log^2(2+|t|))$, after removal of the elementary and gamma factors. The same bound holds on $\Re w=-1/2$ by horizontal separation and compactness at bounded heights.
+
+Take $w=s+v$. No pole of $G$ is crossed. The residues at $\rho-v$ have negative multiplicities, so the shift gives
+\[
+ F_v(z)=-\sum_\rho G(\rho-v)e^{(\rho-v)z}+O(e^{-(1/2+v)x}).
+\]
+The bound is uniform in $v$ because $G$ contributes $e^{-a|\Im s|}$ times at most a fixed polynomial, while $e^{sz}$ costs at most $e^{a|\Im s|/2}$ in the imaginary direction. This also gives absolute summability by \eqref{localcount}. Finally $\int_0^1F_v(z)\dd v=V(z)-g*(e^{-u}\dd W)(z)$. The last convolution is bounded by the unit interval mass estimate and the decay of $g$, proving \eqref{zero}.
+\end{proof}
+
+On the real axis, $\int_0^1 e^{-vx}\dd v\le1/x$. Summing the Stirling majorant in \eqref{zero} gives $V(x)\ll e^{\theta x}/x$ for $x\ge1$. Lemma~\ref{comparison} proves the upper bound of \eqref{mainbounds} for the logarithm. Since $\theta\le1$, it also gives $S_{m^2}\to1$, and the same bound for the difference from one.
+
+\section{A determinant for the averaged zero terms}\label{sec:det}
+When the supremum is attained, a compactness argument in Section~\ref{sec:attain} will suffice. For now suppose $\theta>1/2$ and fix $1/2<\sigma<\theta$. Ingham's zero density theorem \cite{I} gives, for some $0<p<1$,
+\begin{equation}\label{density}
+ \#\{\rho:\beta\ge\sigma,\ |\gamma|\le T\}\ll_\sigma (1+T)^p.
+\end{equation}
+Indeed, at any $\sigma'$ strictly between $1/2$ and $\min(\sigma,3/4)$ the estimate is $O(T^{3(1-\sigma')/(2-\sigma')}\log^5 T)$ for $T\ge2$, with exponent strictly below one.
+
+For large real $x$, use the distinct nodes in
+\[
+ \mathcal Z_x=\{\rho:\beta\ge\sigma,\ |\gamma|\le10x\}.
+\]
+An operator killing $e^{\rho z}$ need not kill the integral in \eqref{zero}. At the point $x$, the polynomial $P$ in a differential operator $P(\partial_z)$ acts on that integral through the functional
+\[
+ L_w(P)=x\int_0^1e^{-xv}\frac{G(w-v)}{G(w)}P(w-v)\dd v.
+\]
+For an ordered list $\lambda=(\lambda_1,\ldots,\lambda_d)$ of distinct nodes from $\mathcal Z_x$, put $\Delta(\lambda)=\prod_{i<j}(\lambda_j-\lambda_i)$. The indeterminate of each polynomial is denoted by $s$.
+
+\begin{lemma}\label{det}
+Uniformly over these lists,
+\begin{equation}\label{detbound}
+ \frac{\det\big(L_{\lambda_i}(s^{j-1})\big)_{i,j=1}^d}{\Delta(\lambda)}
+     =1+O(x^{p-1}\log^2 x).
+\end{equation}
+For columns with increasing exponents from $0,\ldots,d$ with any one omitted, the normalized determinant has modulus at most $(Cx)^d$. Empty determinants and products are one.
+\end{lemma}
+\begin{proof}
+Each quotient is jointly holomorphic for $0<\Re\lambda_i<3/2$, including all diagonals. In fact each row depends holomorphically on its node, and antisymmetry gives vanishing on each diagonal. Division by one difference is holomorphic by a Taylor expansion in that difference. The quotient still vanishes on every remaining diagonal away from the ones already removed, hence everywhere on it by continuity. Iterate this division.
+
+Apply the maximum modulus principle to the first quotient minus one, and separately to each of the other quotients. For any one of these functions move the nodes in turn, each once, to a circle of radius in $[1/10,1/5]$ around its original position. Choose the radius at distance at least $c/\log x$ from all current distances to the other nodes. This is possible for a sufficiently small fixed $c>0$, since only $O(\log x)$ nodes can constrain the choice by \eqref{localcount}, even after the previous moves. Each closed disk stays in the holomorphy strip. Choose a point on its circle where the modulus does not decrease. Each later move also separates its node from all those moved earlier. Thus the final nodes $w_i$ are mutually separated by at least $c/\log x$. Moreover,
+\[
+ \max_i\sum_{j\ne i}|w_i-w_j|^{-1}\ll\log^2 x.
+\]
+For ordinate differences at most two use the separation and the unit interval count. For larger differences sum $O((\log x)/h)$ over integer differences $h$ rounded down, up to $21x$.
+
+By multilinearity, the first quotient at the moved nodes is the integral over $[0,1]^d$, against $\prod_i x e^{-xv_i}\dd v_i$, of
+\[
+ A(v)=\prod_i\frac{G(w_i-v_i)}{G(w_i)}
+       \prod_{i<j}\left(1-\frac{v_j-v_i}{w_j-w_i}\right).
+\]
+The logarithmic derivative of $G$ on the segments is $O(\log x)$ by Stirling and compactness. Thus the gamma ratios differ from one by at most $e^{C v_i\log x}-1$. Expanding products in absolute values, with $\sum_{i<j}(v_i+v_j)/|w_i-w_j|\ll(\log^2 x)\sum_i v_i$, gives
+\[
+ |A(v)-1|\le\exp\left(C\log^2 x\sum_i v_i\right)-1.
+\]
+Integration bounds this error by
+\[
+ (1-C\log^2 x/x)^{-d}-(1-e^{-x})^d\ll x^{p-1}\log^2 x,
+\]
+using $d\ll x^p$. The missing mass is at most $de^{-x}$. This proves \eqref{detbound} by the choice of moves.
+
+Omitting exponent $k$ from $0,\ldots,d$ inserts the elementary symmetric polynomial of degree $d-k$ in the $w_i-v_i$ into the integrand. To see this, adjoin the row $(1,y,\ldots,y^d)$ to the ordinary power matrix on those arguments and compare coefficients of $y^k$ in its Vandermonde product. The extra factor is bounded by $(Cx)^d$, and the integral of $|A(v)|$ is bounded. Enlarging $C$ gives the other assertions.
+\end{proof}
+
+\section{A lower bound near every large real point}\label{sec:local}
+Continue to suppose $\theta>1/2$. Define
+\[
+ \Phi(x)=\max_\rho\{\beta x-a|\gamma|\},\qquad
+ N=x^p\log x,\qquad u=N/x .
+\]
+A maximum exists by the height penalty and discreteness. Comparison with every fixed zero gives $\Phi(x)/x\to\theta$. Thus a maximizing zero $\rho_0=\beta_0+i\gamma_0$ satisfies $\beta_0\to\theta$ and $|\gamma_0|=o(x)$.
+
+\begin{proposition}\label{disks}
+For some constant $C$ and all sufficiently large $x$,
+\begin{equation}\label{bounds}
+ \max_{|z-x|\le u}|V(z)|\ge e^{\Phi(x)-CN},\qquad
+ \max_{|z-x|\le10u}|V(z)|\le e^{\Phi(x)+CN}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $|z-x|\le1/10$ truncate \eqref{zero} to obtain
+\begin{equation}\label{trunc}
+ V(z)=-\sum_{\rho\in\mathcal Z_x} h_\rho\int_0^1G(\rho-v)e^{(\rho-v)z}\dd v+E_x(z),
+ \qquad |E_x(z)|\ll e^{\sigma x},
+\end{equation}
+where $h_\rho$ denotes multiplicity. The terms with $\beta<\sigma$ satisfy this error bound by absolute summation. For $|\gamma|>10x$, the exponential $e^{x-(a-1/10)|\gamma|}$ absorbs all polynomial factors by \eqref{localcount}. On the smaller disk of radius $10u$, every retained term before multiplicity is at most $(1+x)^C\exp(\Phi(x)+100xu)$ by Stirling. Since $\Phi(x)/x\to\theta>\sigma$ and $xu=N$, this proves the upper estimate.
+
+The disk of radius one around $\rho_0$ contains $O(\log x)$ zeros. Use disjoint annuli with outer radii $x^{-1},x^{-3},x^{-5},\ldots$, each with inner radius equal to the next outer radius. Taking more annuli than zeros, we find an $r$ with
+\[
+ e^{-C\log^2 x}\le r\le x^{-3},\qquad
+ r<|\rho-\rho_0|\le x^2r\quad\text{containing no zero}.
+\]
+All zeros within distance $r$ belong to $\mathcal Z_x$ for large $x$. Call this cluster $\mathcal C$ and list the distinct nodes of $\mathcal Z_x\setminus\mathcal C$ as $\lambda_1,\ldots,\lambda_d$. Define
+\[
+ P(s)=\frac1{\Delta(\lambda)}
+ \det\begin{pmatrix}
+ L_{\lambda_1}(1)& L_{\lambda_1}(s)&\cdots&L_{\lambda_1}(s^d)\\
+ \vdots&\vdots&&\vdots\\
+ L_{\lambda_d}(1)& L_{\lambda_d}(s)&\cdots&L_{\lambda_d}(s^d)\\
+ 1&s&\cdots&s^d
+ \end{pmatrix}.
+\]
+For $d=0$ take $P=1$. Every coefficient is bounded by $(Cx)^d$ by Lemma~\ref{det}, and $L_{\lambda_i}(P)=0$ by repeated rows. For $\rho\in\mathcal C$, apply \eqref{detbound} with $\rho$ appended to the list to get
+\begin{equation}\label{prod}
+ L_\rho(P)=(1+o(1))\prod_i(\rho-\lambda_i)
+          =(1+o(1))\prod_i(\rho_0-\lambda_i).
+\end{equation}
+Indeed each factor in the second comparison changes relatively by at most $x^{-2}$, and $d\ll x^p$. The final product has modulus at least $\exp(-C\log^3 x)$, since only $O(\log x)$ factors have modulus below one and each exceeds $x^2 r$. All errors are uniform across the cluster.
+
+Freeze the coefficients at this $x$ and apply $P(\partial_z)$ at $z=x$ to \eqref{trunc}. By Cauchy's estimate on the radius $1/10$ disk,
+\[
+ P(\partial_z)V(x)=-\frac1x\sum_{\rho\in\mathcal C}
+ h_\rho e^{\rho x}G(\rho)L_\rho(P)+O(\exp(\sigma x+CN)).
+\]
+Here $(d+1)(Cx)^d d!\,10^d\le e^{CN}$. Apart from the positive multiplicities, all terms equal one fixed nonzero complex number times $1+o(1)$ by \eqref{prod}, $xr\le x^{-2}$ and the bound $G'/G=O(\log x)$ near $\rho_0$. Stirling and compactness give
+$|e^{\rho_0x}G(\rho_0)|\ge\exp(\Phi(x)-C\log x)$. Consequently the cluster contributes at least $\exp(\Phi(x)-CN)$ in modulus, with the factor $1/x$ included. The error is negligible because $N=o(x)$ and $\theta>\sigma$. A second Cauchy estimate, now on the radius $u$ disk, costs at most $(d+1)(Cx)^d d!\,u^{-d}\le e^{C'N}$. This proves the lower estimate after enlargement of the constant.
+\end{proof}
+
+\section{When a zero reaches the supremum}\label{sec:attain}
+In this section suppose some zero has $\beta=\theta$, allowing $\theta=1/2$. Use the normalized function
+\[
+ U(z)=z e^{-\theta z}V(z).
+\]
+On $\Re z\ge1$, $|\Im z|\le a/2$, it is bounded by \eqref{zero}, summing the Stirling majorant and using $\int_0^1 e^{-v\Re z}\dd v\le1/\Re z$.
+
+\begin{proposition}\label{compact}
+For each fixed $0<u<a/20$ there is a $c_u>0$ such that
+$\max_{|z-x|\le u}|U(z)|\ge c_u$ for every sufficiently large real $x$.
+\end{proposition}
+\begin{proof}
+Along any sequence $x\to\infty$, a diagonal extraction gives simultaneous limits $e^{i\gamma x}\to q_\gamma$, with $|q_\gamma|=1$, for all ordinates. On this subsequence, locally uniformly on $|\Im z|<a/2$,
+\begin{equation}\label{compactlimit}
+ U(x+z)\longrightarrow -\sum_{\beta=\theta}q_\gamma G(\rho)e^{i\gamma z}.
+\end{equation}
+Indeed, for fixed $\rho$ and $w=x+z$, the expression $w\int_0^1 e^{-vw}G(\rho-v)\dd v$ tends to $G(\rho)$ after setting $t=xv$. The remaining factor $e^{(\rho-\theta)w}$ tends to zero for $\beta<\theta$. A summable bound on compact sets follows from the same Stirling estimate, uniformly in $x$ sufficiently large, and the normalized remainder in \eqref{zero} tends to zero.
+
+Choose one attained ordinate $\gamma_0$. Average the limit on the real interval $[-T,T]$ after multiplication by $e^{-i\gamma_0 t}$. Absolute convergence allows termwise passage to the limit $T\to\infty$, giving $-h_{\rho_0}q_{\gamma_0}G(\rho_0)\ne0$, where $\rho_0=\theta+i\gamma_0$. Hence the analytic limit cannot vanish on a disk. A sequence of disk maxima tending to zero would contradict this conclusion.
+\end{proof}
+
+\section{Counting small values at logarithms of integers}\label{sec:count}
+\begin{lemma}\label{count}
+Suppose $f$ is holomorphic on a neighborhood of $|z-x|\le10u$ with $x$ real and $u>0$, has modulus at most one there, and $|f(z_*)|\ge e^{-H}$ at some $|z_*-x|\le u$, where $H\ge1$. Among real points of $[x-u,x+u]$ separated by at least $1/J$, the number $K$ satisfying $|f(t)|\le e^{-Y}$, for $Y>0$, obeys
+\[
+ K\ll H+Ju\exp(-cY/H)
+\]
+with absolute constants.
+\end{lemma}
+\begin{proof}
+Use coordinates centered at $z_*$. By Jensen's formula on the radius $8u$ disk, at most $H/\log 2$ zeros $\alpha$ lie in the closed radius $4u$ disk, counted with multiplicity. Divide $f(z_*+w)$ by the factors
+\[
+ \frac{8u(w-\alpha)}{64u^2-\bar\alpha w}
+\]
+for those zeros. The quotient has modulus at most one on the larger disk by the maximum principle and modulus at least $e^{-H}$ at zero. Its negative log modulus is nonnegative harmonic for $|w|<4u$. Harnack's inequality bounds it by $3H$ for $|w|\le2u$. Each removed factor there has modulus at least $|w-\alpha|/(10u)$, so
+\begin{equation}\label{cost}
+ -\log|f(t)|\le3H+\sum_\alpha\log\frac{10u}{|t-z_*-\alpha|}.
+\end{equation}
+
+If $K\le 4H$, there is nothing to prove. Otherwise discard a closest qualifying point to each of the listed zeros, leaving $K'\ge K/2$ points. For any one zero their distances from it, in increasing order, are at least $j/(2J)$ for $1\le j\le K'$. Indeed a disk of radius $r$ contains at most $1+2Jr$ separated points on the line, and a closest point was discarded. Each zero therefore costs at most
+\[
+ \sum_{j=1}^{K'}\log(20Ju/j)\le K'\log(20eJu/K').
+\]
+Since $K\le1+2Ju$ and $K>4$, summing \eqref{cost} gives $Y\le CH\log(C'Ju/K')$ with absolute constants. Solving for $K'$ proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{typical}]
+It suffices to take $0<\eps<1/4$ since the exceptional sets decrease with $\eps$. Start with $D_m=|\log S_{m^2}|$. At every exceptional point $t=\log m$, Lemma~\ref{comparison} gives
+\begin{equation}\label{hit}
+ |V(t)|\ll e^{(\theta-\eps)t}.
+\end{equation}
+In $M\le m<2M$ the logarithms have spacing at least $1/(2M)$. Put $y=\log M$.
+
+If $\theta$ is unattained, then $\theta>1/2$. At each center $x\in[y,y+\log2]$ use $u=x^{p-1}\log x$, $N=xu$ as in Proposition~\ref{disks}. Normalize $f=e^{-\Phi(x)-CN}V$ there. Lemma~\ref{count} applies with $H=2CN$, increasing $C$ if necessary. By \eqref{hit} and $\Phi(x)/x\to\theta$, take $Y=\eps x/2$ for large $y$. All radii are comparable to $y^{p-1}\log y$, so $O(y^{1-p}/\log y)$ intervals suffice to cover the block in the logarithmic variable. Taking $J=2M$ and summing gives a count
+\[
+ \ll_\eps y+M\exp\left(-c_\eps y^{1-p}/\log y\right).
+\]
+If $\theta$ is attained, fix $u=a/40$ and divide $U$ by a fixed upper bound on the larger disks. Proposition~\ref{compact} gives a fixed $H$, and \eqref{hit} permits the same $Y$ since $t e^{-\eps t}\ll e^{-3\eps t/4}$. A bounded number of intervals now gives $O_\eps(M^{1-c_\eps})$ exceptions for a suitable $0<c_\eps<1$.
+
+Sum these bounds over dyadic blocks intersecting $\sqrt X<m\le X$ and bound the rest trivially, reducing $c_\eps$ if necessary. Any $0<\eta<1-p$ works in the first case, and $\eta=1/2$ works in the second. Since $S_{m^2}\to1$, the two choices of $D_m$ are within a factor two of one another for large $m$, including simultaneous zeros. Using $\eps/2$ proves the count for the other choice.
+
+For each $\eps>0$ the exceptional set has finite reciprocal sum by dyadic summation of \eqref{mainbounds}. For $\eps_r=1/(r+5)$, $r\ge1$, take a tail of the union of the two exceptional sets of reciprocal sum below $2^{-r}$. Let $E$ be the union of these tails together with all simultaneous zeros, which already belong to every exceptional set before truncation. Outside $E$ every fixed lower bound applies eventually. The upper bound proved after Lemma~\ref{formula} gives the asserted limit.
+\end{proof}
+
+\section{The rational comparisons}\label{sec:criteria}
+\subsection{A strict margin on RH}
+Assume RH in this subsection. From \eqref{zero}, rescaling the integral as in \eqref{compactlimit} and using the absolute majorant,
+\[
+ \limsup_{x\to\infty}x e^{-x/2}|V(x)|\le\sum_\rho |G(\rho)|
+ \le 2\Gamma(11/4)\sum_\rho\gamma^{-2}.
+\]
+The last step follows by twice applying the gamma recurrence to $\Gamma(3/4-i\gamma/2)$ and bounding the shifted gamma by its real integral majorant.
+
+For an elementary bound on the sum, pair the zeros of the even entire function $\xi(1/2+z)$ in its Hadamard product. The exponential factor is constant by evenness and order one. Under RH all pairs are $\pm i\gamma$, so
+\[
+ \frac{\pi}{3}=\frac{\xi(2)}{\xi(1)}
+ =\prod_{\gamma>0}\left(1+\frac{2}{\gamma^2+1/4}\right).
+\]
+Consequently $2\sum_{\gamma>0}(\gamma^2+1/4)^{-1}\le\pi/3-1<1/21$ by $\pi<22/7$. Each $\gamma^2+1/4>42$, so $\sum_{\gamma>0}\gamma^{-2}<1/41$. By Lemma~\ref{comparison} and \eqref{iasymp},
+\begin{align*}
+ \limsup_{m\to\infty}m^{3/2}\log m\,|\log S_{m^2}|
+ &\le \frac{4\Gamma(11/4)}{41}<\frac{\Gamma(3/4)}{2}\\
+ &=\lim_{m\to\infty}m^{3/2}\log m\,(-\log P_{m^2}).
+\end{align*}
+This proves both strict comparisons eventually.
+
+\subsection{Sparse and one-sided conditions}
+If RH fails, choose $0<\eps<\theta-1/2$. Each sufficiently large member of $\mathcal T$ satisfies
+\[
+ |\log S_{m^2}|<I_{m^2}(3/4)\ll m^{-3/2}/\log m<m^{\theta-2-\eps}.
+\]
+Thus Theorem~\ref{typical} rules out both (3) and (4) of Theorem~\ref{criteria}. Together with the strict margin, this proves the equivalence of (1)--(4).
+
+For the remaining assertion we give the oscillation argument. Suppose $\theta>1/2$ and fix $1/2<d<\theta$. For each sign $\delta=\pm1$ there exist arbitrarily large $x$ with $\delta V(x)>e^{dx}$. Indeed, otherwise $B(x)=e^{dx}-\delta V(x)$ would be nonnegative on a tail $x\ge x_0>0$. Its Laplace integral on that tail converges for real $s>1$ by the growth estimate for $V$.
+
+For $1<\Re s<2$ the bilateral transform of $V$, divided by $G(s)$, is
+\[
+ L(s)=\log\zeta(s)-\int_{\log 2}^\infty e^{-(s-1)u}\frac{\dd u}{u},
+ \qquad L'(s)=-M(s)
+\]
+by absolute convergence. Hence it continues along the real interval $(d,2)$, since $M$ is regular there. The contribution from $x<x_0$ to the transform of $V$ is holomorphic for $\Re s<2$ by decay at $-\infty$. Thus the tail transform of $B$ continues along $(d,2)$ as well.
+
+For clarity, the abscissa of convergence of a nonnegative Laplace integral cannot be a regular point if finite. Otherwise expand the transform at a real point just to its right, in powers of the displacement to the left, with radius extending across the abscissa by regularity. The coefficients are the integrals of $x^k e^{-sx}B(x)/k!$ at the center $s$, by differentiation under the integral. Monotone convergence then gives convergence at a real point left of the abscissa, a contradiction. Here the abscissa is at most one, so it must be at most $d$. The integral would therefore give a holomorphic continuation of $L$ to $d<\Re s<2$ by restoring the elementary term and the omitted left integral and dividing by the nonvanishing $G$. This contradicts $L'=-M$ by the identity theorem for meromorphic functions, since a zero with $\beta>d$ gives a pole.
+
+Choose $m$ nearest to $e^x$. As $V'(y)=O(e^y)$ on the real line, $V(\log m)=V(x)+O(1)$. By Lemma~\ref{comparison} the resulting positive and negative excursions of $m^2\log S_{m^2}$ each exceed $m^d/2$ in modulus infinitely often. This dominates $m^2 I_{m^2}(3/4)\ll m^{1/2}/\log m$. In particular both $S_{m^2}<P_{m^2}$ and $S_{m^2}>P_{m^2}^{-1}$ occur infinitely often if RH fails. This proves (5) equivalent to (1), completing Theorem~\ref{criteria}. It also shows why infinitely many one-sided successes alone would give no zero exclusion.
+
+\newpage
+\section{Finite checks and scope}
+The accompanying \texttt{check.py} verifies both comparisons for $2\le m\le20$ using only integer and rational arithmetic. It computes $B_{2j}$ from the defining series, without any information on zeta zeros. For a positive rational $r$, write $r=2^e q$ with $1\le q\le2$. Both $\log q$ and $\log 2$ are enclosed by the series
+\[
+ \log q=2\sum_{k=0}^\infty\frac{z^{2k+1}}{2k+1},
+ \qquad z=\frac{q-1}{q+1}\in[0,1/3].
+\]
+After $K$ terms the remainder is at most $(9/4)3^{-2K-1}$. The script takes $K=162$ and rounds outward in units of $2^{-480}$. It propagates the intervals with the signed binomial coefficients and also compares the full rational products directly for $m=2,3$. Define $Q_m=10^6\log S_{m^2}/(-\log P_{m^2})$. Both comparisons hold exactly when $|Q_m|<10^6$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$m$ & $m^2$ & Interval for $Q_m$ & $m$ & $m^2$ & Interval for $Q_m$\\
+\midrule
+2 & 4 & $[-9968,-9967]$ & 12 & 144 & $[157,158]$\\
+3 & 9 & $[2389,2390]$ & 13 & 169 & $[176,177]$\\
+4 & 16 & $[-932,-931]$ & 14 & 196 & $[12,13]$\\
+5 & 25 & $[501,502]$ & 15 & 225 & $[-148,-147]$\\
+6 & 36 & $[-195,-194]$ & 16 & 256 & $[-176,-175]$\\
+7 & 49 & $[-147,-146]$ & 17 & 289 & $[-76,-75]$\\
+8 & 64 & $[274,275]$ & 18 & 324 & $[64,65]$\\
+9 & 81 & $[12,13]$ & 19 & 361 & $[157,158]$\\
+10 & 100 & $[-227,-226]$ & 20 & 400 & $[161,162]$\\
+11 & 121 & $[-73,-72]$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The record in \texttt{check.txt} concerns only these finite tests and the rational constants in the strict margin. The control of exceptional sets in Theorem~\ref{typical} is analytic and does not use the computation.
+
+\paragraph{Status.}
+This is a research preprint, version 1. The author posed the research question. \mbox{OpenAI Codex} developed the arguments, wrote the manuscript and code, and assisted with the checks. The proposed contributions are the quantitative small-value estimate, the treatment of close zeros in the averaged determinant and the sparse two-sided criterion. Priority has not been established. The analytic proofs have not been formally verified, and the manuscript has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{V} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann Hypothesis, \arxiv{2204.01036}, Section 3.
+\bibitem{D} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.6.E2}{Eq.~25.6.2} (Euler's formula) and \href{https://dlmf.nist.gov/5.11}{Section 5.11} (Stirling estimates).
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
+\bibitem{I} A. E. Ingham, \href{https://doi.org/10.1093/qmath/os-11.1.201}{On the estimation of $N(\sigma,T)$}, \emph{Quart. J. Math. Oxford Ser.} \textbf{11} (1940), 201--202. See also S. Chourasiya and A. Simoni\v c, An explicit form of Ingham's zero density estimate, \arxiv{2507.15184}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+Exact checks passed for 32896 weights and Legendre coefficients,
+and 512 finite interpolation identities.
+Numerical checks using 316 decimal digits
+n   n(V_n(M)-log n-c)     r_n       synthetic log(n)*tail/C
+ 32    0.2253960022  -0.02185490855    0.9386092878
+ 64    0.2372797127   0.09104217599    0.9387626776
+128    0.2434778547    0.0120231201    0.9059582472
+256    0.2466734408   -0.0471916001    0.9789351933
+Numerical sanity checks passed. The synthetic spectrum is illustrative.

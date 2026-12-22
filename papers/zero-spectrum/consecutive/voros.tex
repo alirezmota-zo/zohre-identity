@@ -1,0 +1,863 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Consecutive Voros coefficients and the Riemann zeros},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Voros coefficients, mean square, Legendre polynomials, sparse sampling}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\V}{\mathcal V}
+\title{Consecutive Voros coefficients and the Riemann zeros}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Voros observed that averaging two consecutive errors in his discretisation of the Keiper--Li coefficients gives a trend close to $1/(4n)$. We prove a mean-square form of this prediction and determine the leading constant in the tail.
+
+Write $\delta_n=\Lambda_n-\log n-(\gamma_{\rm E}-1-\log\pi)/2$ and $r_n=n(\delta_n+\delta_{n-1})/2-1/4$. The series $\sum_{n\ge2}r_n^2/n$ converges if and only if the Riemann hypothesis holds. Under that hypothesis,
+\[
+\boxed{\displaystyle
+ \lim_{N\to\infty}(\log N)\sum_{n\ge N}\frac{r_n^2}{n}
+ =\frac14\sum_\gamma\frac{m_\gamma^2\gamma^2}{(\gamma^2+1/4)^2}.}
+\]
+The sum uses both signs of each distinct zero ordinate $\gamma$, with multiplicity $m_\gamma$. We turn consecutive sums into odd Legendre coefficients and compare their squared tail with a boundary integral.
+
+Consecutive differences give other information. In every interval of fixed relative width, their growth recovers the supremum of the horizontal displacements of the zeros. Sampling at fixed integer powers preserves the exponent. We also give a truncated expansion over the zeros with an absolute error tending to zero.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann zeta function, Voros coefficients, mean square, Legendre polynomials, sparse sampling.\\
+\textbf{MSC 2020:} 11M26, 11M06, 42C10, 30E05.
+
+\section{What two consecutive coefficients measure}
+Numerical data for the discretised coefficients of Voros show a rapidly oscillating error. How much of the error survives averaging over two indices? Voros plotted the resulting sequence after multiplying by $n$ and suggested a limiting value of $1/4$ \cite[Fig.~7 and Eq.~(88)]{Voros}. We study both the size of the remaining fluctuations and the information lost in this average.
+
+\subsection{The coefficients}
+Use natural logarithms and write
+\begin{equation}\label{xi}
+ X(w)=w(w-1)\pi^{-w/2}\Gamma(w/2)\zeta(w)=2\xi(w),
+ \qquad F(z)=X(1/2+z).
+\end{equation}
+The function $F$ is even, entire of order one, and $F(1/2)=1$. Write $\rho=\beta+i\gamma$ for the nontrivial zeros of $\zeta$, and put $\lambda=\rho-1/2$. There is no real zero of $F$ by the alternating eta series on $(0,1)$, Euler positivity to the right and reflection. The paired product and the classical zero count are used in the form
+\[
+ F(z)=F(0)\prod_{\Ima\lambda>0}(1-z^2/\lambda^2),
+ \qquad \#\{0<\gamma\le T\}=O(T\log(2T))\quad(T\ge1).
+\]
+Both use multiplicity \cite{Titch}. For each $j\ge1$ put $a_j=2j-1/2$ and define
+\begin{equation}\label{residues}
+ g_n(z)=\prod_{j=1}^n\frac{z+a_j}{z-a_j},\qquad
+ \V_n(U)=\sum_{j=1}^n U(a_j)\Res_{z=a_j}g_n(z),\qquad
+ \Lambda_n=\V_n(J),\quad J(z)=\frac{\log F(z)}{z^2-1/4}.
+\end{equation}
+At the nodes take real logarithms. We put $g_0=1$ and $\Lambda_0=0$. Translating the variable in \cite[Eqs.~(29), (35)--(36)]{Voros} gives \eqref{residues}. For instance $\Lambda_1=(3/2)\log(\pi/3)$. We work throughout with this discretisation.
+
+\subsection{An average and its squared tail}
+Write $\gamma_{\rm E}$ for Euler's constant. Set
+\begin{equation}\label{remainders}
+ c=\frac{\gamma_{\rm E}-1-\log\pi}2,\qquad
+ \delta_n=\Lambda_n-\log n-c\quad(n\ge1),\qquad
+ r_n=\frac n2(\delta_n+\delta_{n-1})-\frac14\quad(n\ge2).
+\end{equation}
+\begin{theorem}[Consecutive averages]\label{avg}
+The Riemann hypothesis (RH) is equivalent to $\sum_{n\ge2} r_n^2/n<\infty$. Under RH, with distinct signed ordinates and multiplicities $m_\gamma$,
+\begin{equation}\label{tail}
+ \lim_{N\to\infty}(\log N)\sum_{n\ge N}\frac{r_n^2}{n}
+ =\frac14\sum_\gamma\frac{m_\gamma^2\gamma^2}{(\gamma^2+1/4)^2}.
+\end{equation}
+In particular, under RH,
+\begin{equation}\label{dyadic}
+ \frac1N\sum_{N\le n<2N}r_n^2=o(1/\log N).
+\end{equation}
+\end{theorem}
+Under RH, for each fixed $\varepsilon>0$, the number of indices in this interval with $|r_n|>\varepsilon$ is $o_\varepsilon(N/\log N)$. Exceptional indices remain possible. We leave pointwise convergence of $r_n$ to zero undecided.
+
+Voros obtained the basic asymptotic alternative \cite[Section~3]{Voros}. An earlier preprint \cite[Sections 7--9]{spectrum} studied the logarithmic mean square of $(\log n)\delta_n$ and the recovery of zeros from rational products associated with a right triangle. The cancellation in \eqref{remainders} requires estimates on a finer scale. Our first step is to remove a model with a known $1/n$ correction. The remaining consecutive sums are the Legendre coefficients of a function whose mass near zero we can compute.
+
+In the other direction, taking differences retains the rapidly alternating component. Write $\Theta=\sup_\rho(\beta-1/2)$. Theorems~\ref{local-recovery} and~\ref{energy-growth} recover $\Theta$ through local samples and through an ordinary limit of quadratic sums. The appendix addresses the lack of uniformity in the ordinate in a fixed-zero expansion \cite[p.~10]{survey}. None of these arguments supplies an independent proof of RH.
+
+\section{The smooth contribution at order \texorpdfstring{$1/n$}{1/n}}
+Define
+\[
+ M(z)=\frac{\log(z+2)-1-\log(2\pi)}{2(z+2)},\qquad
+ G(z)=J(z)-M(z),\qquad e_n=\V_n(G),\quad e_0=0.
+\]
+\begin{lemma}\label{smooth}
+Without any zero-location hypothesis,
+\begin{equation}\label{model}
+ \V_n(M)=\log n+c+\frac1{4n}+O(n^{-2}\log n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We sharpen the model estimate of \cite[Section 5]{spectrum}. Put $h(t)=g_n(-t)$ and $A=2\sum_{j\le n}a_j=2n^2+n$. Partial fractions give $\V_n(1/(z+t))=1-h(t)$. For $w=z+2$ use
+\[
+ \frac{\log(w/2)}w=\int_0^\infty
+ \left(\frac1{w+y}-\frac2{(2+y)w}\right)\frac{\dd y}{y}
+\]
+at each node. Thus
+\begin{equation}\label{integral}
+ 2\V_n(M)=(-1-\log\pi)(1-h(2))+
+ \int_2^\infty\left(1-h(t)-\frac2t(1-h(2))\right)\frac{\dd t}{t-2}.
+\end{equation}
+We replace $h(t)$ by $e^{-A/t}$ everywhere, including at $2$. We give the error estimates since the coarser error $O(n^{-1/2})$ would obscure the term we need.
+
+On $[2,4]$ the product from $j=3$ onwards is $O(n^{-2})$, by
+$\log|(a_j-t)/(a_j+t)|\le-2t/a_j$. Its logarithmic derivative is $O(\log n)$. Differentiating the first two factors separately gives $|h|+|h'|\ll n^{-2}\log n$ there. The integrand is $(1-h(2))/t-(h(t)-h(2))/(t-2)$. Thus the cost on this interval is $O(n^{-2}\log n)$. The replacement is exponentially small here, including its derivative.
+
+Above 4 the $h(2)$ correction has integrable weight $2/(t(t-2))$. On $[4,\sqrt n]$ retain $j>\lceil\sqrt n\rceil$ to bound $|h(t)|$ by $(2/\sqrt n)^t$ for large $n$. Its integral against $\dd t/(t-2)$ is $O(n^{-2})$. The last $\lceil n/2\rceil$ factors give bounds $e^{-t/2}$ on $[\sqrt n,n/2]$ and $e^{-n/4}$ on $[n/2,2n]$, using $\log |(t-a)/(t+a)|\le-2\min(t/a,a/t)$. On $[2n,n^{3/2}]$ we have $0\le h(t)\le e^{-A/t}$. These ranges give exponentially small errors in $\sqrt n$.
+
+For $t\ge n^{3/2}$, expansion of the logarithm gives $0\le-\log h(t)-A/t\ll n^4/t^3$. Retaining the exponential factor bounds the integrated error by a constant times
+\[
+ n^4\int_0^\infty e^{-A/t}t^{-4}\dd t=2n^4/A^3=O(n^{-2}).
+\]
+Put $B=A/2$. Substituting $v=2/t$ in the replacement integral gives
+\[
+ \int_0^1\frac{1-e^{-Bv}}v\dd v+
+ \int_0^1\frac{e^{-B}-e^{-Bv}}{1-v}\dd v
+ =\log B+\gamma_{\rm E}+O(B^{-1}).
+\]
+Use the exponential integral identity \cite[Section 6.2]{DLMF} in the first integral. In the second, split at $1/2$ and use the mean value theorem on the upper half. Since $\tfrac12\log B=\log n+1/(4n)+O(n^{-2})$, \eqref{integral} proves the claim.
+\end{proof}
+The correction in \eqref{model} gives
+\begin{equation}\label{er}
+ r_n=\frac n2(e_n+e_{n-1})+O(\log n/n),
+\end{equation}
+since the average of $1/(4n)$ and $1/(4(n-1))$ differs from $1/(4n)$ by $O(n^{-2})$.
+
+
+\section{From boundary poles to a tail integral}
+Assume RH in this section and the next. Sums over $\gamma$ use distinct signed ordinates. The half-plane $\Re z>0$ admits the real-ray branch of $\log F$. Put
+\[
+H(z)=zG(z),\qquad q(z)=z/(z^2-1/4).
+\]
+At $z=1/2$ use $F(1/2)=1$ to remove the apparent pole before differentiating or taking bounds. 
+\begin{lemma}[Local bounds]\label{unit}
+For $k\in\Z$ and $0<u\le2$ we have
+\begin{equation}\label{tail3}
+\begin{aligned}\int_k^{k+1}|H(u+it)|^2\dd t&\ll\frac{\log^2(2+|k|)}{1+k^2},\\
+H'(u+it)&=
+\sum_{|t-\gamma|<1}\frac{m_\gamma q(i\gamma)}{u+i(t-\gamma)}+B_u(t),
+\quad\sup_u\|B_u\|_2<\infty .\end{aligned}
+\end{equation}
+
+\end{lemma}
+\begin{proof} The paired product for $F$ at $2+it$ gives $\sum_\gamma m_\gamma/(1+(t-\gamma)^2)\ll\log(2+|t|)$ on taking the real part of $F'/F$ and using Stirling and the absolute Euler series. In particular $\sum_\gamma m_\gamma^2|q(i\gamma)|^2$ converges by summing the squared bound over unit intervals with weight $(1+k^2)^{-1}$. Subtracting logarithmic derivatives at $u+it$ and $2+it$ gives the sum of local simple poles with residues $m_\gamma$, plus $O(\log(2+|t|))$. Indeed the difference of each distant term is bounded by a constant times $m_\gamma/(1+(t-\gamma)^2)$. Horizontal integration of each local pole costs $O(1+|\log|t-\gamma||)$ per occurrence for almost every $t$. On a unit interval the sum of these terms has $L^2$ norm $O(\log(2+|k|))$ by the same counting bound.
+
+At $z=2+it$ the difference $\log F(z)-\tfrac12(z+2)(\log(z+2)-1-\log(2\pi))$ is $O(\log(2+|t|))$ by Stirling. The derivative of the subtracted main term is also $O(\log(2+|t|))$ on the horizontal segment. Multiplication by $q(z)$ and replacement of $q(z)$ by $z/(z+2)^2$ on the smooth main term gives the first bound of \eqref{tail3}, since the two rational factors differ by $O(|t|^{-2})$ at large height. In
+\[
+H'=qF'/F+q'\log F-(zM)'
+\]
+the last two terms are $O(\log(2+|k|)/(1+|k|))$ in local $L^2$ norm at large height. In each local pole term the difference quotient for replacing $q(z)$ by $q(i\gamma)$ costs $O(|t|^{-2})$. These errors are square summable over the unit intervals. Compact heights are treated by removing the singularity at $1/2$ and locally factoring out each zero on the boundary. In a neighbourhood of $i\gamma$ the local factorisation $F(z)=(z-i\gamma)^{m_\gamma}F_\gamma(z)$, $F_\gamma(i\gamma)\ne0$, leaves at most a logarithm in the remainder.
+\end{proof}
+\subsection{The Laplace transform}
+
+Stirling gives $H(z)\ll\log(2+|z|)/|z|$ for $\Re z\ge2$. Hence by the half-plane $H^2$ representation, with Fourier kernel $e^{-ity}$,
+\[
+ H(z)=\int_0^\infty g(y)e^{-zy}\,dy,\qquad
+ g\in L^2(0,\infty),\qquad
+ \int_{\mathbb R}(1+|t|)^{2a}|\widehat g(t)|^2dt<\infty
+ \quad(0<a<1/2).
+\]
+Here $g$ is extended by zero to negative arguments. To see the representation, let $g_u$ be the inverse Fourier transform of $H(u+i\,\cdot)$. In distributions $\partial_u g_u=-yg_u$ by the Cauchy--Riemann equations, with differentiation on interior substrips justified by Cauchy's formula and the uniform $L^2$ bound. Thus inverse transformation on vertical lines gives $e^{-uy}g(y)$ with $e^{uy}g_u$ independent of $u$ locally in $y$. Conjugation symmetry makes $g$ real. The uniform $L^2$ bound as $u\to\infty$ forces support in $[0,\infty)$, and monotone convergence as $u\downarrow0$ gives $g\in L^2$. The weighted bound follows from the first part of \eqref{tail3} and strong $L^2$ convergence.
+
+\subsection{Extracting the contribution from the zeros}
+By Plancherel, as $u\downarrow0$,
+\begin{equation}\label{tail4}
+2u\int_0^\infty y^2|g(y)|^2e^{-2uy}\,dy
+=\frac u\pi\int_{\mathbb R}|H'(u+it)|^2\,dt
+\longrightarrow C:=\sum_\gamma m_\gamma^2|q(i\gamma)|^2 .
+\end{equation}
+The error $B_u$ vanishes in the scaled norm. By the triangle inequality in $L^2$ applied to the local poles, each unit interval contributes $O(\log^2(2+|k|)/(1+k^2))$ uniformly, since $u\int_{\mathbb R}(u^2+t^2)^{-1}dt=\pi$. This permits truncating to finitely many zeros first. Distinct poles then concentrate on disjoint small neighbourhoods, so cross terms vanish. Coincident ordinates are grouped before squaring. No simplicity or minimum spacing is assumed.
+
+For completeness, write $A_0(Y)=\int_0^Y y^2|g(y)|^2dy$. For each $v>0$, taking $2u=v/Y$ in \eqref{tail4} shows that the Laplace transform of $dA_0(Yt)/Y$ at $v$ tends to $C/v$. Weight these measures by $e^{-t}$ and push forward by $x=e^{-t}$ to $[0,1]$. Their moments tend to $C/(k+1)$, the moments of $C\,dx$. Polynomial approximation and the absence of atoms at the endpoints of $[e^{-1},1]$ give $A_0(Y)/Y\to C$ by integrating $1/x$ there. Integration by parts now gives
+\begin{equation}\label{tail5}
+Y\int_Y^\infty |g(y)|^2dy=-\frac{A_0(Y)}Y+2Y\int_Y^\infty\frac{A_0(y)}{y^3}\dd y\longrightarrow C .
+\end{equation}
+
+\section{The Legendre expansion of the averaged errors}
+Write $\mathsf P_l$ for the Legendre polynomial of degree $l$ normalised to one at $1$.
+
+Set $f(t)=t^{-1/2}g(-\log t)$ on $(0,1)$. The polynomials $\psi_n(t)=\sqrt{4n-1}\,\mathsf P_{2n-1}(t)$, $n\ge1$, form an orthonormal basis there, by odd extension and Legendre completeness. The moment $\langle f,t^{2j-1}\rangle=H(a_j)$ follows by substitution. 
+\begin{lemma}[Exact coefficients]
+\begin{equation}\label{tail6}
+b_n:=\langle f,\psi_n\rangle=\frac{\sqrt{4n-1}}2(e_n+e_{n-1}). 
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rational function
+\[
+\int_0^1 t^{z-1/2}\mathsf P_{2n-1}(t)\,dt
+=\frac{\prod_{j<n}(z-a_j)}{\prod_{j\le n}(z+a_j)}
+\]
+has the indicated possible poles by expansion, the displayed zeros by orthogonality and leading behaviour $1/z$ at positive infinity by $\mathsf P_{2n-1}(1)=1$. Substituting $-z$ into the right side gives $-(g_n(z)+g_{n-1}(z))/(2z)$. Its negative residues at $a_j$ are the coefficients of $t^{2j-1}$ in $\mathsf P_{2n-1}$. Multiply each by $H(a_j)=a_j G(a_j)$ and sum to obtain \eqref{tail6}.
+
+\end{proof}
+\begin{lemma}[Projection tail] Denote by $L_N$ the orthogonal projection onto $\psi_n$ for $n<N$ and by $T_N=I-L_N$ its complement. Then
+\begin{equation}\label{tail7}
+\lim_{N\to\infty}(\log N)\|T_N f\|_2^2=C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We compare the projection error with the mass of $f$ near zero. By substitution,
+\[
+ \|\mathbf 1_{(0,r)}f\|_2^2=\int_{\log(1/r)}^\infty |g(y)|^2\dd y
+ =\frac{C+o(1)}{\log(1/r)}
+ \qquad (r\downarrow0).
+\]
+
+
+Put $\mathcal D(v)=\int_0^1(1-t^2)|v'(t)|^2\dd t$ and $\kappa_n=2n(2n-1)$. The Legendre equation \cite[Section~18.8]{DLMF} and integration by parts give
+\[
+ \int_0^1(1-t^2)v'(t)\psi_n'(t)\dd t=\kappa_n\langle v,\psi_n\rangle
+\]
+for smooth real $v$ with $v(0)=0$. The weight vanishes at one. In particular the derivatives $\psi_n'$ are orthogonal for this weight and have squared norms $\kappa_n$. By Bessel's inequality,
+\begin{equation}\label{dir}
+ \kappa_N\|T_Nv\|_2^2\le \sum_{n\ge N}\kappa_n|\langle v,\psi_n\rangle|^2
+ \le\mathcal D(v).
+\end{equation}
+Conversely, if $u$ lies in the range of $L_N$ then $\mathcal D(u)\le4N^2\|u\|_2^2$ and $u(0)=0$. Hence $|u(t)|^2\le2t\mathcal D(u)$ for $t\le1/2$, by Cauchy--Schwarz. Integration up to $r\le1/2$ gives $\|\mathbf1_{(0,r)}u\|_2\le2Nr\|u\|_2$. Thus
+\[
+ \|T_N f\|_2\ge\|\mathbf1_{(0,r)}f\|_2-2Nr\|f\|_2.
+\]
+Taking $r=N^{-1-\eta}$ for fixed $0<\eta<1$ gives lower limit at least $C/(1+\eta)$ in \eqref{tail7}.
+
+For the opposite bound put $r=N^{-1+\eta}$, $B=N^{\eta/2}$, and let $g_B$ denote Fourier truncation of $g$ to $[-B,B]$. Choose a smooth cutoff $0\le\chi\le1$ equal to zero up to 1 and one from 2 on. Take $v(t)=\chi(t/r)t^{-1/2}g_B(-\log t)$. By the weighted Fourier bound and differentiation,
+\[
+\|f-v\|_2\le\|\mathbf 1_{(0,2r)}f\|_2+O(B^{-a}),\qquad
+\|v'\|_2\ll r^{-1}(1+B)\|g\|_2 .
+\]
+The last estimate uses $\|g_B'\|_2\le B\|g\|_2$. Thus \eqref{dir} gives $\|T_Nv\|_2\le\kappa_N^{-1/2}\|v'\|_2\ll N^{-\eta/2}$. Using \eqref{tail5}, the upper limit in \eqref{tail7} is at most $C/(1-\eta)$. Let $\eta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of the forward part of Theorem~\ref{avg}]
+By \eqref{er} and \eqref{tail6},
+\[
+\frac{r_n}{\sqrt n}=\sqrt{\frac n{4n-1}}\,b_n+O(\log n/n^{3/2}).
+\]
+The squared tail of the error is $O(\log^2 N/N^2)$, and $n/(4n-1)=1/4+O(1/n)$. This proves the limit $C/4$ in \eqref{tail} by \eqref{tail7} and Cauchy--Schwarz. Subtract the tails at $N$ and $2N$ to obtain the dyadic conclusion \eqref{dyadic}, since $n/N<2$ on this interval.
+\end{proof}
+
+\section{The converse by finite interpolation}
+\begin{proof}[Proof of the converse in Theorem~\ref{avg}]
+
+Without assuming RH, suppose that $\sum_{n\ge2}r_n^2/n<\infty$. This and \eqref{er} imply $\sum_{n\ge2}n(e_n+e_{n-1})^2<\infty$. Alternating telescoping followed by Cauchy--Schwarz gives $e_n=O(\sqrt{\log(2n)})$. Equation~\eqref{model} now gives $\Lambda_n=O(\log(2n))$.
+
+The interpolation formula \eqref{interp} on $\Re s>3/4$ is independent of this growth bound. We recall the argument of \cite[Section~6]{minimum}. Put $J(z)=\log F(z)/(z^2-1/4)$ on $\Re z>1/2$, $p_n=(-1)^ng_n$, $v_n=(-1)^n\Lambda_n$ including $v_0=0$, $A_n(s)=\prod_{j<n}(a_j-s)/(a_j+s)$ and $K_n(s)=A_n(s)/(s+a_n)$. The finite telescoping identity is
+\[
+\frac{1-A_{N+1}(s)p_N(z)}{s-z}
+=\sum_{n=1}^N K_n(s)(p_n(z)+p_{n-1}(z)).
+\]
+Integrate against $J(z)\,dz/(2\pi i)$ upwards at $\Re z=3/4$ for $\Re s>3/4$. The pairs on the right decay as $O_n(1/|z|)$ and $J(z)=O(\log |z|/|z|)$ at infinity to the right. After splitting the left side, the term with kernel $1/(s-z)$ gives $J(s)$ by clockwise closure. The right side gives the residue sum with a minus sign. On the line $|p_N(z)|\le |p_N(3/4)|\ll N^{3/4}$, whereas $A_{N+1}(s)=O_s(N^{-\Re s})$ by expanding the log modulus of the tail product. The residual integral is $O_s(N^{3/4-\Re s})$ because $|J(z)/(s-z)|$ is integrable. Hence
+\begin{equation}\label{interp}
+J(s)=-\sum_{n\ge1}(v_n+v_{n-1})K_n(s).
+\end{equation}
+The product estimate is locally uniform, so $K_n(s)=O_K(n^{-1-\Re s})$ on compact subsets $K$ of $\Re s>0$. The logarithmic coefficient bound continues the right side holomorphically there. Calling the continuation $\widetilde J$, the identity theorem gives $F(s)=\exp((s^2-1/4)\widetilde J(s))$ throughout that half-plane. Evenness then proves RH.
+
+\end{proof}
+\section{Recovery in every fixed multiplicative interval}
+
+Let $\lambda=\rho-1/2$ range over the zeros of $F$, with both signs of
+the ordinate. Write
+\[
+ \Theta=\sup_{\lambda}\Rea\lambda=\sup_{\lambda}|\Rea\lambda|,
+ \qquad P_n=\Lambda_n+\Lambda_{n+1},\qquad
+ D_n=\Lambda_n-\Lambda_{n+1}.
+\]
+Thus $0\le\Theta\le1/2$ and RH is equivalent to $\Theta=0$.
+The classical part of \cite[Section~6]{minimum} gives
+\begin{equation}\label{local-pairs}
+  1/16<P_n\ll\log(2n),\qquad |D_n|\le n^\Theta P_n
+  \qquad(n\ge1).
+\end{equation}
+We use no arithmetic input from the minimum theorem there. The global
+limit superior in \cite[Section~7]{minimum} leaves open how often a large
+ratio must occur. We will isolate a single pole of a logarithmic
+derivative with a test concentrated on the prescribed interval.
+
+\begin{theorem}\label{local-recovery}
+Fix $0<A<B<\infty$ and write $I_Y=[AY,BY]\cap\mathbb N$ and
+$\log^+ x=\log\max(1,x)$ for $x\ge0$. Then
+\begin{align*}
+ \lim_{Y\to\infty}
+ \frac{\log\bigl(1+Y^{-1}\sum_{n\in I_Y}|D_n|\bigr)}{\log Y}
+ &=\Theta,\\
+ \lim_{Y\to\infty}\max_{n\in I_Y}
+ \frac{\log^+(|D_n|/P_n)}{\log n}&=\Theta .
+\end{align*}
+If $\Theta>0$, then for each $0<b<\Theta$ and $\varepsilon>0$,
+all sufficiently large $Y$ satisfy
+\[
+ \#\{n\in I_Y:\ |D_n|>n^bP_n\}\ge Y^{1-\varepsilon}.
+\]
+\end{theorem}
+
+The upper bounds and the case $\Theta=0$ follow from
+\eqref{local-pairs}. Suppose $\Theta>0$. The key step is to show that
+for every $d>0$ and $0<b<\Theta$,
+\begin{equation}\label{local-target}
+ \sum_{|\log n-T|\le d}\frac{|D_n|}{n}>e^{bT}
+ \qquad\text{for all sufficiently large real }T .
+\end{equation}
+
+\subsection{From interpolation to a pole}
+
+Put $d_n=(-1)^nD_n$ and define
+\[
+ \mathcal L(s)=\sum_{n\ge1}\frac{d_n}{n^{1+s}},\quad
+ \mathcal C(s)=\frac{\Gamma(3/4+s/2)}{\Gamma(3/4-s/2)},\quad
+ \mathcal B(s)=\tfrac12(s^2-1/4)\mathcal C(s).
+\]
+The series converges absolutely for $\Rea s>\Theta$. Separating
+the first term of \eqref{interp} gives, for $3/4<\Rea s<1$,
+\[
+ J(s)=\Lambda_1 K_1(s)-\sum_{n\ge1}d_nK_{n+1}(s).
+\]
+Consequently
+\begin{equation}\label{local-logder}
+  (\mathcal B\mathcal L)'(s)=-F'(s)/F(s)+U'(s),
+\end{equation}
+where
+\[
+ U(s)=(s^2-1/4)\left\{\Lambda_1 K_1(s)
+  -\sum_{n\ge1}d_n\left(K_{n+1}(s)-
+     \frac{\mathcal C(s)}{2n^{1+s}}\right)\right\}.
+\]
+Both $U$ and $U'$ are holomorphic with polynomial growth on closed
+substrips of $0<\Rea s<1$. Indeed, for $n\ge10(1+|s|)^2$,
+\[
+ K_{n+1}(s)=\frac{\mathcal C(s)}2
+ \frac{\Gamma(n+3/4-s/2)}{\Gamma(n+7/4+s/2)}
+ =\frac{\mathcal C(s)}{2n^{1+s}}
+ \left(1+O\left(\frac{(1+|s|)^2}{n}\right)\right).
+\]
+Integrate $\psi=\Gamma'/\Gamma=\log n+O((1+|s|)/n)$ along
+the segment joining the two arguments, using Stirling's formula
+\cite[\S5.11]{DLMF}. The resulting error series converges normally
+by $|d_n|\ll n^{1/2}\log(2n)$ and
+$|\mathcal C(s)|\ll(1+|s|)^{\Rea s}$. For smaller $n$ use
+$|K_{n+1}(s)|\le1/a_{n+1}$, which follows factor by factor.
+This proves the bound for $U$, and Cauchy's estimate on a slightly
+larger substrip gives the derivative bound. Equation \eqref{local-logder}
+continues the derivative meromorphically, with no choice of a logarithm
+across zeros.
+
+Fix $0<h<r<b$ with $h<1/4$ and put $c_0=7/8$. For the moment take any zero
+$\lambda=\alpha+i\gamma$ with $\alpha>b$. Form the product over
+\emph{distinct} zero locations
+\[
+ Z(s)=\prod_{\substack{F(\mu)=0,\ \Rea\mu\ge h\\\mu\ne\lambda}}
+ (1-s/\mu),\qquad R(s)=\Gamma(3/4+s/2)^{-2},\qquad
+ \mathcal H(s)=Z(s)R(s).
+\]
+Ingham's density estimate \cite{density} gives, for $V\ge2$,
+\[
+ \#\{\mu:\ F(\mu)=0,\ \Rea\mu\ge h,\ |\Ima\mu|\le V\}
+ \ll_h V^{3(1/2-h)/(3/2-h)}\log^5 V\ll_h V^\nu
+\]
+for any fixed $3(1/2-h)/(3/2-h)<\nu<1$. Thus the product converges
+absolutely on compact sets, $Z(\lambda)\ne0$, and
+\[
+ \log |Z(s)|\le\sum_{\substack{\Rea\mu\ge h\\\mu\ne\lambda}}
+ \log(1+|s|/|\mu|)
+ \ll_h (1+|s|)^\nu .
+\]
+For the last inequality, partial summation bounds the sum for
+$|s|\ge1$ by a constant times
+$\int_0^\infty v^{\nu-1}|s|/(v+|s|)\dd v$.
+
+On $r\le\Rea s\le c_0$, the product
+$\mathcal H(\mathcal B\mathcal L)'$ now has only the simple pole
+at $\lambda$, with residue $-m_\lambda\mathcal H(\lambda)$, where
+$m_\lambda$ is its multiplicity as a zero of $F$. Outside a fixed
+small disc about $\lambda$ its modulus is bounded by
+\begin{equation}\label{local-hbound}
+ \exp\bigl(\tfrac{\pi}{2}|\Ima s|+O((1+|s|)^\nu)\bigr).
+\end{equation}
+In fact the genus-one Hadamard product gives $F'/F$ as a constant
+plus $\sum_\mu(1/(s-\mu)+1/\mu)$ with multiplicities. For
+$|\mu|\le2(1+|s|)$ a small denominator is cancelled by its own
+factor of $Z$ since all zeros with $\Rea\mu<h$ are at distance at
+least $r-h$. The same product bound applies after deleting a factor.
+The remaining distant summands are $O(|s|/|\mu|^2)$.
+The full count $O(V\log(2V))$ up to height $V\ge1$ thus gives at
+most a polynomial times the product majorant. Apply
+\eqref{local-logder} and Stirling's formula for $R$ to obtain
+\eqref{local-hbound}.
+
+\subsection{Representing the multipliers by complex translations}
+
+Both $Q_0=\mathcal H\mathcal B$ and $Q_1=\mathcal H\mathcal B'$
+are entire and satisfy, for each $\eta>0$,
+\begin{equation}\label{local-type}
+ |Q_j(s)|\ll_\eta \exp\bigl(\tfrac{\pi}{2}|\Ima s|+\eta|s|\bigr)
+ \qquad(s\in\mathbb C).
+\end{equation}
+Indeed, by reflection \cite[\S5.5]{DLMF},
+\[
+ R(s)\mathcal C(s)=
+ \frac{1}{\Gamma(3/4+s/2)\Gamma(3/4-s/2)}
+ =\frac{\sin(\pi(3/4-s/2))}{\pi}
+   \frac{\Gamma(1/4+s/2)}{\Gamma(3/4+s/2)}.
+\]
+The ratio has polynomial growth for $\Rea s\ge0$, and the first
+expression is even. Also
+\[
+ R\mathcal C'=\tfrac12 R\mathcal C
+  \bigl(\psi(3/4+s/2)+\psi(3/4-s/2)\bigr).
+\]
+Reflection and Stirling bound the two digammas logarithmically
+outside fixed small disjoint discs about their poles. The poles
+cancel against zeros of $R\mathcal C$, and the maximum principle
+gives the bound inside the discs. The growth of $Z$ is absorbed
+in $e^{\eta|s|}$.
+
+\begin{lemma}\label{local-translations}
+If an entire function $Q$ satisfies \eqref{local-type}, there is
+a function $\phi$ holomorphic off $i[-\pi/2,\pi/2]$ such that
+\[
+ Q(s)=\frac1{2\pi i}\int_{\partial\mathcal R}\phi(z)e^{sz}\dd z,
+ \qquad
+ \mathcal R=\{z:\ |\Rea z|\le d/4,\ |\Ima z|\le2\},
+\]
+with positive orientation.
+\end{lemma}
+\begin{proof}
+For $z$ off the segment, strict separation gives $|u|=1$ with
+$\Rea(uz)>(\pi/2)|\Ima u|$. Put
+$\phi(z)=\int_0^{u\infty}e^{-wz}Q(w)\dd w$ along this ray.
+The same direction works locally with positive margin, giving
+holomorphy. The two inequalities $\Rea(u(z\pm i\pi/2))>0$
+cut out a connected arc of directions. On a closed subarc the
+margin is uniform, so \eqref{local-type} permits rotating the ray
+between any two admissible directions. For $|z|$ large choose
+$u=\overline z/|z|$ and integrate the Taylor series of $Q$ to get
+$\phi(z)=\sum_{k\ge0}Q^{(k)}(0)z^{-k-1}$. Indeed Cauchy's estimate
+at radius $k$ gives $|Q^{(k)}(0)|\le C_1^{k+1}$ for some $C_1$,
+so the integrated absolute series converges there. Integrating
+$\phi(z)e^{sz}$ around a large circle now reproduces the Taylor
+series of $Q(s)$. Deform the circle to $\partial\mathcal R$.
+\end{proof}
+
+\subsection{A test concentrated on a short interval}
+
+We construct a function $w$ holomorphic on a neighbourhood of
+$|\Ima z|\le3$, real on the real axis, with $w(0)=1$ and
+\begin{equation}\label{local-test}
+ \begin{aligned}
+ |w(z)|&\le1/4 && (|\Rea z|\ge d/2,\ |\Ima z|\le3),\\
+ |w(z)|&\le C_2e^{-a_0|\Rea z|} && (|\Ima z|\le3),
+ \end{aligned}
+\end{equation}
+where $a_0>0$ and $C_2$ depend only on $d$. Put $u=\tanh(z/10)$.
+For $z=x+iy$ in the strip, $|u|\le1$ and
+\[
+ \Rea u=\frac{\sinh(x/5)}{\cosh(x/5)+\cos(y/5)}.
+\]
+Thus the two exterior half-strips map into the closed unit disc
+caps $\pm\Rea u\ge\tanh(d/20)$, respectively. The union of these
+caps and $\{0\}$ has connected complement. Apply Runge's polynomial
+approximation theorem to the function equal to zero near each cap
+and one near the origin. Averaging with the conjugate polynomial
+and dividing by the value at zero gives a real polynomial $p$
+with $p(0)=1$ and $|p|<1/8$ on both caps. Then
+$w(z)=(1-u^2)p(u)$ has \eqref{local-test} since
+$1-u^2=1/\cosh^2(z/10)$.
+
+For large even integers $\ell$ put
+\[
+ f_\ell(v)=e^{i\gamma v}w(v)^\ell,\qquad
+ W_\ell(s)=\int_{\mathbb R} f_\ell(v)e^{-sv}\dd v .
+\]
+This is holomorphic for $|\Rea s|<a_0\ell$. At $\lambda$ the
+integrand is nonnegative, and on $|v|\le1/\ell$ it is bounded
+below by a positive constant since $w(v)=1+O(|v|)$. Thus
+$W_\ell(\lambda)\gg1/\ell$. For $r\le\Rea s\le c_0$ move the
+$v$-line to imaginary part $-3\operatorname{sgn}(\Ima s)$. We get
+\begin{equation}\label{local-decay}
+ |W_\ell(s)|\ll_\lambda e^{C_0\ell-3|\Ima s|}.
+\end{equation}
+Here $C_0\ge1$ depends only on $d$ by \eqref{local-test}. The
+factor $e^{3|\gamma|}$ enters the implied constant.
+
+Writing $\phi_j$ for the function of Lemma~\ref{local-translations}
+for $Q_j$, define for real $y$
+\[
+ k_{j,\ell}(y)=\frac1{2\pi i}\int_{(c_0)}
+ Q_j(s)W_\ell(s)e^{sy}\dd s
+ =\frac1{2\pi i}\int_{\partial\mathcal R}\phi_j(z)f_\ell(y+z)\dd z .
+\]
+Vertical lines are directed upwards. The exchange of integrals is
+absolute by \eqref{local-decay} and $|\Ima z|\le2$. Fourier inversion
+on the line $\Rea s=c_0$ gives the second formula first for real
+arguments of $f_\ell$, then for $|\Ima(y+z)|<3$ by holomorphy.
+Increasing $C_0$ in terms of $d$ alone if necessary, we obtain
+\begin{equation}\label{local-k}
+ |k_{j,\ell}(y)|\ll_\lambda
+ \begin{cases}
+ e^{C_0\ell},& |y|\le d,\\
+ e^{-\ell-2|y|},& |y|>d .
+ \end{cases}
+\end{equation}
+In the second range $|\Rea(y+z)|\ge |y|-d/4>d/2$.
+Apply the second bound of \eqref{local-test} to a fixed number
+$J_0$ of factors with $a_0J_0\ge2$, and the first to the rest,
+using $\log4>1$. The constant multiplying either estimate may
+depend on the chosen zero, while the two exponential rates are
+independent of it.
+
+\subsection{The lower bound on each interval}
+
+\begin{proof}[Proof of Theorem~\ref{local-recovery}]
+Consider
+\[
+ I=\frac1{2\pi i}\int_{(c_0)}
+ \mathcal H(s)(\mathcal B\mathcal L)'(s)W_\ell(s)e^{sT}\dd s .
+\]
+By \eqref{local-hbound} and \eqref{local-decay} the horizontal
+edges tend to zero, since $3>\pi/2$ and $\nu<1$. Moving to $r$ gives
+\begin{equation}\label{local-residue}
+ I=-m_\lambda\mathcal H(\lambda)W_\ell(\lambda)e^{\lambda T}
+   +O_\lambda(e^{rT+C_0\ell}).
+\end{equation}
+On the original line both Dirichlet series for $\mathcal L$ and
+$\mathcal L'$ converge absolutely. By \eqref{local-type} and
+\eqref{local-decay}, termwise integration gives
+\[
+ I=\sum_{n\ge1}\frac{d_n}{n}
+ \left(k_{1,\ell}(T-\log n)-(\log n)k_{0,\ell}(T-\log n)\right).
+\]
+Outside $|\log n-T|\le d$, \eqref{local-pairs} and \eqref{local-k}
+give a total $O_\lambda((1+T)^2e^{\Theta T-\ell})$. Indeed on
+$j\le\log n<j+1$ the sum of $1/n$ is bounded, and
+$\sum_{j\ge0}(1+j)^2 e^{\Theta j-2|j-T|}
+\ll(1+T)^2e^{\Theta T}$. If \eqref{local-target} fails at $T$,
+the terms inside cost $O_\lambda((1+T)e^{bT+C_0\ell})$.
+
+Now fix $0<\kappa<(\Theta-b)/(2C_0)$, then choose a zero with
+$\alpha>\max(\Theta-\kappa,b+C_0\kappa)$, possible by the definition
+of $\Theta$. Set $\ell=2\lfloor\kappa T/2\rfloor$. Both bounds
+for the series and the error in \eqref{local-residue} are then
+$o_\lambda(e^{\alpha T}/\ell)$. The residue has modulus
+$\gg_\lambda e^{\alpha T}/\ell$, which excludes failure of
+\eqref{local-target} for all sufficiently large $T$.
+
+Take $T=\log(Y\sqrt{AB})$ and $d=\frac12\log(B/A)$. Equation
+\eqref{local-target} gives $Y^{-1}\sum_{I_Y}|D_n|\gg Y^{b'}$
+for every $0<b'<\Theta$, proving the first limit. For the count,
+choose $\max(b,\Theta-\varepsilon/2)<b'<\Theta$. The indices
+with $|D_n|\le n^bP_n$ contribute $O(Y^b\log Y)$ to this average.
+Each remaining index contributes $O(Y^{\Theta-1}\log Y)$, so there
+are $\gg Y^{1+b'-\Theta}/\log Y$ of them. This proves the claimed
+count and, on letting $b$ increase to $\Theta$, the second limit.
+\end{proof}
+
+\section{Sparse samples and the energy exponent}
+
+\begin{corollary}\label{sparse-recovery}
+Let $0<\delta\le1$. Suppose $S_Y\subset I_Y$ and for every
+$n\in I_Y$ some $m\in S_Y$ satisfies $|m-n|\le C_3Y^{1-\delta}$,
+with $C_3$ fixed. Then
+\[
+ \lim_{Y\to\infty}\max_{m\in S_Y}
+ \frac{\log^+(|D_m|/P_m)}{\log m}=\Theta .
+\]
+For $0<b<\Theta$ and each $\varepsilon>0$ at least
+$Y^{\delta-\varepsilon}$ of these samples satisfy $|D_m|>m^bP_m$
+for all sufficiently large $Y$.
+\end{corollary}
+\begin{proof}
+We give the variation estimate needed to pass to nearby indices.
+Write $B_n$ for the real endpoint sum of \cite[Sections~2 and~6]{minimum}
+and $u_n=(-1)^n(\Lambda_n-B_n)$. The endpoint formula there is
+\[
+ B_n=O(\log(2n)),\qquad
+ \Lambda_n-B_n=
+ \sum_{\substack{\lambda=\alpha+i\gamma\\\gamma>0}}
+  \int_{\gamma-i\alpha}^{\gamma}\frac{2h_n(t)}{t^2+1/4}\dd t,
+ \quad h_n(t)=\frac{g_n(it)^{-1}-g_n(it)}{2i}.
+\]
+The segments count multiplicity. For $z=it$ on one of them and
+$a=a_{n+1}$,
+\[
+ h_n(t)+h_{n+1}(t)=\frac1{2i}
+ \left(\frac{2z}{(z+a)g_n(z)}-\frac{2zg_n(z)}{z-a}\right).
+\]
+Both $|g_n(z)|$ and its reciprocal are $O(n^\Theta)$, since for
+$x=|\Rea z|\le\Theta$ they are bounded by
+$\prod_{j\le n}(a_j+x)/(a_j-x)$, whose logarithm is
+$2x\sum_{j\le n}a_j^{-1}+O(1)=x\log n+O(1)$.
+Moreover $|z/(z\pm a)|\ll\min(\gamma/n,1)$ and
+$|t^2+1/4|\ge\gamma^2$. Partial summation of the zero count gives
+\[
+ |u_{n+1}-u_n|\ll n^\Theta
+ \sum_{\gamma>0}\gamma^{-2}\min(\gamma/n,1)
+ \ll n^{\Theta-1}\log^2(2n).
+\]
+Since $d_n=u_n+u_{n+1}+O(\log(2n))$, each admissible pair satisfies
+\[
+ |d_m-d_n|\ll Y^{\Theta-\delta}\log^2 Y+\log Y.
+\]
+For $0<b<\Theta$ take $\max(b,\Theta-\delta)<b'<\Theta$.
+Theorem~\ref{local-recovery} gives at least $Y^{1-\varepsilon/2}$
+indices $n$ with $|d_n|>n^{b'}P_n\gg Y^{b'}$.
+The error above is $o(Y^{b'})$, as is $m^bP_m$.
+Assign each such $n$ to one admissible $m$. At most
+$O(Y^{1-\delta})$ indices can be assigned to any one sample,
+which proves the count. The maximum follows by \eqref{local-pairs},
+which also settles $\Theta=0$.
+\end{proof}
+
+This includes every fixed residue class with $\delta=1$. For
+any fixed integer $k\ge1$ the $k$th powers in $I_Y$ have successive
+gaps $O(Y^{1-1/k})$, with the same bound on the gaps at the two
+ends, and cardinality $\asymp Y^{1/k}$. Thus for this set $S_Y$
+the count and \eqref{local-pairs} also give
+\[
+ \lim_{Y\to\infty}
+ \frac{\log(1+|S_Y|^{-1}\sum_{m\in S_Y}|D_m|)}{\log Y}=\Theta .
+\]
+Indeed for $\Theta>0$ the average is $\gg Y^{b-\varepsilon}$
+for any $0<b<\Theta$ and $\varepsilon>0$. All these limits persist
+along arbitrary sequences $Y\to\infty$. In particular, a bound
+$\max_{m\in S_Y}|D_m|\le Y^{o(1)}$ along even one such sequence
+would imply RH.
+
+\begin{corollary}
+For any prescribed sequence of positive numbers $t_j\to\infty$,
+a residual set of bases $q>1$ satisfies, with $n_j=\lfloor q^{t_j}\rfloor$,
+\[
+ \limsup_{j\to\infty}
+ \frac{\log^+(|D_{n_j}|/P_{n_j})}{\log n_j}=\Theta .
+\]
+\end{corollary}
+\begin{proof}
+Use only $j$ with $n_j\ge2$. For each rational $0<b<\Theta$
+and integer $J\ge1$ take the union of
+$(n^{1/t_j},(n+1)^{1/t_j})$ over $j\ge J$ and $n\ge2$ with
+$|D_n|>n^bP_n$. This open set is dense. For any $1<u<v$ and
+large $j$ the image of $(u,v)$ under $q\mapsto q^{t_j}$ contains
+$[2u^{t_j},4u^{t_j}+1]$, so Theorem~\ref{local-recovery} supplies
+a whole unit interval $[n,n+1]$ there with the desired inequality.
+Intersect over $b,J$ and use Baire's theorem and \eqref{local-pairs}.
+For $\Theta=0$ the upper bound suffices for every base.
+\end{proof}
+The category statement gives no conclusion for a prescribed base
+or for almost every base in Lebesgue measure.
+
+\begin{theorem}\label{energy-growth}
+With $\Lambda_0=0$, define the energy by
+\[
+ E_N=\sum_{j=1}^N\frac{(\Lambda_j-\Lambda_{j-1})^2}{2a_j}
+     =\frac{\Lambda_1^2}{3}+
+       \sum_{n=1}^{N-1}\frac{D_n^2}{4n+3}.
+\]
+Then $\displaystyle\lim_{N\to\infty}\frac{\log E_N}{\log N}=2\Theta$.
+\end{theorem}
+\begin{proof}
+We have $E_1>0$ since $\Lambda_1=\tfrac32\log(\pi/3)$,
+and \eqref{local-pairs} gives $E_N\ll N^{2\Theta}\log^3(2N)$.
+These suffice for $\Theta=0$. Otherwise, by Cauchy--Schwarz,
+\[
+ \left(\frac1N\sum_{N/3\le n\le 2N/3}|D_n|\right)^2
+ \le E_N\,\frac1{N^2}\sum_{N/3\le n\le2N/3}(4n+3)\ll E_N .
+\]
+The first limit of Theorem~\ref{local-recovery} makes the left side
+$N^{2\Theta+o(1)}$.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Uniform expansion over the zeros}
+
+A fixed-height expansion needs a summable error estimate before
+one can use it at all heights. The first-order expansion in
+\cite[Section~7]{spectrum} has error $O(n^\Theta/\log^2 n)$,
+which can grow if $\Theta>0$. Here we let the truncation order
+increase with $n$.
+
+\begin{theorem}\label{uniform-expansion}
+Let $L=\log n$, $K=\lfloor3L/4\rfloor$ and
+\[
+ A(z)=\frac{\Gamma(3/4-z/2)}{(z^2-1/4)\Gamma(3/4+z/2)}.
+\]
+Without any hypothesis on the zeros, as $n\to\infty$,
+\begin{equation}\label{local-expansion}
+ \Lambda_n=\log n+c+(-1)^n\sum_\lambda n^\lambda
+ \sum_{j=0}^{K-1}\frac{(-1)^j A^{(j)}(\lambda)}{L^{j+1}}
+ +O(n^{-1/2}\log n).
+\end{equation}
+The sum counts zeros of $F$ with multiplicity and both signs of
+the ordinate. It converges absolutely for each fixed $n\ge2$.
+The same estimate holds with the restriction $|\Ima\lambda|\le n^{2/3}$.
+\end{theorem}
+
+\begin{proof}
+Write $\lambda=\alpha+i\gamma$, $t=|\gamma|$ and $q_0(z)=1/(z^2-1/4)$.
+The slit formula and left-line bound of \cite[Sections~3 and~4]{spectrum}
+give
+\begin{equation}\label{local-slit}
+ (-1)^ne_n=\sum_\lambda
+ \int_{-1+i\gamma}^{\lambda}q_0(z)p_n(z)\dd z
+ +O(n^{-1}\log^2 n).
+\end{equation}
+These are horizontal integrals of the jump of the real-ray branch
+of $\log F$ cut to the left from each zero. In particular overlapping
+slits contribute additively. The bound $t>6$ from
+\cite[Section~4]{spectrum} suffices throughout. At $z=x+i\gamma$
+with $-1\le x\le1$ we use
+\begin{equation}\label{local-product}
+ p_n(z)=\frac1{\mathcal C(z)}
+ \frac{\Gamma(n+3/4+z/2)}{\Gamma(n+3/4-z/2)},\qquad
+ |p_n(z)|\ll\left(\frac{n+1+t}{1+t}\right)^x .
+\end{equation}
+Indeed the equality follows by multiplication, and the log modulus
+of a single factor is $2xa_j/(a_j^2+t^2)+O(a_j^{-3})$ by Taylor
+expansion in $x$. Summing the main term by integral comparison
+gives $x\log((n+1+t)/(1+t))+O(1)$, since $v/(v^2+t^2)$ is
+unimodal with bounded maximum. As $|q_0(z)|\le t^{-2}$, the
+portion $-1\le x\le-3/4$ in \eqref{local-slit} costs
+$O(n^{-3/4}\sum_\lambda t^{-5/4})=O(n^{-3/4})$ in total.
+
+\smallskip
+\noindent\emph{Comparison on the remaining slits.}
+Put $T=n^{2/3}$ and $N_0=n+3/4$. For $t\le T$,
+\[
+ \log\Gamma(N_0+z/2)-\log\Gamma(N_0-z/2)-z\log n
+ =O(t/n+t^3/n^2).
+\]
+Use the holomorphic logarithm real on the positive axis. The even
+terms of degree at most two cancel, $\psi(N_0)=\log n+O(n^{-1})$,
+and $|\psi''(w)|\le 2\sum_{k\ge0}|w+k|^{-3}\ll n^{-2}$ along the
+segment by the polygamma series \cite[\S5.15]{DLMF}. The error
+is bounded, so exponentiation gives the same relative error.
+Stirling's formula gives $|n^zA(z)|\ll t^{-2}(n/t)^x$.
+Thus replacing $q_0(z)p_n(z)$ by $n^zA(z)$ for $t\le T$ and
+$-3/4\le x\le\alpha\le1/2$ costs at most a constant times
+\[
+ n^{-1/2}\sum_{t\le T}t^{-3/2}
+ +n^{-3/2}\sum_{t\le T}t^{1/2}
+ \ll n^{-1/2}\log n .
+\]
+Here and below sums over $t$ count all the corresponding zeros.
+
+For $t>T$, \eqref{local-product} and Stirling give
+\[
+ |q_0(z)p_n(z)|+|n^zA(z)|
+ \ll t^{-2}\left(1+\sqrt{n/t}+(t/n)^{3/4}\right).
+\]
+By partial summation the corresponding sum over heights is
+\[
+ O\left(\left(T^{-1}+\sqrt n\,T^{-3/2}
+          +n^{-3/4}T^{-1/4}\right)\log T\right)
+ \ll n^{-1/2}\log n.
+\]
+Thus, to this precision, $(-1)^ne_n$ is the sum over either choice
+of heights of
+\[
+ n^\lambda\int_0^d e^{-Lu}A(\lambda-u)\dd u,
+ \qquad d=\alpha+3/4.
+\]
+
+\smallskip
+\noindent\emph{Taylor expansion with increasing order.}
+Put $r=\alpha+7/8$. For $|u|\le r$ the real part of $\lambda-u$
+is at least $-7/8$ and at most $15/8$, and the absolute imaginary
+part is comparable to $t$. Consequently $A(\lambda-u)$ is
+holomorphic there, and Stirling gives
+\[
+ \max_{|u|\le r}|A(\lambda-u)|\le M_\gamma=C_4t^{-9/8},
+ \qquad \sum_\lambda M_\gamma<\infty .
+\]
+Cauchy's bounds give Taylor coefficients of modulus at most
+$M_\gamma r^{-j}$. This already gives absolute summability for
+fixed $n$ since $r\ge3/8$. As $r-d=1/8$ and $r\le11/8$,
+the error after $K$ terms on $[0,d]$ is $O(M_\gamma(u/r)^K)$
+with an absolute constant.
+
+Extend the integral of the Taylor polynomial to infinity. On
+$[d,r]$ the polynomial has modulus at most $KM_\gamma$ and on
+$[r,\infty)$ at most $KM_\gamma(u/r)^K$. The total error $R_\lambda$
+per zero, including the Taylor remainder, therefore satisfies
+\[
+ |R_\lambda|\ll M_\gamma\left(\frac K L n^{-3/4}
+      +(K+1)n^\alpha\frac{K!}{r^K L^{K+1}}\right).
+\]
+For $\kappa=3/4$ Stirling's formula bounds the second term in
+parentheses by $O(\sqrt L\,n^{H_0(\alpha)})$, where
+\[
+ H_0(\alpha)=\alpha-\kappa+
+ \kappa\log\frac{\kappa}{\alpha+7/8}.
+\]
+Replacing $K$ by $\kappa L$ in the exponent changes it by $O(1)$
+since the derivative of $v\log(v/(rL))-v$ is bounded for
+$|v-\kappa L|\le1$ and large $L$, uniformly in $r$.
+This convex function $H_0$ takes its maximum on $[-1/2,1/2]$
+at an endpoint. The endpoint values
+$-5/4+(3/4)\log 2$ and $-1/4+(3/4)\log(6/11)$ are both below
+$-0.70$. The summed error is consequently $o(n^{-1/2})$.
+
+Finally $\int_0^\infty e^{-Lu}u^j\dd u=j!/L^{j+1}$ cancels
+the Taylor factorial. Use $\Lambda_n=\mathcal V_n(M)+e_n$ and
+\eqref{model} to obtain \eqref{local-expansion}. Only the finite
+Taylor polynomials enter this argument.
+\end{proof}
+
+\section{Verification and scope}
+The accompanying program \texttt{avgtest.py} forms the residue weights in \eqref{residues} by recurrence and compares them with the closed weights of Voros. It tests \eqref{tail6} coefficient by coefficient with the Legendre three-term recurrence. These comparisons use rational arithmetic for $32\,896$ pairs $(n,j)$, $1\le j\le n\le256$. A separate check tests the finite identity leading to \eqref{interp} at 512 choices of the parameters.
+
+The numerical part uses 316 decimal digits. In the final column we replace the zeta data by the explicit function
+\[
+ g_*(y)=-\frac{1-e^{-y}}y\sum_{\gamma\in\{\pm1.5,\pm3.5\}}
+       m_\gamma q(i\gamma)e^{i\gamma y},\qquad y>0 ,
+\]
+where $m_{\pm1.5}=2$ and $m_{\pm3.5}=1$. This tests the multiplicity convention. With $C_*=\sum m_\gamma^2|q(i\gamma)|^2$ on these four ordinates, we compute $R_N=(\log N)\|T_N f_*\|_2^2/C_*$ by subtracting the first $N-1$ squared Legendre coefficients from the analytically integrated squared norm of $g_*$, where $f_*(t)=t^{-1/2}g_*(-\log t)$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $n(\V_n(M)-\log n-c)$ & $r_n$ & $R_n$\\
+\midrule
+32  & 0.225396 & $-0.021855$ & 0.938609\\
+64  & 0.237280 & $ 0.091042$ & 0.938763\\
+128 & 0.243478 & $ 0.012023$ & 0.905958\\
+256 & 0.246673 & $-0.047192$ & 0.978935\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite checks test the normalisations. They give no certificate for the limits, for pointwise convergence in the prediction of Voros, or for the location of the Riemann zeros.
+
+\paragraph{Status.}
+This is an unrefereed preprint. The author posed the research questions. OpenAI Codex developed the arguments, drafted the manuscript, wrote the checks and assisted with the mathematical review. No formal verification or claim of priority is made.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Voros} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} \textbf{29} (2020), 452--469. Equation numbers follow \arxiv{1703.02844v3}.
+\bibitem{survey} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann hypothesis, \arxiv{2204.01036}.
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
+\bibitem{spectrum} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25511689}{Triangle products and the full positivity criterion of Voros}, preprint, 2026, Sections 3--9.
+\bibitem{minimum} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25512291}{The minimum of the Voros coefficients}, preprint, 2026, Sections 2, 6 and 7.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/}{Digital Library of Mathematical Functions}, Sections 5.5, 5.11, 5.15, 6.2 and 18.8.
+\bibitem{density} S. Chourasiya and A. Simoni\v c, An explicit form of Ingham's zero density estimate, \arxiv{2507.15184v2}, Section 1 and Corollary 1.
+\end{thebibliography}
+\end{document}
