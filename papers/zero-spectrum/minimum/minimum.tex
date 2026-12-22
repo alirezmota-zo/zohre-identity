@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{deep}{RGB}{0,66,104}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={The minimum of the Voros coefficients},pdfauthor={Ali Reza Motavalli}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Lamb}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\Th}{\Theta}
+\newcommand{\half}{\tfrac12}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\title{The minimum of the Voros coefficients\\[3pt]\large A local estimate, an arithmetic input and a converse}
+\author{Ali Reza Motavalli\thanks{Independent researcher. The author posed the research question. OpenAI's Codex developed the arguments, wrote the draft and code, and assisted with the checks. This preprint has not been peer reviewed.}}
+\date{22 December 2026\quad $\cdot$\quad Preprint v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof that the first discretised Keiper--Li coefficient of Voros is the unique minimum, using two arithmetic theorems from the shortened Alp\"oge proof. The estimate for one coefficient needs only a finite box and permits zeros away from the critical line. We give the converse by interpolation. The arithmetic inputs already imply the Riemann hypothesis by an existing argument. Separately, we prove a positive lower bound for every consecutive sum using only classical properties of zeta. The appendix gives a separate proof of positivity through $10^{59}$ using zero density.
+\end{abstract}
+
+\section{Statement and dependencies}
+Use the normalisation of Voros \cite[eqs.~(29), (35)--(36)]{V}, as in \cite{M}. Write
+\[
+ X(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\quad F(z)=X(1/2+z),
+ \qquad a_j=2j-\half .
+\]
+The even entire function $F$ has order one \cite{T} and $F(1/2)=1$. Put
+\[
+ g_n(z)=\prod_{j=1}^n\frac{z+a_j}{z-a_j},\quad
+ \V_n(G)=\sum_{j=1}^n G(a_j)\Res_{z=a_j}g_n(z),\quad
+ \Lamb_n=\V_n\left(\frac{\log F(z)}{z^2-1/4}\right).
+\]
+The logarithms at the nodes are real.
+\begin{thm}\label{main}
+Using the two arithmetic inputs in Section~\ref{arith}, one has
+\[
+ \boxed{\quad \Lamb_n>\frac3{40}>\frac1{14}>\Lamb_1
+       =\frac32\log(\pi/3)>0\qquad(n\ge2).\quad}
+\]
+Eventual nonnegativity of the $\Lamb_n$ implies the Riemann hypothesis (RH).
+\end{thm}
+
+Sections 2--4 give a local estimate independent of any all-height zero-location result. Section~\ref{arith} supplies the required local control. Section~\ref{conv} proves the converse using only classical facts. The imported prime estimate is a deep intermediate theorem, already sufficient with the twist theorem to prove RH by the established argument. This route does not constitute an independent solution of RH. We make no priority claim.
+
+\newpage
+\section{Moving the endpoints of the phase integrals}
+Let $\rho=\beta+i\gamma$ range over the nontrivial zeros with $\gamma>0$, with multiplicity. Put $x_\rho=\beta-1/2$ and $w_\rho=\gamma-i x_\rho$. There are no real nontrivial zeros, by the alternating eta series. Pairing opposite zeros of $F$ gives
+\[
+ F(z)=\prod_{\gamma>0}\frac{w_\rho^2+z^2}{w_\rho^2+1/4}.
+\]
+Indeed the reciprocal squares are summable, the exponential factor is constant by evenness, and $F(1/2)=1$. The elementary identity
+\[
+ \Rea\frac1{w_\rho^2+1/4}
+ =\frac{\beta}{\beta^2+\gamma^2}+\frac{1-\beta}{(1-\beta)^2+\gamma^2}>
+ \frac1{1+\gamma^2}
+\]
+and the product at $z=3/2$ imply
+\[
+ 2\sum_{\gamma>0}\frac1{1+\gamma^2}<\pi/3-1<1/21,
+ \qquad \gamma^2>41,\qquad W:=\sum_{\gamma>0}\gamma^{-2}<1/41.
+ \tag{1}
+\]
+Here we took absolute values, expanded finite products of positive lower bounds and used $\pi<22/7$. For the last estimate multiply the first sum by $1+1/41$.
+
+For $t>0$ put
+\[
+ \theta_n(t)=2\sum_{j=1}^n\arctan(a_j/t),\qquad
+ h_n(t)=\frac{g_n(it)^{-1}-g_n(it)}{2i}=\sin\theta_n(t).
+\]
+For complex $t$ with $\Rea t>0$ use the rational expression for $h_n$. Define
+\[
+ I_n(w)=\int_w^\infty\frac{2h_n(t)}{t^2+1/4}\dd t,\qquad
+ B_n=\sum_{\gamma>0} I_n(\gamma).
+\]
+Integrate first from $w$ to $\Rea w$, then along the real ray. We claim
+\[
+ \boxed{\quad \Lamb_n=\sum_{\gamma>0}I_n(w_\rho).\quad} \tag{2}
+\]
+For $w>0$ and $z=a_j$ one has
+\[
+ \frac{\log((w^2+z^2)/(w^2+1/4))}{z^2-1/4}
+ =\int_w^\infty \frac{2t}{(t^2+1/4)(t^2+z^2)}\dd t .
+\]
+Partial fractions of $g_n$ give $\V_n((z^2+t^2)^{-1})=(g_n(-it)-g_n(it))/(2it)=h_n(t)/t$. Applying this identity and continuing in $w$ proves (2). Each logarithm extends from the real ray throughout the simply connected right half-plane. Conjugate endpoints have conjugate values, so summation gives the real logarithm at each node. At fixed $n$ the terms are $O_n(\gamma^{-2})$, and (1) justifies the sums.
+
+This separates the real phases in $B_n$ from the integrals over short vertical segments. Although these segments have length below $1/2$, the kernel can grow there with $n$. Controlling this growth is the essential issue for individual signs.
+
+\newpage
+\section{A lower bound using real endpoints}
+Write $S=\sum_{j\le n}a_j=n^2+n/2$ and $\mu=S^{-1}\sum_{j\le n}a_j^3=2S-3/4$. The cubic sum follows by differencing $2S^2-3S/4$ at consecutive indices. We prove
+\setcounter{equation}{2}
+\begin{equation}\label{Bbound}
+ B_n>\frac16\log\frac{S}{2\pi}+\frac{13}{75}-\frac6{41}
+ >\frac{11}{100}\qquad(n\ge3).
+\end{equation}
+
+Set $u=\theta_n(t)$, $v=\theta_n(\gamma)$. Then $I_n(\gamma)=\int_0^v b(u)\sin u\dd u$, where
+\[
+ b(u)=\left((t^2+1/4)\sum_{j\le n}\frac{a_j}{t^2+a_j^2}\right)^{-1}.
+\]
+Each ratio $(t^2+1/4)/(t^2+a_j^2)$ increases with $t$. Thus $b$ increases with $u$ from $1/S$. By convexity with weights $a_j/S$,
+\[
+ \sum_{j\le n}\frac{a_j}{t^2+a_j^2}\ge\frac{S}{t^2+\mu},\qquad
+ 0\le b(v)-1/S\le\frac{\mu-1/4}{S(\gamma^2+1/4)}<\frac2{\gamma^2}.
+\]
+Integration by parts gives
+\[
+ I_n(\gamma)=b(0)-b(v)\cos v+\int_0^v\cos u\dd b(u)
+ \ge \frac{1-\cos v}{S}-\frac4{\gamma^2}.
+\]
+For $n\ge3$ we have $\mu\le S^2$. Since $y/(1+y^2)\le\arctan y\le y$ for $y\ge0$, the same convexity estimate gives
+\[
+ \frac{2S\gamma}{\gamma^2+S^2}\le v\le\frac{2S}{\gamma}.
+\]
+We use a rational lower bound whose sum can be evaluated exactly.
+\[
+ \frac{1-\cos v}{S}\ge f_S(\gamma),\qquad
+ f_S(t)=2S\frac{t^2-S^2/3}{(t^2+S^2)^2}.
+\]
+For $\gamma\le S/\sqrt3$ this is immediate. Otherwise use $1-\cos v\ge v^2/2-v^4/24$ and bound $1-v^2/12$ below by $1-S^2/(3\gamma^2)>0$ before inserting the lower bound for $v$.
+
+On the segment from $\gamma$ to $w_\rho$,
+\[
+ |f'_S(t)|=\left|\frac{4St(5S^2/3-t^2)}{(t^2+S^2)^3}\right|
+ \le\frac{8S\gamma}{(\gamma^2+S^2)^2}\le\frac4{\gamma^2}.
+\]
+Indeed $|t|\le1.01\gamma$, $|t^2+S^2|\ge0.99(\gamma^2+S^2)$ and $|5S^2/3-t^2|\le5(\gamma^2+S^2)/3$ by (1). Since the segment length is at most $1/2$,
+\[
+ B_n\ge\sum_{\gamma>0} f_S(w_\rho)-6W.
+\]
+The terms on the right combine to a real value by conjugation.
+
+\newpage
+Put $L=F'/F$. Logarithmic differentiation of the paired product gives $U(t)=\sum_{\gamma>0}(w_\rho^2+t^2)^{-1}=L(t)/(2t)$, with local normal convergence near each real $t>0$. Hence
+\[
+ \sum_{\gamma>0} f_S(w_\rho)=2S\left(U(S)+\frac{2S}3U'(S)\right)
+ =\frac{L(S)}3+\frac{2S}3L'(S).
+\]
+For $t\ge21/2$ put $s=t+1/2$. With $\psi=\Gamma'/\Gamma$,
+\[
+ L(t)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s).
+\]
+Log convexity and the gamma recurrence give $\psi(y)\ge\log y-1/y$. The Euler product bounds $-\zeta'/\zeta(s)$ by $\sum_{m\ge2}m^{1-s}\le2^{1-s}(1+2/(s-2))<1/(s-1)$ for $s\ge11$. Thus $L(t)>\frac12\log(t/(2\pi))$. Also $(\zeta'/\zeta)'(s)\ge0$ and $\psi'(y)=\sum_{k\ge0}(y+k)^{-2}\ge1/y$. Consequently
+\[
+ tL'(t)\ge\frac{t}{2(t+1/2)}-\frac{2t}{(t-1/2)^2}
+ \ge\frac{21}{44}-\frac{21}{100}>\frac{13}{50}.
+\]
+This proves \eqref{Bbound} since $S/(2\pi)>5/3$ and $\log(5/3)>1/2$.
+
+\section{One coefficient needs only local information}\label{local}
+\begin{lemma}\label{box}
+Fix $n\ge3$ and define
+\[
+ \ell_n=\log n+\tfrac14,\qquad d_n=\frac{\log(1+\ell_n/2)}{\ell_n}\in(0,1/2).
+\]
+If $|x_\rho|\le d_n$ for $0<\gamma\le 2n$, then
+\[
+ \Lamb_n>\frac16\log\frac{S}{2\pi}+\frac{13}{75}-\frac{37}{205}>\frac3{40}.
+\]
+\end{lemma}
+\begin{proof}
+On the segment of (2), write $it=x+i\gamma$. For $k=n$ or $n+1$,
+\begin{equation}\label{ell}
+ \big|\log|g_k(it)|\big|
+ \le |x|\sum_{j=1}^{n+1}\frac{4j-1}{(2j-1)^2+\gamma^2}
+ \le |x|\ell_n .
+\end{equation}
+The first bound uses $\log(1+y)\le y$ on each squared modulus or its reciprocal. The first two summands total at most $3/42+7/50<1/4$. The remaining sum is at most $\sum_{j=3}^{n+1}1/(j-1)\le\log n$. We use
+\[
+ |h_k(t)|\le\max\big(|g_k(it)|,|g_k(it)|^{-1}\big),\qquad
+ |t^2+1/4|=|t+i/2|\,|t-i/2|\ge\gamma^2 .
+\] For $\gamma\le2n$ the error per endpoint is at most $2\gamma^{-2}\int_0^{d_n}e^{x\ell_n}\dd x=\gamma^{-2}$. For $\gamma>2n$, sum only up to $n$ and bound the log modulus by $2|x|S/\gamma^2\le7/24$. Thus the error there is at most $e^{7/24}/\gamma^2<7/(5\gamma^2)$. In total $|\Lamb_n-B_n|\le7W/5$. Apply (1) and \eqref{Bbound}. The final margin is positive since
+\[
+ \frac1{12}+\frac{13}{75}-\frac{37}{205}-\frac3{40}=\frac{29}{24600}>0.
+\]
+\end{proof}
+
+\newpage
+\section{From one arithmetic moment to a sign}\label{arith}
+Fix $q=18480$. For primes $p\equiv9239\bmod q$ write $\chi_p(m)=(m/p)$, the Legendre symbol. Use $\Lambda_{\rm vM}$ for the von Mangoldt function and define
+\[
+ R_p(y)=\sum_{\substack{m\le y\\m\equiv1\bmod q}}
+ \Lambda_{\rm vM}(m)(1-\chi_p(m))
+ \left(\frac1m-\frac1y\right)-\frac{\log y}{\varphi(q)}-c_p .
+\]
+Take $c_p$ as in the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean\#L54}{definition of the prime remainder} in \cite{S}. Its value is computed below directly from the logarithmic derivatives. The \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L233}{limit $R_p(y)\to0$} also follows by partial summation from the fixed-modulus prime number theorem with error $O_{pq}(y/\log^2 y)$.
+
+\begin{prop}\label{moment}
+For fixed $n\ge3$ put $\alpha=1/2+d_n$, $H=2n$. It suffices for the conclusion of Lemma~\ref{box} that for one such prime $p$ both conditions below hold.
+\begin{enumerate}
+\item $L(s,\chi\chi_p)\ne0$ when $\Rea s\ge\alpha$ and $|\Ima s|\le H$, for every Dirichlet character $\chi\bmod q$.
+\item $\displaystyle\int_1^\infty \max(R_p(y),0)y^{-\alpha}\dd y<\infty$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For $\Rea s>1$ absolute convergence permits character orthogonality and termwise integration. We obtain
+\begin{align*}
+ D(s)&=\frac1{\varphi(q)}\sum_{\chi\bmod q}
+ \left(-\frac{L'}L(s,\chi)+\frac{L'}L(s,\chi\chi_p)\right),\\
+ M(s)&=\int_1^\infty R_p(y)y^{-s}\dd y
+ =\frac{D(s)}{s(s-1)}-\frac1{\varphi(q)(s-1)^2}-\frac{c_p}{s-1}.
+\end{align*}
+In fact the integral of $(1/m-1/y)y^{-s}$ from $m$ to infinity equals $m^{-s}/(s(s-1))$. Only the principal untwisted character has a pole in its $L$-function at $1$. The twist has a nontrivial component at $p$ since $p\nmid q$. Write $D(s)=1/(\varphi(q)(s-1))+D_0+O(s-1)$. The normalisation in \cite{S} takes the real part at $s=1$ of $D(s)-s/(\varphi(q)(s-1))$. As $D$ is real on the real ray $s>1$, this gives $c_p=D_0-1/\varphi(q)$, cancelling the simple pole of $M$ as well as the double pole removed by the logarithmic term.
+
+The continuation of $M$ is regular at $1$ and has at most simple poles elsewhere in $\Rea s>\alpha$. In the specified box its residue at $s_0\ne1$ is
+\[
+ \frac{\sum_{\chi\bmod q}\operatorname{ord}_{s_0} L(s,\chi)}
+ {\varphi(q)\,s_0(1-s_0)} .
+\]
+In particular real poles to the right of $\alpha$ would have positive residue, since there are no zeros to the right of $1$.
+
+\newpage
+Let $R_\pm=\max(\pm R_p,0)$, with corresponding transforms $M_\pm$. Both transforms converge absolutely for $\Rea s>1$, since $R_p(y)=O(\log^2(2y))$. By the second hypothesis $M_+$ is holomorphic for $\Rea s>\alpha$. Thus $M_-=M_+-M$ continues meromorphically there and every real pole has negative residue. A nonnegative function cannot have such a pole at the abscissa of convergence of its Mellin transform.
+
+For completeness suppose this abscissa is $b>\alpha$. If $M_-$ is regular at $b$, take a real $b_0>b$ close enough to $b$ that its Taylor series converges at some real $b_1<b$. The expansion of $M_-(b_0-h)$ has nonnegative coefficients
+\[
+ \frac1{k!}\int_1^\infty R_-(y)y^{-b_0}(\log y)^k\dd y.
+\]
+Monotone convergence at $h=b_0-b_1$ yields convergence of the original integral at $b_1$, a contradiction. So $b$ is a pole. It is simple, and positivity to its right forces positive residue, again a contradiction. This is Landau's argument.
+
+It follows that $M$ is holomorphic on $\Rea s>\alpha$. The residue formula excludes all untwisted zeros in the box with $\Rea s>\alpha$. For the principal character the additional Euler factors of $\zeta$ have zeros only on $\Rea s=0$. Reflection now gives $|x_\rho|\le d_n$ up to $H$. Lemma~\ref{box} applies.
+\end{proof}
+
+\subsection{What supplies the moment}
+We invoke the following two intermediate results in the shortened Lean development of Sernau and collaborators \cite{S}, based on Alp\"oge's proof \cite{A}.
+\begin{enumerate}
+\item The \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean\#L796}{quadratic twist lemma} supplies a prime in the required class satisfying condition 1 for every fixed $\alpha>1/2$ and finite $H$. Indeed $9239\equiv7\bmod8$ and $\gcd(9239,18480)=1$.
+\item The \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean\#L200}{one-sided prime remainder theorem} gives $R_p(y)\le y^{-1/2+\eps}$ for every fixed prime of this class and every $\eps>0$, for all sufficiently large real $y$. Here $9239=q/2-1$. Take $\eps=d_n/2$. The integrand of condition 2 is then at most $y^{-1-d_n/2}$ at infinity.
+\end{enumerate}
+The prime and the starting point of the bound may depend on $n$. This proves the estimate for each $n\ge3$. Direct residues give
+\[
+ \Lamb_1=\tfrac32\log(\pi/3),\qquad
+ \Lamb_2=\tfrac{35}{24}\log(2\pi^2/15)-\tfrac{15}4\log(\pi/3).
+\]
+Use $0<\log(\pi/3)<1/21$ and $\log(2\pi^2/15)>\log(6/5)>2/11$. This completes the minimum assertion of Theorem~\ref{main}.
+
+\newpage
+\section{What follows from classical facts alone}\label{conv}
+Write $\Th=\sup_\rho |x_\rho|$, $P_n=\Lamb_n+\Lamb_{n+1}$ and $D_n=\Lamb_n-\Lamb_{n+1}$. In this section we set aside both arithmetic results and the minimum assertion.
+
+\begin{thm}\label{pair}
+For every $n\ge1$,
+\[
+ P_n>\frac1{16},\qquad
+ P_n-n^{-\Th}|D_n|>\frac1{100},\qquad
+ P_n=O(\log(2n)).
+\]
+In particular $\Th\le1/2$ gives the same second bound with $n^{-1/2}$ in place of $n^{-\Th}$.
+\end{thm}
+\begin{proof}
+For $z=it=x+i\gamma$ on an endpoint segment, both $|g_n(z)|$ and its reciprocal are at most
+\[
+ \left(\prod_{j=1}^n\frac{(2j)^2+\gamma^2}{(2j-2)^2+\gamma^2}\right)^{1/2}
+ =\frac{\sqrt{4n^2+\gamma^2}}{\gamma}.
+\]
+Taking $a=a_{n+1}$, the cancellation
+\[
+ h_n(t)+h_{n+1}(t)
+ =\frac1{2i}\left(\frac{2z}{(z+a)g_n(z)}-\frac{2z g_n(z)}{z-a}\right)
+\]
+bounds the modulus by $2\sqrt{1+1/(4\gamma^2)}<21/10$, since $|z\pm a|\ge\sqrt{\gamma^2+(2n+1)^2}$. By (2),
+\[
+ |P_n-B_n-B_{n+1}|\le(21/10)W.
+\]
+Also \eqref{ell} holds even for $n=1,2$, so $|h_k(t)|\le e^{1/8}n^\Th<(8/7)n^\Th$ and $n^{-\Th}|\Lamb_k-B_k|\le(8/7)W$ for $k=n,n+1$.
+
+For completeness, $B_2>B_1>3/50$. Indeed at $t\ge\gamma>6$,
+$\theta_2(t)\le10/t<5/3$ and $\theta_2(t)>2\theta_1(t)$. Thus $\sin\theta_2\ge\theta_2(1-25/54)>\theta_1\ge\sin\theta_1$. Also $|w_\rho^2+1/4|\ge\gamma^2$, so
+\[
+ \log(\pi/3)\le\sum_{\gamma>0}\log(1+2/\gamma^2)
+ \le\frac{165}{164}\sum_{\gamma>0}\log(1+2/(\gamma^2+1/4))
+ =\frac{165}{164}\frac23 B_1 .
+\]
+Use concavity of the logarithm and (1), then $\pi>3.14$ and $\log x\ge2(x-1)/(x+1)$ for $x\ge1$. Together with \eqref{Bbound} this gives $P_n>6/50-21/410>1/16$. Since $B_n+B_{n+1}-|B_n-B_{n+1}|=2\min(B_n,B_{n+1})$, the second lower bound follows from $6/50-(21/10+16/7)/41>1/100$.
+
+\newpage
+Finally the integration by parts in Section 3 gives $|I_n(\gamma)|\le2b(v)\le2/S+4/\gamma^2$. Using $|\sin\theta_n(t)|\le 2S/t$ also gives $|I_n(\gamma)|\le2S/\gamma^2$. Split at $\gamma=S$. The classical count $N(T)=O(T\log(2T))$ for $T\ge1$ and partial summation give $B_n=O(\log(2n))$. The adjacent sum estimate now gives the last assertion.
+\end{proof}
+
+\subsection{A direct converse by interpolation}
+We show more generally that $|\Lamb_n|=O(n^\sigma\log(2n))$, $\sigma\ge0$, implies $\Th\le\sigma$. The case $\sigma\ge1/2$ is immediate. For $\Rea z>1/2$ put
+\[
+ G(z)=\frac{\log F(z)}{z^2-1/4},\quad p_n(z)=(-1)^n g_n(z),\quad
+ v_n=(-1)^n\Lamb_n,\quad p_0=1,\quad v_0=0.
+\]
+Take the branch real on the real ray. Put $A_n(s)=\prod_{j<n}(a_j-s)/(a_j+s)$ and $K_n(s)=A_n(s)/(a_n+s)$. Consecutive differences give
+\[
+ \frac{1-A_{N+1}(s)p_N(z)}{s-z}
+   =\sum_{n=1}^N K_n(s)\big(p_n(z)+p_{n-1}(z)\big).
+\]
+For $\Rea s>c=3/4$ integrate against $G(z)\dd z/(2\pi i)$ upwards on $\Rea z=c$. There and to the right, Stirling's formula and the Euler series give $G(z)=O(\log|z|/|z|)$ at infinity. For fixed $n$ the sum $p_n(z)+p_{n-1}(z)$ is $O_n(1/|z|)$, so the right closure is legitimate without subtracting a model. It is clockwise. The integral of $G(z)/(s-z)$ equals $G(s)$ and the right side integrates to $-\sum_{n=1}^N(v_n+v_{n-1})K_n(s)$.
+
+Each factor on the vertical line has modulus largest at $z=c$, so $|p_N(z)|\le |p_N(c)|=O(N^c)$. Also $A_{N+1}(s)=O(N^{-\Rea s})$ locally uniformly on $\Rea s>0$. Both facts follow by expanding the log modulus of the tail factors to first order and using $\sum_{j\le N}2/a_j=\log N+O(1)$. The absolute value of the remainder is bounded by
+\[
+ C_s N^{c-\Rea s}\int_{\R}\frac{|G(c+it)|}{|s-c-it|}\dd t=o(1).
+\]
+Here the integral converges by the decay of $G$. We obtain
+\[
+ G(s)=-\sum_{n\ge1}(v_n+v_{n-1})K_n(s)\qquad(\Rea s>3/4).
+\]
+On every compact $K\subset\{\Rea s>\sigma\}$ put $\eta=\min_{s\in K}\Rea s-\sigma>0$. Since $K_n(s)=O_K(n^{-1-\Rea s})$, the growth assumption bounds the summands by $O_K(n^{-1-\eta}\log(2n))$. Thus the right side defines a holomorphic function $J$ on this half-plane. The identity theorem gives $F(s)=\exp((s^2-1/4)J(s))$ there. This excludes zeros in that half-plane. Evenness gives $\Th\le\sigma$.
+
+\newpage
+\section{An exact threshold for the signs}
+If $\Lamb_n\ge0$ eventually, then $|\Lamb_n|\le P_n$ eventually. Theorem~\ref{pair} and the converse with $\sigma=0$ prove RH, completing Theorem~\ref{main}. More generally for every $\sigma\ge0$ we have
+\[
+ \boxed{\quad \Th\le\sigma
+ \quad\Longleftrightarrow\quad P_n\ge n^{-\sigma}|D_n|
+ \quad\text{for all sufficiently large }n.\quad}
+\]
+The forward direction even gives a uniform margin $1/100$ at every index. For the reverse direction $2|\Lamb_n|\le P_n+|D_n|\le(1+n^\sigma)P_n$ eventually. Thus $|\Lamb_n|=O(n^\sigma\log(2n))$ and the interpolation argument gives $\Th\le\sigma$. In particular, writing $\log^+x=\log\max(1,x)$, one obtains
+\[
+ \Th=\sup_{n\ge2}\frac{\log^+(|D_n|/P_n)}{\log n}
+     =\limsup_{n\to\infty}\frac{\log^+(|D_n|/P_n)}{\log n}.
+\]
+Indeed Theorem~\ref{pair} bounds the supremum by $\Th$. A smaller limit superior would yield the eventual inequality for some $0\le\sigma<\Th$. No rightmost zero is required.
+
+\subsection{Where the difficult input enters}
+The pair estimate allows cancellation between consecutive coefficients. At $\sigma=0$ the expression $P_n-|D_n|$ equals $2\min(\Lamb_n,\Lamb_{n+1})$, so this endpoint directly controls individual signs. The elementary argument for pairs alone gives no passage from $\sigma=1/2$ to zero.
+
+For a fixed $n$, Proposition~\ref{moment} uses only one twist parameter and one weighted integral of the positive part. Yet the boxes used for all $n$ have heights $2n\to\infty$ and widths $d_n\to0$. Their joint zero restrictions already imply RH without any coefficient argument. Thus the proof of positivity here is a consequence of prior deep arithmetic theorems. An independent proof through the signs would need another source of control. The \href{https://math.mit.edu/~drew/shortgrh/}{external verification report} covers the earlier Lean development. We checked the cited statements in that source without rebuilding it. The deductions here have no formal verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{V} A. Voros, \href{https://arxiv.org/pdf/1703.02844v3}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} 29 (2020), 452--469. See Section 3.4 of the corrected preprint.
+\bibitem{M} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25511689}{Triangle products and the full positivity criterion of Voros}, preprint, 2026. The present interpolation proof pairs the kernels before integration.
+\bibitem{A} L. Alp\"oge with Claude, \href{https://alpo.ge/remark.pdf}{announcement and formal proof}, 20 November 2026. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean FRO and Mathlib Initiative statement}.
+\bibitem{S} L. Sernau and collaborators, \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shortened Lean proof}, commit 72fead10. See also \href{https://math.mit.edu/~drew/shortgrh/}{A. Sutherland's verification report} and \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{M. Rubinstein's outline}, Sections 2--4 and 10.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{An alternative finite result through \(10^{59}\)}
+This appendix does not use Section~\ref{arith} or a theorem establishing RH at all heights. It uses three explicit estimates, linked at the points of application. Here we prove
+\[
+ \Lamb_n>2\quad(512\le n\le 10^{59}).
+\]
+Together with Lemma~\ref{box} and the elementary first two coefficients this puts the unique minimum at $1$ throughout the finite range.
+
+Take $H=3\cdot10^{12}$ by \href{https://arxiv.org/pdf/2004.09765\#page=2}{Platt and Trudgian, Theorem 1}. Write $N(t)$ for the count of positive ordinates through $t$ with multiplicities. By \href{https://arxiv.org/pdf/2107.06506\#page=2}{Hasanalizade, Shen and Wong, Corollary 1.2}, for $t\ge5000$,
+\[
+ |N(t)-M(t)|\le2\log t,\quad N(t)\le t\log t,\qquad M(t)=\frac{t}{2\pi}\log\frac{t}{2\pi e}.
+\]
+Thus $W_H=\sum_{\gamma>H}\gamma^{-2}\le2(\log H+1)/H<2\cdot10^{-11}$.
+
+\subsection{A larger main term}
+For $n\ge512$ set $U=S/50\ge5248$. Section 3 gives $B_n\ge S^{-1}\sum_{\gamma>U}(1-\cos\theta_n(\gamma))-4W$. Since
+$0\le2S/t-\theta_n(t)\le4S^2/(3t^3)$ by the cubic bound for arctangent, replacing $\theta_n(t)$ by $2S/t$ in the scaled sum costs at most
+\[
+ \frac{4S}{3}\sum_{\gamma>U}\gamma^{-3}\le4S\int_U^\infty\frac{\log t}{t^3}\dd t
+ =\frac{2S(\log U+1/2)}{U^2}<0.18.
+\]
+Integrating by parts on $(U,\infty)$, the cost of replacing $\dd N$ by $\dd M$ is bounded by $4\log U/S+4(\log U+1)/U<0.01$, using $|(\cos(2S/t))'|\le2S/t^2$. The continuous term, by $v=2S/t$, is at least
+\[
+ \frac{\log(U/(2\pi))}{\pi}\int_0^{100}\frac{1-\cos v}{v^2}\dd v
+ \ge\left(\frac12-\frac{0.02}{\pi}\right)\log\frac S{100\pi}>0.986\log n-2.88.
+\]
+The integral to infinity equals $\pi/2$ by integration by parts and the Dirichlet integral.
+
+\subsection{Integrating the horizontal displacement}
+Let $y=\log n$, $L_H(y)=\frac12\log(1+4e^{2y}/H^2)+6/H$. For $t\ge H$ and $0\le x\le1/2$,
+\[
+ 0\le\log |g_n(x+it)|\le2x\sum_{j=1}^n\frac{2j-1+1/2}{(2j-1)^2+t^2}\le xL_H(y).
+\]
+For the last inequality the midpoint sum of $u/(u^2+t^2)$ over intervals of length two differs from half its integral by at most its total variation $1/t$. The part with numerator $1/2$ costs at most $1/(2t^2)+\pi/(8t)$ by monotonicity.
+
+\newpage
+For $0\le d\le1/2$ put $Q(d)=\sum_{\gamma>H,\ \beta>1-d}\gamma^{-2}$. Pair the two upper zeros at displacements $\pm x_\rho$. The derivative in (2) on either segment has modulus at most $(e^{|x|L_H(y)}+1)/\gamma^2$ since the two kernel moduli are reciprocals. The term $1$ costs at most $W_H$ in total. For the exponential term, each positive displacement contributes twice over $0<x<\beta-1/2$ by reflection. Set $d=1/2-x$. Integrating the exponential first over the displacements and then over the ordinates gives
+\[
+ \Lamb_n>0.986y-3.2-E(y),\qquad
+ E(y)=2\int_0^{1/2}e^{(1/2-d)L_H(y)}Q(d)\dd d .
+\]
+The cost $3.2$ covers $2.88+0.18+0.01+4W+W_H$. Since $L_H$ is convex, so is $E$. It suffices to check the lower bound at both endpoints.
+
+\subsection{Density estimate and endpoint checks}
+Put $a=3d/(1+d)$ and $h=\log H$. By \href{https://arxiv.org/pdf/2507.15184v2\#page=2}{Chourasiya and Simoni\v c, Corollary 1 and Table 1}, the count with $\beta>1-d$ through $T\ge H$ is at most
+\[
+ B T^a(\log T)^{2+a}+10\log^2 T+168\log T,
+\]
+where $B=47,36,30$ respectively on the intervals separated by $1/32,1/16$. Integrate against $2T^{-3}\dd T$ from $H$ to infinity. Use $T=He^u$ and $(h+u)^r\le h^re^{ru/h}$ to obtain
+\[
+ Q(d)\le\frac{h^2}{H^2}\left(B(Hh)^a\frac{2}{2-a-(2+a)/h}
+ +(10+168/h)\frac{2}{2-2/h}\right)\le K(Be^{33a}+16)
+\]
+with $K=1.04\cdot29^2/H^2$. Indeed $28<h<29$, $\log(Hh)<32.1$, and the first fraction is at most $1.04e^{0.8a}$ by convexity of its logarithm after replacing $h$ by $28$ and checking $a=0,1$.
+
+At $n=512$ use $L_H<1$ and $Q(d)\le Q(1/2)$ to get $E<10^{-5}$. At $10^{59}$ put $R=107.82>L_H$, so $2Ke^{R/2}<50.3$. The additive term costs $<50.3\cdot16/R<7.5$. In each successive interval $[u,v]$ use
+\[
+ 33a\le99(d+b^2)/(1+b)^2,\quad c=99b^2/(1+b)^2,\quad m=R-99/(1+b)^2>0.
+\]
+For $b=1/64,3/64,1/10$ respectively the costs $50.3B(e^{c-mu}-e^{c-mv})/m$ are below $63.3,30.8,25.9$, taking $v=\infty$ on the last row. Thus $E<127.5$ at the upper endpoint. The lower bounds exceed $2$ at both ends. The accompanying \texttt{verify\_phase\_transfer.py} checks the numerical inequalities using rational arithmetic.
+
+If a single zero with $\beta=1/2+\delta>1/2$ were allowed above $H$, its contribution to $E(y)$ would be $2(e^{\delta L_H(y)}-1)/(\gamma^2 L_H(y))$. Since $L_H(y)=y+O_H(1)$ at infinity, that one contribution would eventually exceed any linear function of $y$. This explains why the density argument alone stops at a finite range.
+
+\end{document}
+
+

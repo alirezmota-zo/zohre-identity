@@ -1,0 +1,4 @@
+First and third node moments checked through n = 32.
+Residues against closed weights: 528
+Finite interpolation comparisons: 1200
+Margins above the two stated pair bounds: 103/16400 and 87/28700.

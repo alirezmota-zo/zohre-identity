@@ -2,7 +2,13 @@
 
 Ali Reza Motavalli · 22 December 2026 · Preprints v1
 
-The author posed the research question. OpenAI’s Codex developed the arguments, drafted the manuscripts, wrote code and assisted with the checks. These preprints have not been peer reviewed. Neither proves the Riemann hypothesis. The [audit](AUDIT.md) describes the reasoning checked, corrections made and remaining limitations.
+The author posed the research question. OpenAI’s Codex developed the arguments, drafted the manuscripts, wrote code and assisted with the checks. These preprints have not been peer reviewed. None gives an independent proof of the Riemann hypothesis. The [audit of the first two papers](AUDIT.md) describes the reasoning checked, corrections made and remaining limitations.
+
+## The minimum of the Voros coefficients
+
+[Paper](minimum/minimum.pdf) · [DOI 10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) · [Audit](minimum/AUDIT.md) · [Verification](minimum/README.md)
+
+The minimum theorem draws on the two arithmetic results cited in Section 5. The spectral criterion in Sections 6 and 7 is independent of those results. The appendix gives a separate proof of positivity through index $10^{59}$.
 
 ## Main paper
 

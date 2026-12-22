@@ -1,0 +1,8 @@
+Local sign margin above 3/40: 29/24600
+Projected coefficient, adjacent pair and weighted bounds passed.
+At n = 512 the excess is below 0.00001 and the margin exceeds 2.
+Row 1 below 633/10.
+Row 2 below 308/10.
+Row 3 below 259/10.
+At n = 10^59 the excess is below 127.5 and the margin exceeds 3.
+All rational endpoint checks passed.
