@@ -1,0 +1,4 @@
+Bernoulli and binomial computation at scale 10^510
+Positive lower endpoints: 512
+Minimum lower endpoint rounded down to 16 places: 0.0691763957719357
+Overlaps with positivity.py: 512 of 512

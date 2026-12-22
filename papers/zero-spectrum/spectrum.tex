@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}\definecolor{MidnightBlue}{cmyk}{0.98,0.13,0,0.43}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdfauthor={Ali Reza Motavalli},pdftitle={Triangle products and the full positivity criterion of Voros}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Th}{\Theta}
+\newcommand{\LL}{\Lambda}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cst}{c_{\rm V}}
+\newcommand{\Z}{\mathcal Z}
+\title{Triangle products and the full positivity criterion of Voros\\
+\large Recovering the Riemann zeros from rational data}
+\author{Ali Reza Motavalli\thanks{Independent researcher. The author posed the research question. OpenAI's Codex developed the arguments, drafted the text and wrote and checked the code. Codex also assisted with proof verification. This preprint has not been peer reviewed.}}
+\date{22 December 2026\quad $\cdot$\quad Preprint v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Voros asked whether positivity at every index of his discretised Keiper--Li sequence is equivalent to the Riemann hypothesis. We give a proposed proof. For the forward direction we subtract a logarithmic model, move the contour to a line where the rational kernel telescopes in modulus, and certify the first 512 signs by integer intervals. A finite version, using the verified height of Platt and Trudgian, gives positivity through $10^{30}$. In the reverse direction a Dirichlet series detects zeros with no requirement that a rightmost zero exist. An absolutely summable expansion also yields a mean-square test for RH together with simplicity.
+
+The same transform applies to the Zohre products of the $20,21,29$ triangle. On a progression of odd scales their compensated values are rational. We give an explicit formula for the multiplicity of every nontrivial zero from these rational numbers, without RH. The proof distinguishes analytic recovery from numerical stability.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann zeros, Voros coefficients, Li's criterion, interpolation, Pythagorean triples.\\
+\textbf{MSC 2020:} 11M26, 11M06, 30E05.
+
+\section{The question}
+Write $X(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)=2\xi(s)$ by continuation, $F(z)=X(1/2+z)$ and $\Z=\{\rho-1/2\}$ for all nontrivial zeros $\rho$ of $\zeta$ with multiplicity, including both signs of the ordinate. Put $\Th=\sup_{\lambda\in\Z}\re\lambda\in[0,1/2]$. Define
+\begin{equation}\label{kernel}
+ a_j=2j-\tfrac12,\quad g_n(z)=\prod_{j=1}^n\frac{z+a_j}{z-a_j},\quad
+ \V_n(G)=\sum_{j=1}^n G(a_j)\Res_{z=a_j}g_n(z).
+\end{equation}
+The numbers of Voros \cite[eqs.~(29), (35)--(36)]{V} are
+\[
+ \LL_n=\V_n(G_0),\qquad G_0(z)=\frac{\log F(z)}{z^2-1/4}.
+\]
+Indeed translating his variable by $1/2$ gives \eqref{kernel}, and the apparent poles at $\pm1/2$ are removable on the real branch. In fact $F$ is positive on the real axis. For $0<s<1$ the alternating eta series gives $\zeta(s)<0$. Elsewhere use $X(1)=1$, positivity for $s>1$ and the functional equation. We choose the real logarithm there.
+\newpage
+\begin{theorem}\label{voros}
+The following statements are equivalent.
+\begin{enumerate}
+\item Every nontrivial zero of $\zeta$ has real part $1/2$.
+\item $\LL_n>0$ for every integer $n\ge1$.
+\item $\LL_n\ge0$ for all sufficiently large $n$.
+\end{enumerate}
+Unconditionally $\LL_n>0$ for $1\le n\le 10^{30}$. If $\Th>0$, then for each $0\le b<\Th$ there are infinitely many $n$ with $\LL_n>n^b$ and infinitely many with $\LL_n<-n^b$.
+\end{theorem}
+
+Voros \cite[Sections 3.2--3.4]{V} gave the asymptotic alternative, explicitly distinguished the all-index question and pointed out the difficulty with uniformity in the height of a zero. Our estimates address the small and intermediate indices and the summation over unbounded heights. This is a proposed resolution of the all-index question in that article. It does not establish the positivity of the entire sequence unconditionally.
+
+The distinction between the two sequences is important. The triangle supplies a rational input for Theorem~\ref{recover}. Theorem~\ref{voros} applies the same interpolation method to the original Voros coefficients. Its proof uses the completed zeta function directly and can be read independently of the triangle interpretation.
+
+\begin{theorem}\label{simple}
+Set $\cst=(\gamma_{\rm E}-1-\log\pi)/2$, with $\gamma_{\rm E}$ Euler's constant, and $L=\log X$ near $1$. Then RH and simplicity of all nontrivial zeros hold together if and only if
+\begin{equation}\label{energy}
+ \lim_{Y\to\infty}\frac1{\log Y}\sum_{2\le n\le Y}
+ \frac{(\log n)^2}{n}(\LL_n-\log n-\cst)^2
+ =2\big(2L'(1)-L''(1)\big).
+\end{equation}
+\end{theorem}
+The squared multiplicities on the left of this test arise from a Fourier mean. The constant on the right counts multiplicities linearly.
+
+\subsection{Why the triangle appears}
+For a triangle with legs $u,v$ and hypotenuse $B$, the roots $v-u,B,v+u$ have squares in arithmetic progression. A quotient of paired Hadamard factors therefore has the form $1-d^2/(w+B^2)^2$, where $d=2uv$. The $3,4,5$ triangle gives $1,25,49$ and the original Zohre identity \cite{Z}. We need an infinite sequence of data. The choice $(u,v,B)=(20,21,29)$ gives
+\[
+ 1,\quad 29^2=841,\quad 41^2=1681,\qquad d=840.
+\]
+All three roots are $1$ modulo four. On multiplying them by $4j-1$, all three arguments of $X$ become even integers. This is what allows a formula with rational input only. The original constant $8/15$ by itself supplies no such sequence.
+
+\newpage
+\section{A rational sequence that determines every zero}
+For $d\ge1$ let $b_d=X(2d)/\pi^d=2^{2d-1}(d-1)!|B_{2d}|/(2d-2)!$, using Bernoulli numbers. Put
+\begin{equation}\label{rat}
+ R_j=\frac{b_j b_{41j-10}}{15^{8j-2}b_{29j-7}^2},\qquad
+ H(z)=\log F(z)-2\log F(29z)+\log F(41z)+4z\log(\pi^2/15).
+\end{equation}
+Then $H(a_j)=\log R_j$. Indeed the three indices of $X$ are $2j,58j-14,82j-20$ and their net power of $\pi$ is $-8a_j$. The compensating factor uses $\zeta(4)/\zeta(2)=\pi^2/15$. The paired product for $F$ gives, for $x>1/2$,
+\[
+ \frac{F(x)F(41x)}{F(29x)^2}
+ =\prod_{\im\lambda>0}\left(1-\frac{(840x^2)^2}{(841x^2-\lambda^2)^2}\right).
+\]
+Here and below products and sums over $\lambda$ use $\Z$. The symmetry $\lambda\mapsto-\bar\lambda$ makes the product real. The factors differ from one by $O_x(|\lambda|^{-4})$.
+
+\begin{theorem}\label{recover}
+Put $v_n=(-1)^n\V_n(G_T)$ where $G_T(z)=H(z)/(1+z)^5$. Thus $v_n$ is a rational linear combination of $\log R_1,\ldots,\log R_n$. Write
+\[
+ C(s)=\frac{\Gamma(3/4+s/2)}{\Gamma(3/4-s/2)},\quad
+ D_v(s)=\sum_{n\ge1}\frac{v_n}{(4n+1)^{1+s}}.
+\]
+The series converges absolutely for $\re s>\Th$. The function
+\begin{equation}\label{der}
+ \frac{d}{ds}\left[-4^{1+s}(1+s)^5 C(s)D_v(s)\right]
+\end{equation}
+continues meromorphically to $-3/2<\re s<3/2$. Its residue at $s$ is
+\[
+ r(s)=m(s)-2m(29s)+m(41s),\qquad m(s)=\ord_F(s),
+\]
+where $\ord_F(s)$ denotes the order of vanishing, zero at a regular nonzero value. In addition
+\[
+ \limsup_{n\to\infty}\frac{\log(1+|v_n|)}{\log n}=\Th,\qquad
+ {\rm RH}\quad\Longleftrightarrow\quad v_n=O(1/\log n).
+\]
+\end{theorem}
+For $|\re z|\le1/2$, use $m(z)=r(z/41)-m(z/41)+2m(29z/41)$. Both arguments have modulus at most $29|z|/41$, and $m=0$ for $|\im z|\le6$ by \eqref{mass}. This inversion allows exact coincidences among the scaled ordinates. Continuation in \eqref{der} requires exact data. Under RH there is also a direct formula requiring no continuation. For each real $\tau$,
+\begin{equation}\label{bohr}
+ r(i\tau)=(1+i\tau)^5 C(i\tau)\lim_{Y\to\infty}
+ \frac1{\log Y}\sum_{2\le n\le Y}\frac{(\log n)v_n}{n^{1+i\tau}} .
+\end{equation}
+For example, below the first unscaled and middle-scale frequencies only the $41$-term can contribute. In general the recursion separates the three scales without assuming that ratios of ordinates are irrational.
+\newpage
+\section{The contour and the branch of the logarithm}
+For the Voros calculation write
+\[
+ P(w)=\tfrac12 w(\log w-1-\log(2\pi)),\quad
+ M(z)=P(z+2)/(z+2)^2,\qquad G_V=G_0-M.
+\]
+In what follows $G$ is either $G_V$ or $G_T$, $v_n(G)=(-1)^n\V_n(G)$ and $p_n=(-1)^n g_n$. In the two cases respectively let
+\[
+ (\mathcal K,(e_k),q(z),d)=
+ \begin{cases}
+ (\{1\},(1),1/(z^2-1/4),1)&(V),\\
+ (\{1,29,41\},(1,-2,1),(1+z)^{-5},3/4)&(T).
+ \end{cases}
+\]
+Thus $q$ multiplies the logarithms, and the line on the left is $-d$. Define $b_{\lambda k}=\lambda/k$. Integrals starting at $-d+i\im b$ and ending at $b$ are horizontal.
+\begin{lemma}\label{cuts}
+With both signs of each ordinate included,
+\begin{equation}\label{slit}
+ v_n(G)=
+ \sum_{k\in\mathcal K} e_k\sum_{\lambda\in\Z}
+ \int_{-d+i\im b_{\lambda k}}^{b_{\lambda k}}q(z)p_n(z)\dd z
+ -\frac1{2\pi i}\int_{-d-i\infty}^{-d+i\infty}G(z)p_n(z)\dd z .
+\end{equation}
+All integrals and sums here are absolutely convergent for fixed $n$.
+\end{lemma}
+\begin{proof}
+By evenness and order one, Hadamard factorisation gives $F(z)=F(0)\prod_{\im\lambda>0}(1-z^2/\lambda^2)$, with no linear exponential. Slit the plane to the left from every zero. Use the logarithm agreeing with the real one on the positive ray. Concretely, group $\lambda,-\lambda$ in the Hadamard product for $F$ and use the two principal logarithms of $z-\lambda,z+\lambda$, subtracting their values at zero. Add $\log F(0)$. Outside the finitely many pairs with $|\lambda|\le 2|z|$, each pair is $O(|z|^2/|\lambda|^2)$, by integrating the paired derivative from zero. Here $|\im\lambda|>|z|$ for such a pair, since $|\re\lambda|<1/2$ and $|\im\lambda|>6$ by the independent product estimate \eqref{mass} below. The zero count is $O(T\log T)$ \cite{T}. This gives local convergence, with the upper minus lower jump equal to $2\pi i$ per zero. Jumps add on overlapping slits.
+
+Start with an upward line at $3/4$ and close to the right, clockwise. Stirling's formula and the absolutely convergent Euler expansion give $G_V=O(\log |z|/|z|^2)$ there at infinity, uniformly for $\re z\ge3/4$, and $G_T=O(\log|z|/|z|^4)$. Thus $v_n(G)$ is minus the upward integral divided by $2\pi i$. Moving left gives \eqref{slit}, because a counterclockwise loop around a slit traverses its upper side from right to left.
+For the horizontal edges choose heights $T\in[m,m+1]$ at distance at least $m^{-2}$ from all scaled ordinates, possible for large $m$ by the count. At each chosen height the $O(T\log T)$ nearby pairs cost $O(\log T)$ each. The distant terms cost $O(T^2\sum_{|\lambda|>2T}|\lambda|^{-2})=O(T\log T)$ up to fixed rescaling. Thus the edges vanish. The left-line decay is proved below for $G_V$ and follows from the same paired estimate for $G_T$. On the left line the horizontal distance to every scaled zero is at least $1/4$. Small circles at logarithmic endpoints have vanishing integrals. The factor $q$ gives summability over all slits.
+\end{proof}
+\newpage
+\section{Explicit control of the left line}
+The paired identity at $X(2)=\pi/3$ gives
+\begin{equation}\label{mass}
+ |\gamma|^2>40,\qquad \sum_{\rho=\beta+i\gamma}|\gamma|^{-2}<0.051 .
+\end{equation}
+Indeed $\re(1/(\rho(1-\rho)))>1/(1+\gamma^2)$ since its left side equals $\beta/(\beta^2+\gamma^2)+(1-\beta)/((1-\beta)^2+\gamma^2)$. Each upper zero contributes a factor $|1+2/(\rho(1-\rho))|>1+2/(1+\gamma^2)$ in the product relative to $X(1)=1$. This proves the first assertion, then $\log(1+x)\ge x/(1+x)$ gives the second since $(1+3/40)\log(\pi/3)<0.051$.
+
+\begin{lemma}\label{left}
+Away from the cuts, for $t\ge0$ and $\ell=\log(1+t)$,
+\[
+ |G_V(-1+it)|\le\frac{200+30\ell}{1+t^2}.
+\]
+The last term of \eqref{slit} for $G_V$ has modulus below $1.1$ when $n\ge512$ and is $O(\log^2(2n)/n)$.
+\end{lemma}
+\begin{proof}
+Let $u=1+it$, $w=1-it$, $D=w^2-1/4$ and let $N(t)$ count positive ordinates up to $t$. By the branch choice and reflection,
+\[
+ \log F(-1+it)=\log F(w)+2\pi iN(t).
+\]
+Indeed the derivatives agree between consecutive ordinates. The difference starts at zero and jumps by $2\pi i$ times the multiplicity at each height. Write $s=w+1/2$. Stirling with Binet remainder gives
+\[
+ \log F(w)=P(s)+\log s+\log(s-1)-\tfrac12\log(s/2)
+       +\tfrac12\log(2\pi)+\log\zeta(s)+R,\quad |R|\le1/9 .
+\]
+The bound follows by integrating the Binet kernel $2\sum_{k\ge1}(x^2+4\pi^2 k^2)^{-1}\le1/12$ against $e^{-3x/4}$ \cite[4.36.3 and 5.9.10\_2]{D}. Using $|\log\zeta(s)|\le\log 3$, principal arguments bounded by $\pi/2$ and $P'(w)=\tfrac12\log(w/(2\pi))$ along the half-unit shift gives $|\log F(w)-P(w)|\le15+3\ell$.
+
+For $t\ge e$, Hasanalizade, Shen and Wong \cite[Cor.~1.2]{HSW} bound $|N(t)-(t/2\pi)\log(t/(2\pi e))|$ by $0.1038\log t+0.2573\log\log t+9.3675$. Since $2\im P(u)=t\log(|u|/(2\pi e))+\arg u$ and $t\log(|u|/t)\le1$, we get $|2\pi N(t)-2\im P(u)|\le63+3\ell$. Below $e$ use \eqref{mass} and $N(t)=0$. Hence $|\log F(-1+it)-P(u)|\le78+6\ell$. Use $|D|\ge3|u|^2/4$, $|u^2-D|\le4.25|u|$ and $|P(u)|\le |u|(\ell+4.5)/2$ to obtain the stated bound.
+
+Finally $|p_n(-1+it)|=\sqrt{(t^2+1/4)/(t^2+(2n+1/2)^2)}$ by telescoping. With $A=2n$ the integral is bounded by
+\[
+ \frac1{\pi A}\left[221+\int_1^A\frac{221+30\log t}{t}\dd t+251+30\log A\right].
+\]
+This follows by splitting at $1,A$ and using $\log(1+t)\le\log(2t)$ above one. Its numerator is $472+251\log A+15\log^2 A$, so the bound decreases for $A\ge1024$ and is below $0.912$ there.
+\end{proof}
+\newpage
+\section{The logarithmic model}
+\begin{lemma}\label{model}
+We have $\V_n(M)=\log n+\cst+O(n^{-1/2})$, and $\V_n(M)>3$ for every $n\ge512$.
+\end{lemma}
+\begin{proof}
+Write $h(t)=g_n(-t)=\prod_{j\le n}(t-a_j)/(t+a_j)$ and $A=2\sum_{j\le n}a_j=2n^2+n$. The residue at infinity gives $\V_n(1/(z+t))=1-h(t)$. For $w=z+2$ use
+\[
+ \frac{\log(w/2)}w=\int_0^\infty
+ \left(\frac1{w+y}-\frac2{(2+y)w}\right)\frac{\dd y}y .
+\]
+It follows that
+\begin{equation}\label{modelint}
+ 2\V_n(M)=(-1-\log\pi)(1-h(2))+
+ \int_2^\infty\left(1-h(t)-\frac2t(1-h(2))\right)\frac{\dd t}{t-2}.
+\end{equation}
+For $2\le t\le4$, the product from $j=3$ onward has modulus at most $(3/(n+1))^2$, by $\log|(a_j-t)/(a_j+t)|\le-2t/a_j$. Its logarithmic derivative has modulus at most $\sum_{j=3}^n 2a_j/(a_j^2-16)\le 6\sum_{j=3}^n1/j$. Differentiating the first two factors separately gives $|h|,|h'|\le(3/(n+1))^2(2+6\log n)<0.01$ for $n\ge512$. The integrand equals $(1-h(2))/t-(h(t)-h(2))/(t-2)$, giving an integral at least $-0.02$ on this piece.
+
+For $4\le t\le n/2$ the last $\lceil n/2\rceil$ factors give $|h(t)|\le e^{-t/2}$. For $n/2\le t\le2n$ those factors have $\min(a_j/t,t/a_j)\ge1/4$, giving $|h|\le e^{-n/4}$. For $t\ge2n$, $0\le h\le e^{-A/t}$. Thus from $4$ to $n^2$ the numerator in \eqref{modelint} is at least $0.86-3/t>0$, and above $n^2$ it is at least $-3/t$. Using $1/(t-2)\ge1/t$ on the positive part and $1/(t-2)\le2/t$ on the tail, the right side is at least
+\[
+ -2.17-0.02+0.86\log(n^2/4)-3/4-6/n^2>6 .
+\]
+
+For the asymptotic, replace $h(t)$ throughout by $e^{-A/t}$. On $[2,4]$ use the derivative estimate. On $[4,\sqrt n]$ use $|h|\le(2/\sqrt n)^{t}$ for large $n$ by restricting to $j\ge\lceil\sqrt n\rceil+1$. On $[\sqrt n,n^{3/2}]$ the preceding bounds give exponential decay in $\sqrt n$. Beyond $n^{3/2}$ use $\log h=-A/t+O(n^4/t^3)$. The tail thus costs $O(n^4\int_{n^{3/2}}^\infty t^{-4}\dd t)=O(n^{-1/2})$. For $B=A/2$, the substitution $v=2/t$ gives the model integral
+\[
+ \int_0^1\frac{1-e^{-Bv}}v\dd v+
+ \int_0^1\frac{e^{-B}-e^{-Bv}}{1-v}\dd v
+ =\log B+\gamma_{\rm E}+O(1/B).
+\]
+The first is the classical exponential integral identity. Bound the second by splitting at $1/2$. This gives the asserted constant.
+\end{proof}
+\newpage
+\section{The positive signs}
+On each slit at height $\gamma$, $|q(x+i\gamma)|\le1/\gamma^2$ in case V, by factoring $z^2-1/4$. For $x\le0$ every factor of $p_n$ has modulus at most one. Under RH the entire sum of slit integrals in \eqref{slit} therefore has modulus below $0.051$ by \eqref{mass}. Lemmas~\ref{left} and \ref{model} imply $\LL_n>3-1.1-0.051>0$ for $n\ge512$.
+
+\subsection{A finite-height transfer}
+Platt and Trudgian \cite{PT} verified the critical line through $H_*=3\cdot10^{12}$. Only the parts of slits with $0<x\le1/2$ above this height are left to estimate. For $t\ge H_*$ and $0\le x\le1/2$,
+\begin{align*}
+ \log|p_n(x+it)|
+ &\le\sum_{j=1}^n\frac{2xa_j}{(a_j-x)^2+t^2}\\
+ &\le\sum_{j=1}^n\frac{2j-1+1/2}{(2j-1)^2+t^2}
+ \le \tfrac14\log(1+4n^2/t^2)+3/t .
+\end{align*}
+For the last step, sum $f(y)=y/(y^2+t^2)$ at midpoints of length-two intervals. The error against half the integral is at most the total variation $1/t$. The term with numerator $1/2$ contributes at most $1/(2t^2)+\pi/(8t)$.
+
+The bound in \cite{HSW} gives $N(t)\le t\log t$ above $H_*$. Partial summation, counting both signs of the ordinate, yields
+\[
+ \sum_{|\gamma|>H_*}\frac1{\gamma^2}\le
+ \frac{4(\log H_*+1)}{H_*}.
+\]
+For $n\le10^{30}$ the omitted contribution is at most
+\[
+ \tfrac12 e^{3/H_*}(1+4\cdot10^{60}/H_*^2)^{1/4}
+ \frac{4(\log H_*+1)}{H_*}<0.02.
+\]
+Thus the proof applies unconditionally for $512\le n\le10^{30}$. At the worst endpoints the model lower bound is above $3.29$, the vertical error below $0.912$ and the two slit bounds below $0.051$ and $0.017$. Thus $\LL_n>2.30$ on this range. The conclusion concerns signs of coefficients. The verified height used for zeros remains $H_*$.
+
+\subsection{The finite certificate}
+The accompanying \texttt{positivity.py} proves, with integer endpoints,
+\[
+ \min_{1\le n\le512}\LL_n\ge0.0691763957719357 .
+\]
+For reproducibility the formulas and interval convention are detailed in Section~\ref{check}. Together these results prove the forward implication and the finite assertion of Theorem~\ref{voros}.
+
+\newpage
+\section{All heights in one expansion}
+For the converse in Theorem~\ref{voros} only the bound $v_n(G)=O(n^\Th)$ from \eqref{slit} and \eqref{kernelbound} below, and the difference estimate \eqref{slow}, will be needed from this section. The sharper expansion gives the mean-square and frequency formulas.
+
+For either choice of $G$, let $A_q(z)=q(z)/C(z)$. We will use the uniform estimate
+\begin{equation}\label{asym}
+ v_n(G)=\frac1{\log n}\sum_{k\in\mathcal K} e_k\sum_{\lambda\in\Z}
+ A_q(b_{\lambda k})n^{b_{\lambda k}}+
+ O\left(\frac{n^\Th}{\log^2 n}\right).
+\end{equation}
+The estimate includes the entire series. An asymptotic for one zero at a time would not justify this formula.
+
+\begin{proof}[Proof of \eqref{asym}]
+Write $z=x+it$. Uniformly for $-1\le x\le1$,
+\begin{equation}\label{kernelbound}
+ |p_n(z)|\ll\left(\frac{n+1+|t|}{1+|t|}\right)^x,\qquad
+ p_n(z)=\frac1{C(z)}\frac{\Gamma(n+3/4+z/2)}{\Gamma(n+3/4-z/2)} .
+\end{equation}
+The second identity follows by multiplication. For the first, expand the log modulus of each factor as $2xa_j/(a_j^2+t^2)+O(a_j^{-3})$ by Taylor expansion at $x=0$. The sum of the main terms differs from $x\log((n+1+|t|)/(1+|t|))$ by $O(1)$ by integral comparison. In case T the vertical integral is $O(n^{-3/4})$ by the paired estimate and \eqref{kernelbound}. In case V use Lemma~\ref{left}.
+
+In both cases the slit integrals with $|t|>Y$ are $O(n^\Th\log(2Y)/Y)$ for $Y\ge2$, since $|p_n|\ll n^\Th$ there and $q=O(|t|^{-2})$. Take $Y=(\log n)^8$. For $|t|\le Y$, the gamma quotient gives
+\[
+ p_n(z)=\frac{n^z}{C(z)}
+ \left(1+O((1+Y)^2/n)\right)
+\]
+uniformly, by integrating the logarithmic derivative of gamma \cite{D}. On these slits integrate $n^z A_q(z)$ once by parts. Stirling gives $|A_q^{(j)}(z)|\ll(1+|t|)^{-2-x}\log^j(2+|t|)$ for $j=0,1$ and $|t|\ge1$. The bounded slits below one stay away from the poles. On $x\ge-3/4$ the derivative is summable over heights uniformly, and integrating $n^x$ costs $O(n^\Th/\log n)$. On $-1\le x<-3/4$ the partial sum is $O(\log^3(2Y))$ and $n^x\le n^{-3/4}$. The lower endpoints cost $O(n^{-d}\log^3(2Y)/\log n)$. Before integration by parts the gamma approximation costs $O(n^{\Th-1}(1+Y)^2\log^3(2Y))$ in total by these same bounds. Finally the upper endpoints have $x\ge-1/2$, giving a summable tail $O(n^\Th\log(2Y)/\sqrt Y)$ before division by $\log n$. This proves \eqref{asym}.
+\end{proof}
+For V, $p_n-p_{n-1}=2z p_{n-1}/(a_n-z)$. Applying this directly on the slits in \eqref{slit} gives
+\begin{equation}\label{slow}
+ |v_n(G_V)-v_{n-1}(G_V)|\ll
+ n^\Th\sum_\rho\gamma^{-2}\min(|\gamma|/n,1)+O(\log^2 n/n)
+ \ll n^{\Th-1}\log^2 n .
+\end{equation}
+\newpage
+\section{Recovering the poles}
+Write $v_n=v_n(G)$, $v_0=0$ and
+\[
+ B_n(s)=\prod_{j<n}\frac{a_j-s}{a_j+s},\qquad K_n(s)=\frac{B_n(s)}{a_n+s}.
+\]
+The following interpolation formula explains why the coefficients detect zeros even if $\Th$ is not attained.
+\begin{lemma}\label{interp}
+For $\re s>\Th$,
+\[
+ G(s)=-\sum_{n\ge1}(v_n+v_{n-1})K_n(s)
+     =-\sum_{n\ge1}v_n(K_n(s)+K_{n+1}(s)).
+\]
+In the strip $-3/2<\re s<3/2$ there is a holomorphic $E$ such that on its intersection with $\re s>\Th$,
+\begin{equation}\label{continue}
+ G(s)=-4^{1+s} C(s)D_v(s)+E(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at $\re s>3/4$. The algebraic identity
+\[
+ \frac{1-B_{N+1}(s)/B_{N+1}(z)}{s-z}
+ =\sum_{n=1}^N K_n(s)\frac{2a_n}{(a_n-z)B_n(z)}
+\]
+telescopes. Integrate against $G(z)\dd z/(2\pi i)$ upwards at $\re z=3/4$. The last factor is $p_n(z)+p_{n-1}(z)$ and its integral gives $-v_n-v_{n-1}$ by closing to the right. For $p_0=1$ the integral is zero. The first term on the left gives $G(s)$ by Cauchy's formula. The remaining term tends to zero since $1/B_{N+1}(z)=O(N^{3/4})$ there and $B_{N+1}(s)=O_s(N^{-\re s})$. The latter follows from the gamma quotient or the finite product. Absolute convergence and continuation extend the equality to $\re s>\Th$ by $v_n=O(n^\Th)$ and $K_n=O(n^{-1-\re s})$ locally uniformly, as follows from the gamma quotient below for sufficiently large $n$ on each compact set.
+
+Put $u_n=n-1/4$. Uniformly on compact subsets of the stated strip, the centred gamma expansion \cite[5.11.14]{D} gives
+\[
+ K_n(s)=\frac{C(s)}2\frac{\Gamma(u_n-s/2)}{\Gamma(u_n+1+s/2)}
+ =\frac{C(s)}2 u_n^{-1-s}(1+O(n^{-2})).
+\]
+Averaging the two powers at $u_n$ and $u_{n+1}$ gives
+$K_n+K_{n+1}=C(s)(n+1/4)^{-1-s}+O(n^{-3-\re s})$.
+The error times $v_n$ is locally normally summable for $\re s>-3/2$, since $\Th\le1/2$. This proves \eqref{continue}.
+\end{proof}
+
+Multiplying \eqref{continue} by $(1+s)^5$ in case T and differentiating gives \eqref{der} up to a holomorphic derivative. Indeed $H'$ is a sum of logarithmic derivatives and a constant. At a zero $s_0$ of order $m$ of $F(ks)$ the chain rule gives $kF'(ks)/F(ks)=m/(s-s_0)+O(1)$, proving the residue formula. Uniqueness of meromorphic continuation applies to these derivatives without a global logarithm across the zeros.
+\newpage
+\section{Growth, signs and simplicity}
+Suppose $\Th>0$. In either case
+\begin{equation}\label{lim}
+ \limsup_n \frac{\log(1+|v_n(G)|)}{\log n}=\Th .
+\end{equation}
+The upper bound follows from the slit bound $v_n=O(n^\Th)$. A smaller rate would make $D_v$ holomorphic on $\re s>b$ for some $0<b<\Th$. In case V multiply \eqref{continue} by $s^2-1/4$, add $(s^2-1/4)M(s)$ and differentiate. This would continue $F'/F$ holomorphically to $b<\re s<3/2$, contradicting a zero there. In case T choose a zero with real part greater than $\max(b,\Th/29)$. Neither scaled term can cancel its pole in $H'$. For $\Th=0$ the equality follows from the upper bound alone. Under RH, multiplying \eqref{asym} for T by $(\log n)n^{-i\tau}$ and taking logarithmic means leaves precisely the frequencies $\lambda/k=i\tau$. Absolute convergence permits the interchange, proving \eqref{bohr}. This finishes Theorem~\ref{recover}.
+
+If RH fails, pick $b<b'<\Th$ with $b\ge0$. At infinitely many $n$ we have $|v_n(G_V)|>n^{b'}$. By \eqref{slow} the next term has the same sign and differs by $o(1)$. Since
+\[
+ \LL_n=\V_n(M)+(-1)^n v_n(G_V)
+\]
+and the model is $O(\log n)$, the two consecutive coefficients have opposite signs and exceed their respective $b$-th powers in magnitude for large such $n$. This proves the reverse implication of Theorem~\ref{voros}. In fact summing \eqref{slow} gives strictly alternating blocks of length $\lfloor n^{1-2\eps}\rfloor$ at infinitely many starts, for $0<\eps<\Th/2$, by taking $b'=\Th-\eps$.
+
+\subsection{The energy of the remainder}
+Under RH put $f_n=(-1)^n\log n\,(\LL_n-\log n-\cst)$. By \eqref{asym} and Lemma~\ref{model},
+\[
+ f_n=-\sum_{\gamma\ {\rm distinct}}
+ \frac{m(i\gamma)e^{i\gamma\log n}}{(\gamma^2+1/4)C(i\gamma)}+o(1).
+\]
+Both signs occur and $|C(i\gamma)|=1$. The series is absolutely convergent by \eqref{mass}. The logarithmic average of $n^{it}$ with weights $1/n$ tends to zero for fixed $t\ne0$ by comparison with its integral. Hence the limit in \eqref{energy} is
+$2\sum_{\gamma>0\ {\rm distinct}}m(i\gamma)^2/(\gamma^2+1/4)^2$.
+On differentiating the paired factors $1+s(s-1)/(\gamma^2+1/4)$ at $s=1$ we get
+\[
+ 2L'(1)-L''(1)=
+ \sum_{\gamma>0\ {\rm distinct}}\frac{m(i\gamma)}{(\gamma^2+1/4)^2}.
+\]
+Equality holds precisely for simple zeros. Conversely suppose the limit is finite, without assuming RH. Then
+\[
+ \sum_{n\le Y}|f_n|^2/n=O(\log Y),\qquad
+ \sum_{n\ge2}|f_n|n^{-1-\sigma}<\infty\quad(\sigma>0)
+\]
+by Cauchy--Schwarz on dyadic intervals. Lemma~\ref{model} gives the same absolute convergence for $D_{v(G_V)}$. The pole argument then forces RH, proving Theorem~\ref{simple}.
+\newpage
+\section{Verification and scope}\label{check}
+For the certificate let $T_j$ be the coefficient of $x^{2j-1}/(2j-1)!$ in $\tan x$. Euler's formula for even zeta values gives
+\[
+ X(2j)=\pi^j\frac{j!\,T_j}{(4^j-1)(2j-2)!},\qquad
+ T_1=1,\quad T_j=\sum_{i=1}^{j-1}\binom{2j-2}{2i-1}T_iT_{j-i}\quad(j>1).
+\]
+The recurrence is the differential equation for tangent. The residues are
+\[
+ \Res_{z=a_j} g_n(z)=
+ \frac{(-1)^{n-j}\binom{n-1}{j-1}}{2^{n-1}(n-1)!}
+ \prod_{k=1}^n(2j+2k-1).
+\]
+The script \texttt{positivity.py} forms these integer numerators by exact recurrence, checks divisibility and rounds each interval outwards on the grid $2^{-1664}\mathbb Z$. Machin's formula uses the alternating arctangent series with first omitted term below the mesh. For the log of a positive integer, remove powers of two to obtain $1\le x\le2$, then use $2\operatorname{atanh}((x-1)/(x+1))$. The tail after $m=556$ terms is at most $2(1/3)^{2m+1}/(1-1/9)<2^{-1664}$. The log of $\pi$ uses the two rational endpoints from Machin's formula. The script tests every sign separately. Selected enclosures follow.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & lower & upper\\
+\midrule
+1 & 0.0691763957719357 & 0.0691763957719358\\
+32 & 2.6966732738004271 & 2.6966732738004272\\
+256 & 4.7611461805049634 & 4.7611461805049635\\
+512 & 5.4552209939414364 & 5.4552209939414365\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second computation, \texttt{crosscheck.py}, uses Bernoulli numbers, decimal logarithms and the closed binomial weights of Voros. All 512 intervals overlap their corresponding certificate intervals. A separate diagnostic, \texttt{check.py}, multiplies the interpolation matrices over the rationals through order 32 and compares two evaluations of the triangle input. The floating-point round trips are diagnostics only. The weights in \eqref{kernel} grow exponentially. No claim of stable recovery from bounded precision follows from Theorem~\ref{recover}.
+
+\begin{thebibliography}{9}\small
+\bibitem{V} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics}. Equation and section numbers refer to \href{https://arxiv.org/abs/1703.02844}{arXiv:1703.02844}.
+\bibitem{Z} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/54ad02b7b45431ff6f2b1622c292366be0256cdb/papers/Identity.pdf}{The Zohre Identity}, Appendix A, and \href{https://doi.org/10.5281/zenodo.25510840}{The Zohre identity and Pythagorean triples}, 2026.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
+\bibitem{D} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/4.36}{4.36}, \href{https://dlmf.nist.gov/5.9}{5.9} and \href{https://dlmf.nist.gov/5.11}{5.11}.
+\bibitem{HSW} E. Hasanalizade, Q. Shen and P.-J. Wong, \href{https://arxiv.org/abs/2107.06506}{Counting zeros of the Riemann zeta function}, \emph{J. Number Theory} \textbf{235} (2022), 219--241.
+\bibitem{PT} D. Platt and T. Trudgian, \href{https://doi.org/10.1112/blms.12460}{The Riemann hypothesis is true up to $3\cdot10^{12}$}, \emph{Bull. London Math. Soc.} \textbf{53} (2021), 792--797.
+\end{thebibliography}
+\end{document}

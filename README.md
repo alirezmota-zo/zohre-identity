@@ -4,6 +4,17 @@
 
 [Collected papers and proofs](Zohre-Papers-v1.4.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Zohre-Verification-v1.4.0.zip) · [Arithmetic tensor geometry](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0)
 
+## Triangle products and the Riemann zeros
+
+Two AI-assisted preprints, 22 December 2026. Neither paper proves the Riemann hypothesis (RH). Both await independent review.
+
+| Preprint | Scope | Zenodo |
+| --- | --- | --- |
+| [Triangle products and the full positivity criterion of Voros](papers/zero-spectrum/spectrum.pdf) | A proposed proof of Voros’s all-index criterion, an unconditional positivity bound through coefficient index $10^{30}$ and recovery of zeros from exact rational data. | [10.5281/zenodo.25511689](https://doi.org/10.5281/zenodo.25511689) |
+| [When sparse triangle products fail to determine the zeta spectrum](papers/zero-spectrum/ambiguity.pdf) | A sharp sampling condition for a class of entire functions. The construction at the Riemann Xi function assumes RH. The abstract counterexample is unconditional. | [10.5281/zenodo.25511769](https://doi.org/10.5281/zenodo.25511769) |
+
+[Sources and reproduction instructions](papers/zero-spectrum) · [Internal proof audit](papers/zero-spectrum/AUDIT.md) · [Integer certificate](papers/zero-spectrum/positivity.py) · [Second calculation](papers/zero-spectrum/crosscheck.py)
+
 ## The first two zeta zeros from twenty products
 
 Under the Riemann hypothesis, the [twenty-product certificate](papers/Two-Zeros.pdf) separates the first two ordinates counted with multiplicity. It gives $14.134<\gamma_1<14.135$ and $20.88<\gamma_2<21.15$. The certificate uses sixteen distinct indices. Its ten strict inequalities can be checked by [rational intervals](checks/check_two_zeros.py) or [Arb](checks/second_zero.py) without a zero table. The contribution is the short input list and its sign proof. The [general rank algorithm](papers/Recovery.pdf) is separate and computationally prohibitive.

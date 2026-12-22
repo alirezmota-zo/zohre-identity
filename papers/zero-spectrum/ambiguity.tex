@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}\definecolor{MidnightBlue}{cmyk}{0.98,0.13,0,0.43}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdfauthor={Ali Reza Motavalli},pdftitle={When sparse triangle products fail to determine the zeta spectrum}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\X}{\Xi}
+\newcommand{\W}{\mathcal W}
+\title{When sparse triangle products fail to determine the zeta spectrum}
+\author{Ali Reza Motavalli\thanks{Independent researcher. The author posed the research question. OpenAI's Codex developed the arguments, drafted the text and assisted with verification. This preprint has not been peer reviewed.}}
+\date{22 December 2026\quad $\cdot$\quad Preprint v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the product over zeros associated with the squares $1,25,49$ we give a sharp sampling dichotomy. A divergent reciprocal sum of dilation scales implies uniqueness among normalised even entire functions of order at most one with zeros in a strip. For a convergent sum we construct a counterexample at the Riemann $\Xi$ function under the Riemann hypothesis. The competitor agrees even at each individual evaluation point. It has a positive Fourier kernel with the same leading asymptotic as Riemann's kernel, yet has a linear number of nonreal zeros at least a fixed distance from the real axis. The distinction between analytic and arithmetic input matters here. The competitors need not have Dirichlet series or Euler products.
+\end{abstract}
+
+\section{What the triangle measures}
+Put $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ by continuation and $\X(z)=\xi(1/2+iz)$. Thus nonreal zeros in the $z$-plane correspond to zeros off the critical line in the $s$-plane. Let $\mathcal C$ consist of even entire functions of order at most one, real on $\R$, with $F(0)\ne0$, $F(i/2)=1/2$ and all zeros in $|\im z|<1/2$. Paired Hadamard factorisation \cite{B} gives
+\[
+ \W_F(x)=\frac{F(ix)F(7ix)}{F(5ix)^2}
+ =\prod_{\{\lambda,-\lambda\}}
+ \left(1-\frac{(24x^2)^2}{(\lambda^2+25x^2)^2}\right),\qquad x\ge1/2.
+\]
+Each pair occurs with its multiplicity. At $x=1/2$ this gives the zero product of the Zohre identity \cite{Z} for $F=\X$, since $\lambda^2+25/4=6+\rho(1-\rho)$ for $\rho=1/2+i\lambda$. Odd dilations of the $3,4,5$ triangle correspond to odd multiples of this scale.
+
+Sequences below consist of distinct positive points tending to infinity.
+\begin{theorem}\label{main}
+Let $S\subset(1/2,\infty)$ be such a sequence.
+\begin{enumerate}
+\item If $\sum_{x\in S}1/x=\infty$, equality of $\W_F$ and $\W_G$ on $S$ for $F,G\in\mathcal C$ implies $F=G$.
+\item Assume the Riemann hypothesis (RH). For any sequence $Q\subset(0,\infty)$ with $\sum_{q\in Q}1/q<\infty$, there exists $G\in\mathcal C$ with $G(0)=\X(0)$ and
+\[
+ G(iq)=\X(iq)\qquad(q\in Q).
+\]
+For some $b>0$ and all sufficiently large $T$,
+{\small
+\[
+ T\ll \#\{G(z)=0:0<\re z\le T,\ |\im z|\ge b\}
+ \le \#\{G(z)=0:0<\re z\le T,\ \im z\ne0\}\ll T .
+\]
+}Zeros are counted with multiplicities. The total count for $0<\re z\le T$ differs from that of $\X$ by $O(1)$. Moreover
+\[
+ G(z)=\int_{\R}\Psi(u)e^{izu}\,du,\quad
+ \Psi(u)>0,\quad
+ \Psi(u)-\Phi(u)=O\big(\exp[-(\pi+c)e^{2|u|}]\big)
+\]
+for some $c>0$, where $\Phi$ is the Fourier kernel of $\X$ in the same convention. We can make $G$ arbitrarily close to $\X$ uniformly on any prescribed compact set.
+\end{enumerate}
+\end{theorem}
+For $\sum_{x\in S}1/x<\infty$ take $Q=S\cup5S\cup7S\cup\{1/2\}$. Part 2 then gives the opposite conclusion to part 1. It also applies to the two original quadratic families of \cite{Z} simultaneously. Their index triples are
+\[
+ (2r(r-1),2r^2+1,2r(r+1)),\qquad
+ (3j^2-1,3j(j+1)+2,3(j+1)^2-1)
+\]
+for positive $r,j$. Include $|a-1/2|,|b-1/2|,|c-1/2|$ for each triple $(a,b,c)$ in $Q$, removing repetitions. The sum converges by quadratic growth. The prime factors in each numerical identity can be left unchanged. This does not impose an Euler product as a functional identity on the competitor.
+
+\section{Uniqueness}
+On $\re x>1$ choose the logarithm of $F(ix)$ real on the real ray. It grows at most polynomially there. Indeed factor $F$ as $F(0)\prod(1-z^2/\lambda^2)$ by Hadamard's theorem and evenness. The reciprocal squares are absolutely summable. For $|\lambda|>2|x|$ the logarithm of each factor is $O(|x|^2/|\lambda|^2)$. For the remaining factors split the numerator into $x-i\lambda$ and $x+i\lambda$, both with real part at least $1/2$. Their principal logarithms, after subtracting the constant for $\lambda^2$, are $O_F(\log(2+|x|))$. Fix branches at $x=2$, taking the small logarithm for large $\lambda$. These choices agree with the small logarithm throughout the connected half-disc $|x|<|\lambda|/2$, $\re x>1$ for large $\lambda$. There are $O_F(|x|^2)$ remaining factors by square summability.
+
+Write $f(x)=\log F(ix)-\log G(ix)$. The function $f(x)+f(7x)-2f(5x)$ vanishes at all sufficiently large points of $S$. Dividing by a sufficiently high power of $1+x$ gives a bounded analytic function on $\re x>1$. The Blaschke condition \cite{D} after mapping to the disc by $(x-2)/x$ forces it to vanish identically. Hence the quotient identity holds meromorphically everywhere. For a local logarithm of $F(ix)/G(ix)$ at zero the same linear combination vanishes since the constant terms cancel. Its multiplier on $x^{2k}$ is $1+7^{2k}-2\cdot5^{2k}$, positive for every $k\ge2$. Thus $F(ix)/G(ix)=\exp(A+Bx^2)$ locally and hence globally. The functions have the same zeros so their paired Hadamard products differ by a constant. Normalisation proves part 1.
+
+\section{Windows vanishing at prescribed points}
+Write $\sinc w=\sin(w)/w$ with its continuous value at zero.
+\begin{lemma}\label{window}
+Enlarge $Q$ to contain $1/2$. For $\tau>0$ and $h\ge1$ there exists an even real entire $H_h$ vanishing at zero and every $\pm iq$, with $H_h(h)\to1$ as $h\to\infty$. For each integer $A>0$,
+\begin{equation}\label{win}
+ |H_h(z)|\le C_A e^{\tau|\im z|}
+ \big((1+|z-h|)^{-A}+(1+|z+h|)^{-A}\big)
+\end{equation}
+uniformly in $h$.
+\end{lemma}
+\begin{proof}
+Choose a tail $Q'$ with $27\sum_{Q'}1/q<\tau/3$. For $w=z-h$, set $t=w/q$, $d=2hq/(h^2+q^2)$, $e=q^2/(h^2+q^2)$ and use the factor
+\[
+ B_{q,h}(w)=(1+dt+et^2)(1-dt)\sinc(t)^{24}.
+\]
+The first bracket is $(q^2+z^2)/(q^2+h^2)$. Since $0\le d,e\le1$, the polynomial has modulus at most $1+|t|^2+|t|^3\le(1+|t|^2)^2$ and is also bounded by $\exp(3|t|)$. For real $t$,
+\[
+ |\sinc t|\le(1+t^2/4)^{-1/2}.
+\]
+For $|t|\ge2/\sqrt3$ use $1/|t|$, and otherwise the alternating Taylor bound $1-t^2/6+t^4/120\le1-t^2/8$ suffices. Thus $|B_{q,h}|\le1$ on the real line. The product over $Q'$ converges locally uniformly since each factor is $1+O(|w/q|^2)$ near zero. Its exponential type is at most $27\sum_{Q'}1/q$.
+
+Multiply this product by
+\[
+ \frac{(h+w)^2}{h^2}\prod_{q\in Q\setminus Q'}
+ \frac{q^2+(h+w)^2}{q^2+h^2}
+ \prod_{k\ge1}\sinc(a w/k^2)
+\]
+where $a>0$ satisfies $a\sum k^{-2}<\tau/3$. The finite polynomial is bounded by a fixed power of $1+|w|$ uniformly in $h$. The last product decays faster than every inverse power on $\R$ by using any finite number of its factors. Denote the result by $V_h(w)$. Thus $w^A V_h(w)$ has type less than $\tau$ and is bounded uniformly on $\R$. The half-plane estimate for entire functions of exponential type bounded on the real axis \cite[Thm.~6.2.4]{B} bounds it by $C_A e^{\tau|\im w|}$. Using also $A=0$ yields \eqref{win} for $H_h(z)=V_h(z-h)+V_h(-z-h)$. Now $V_h(0)=1$ and $V_h(-2h)=o(1)$.
+\end{proof}
+
+\section{Two zeros in each band}
+By the Riemann--von Mangoldt formula with error $O(\log t)$ \cite{T}, a sufficiently large fixed $B$ gives $\gg\log t$ zeros with ordinates in $[t-B,t+B]$ for all large $t$. Fix $r=1/8$. Under RH choose, counting multiplicity, two real zeros of $\X$ in each band
+\[
+ nL-B\le\lambda_n\le\mu_n\le nL+B,\quad n\ge1,\qquad
+ \delta_n=\mu_n-\lambda_n\le r/4,\quad \delta_n\longrightarrow0.
+\]
+Indeed the smallest gap is $O(1/\log(nL))$, so a sufficiently large $L>10(B+1)$ works from the first band onwards. Put
+\[
+ D_\lambda(z)=\prod_{n\ge1}(1-z^2/\lambda_n^2),\quad
+ D=D_\lambda D_\mu,\quad E_n=D_\lambda'(\lambda_n)D_\mu'(\mu_n).
+\]
+Here $D_\mu$ is defined in the same manner. Each component has simple zeros. The quotient $\X/D$ is entire even if $\lambda_n=\mu_n$. Let $\Omega$ be the complement of the open discs of radius $r$ about every $\pm\lambda_n$.
+
+\begin{lemma}\label{lattice}
+There exist constants $C,p>0$ such that for all $n$ and all $z\in\Omega$,
+\[
+ C^{-1}(1+|z-\lambda_n|)^{-p}\le
+ \frac{|D(z)|}{|E_n|}e^{-2\pi|\im z|/L}
+ \le C(1+|z-\lambda_n|)^p .
+\]
+Furthermore $|E_n/E_m|\le C(1+|n-m|)^p$ after increasing the constants.
+\end{lemma}
+\begin{proof}
+For a single sequence $\nu=\lambda$ or $\mu$ extend by $\nu_0=0$, $\nu_{-j}=-\nu_j$. At $h=\nu_n$, $w=z-h$, symmetric multiplication gives
+\[
+ \frac{zD_\nu(z)}{h D_\nu'(h)}
+ =w\prod_{j\in\Z\setminus\{0\}}^{\rm sym}
+ \left(1-\frac{w}{\nu_{n+j}-h}\right).
+\]
+Recentring the symmetric truncation changes only a fixed number of end factors for each fixed $n$, tending to one. Write $a_j=\nu_{n+j}-h=jL+O(2B)$. Compare with the product for $\sin(\pi w/L)/(\pi/L)$. First suppose $|z|\ge r/2$. For $|j|L>2|w|+4B+L$ the log-modulus difference is $O(|w|/j^2)$ per term by the mean value bound in $a_j$, hence $O(1)$ in total. Among the remaining indices omit the nonzero index nearest to $\re w/L$ if its distance is less than $1/2$. Every other ratio
+\[
+ \left|\frac{a_j-w}{jL-w}\frac{jL}{a_j}\right|
+\]
+has absolute logarithm $O(1/|j|+1/|jL-w|)$, summing to $O(\log(2+|w|))$. The omitted ratio, combined with the sine, has size comparable to $e^{\pi|\im w|/L}$ because the simple sine zero cancels the denominator. Indeed $|w-a_j|\ge3r/4$ for $z\in\Omega$ except at the artificial index $j=-n$, where $|w-a_j|=|z|\ge r/2$. This follows directly from $|\sin(x+iy)|^2=\sin^2x+\sinh^2y$ and also covers a vanishing denominator by continuity.
+
+If instead the nearest index is zero, the same sine bound holds away from $w=0$ since $|w|\ge3r/4$. At a tie no ratio need be omitted and the sine itself satisfies the bound. Passing to $D_\nu$ costs $|h/z|$, bounded above and below by fixed powers of $1+|w|$ there. Inside $|z|\le r/2$ extend both bounds by the maximum principle for $D_\nu$ and its reciprocal. Multiplication proves the assertion, as $|\lambda_n-\mu_n|\le r/4$. Evaluating the upper estimate centred at $m$ and the lower estimate centred at $n$ on $|z-\lambda_n|=r$ gives the derivative comparison.
+\end{proof}
+
+In each disc write
+\begin{equation}\label{local}
+ \frac{D(\lambda_m+w)}{E_m}=w(w-\delta_m)U_m(w),\qquad
+ C_0^{-1}\le |U_m(w)|\le C_0\quad (|w|\le r).
+\end{equation}
+Indeed the boundary bounds extend to the zero-free quotient and its reciprocal. Also $U_m$ is positive on the real diameter. Each component divided by its own linear factor and derivative has value one at its centre and no zeros on this diameter.
+
+\section{Moving pairs away from the axis}
+Choose $0<\tau<2\pi/L$, and for a stride $K$ and starting index $N$ set
+\[
+ I=\{N+jK:j\ge0\},\quad
+ J(z)=\sum_{n\in I} E_n H_{\lambda_n}(z),\quad
+ G(z)=\frac{\X(z)}{D(z)}\big(D(z)+\eta J(z)\big).
+\]
+Here $\eta>0$ will be small. Lemmas~\ref{window} and \ref{lattice} give local uniform convergence since $|E_n|$ grows at most polynomially. For $\sigma=2\pi/L-\tau>0$,
+\begin{equation}\label{ext}
+ |J(z)/D(z)|\le C_1 e^{-\sigma|\im z|},\qquad z\in\Omega,
+\end{equation}
+uniformly in $K,N$. In fact by evenness take $\re z\ge0$, apply \eqref{win} with $A>p+2$, and sum $(1+|z-\lambda_n|)^{p-A}$ using separation. On each disc $|z-\lambda_m|\le r$ for $m\in I$,
+\begin{equation}\label{cross}
+ \left|J(z)/E_m-H_{\lambda_m}(z)\right|
+ \le C_2\sum_{\ell\ge1}(1+K\ell)^{p-A}.
+\end{equation}
+This follows from the derivative comparison in Lemma~\ref{lattice}.
+
+Choose $K$ so the right side of \eqref{cross} is at most $1/8$. The functions $H_{\lambda_m}$ have uniformly bounded derivatives on these discs by Cauchy's estimate and \eqref{win}. Hence on $|z-\lambda_m|\le r_0$ for a fixed $0<r_0<r$ and all sufficiently large $m\in I$, we have $\re(J(z)/E_m)\ge1/2$. Write $C_3$ for a uniform bound on $|J/E_m|$ in the larger target discs. For $0<\eta<1/(2C_1)$, Rouch\'e's theorem and \eqref{ext} show that $D+\eta J$ has exactly two zeros per disc and none outside. Take $\eta$ also small enough that $\eta C_3<r_0^2/(4C_0)$. Choose $N$ so that $\delta_m\le r_0/2$ throughout $I$. Then $|D/E_m|\ge r_0^2/(2C_0)$ on $|w|=r_0$ and \eqref{local} puts both target zeros in $|w|<r_0$ by Rouch\'e again.
+
+In fact both have $|\im w|\gg\sqrt\eta$. To see this, on the real diameter $D/E_m\ge-C_0\delta_m^2/4$. Increasing $N$ until $C_0\delta_m^2\le\eta$ on $I$ gives $(D+\eta J)/E_m\ge\eta/4$ for real $|w|\le r_0$. The second derivative of this normalised function is uniformly bounded there and throughout $|w|\le r_0$ by Cauchy's estimate on the larger disc. The first derivative is real on the diameter, so moving vertically by $iy$ changes the real part by at most $C_4y^2$. This proves the claimed lower bound.
+
+All unselected zeros of $\X$ persist through the factor $\X/D$. The target discs occur with spacing $KL+O(B)$, giving the lower count in Theorem~\ref{main}. At most two zeros per positive band can move off the axis, and only the disc meeting a counting boundary can affect the total count. All moved zeros have $|\im z|<r$. Equation \eqref{ext} and the maximum principle in the discs bound the growth of $G$ by a constant times the maximum modulus of $\X$ on a disc enlarged by $2r$. Thus $G$ has order at most one. The same argument applied to $G-\X$ gives compact convergence as $\eta\to0$ uniformly in the choices of $N$. The prescribed values agree by Lemma~\ref{window}.
+
+\section{Positivity of the Fourier kernel}
+For completeness, the classical theta integral \cite{T,R} gives
+\[
+ \Phi(u)=\sum_{m\ge1} (4v_m^2-6v_m)e^{u/2-v_m},
+ \qquad v_m=\pi m^2 e^{2u},\qquad u\ge0,
+\]
+extended evenly. In our convention $\X(z)=\int_\R\Phi(u)e^{izu}\,du$. Indeed, for $f(u)=e^{u/2}\sum_{m\ge1}e^{-v_m}$ the split Mellin integral is $1/2-(z^2+1/4)\int_\R f(|u|)e^{izu}\,du$. Integrating twice by parts gives the displayed formula, since theta inversion gives $f'(0)=-1/4$. In particular $\Phi(u)\gg\exp(-\pi e^{2u})$ on $u\ge0$.
+
+Put $Y=G-\X$. For real $t$ and $a\ge2$, \eqref{ext} gives
+\[
+ |Y(t-ia)|\le C_1\eta e^{-\sigma a}|\xi(1/2+a+it)|.
+\]
+In each fixed horizontal strip $Y$ decays exponentially as $|\re z|\to\infty$, by Stirling's formula, polynomial growth of $\zeta$ in fixed vertical strips \cite{T}, and the maximum principle across the omitted discs. Its inverse Fourier transform $y$ is even and real. For $u\ge0$ shift the inversion contour to $t-ia$. With $v=(a+1/2)/2$ we obtain
+\[
+ |y(u)|\ll\eta e^{-(u+\sigma)a}(1+a)^3\pi^{-v}\Gamma(v).
+\]
+Indeed $|\zeta(2v+it)|\le\zeta(2)$ and the gamma integral gives $|\Gamma(v+it/2)|\le\Gamma(v)$. For $|t|>10v$ rotate the gamma contour by $\operatorname{sgn}(t)\pi/4$ to gain $2^{v/2}e^{-\pi|t|/8}$, sufficient for integration with the quadratic prefactor. Set $a=2\pi e^{2u}$. Stirling's estimate bounds the last display by
+\[
+ C\eta(1+a)^5\exp(-a/2-\sigma a)
+ \ll \eta\exp\big(-(\pi+\pi\sigma)e^{2u}\big).
+\]
+All constants are independent of $N,K,\eta$. Taking $\eta$ small enough and then $N$ sufficiently large as above gives $\Psi=\Phi+y>0$. Fourier inversion and analytic continuation prove the representation, completing Theorem~\ref{main}.
+
+\newpage
+\section{What the samples can determine}
+\subsection{Sharpness without assuming RH}
+For an unconditional example in $\mathcal C$, replace $\X$ by a positive constant times $\sinc(\pi z/L)^2$, normalised to equal $1/2$ at $i/2$. Choose $L$ large and take the double zeros $\lambda_n=\mu_n=nL$ directly, bypassing the zero-count argument of Section 4. Now $\delta_n=0$, and Lemma~\ref{lattice} and the construction in Section 5 apply with the same normalisation at $i/2$. The resulting two functions have identical samples on $Q$. One has only real zeros and the other has infinitely many nonreal pairs. Thus divergence of the reciprocal sum is necessary and sufficient for uniqueness throughout the class. The stronger assertion concerning samples of $\X$ itself used RH.
+
+\subsection{Why arithmetic changes the problem}
+RH is an explicit input to the construction at $\X$. No simplicity or lower gap bound is assumed. The result concerns recovery among entire functions. For ordinary absolutely convergent Dirichlet series, equality on any unbounded sequence of positive arguments already forces equality of coefficients by taking the first differing term. The constructed functions therefore cannot also share the ordinary Dirichlet series structure with the same completion. The theorem imposes no restriction on algorithms that use that extra information.
+
+\subsection{Three choices of scales}
+Taking $x=(2j+1)/2$ for $j\ge1$ gives uniqueness in $\mathcal C$. So does $x=p/2$ over the odd primes, by divergence of the prime reciprocal sum. By contrast, $x=j^2/2$ for $j\ge2$ gives nonuniqueness in the same class. In the last example the ambiguity persists after adjoining any finite number of additional scales. All these statements concern exact data.
+
+For the original Zohre identity the compensating Euler factor is fixed. If the individual values of $F$ coincide at every required argument, multiplying the triangle products by the same constants cannot distinguish the two functions. The arithmetic assumption that the underlying function has a prescribed completion and a Dirichlet expansion is a different piece of information. This explains how an inverse result that uses such an expansion can coexist with the examples above.
+
+\begin{thebibliography}{9}\small
+\bibitem{B} R. P. Boas, Jr., \emph{Entire Functions}, Academic Press, 1954.
+\bibitem{D} P. L. Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, 1970, Chapter 2.
+\bibitem{Z} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/54ad02b7b45431ff6f2b1622c292366be0256cdb/papers/Identity.pdf}{\emph{The Zohre Identity}}, 2026, Sections 2, 4 and Appendix A. See also \href{https://doi.org/10.5281/zenodo.25510840}{\emph{The Zohre identity and Pythagorean triples}}, 2026.
+\bibitem{R} B. Rodgers and T. Tao, \href{https://doi.org/10.1017/fmp.2020.6}{The de Bruijn--Newman constant is non-negative}, Forum Math. Pi \textbf{8} (2020), e6. The Fourier variable there has a different scaling.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II, V and IX.
+\end{thebibliography}
+\end{document}
