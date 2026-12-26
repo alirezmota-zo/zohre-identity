@@ -2,7 +2,7 @@
 
 Version 1 · 22 December 2026 · Ali Reza Motavalli
 
-The review covers the supplied LaTeX source and its dependence on the [earlier mean-square preprint](https://doi.org/10.5281/zenodo.25522639). This is an AI-assisted internal audit. No external referee or proof assistant has certified the results.
+The review covers the supplied LaTeX source and its dependence on the [earlier mean-square preprint](https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/zero-spectrum/consecutive/voros.pdf). This is an AI-assisted internal audit. No external referee or proof assistant has certified the results.
 
 ## Analytic checks
 

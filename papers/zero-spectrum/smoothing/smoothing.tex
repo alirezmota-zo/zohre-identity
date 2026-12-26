@@ -35,8 +35,8 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Voros coeffic
 \newcommand{\vM}{\Lambda_{\mathrm{vM}}}
 \newcommand{\eps}{\varepsilon}
 \title{Pointwise smoothing and dyadic moments of Voros coefficients}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -833,13 +833,15 @@ $n$ & $r_n$ & $t_n$ & $U_n$ & $V_n$\\
 For the numerical estimate of $V_n$, sum the prime powers through $10^6$ and include the quadratic term beyond the cutoff using $\sum_{p,j}1/(jp^{2j})=\log\zeta(2)$. For the integral use Gauss--Legendre quadrature in $u=2n/x$, with dyadic panels near zero. This part uses floating-point arithmetic. At these indices the discrepancy between $U_n$ and $V_n$ can exceed either term in magnitude. The asymptotic error bound in \eqref{primeform} does not guarantee relative accuracy. These finite checks cannot certify a limit.
 
 \paragraph{Status.}
-This is an unrefereed preprint. The author posed the research questions. OpenAI Codex developed the arguments, drafted the manuscript, wrote the checks and assisted with the mathematical review. No formal verification or claim of priority is made.
+This is an unrefereed preprint. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI Codex developed the arguments, drafted the manuscript, wrote the checks and assisted with the mathematical review. The analytic arguments have not been formally verified.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{Voros} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} \textbf{29} (2020), 452--469. Equation numbers follow \arxiv{1703.02844v3}.
 \bibitem{survey} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann hypothesis, \arxiv{2204.01036}.
-\bibitem{mean} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25522639}{Consecutive Voros coefficients and the Riemann zeros}, preprint, 2026, Sections 1--5 and 7.
-\bibitem{spectrum} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25511689}{Triangle products and the full positivity criterion of Voros}, preprint, 2026, Section 7.
+\bibitem{mean} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/zero-spectrum/consecutive/voros.pdf}{Consecutive Voros coefficients and the Riemann zeros}, preprint, 2026, Sections 1--5 and 7.
+\bibitem{spectrum} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/zero-spectrum/spectrum.pdf}{Triangle products and the full positivity criterion of Voros}, preprint, 2026, Section 7.
 \bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II, IX and XIV.
 \bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/}{Digital Library of Mathematical Functions}, Sections 5.5, 5.11 and 5.15.
 \bibitem{DHP} B. Durkan, C. Hughes and A. Pearce-Crump, Generalisations of the Landau--Gonek theorem and applications to mean values of zeta, \arxiv{2601.18025}, Theorem 5.

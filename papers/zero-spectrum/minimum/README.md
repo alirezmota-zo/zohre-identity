@@ -1,6 +1,6 @@
 # The minimum of the Voros coefficients
 
-Ali Reza Motavalli · 22 December 2026 · Preprint v1
+Ali Reza Motavalli · Independent researcher · Revised 26 December 2026
 
 The author posed the question. OpenAI’s Codex developed the arguments, wrote the draft and code and assisted with the checks. See the [mathematical audit](AUDIT.md). These results have not been peer reviewed or formally verified.
 

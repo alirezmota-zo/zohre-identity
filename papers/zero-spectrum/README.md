@@ -1,42 +1,42 @@
 # Triangle products and the Riemann zeros
 
-Ali Reza Motavalli · 22 December 2026 · Preprints v1
+Ali Reza Motavalli · Independent researcher · Revised 26 December 2026
 
 The author posed the research question. OpenAI’s Codex developed the arguments, drafted the manuscripts, wrote code and assisted with the checks. These preprints have not been peer reviewed. None gives an independent proof of the Riemann hypothesis. The [audit of the first two papers](AUDIT.md) describes the reasoning checked, corrections made and remaining limitations.
 
 ## Pointwise smoothing and dyadic moments of Voros coefficients
 
-[Paper](smoothing/smoothing.pdf) · [DOI 10.5281/zenodo.25544700](https://doi.org/10.5281/zenodo.25544700) · [LaTeX](smoothing/smoothing.tex) · [Audit](smoothing/AUDIT.md) · [Verification](smoothing/README.md)
+[Paper](smoothing/smoothing.pdf) · [LaTeX](smoothing/smoothing.tex) · [Audit](smoothing/AUDIT.md) · [Verification](smoothing/README.md)
 
-An unconditional three-term asymptotic, sharp dyadic moment bounds under RH and a sparse sampling theorem. Convergence of the original two-term average remains open.
+Three-term smoothing is unconditional. Sharp dyadic moments assume RH for fixed finite p. The paper also gives a sparse sampling theorem. Convergence of the original two-term average remains open.
 
 ## Limits of pair-correlation estimates for consecutive Voros coefficients
 
-[Paper](limits/limits.pdf) · [DOI 10.5281/zenodo.25544734](https://doi.org/10.5281/zenodo.25544734) · [LaTeX](limits/limits.tex) · [Audit](limits/AUDIT.md) · [Verification](limits/README.md)
+[Paper](limits/limits.pdf) · [LaTeX](limits/limits.tex) · [Audit](limits/AUDIT.md) · [Verification](limits/README.md)
 
 Two comparison spectra satisfy strong pair estimates while the scaled Voros error fails to tend to zero. A separate displacement theorem and a sufficient test identify the scope of the obstruction. The question for zeta remains open.
 
 ## Consecutive Voros coefficients and the Riemann zeros
 
-[Paper](consecutive/voros.pdf) · [DOI 10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) · [LaTeX](consecutive/voros.tex) · [Audit](consecutive/AUDIT.md) · [Verification](consecutive/README.md)
+[Paper](consecutive/voros.pdf) · [LaTeX](consecutive/voros.tex) · [Audit](consecutive/AUDIT.md) · [Verification](consecutive/README.md)
 
 A mean-square version of the second prediction of Voros under RH, a converse from convergence of the weighted series, and local recovery of the extremal real part from consecutive differences. Pointwise convergence remains open.
 
 ## Small values of rational Bernoulli products and the Riemann zeros
 
-[Paper](bernoulli/bernoulli.pdf) · [DOI 10.5281/zenodo.25522672](https://doi.org/10.5281/zenodo.25522672) · [LaTeX](bernoulli/bernoulli.tex) · [Audit](bernoulli/AUDIT.md) · [Verification](bernoulli/README.md)
+[Paper](bernoulli/bernoulli.pdf) · [LaTeX](bernoulli/bernoulli.tex) · [Audit](bernoulli/AUDIT.md) · [Verification](bernoulli/README.md)
 
 A typical exponent for the distance from one of rational Bernoulli products at square indices, with exceptions of finite reciprocal sum. A sparse criterion for RH requires both rational comparisons.
 
 ## The minimum of the Voros coefficients
 
-[Paper](minimum/minimum.pdf) · [DOI 10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) · [Audit](minimum/AUDIT.md) · [Verification](minimum/README.md)
+[Paper](minimum/minimum.pdf) · [Audit](minimum/AUDIT.md) · [Verification](minimum/README.md)
 
 The minimum theorem draws on the two arithmetic results cited in Section 5. The spectral criterion in Sections 6 and 7 is independent of those results. The appendix gives a separate proof of positivity through index $10^{59}$.
 
 ## Main paper
 
-[Read the paper](spectrum.pdf) · [LaTeX](spectrum.tex) · [DOI 10.5281/zenodo.25511689](https://doi.org/10.5281/zenodo.25511689)
+[Read the paper](spectrum.pdf) · [LaTeX](spectrum.tex)
 
 Section numbers below refer to the preprint.
 
@@ -64,7 +64,7 @@ The output is check.txt. It checks finite matrix identities over rational number
 
 ## Companion note
 
-[Read the companion](ambiguity.pdf) · [LaTeX](ambiguity.tex) · [DOI 10.5281/zenodo.25511769](https://doi.org/10.5281/zenodo.25511769)
+[Read the companion](ambiguity.pdf) · [LaTeX](ambiguity.tex)
 
 Its independent notation uses the Fourier variable, so critical-line zeros are real. It concerns ambiguity among symmetric entire functions. The counterexample at the actual Riemann Xi function assumes RH. The abstract nonuniqueness example in Section 7.1 does not. Neither example supplies a second Riemann zeta function.
 

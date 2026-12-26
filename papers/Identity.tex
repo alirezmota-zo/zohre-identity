@@ -29,7 +29,9 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 16, 2026\quad\textperiodcentered\quad v1.2.1\par
+ {\fontsize{10}{13}\selectfont Independent researcher\par
+ \itshape For Zohre\par}
+ {\fontsize{9}{12}\selectfont Revised 26 December 2026\par}
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -106,7 +108,7 @@ The product converges absolutely since the deviations from one are \(O(p^{-2})\)
  X(s)=2\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
  \qquad X(s)=X(1-s).
 \]
-It is entire of order one, with \(X(0)=X(1)=1\). The Euler product excludes zeros for \(\re s>1\). On the boundary we use the theorem of Hadamard and de la Vallée Poussin, \(\zeta(1+it)\ne0\) for real \(t\ne0\) [1]. Reflection now puts all zeros of \(X\) in \(0<\re s<1\). For real \(0<s<1\), the alternating series
+It is entire of order one, with \(X(0)=X(1)=1\). The Euler product excludes zeros for \(\re s>1\). On the boundary we use the theorem of Hadamard and de la Vall\'{e}e Poussin, \(\zeta(1+it)\ne0\) for real \(t\ne0\) [1]. Reflection now puts all zeros of \(X\) in \(0<\re s<1\). For real \(0<s<1\), the alternating series
 \[
  (1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}
 \]
@@ -291,7 +293,7 @@ The following values were rounded from 128-bit Arb interval computations [4].
 
 \newpage
 \section{Verification and provenance}
-\subsection{Local mathematics} This revision, \releaseZ, uses the proofs distributed with version 1.1.0 [4]. The Lean development constructs the multiset of zeros from the analytic divisor of \(X\) and proves the paired product, the special values, absolute convergence and positivity. It proves \eqref{eq:1}, \eqref{eq:6}, the two-family classification and \eqref{eq:9}. Corollary~\ref{cor:formal} retains its explicit independence hypothesis. The local proof of \(M=8/15\) takes RH as an input. The illustration in \S~2.4 and the comparisons in \S\S~3.1--3.2 are analytic additions to this revision. Version 1.2.1 adds Appendix~\ref{app:geometry} and changes nothing else. Its enumeration is checked by \texttt{anc/pythagorean.py}. The module \texttt{Zohre/Geometry.lean} formalises Lemmas~\ref{lem:triangle}--\ref{lem:cancel}, \eqref{eq:parabola} and the second proof, using the definitions of \texttt{Zohre/Families.lean}. It was written without a Lean toolchain and had not been compiled for this version. The verified build does not import it.
+\subsection{Local mathematics} As in \releaseZ, the verification below uses the proofs distributed with version 1.1.0 [4]. The Lean development constructs the multiset of zeros from the analytic divisor of \(X\) and proves the paired product, the special values, absolute convergence and positivity. It proves \eqref{eq:1}, \eqref{eq:6}, the two-family classification and \eqref{eq:9}. Corollary~\ref{cor:formal} retains its explicit independence hypothesis. The local proof of \(M=8/15\) takes RH as an input. The illustration in \S~2.4 and the comparisons in \S\S~3.1--3.2 are analytic additions to this revision. Version 1.2.1 adds Appendix~\ref{app:geometry} and changes nothing else. Its enumeration is checked by \texttt{anc/pythagorean.py}. The module \texttt{Zohre/Geometry.lean} formalises Lemmas~\ref{lem:triangle}--\ref{lem:cancel}, \eqref{eq:parabola} and the second proof, using the definitions of \texttt{Zohre/Families.lean}. It was written without a Lean toolchain and had not been compiled for this version. The verified build does not import it.
 
 The local build used Lean 4.35.0 and Mathlib at commit \texttt{56a00585}. All 15 local modules passed Lean kernel replay. The audit reports 40 declarations using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The enumeration through \(c=2000\) found 1,813 progressions and 55 cancellations, split as 31 and 24. The accompanying rational calculation verifies the three fractions in \S~4.
 
@@ -299,9 +301,10 @@ The local build used Lean 4.35.0 and Mathlib at commit \texttt{56a00585}. All 15
 
 The full upstream source build exceeded the memory budget here. The source build through \texttt{Final.lean} and the separate standard Lean kernel replay of the full upstream export were not completed here. The original \github{lean/verification.txt}{\texttt{verification.txt}} records the exact scope and versions.
 
-\subsection{Scope} Only the height specialization uses the external RH proof. The algebraic independence assertion in [6] remains a hypothesis in Corollary~\ref{cor:formal}. No claim of priority or peer review is made.
+\subsection{Scope} Only the height specialization uses the external RH proof. The algebraic independence assertion in [6] remains a hypothesis in Corollary~\ref{cor:formal}. The paper is unrefereed.
 
-\subsection{Contributions} Ali Reza Motavalli conceived the project and asked for an identity linking primes and zeta zeros. OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. This revision used Codex (GPT-6) on 14 December 2026. Claude (Anthropic) found the geometric proof in Appendix~\ref{app:geometry} and wrote it, its check script and its Lean module on 16 December 2026. Motavalli takes responsibility for this paper.
+\subsection{Contributions} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author conceived the project and asked for an identity linking primes and zeta zeros. He takes responsibility for this paper.
+\par\smallskip\noindent\textit{AI assistance.} OpenAI's ChatGPT found the formula, proved it and prepared the local Lean code and computational checks. Codex (GPT-6) assisted with the revision of 14 December 2026. Claude (Anthropic) found the geometric proof in Appendix~\ref{app:geometry} and wrote it, its check script and its Lean module on 16 December 2026. OpenAI Codex assisted with the editorial revision of 26 December 2026.
 
 \newpage
 \appendix
@@ -375,12 +378,12 @@ Through \(c=2000\), the script \texttt{anc/pythagorean.py} confirms Lemmas~\ref{
 
 \begin{zrefs}
 \iv{1} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chs. II, III and IX. See also NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.2}{\S~25.2}, \href{https://dlmf.nist.gov/25.4}{\S~25.4}, \href{https://dlmf.nist.gov/25.6}{\S~25.6} and \href{https://dlmf.nist.gov/25.10}{\S~25.10}.
-\iv{2} S. Gun, M. Ram Murty and P. Rath, \href{https://doi.org/10.1112/S0025579318000293}{\emph{Transcendental sums related to the zeros of zeta functions}}, Mathematika \textbf{64} (2018), 875–897. See \href{https://arxiv.org/pdf/1807.11201\#page=4}{arXiv:1807.11201, p. 4}, \S~1, between (2) and (3).
-\iv{3} S. Suman and R. K. Das, \href{https://doi.org/10.1007/s13226-022-00237-6}{\emph{A note on series equivalent of the Riemann hypothesis}}, Indian J. Pure Appl. Math. \textbf{54} (2023), 117–119.
+\iv{2} S. Gun, M. Ram Murty and P. Rath, \href{https://doi.org/10.1112/S0025579318000293}{\emph{Transcendental sums related to the zeros of zeta functions}}, Mathematika \textbf{64} (2018), 875--897. See \href{https://arxiv.org/pdf/1807.11201\#page=4}{arXiv:1807.11201, p. 4}, \S~1, between (2) and (3).
+\iv{3} S. Suman and R. K. Das, \href{https://doi.org/10.1007/s13226-022-00237-6}{\emph{A note on series equivalent of the Riemann hypothesis}}, Indian J. Pure Appl. Math. \textbf{54} (2023), 117--119.
 \iv{4} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/tree/e075d8fdaba09e4b8345a1b2930569652350c0e9}{\emph{The Zohre Identity}}, v1.1.0, commit \texttt{e075d8fd}. The Hadamard theorem comes from \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}{\emph{PrimeNumberTheoremAnd}}. See the \github{lean/certificate/con-ron.log}{certificate log} and \github{lean/Audit.lean}{declaration audit}.
-\iv{5} L. Alpöge, \href{https://alpo.ge/remark.pdf}{announcement}. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification statement}, the \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shorter proof}, commit \texttt{72fead10}, and A. Sutherland's \href{https://math.mit.edu/~drew/shortgrh/}{verification files and readable export}.
+\iv{5} L. Alp\"{o}ge, \href{https://alpo.ge/remark.pdf}{announcement}. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification statement}, the \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shorter proof}, commit \texttt{72fead10}, and A. Sutherland's \href{https://math.mit.edu/~drew/shortgrh/}{verification files and readable export}.
 \iv{6} OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{family 382} (algebraic independence) and \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{family 384} (RH), Lean statement documentation.
-\iv{7} D. Valianatos and Lucia, \href{https://mathoverflow.net/questions/285328/is-this-equivalent-to-rh-riemann-hypothesis}{MathOverflow 285328} (2017), on \(X(2)\). K. Mazhouda and L. Smajlović, \href{https://arxiv.org/abs/1511.04603}{arXiv:1511.04603}, Theorem 3(i), Eq.~(23), on the first Li coefficient. J. Guillera, \href{https://arxiv.org/abs/1307.5723}{arXiv:1307.5723}, on sums over zeros.
+\iv{7} D. Valianatos and Lucia, \href{https://mathoverflow.net/questions/285328/is-this-equivalent-to-rh-riemann-hypothesis}{MathOverflow 285328} (2017), on \(X(2)\). K. Mazhouda and L. Smajlovi\'{c}, \href{https://arxiv.org/abs/1511.04603}{arXiv:1511.04603}, Theorem 3(i), Eq.~(23), on the first Li coefficient. J. Guillera, \href{https://arxiv.org/abs/1307.5723}{arXiv:1307.5723}, on sums over zeros.
 \iv{8} Leonardo Pisano (Fibonacci), \emph{The Book of Squares} (1225), annotated translation by L. E. Sigler, Academic Press, Boston, 1987.
 \iv{9} T. L. Heath (ed.), \emph{Apollonius of Perga: Treatise on Conic Sections}, Cambridge University Press, 1896.
 \iv{10} T. L. Heath, \emph{A History of Greek Mathematics}, Vol.~I, Clarendon Press, Oxford, 1921.

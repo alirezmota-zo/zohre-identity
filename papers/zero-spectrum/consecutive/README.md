@@ -1,10 +1,10 @@
 # Consecutive Voros coefficients and the Riemann zeros
 
-Ali Reza Motavalli · Independent researcher · v1 · 22 December 2026
+Ali Reza Motavalli · Independent researcher · Revised 26 December 2026
 
 A mean-square version of the second prediction of Voros under RH, a converse from convergence of the weighted series, and local recovery of the extremal real part from consecutive differences. Pointwise convergence remains open.
 
-[Paper](voros.pdf) · [DOI 10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) · [Repository directory](https://github.com/alirezmota-zo/zohre-identity/tree/main/papers/zero-spectrum/consecutive) · [Internal mathematical audit](AUDIT.md) · [Recorded output](avgtest.txt)
+[Paper](voros.pdf) · [Repository directory](https://github.com/alirezmota-zo/zohre-identity/tree/main/papers/zero-spectrum/consecutive) · [Internal mathematical audit](AUDIT.md) · [Recorded output](avgtest.txt)
 
 ## Reproduction
 

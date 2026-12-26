@@ -29,7 +29,9 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ {\fontsize{10}{13}\selectfont Independent researcher\par
+ \itshape For Zohre\par}
+ {\fontsize{9}{12}\selectfont Revised 26 December 2026\par}
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -74,7 +76,7 @@ Let \(0<\gamma_1\le\gamma_2\le\cdots\) denote the positive ordinates of the nont
 \end{equation}
 In particular, the first zero is simple.\end{theorem}
 
-These heights are known far more precisely [3]. The point of \eqref{eq:both} is to isolate two individual ordinates using only a finite list of products in which every zero occurs. Miller [4] uses positivity in the explicit formula to study the lowest zeros of \(L\)-functions. Here the available functions come from logarithms of rational factors in a paired Hadamard product.
+These heights are known far more precisely [3]. For an independent finite verification of RH up to height $3\,000\,175\,332\,800$, see Platt and Trudgian [6, Theorem~1]. Our interval calculation assumes RH and uses the specified products. The point of \eqref{eq:both} is to isolate two individual ordinates using only a finite list of products in which every zero occurs. Miller [4] uses positivity in the explicit formula to study the lowest zeros of \(L\)-functions. Here the available functions come from logarithms of rational factors in a paired Hadamard product.
 
 \subsection{What one product gives}
 The first product of [1] yields
@@ -247,7 +249,8 @@ For the first interval run \prooflink{checks/zohre_zero_bound.py}{\texttt{python
 These checks establish the finite inequalities using interval arithmetic. They take the analytical identities and RH as inputs. The numerical proof is separate from the Lean proof for general ranks [5].
 
 \subsection{Contributions}
-Ali Reza Motavalli posed the question of extracting individual zeros from these products and takes responsibility for this paper. OpenAI's ChatGPT constructed the first pair of functions and the convexity proof. For the second interval it developed the subtraction argument and the three new weight systems. It wrote the certificate scripts for both bounds. This revision used Codex (GPT-6) on 14 December 2026.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author posed the question of extracting individual zeros from these products and takes responsibility for this paper.
+\par\smallskip\noindent\textit{AI assistance.} OpenAI's ChatGPT constructed the first pair of functions and the convexity proof. For the second interval it developed the subtraction argument and the three weight systems. It wrote the certificate scripts for both bounds. Codex (GPT-6) assisted with the revision of 14 December 2026. OpenAI Codex assisted with the editorial revision of 26 December 2026.
 
 \begin{zrefs}
 \iv{1} A. R. Motavalli, \emph{The Zohre Identity}, \releaseZ, Theorem 4.1, 2026.
@@ -255,5 +258,6 @@ Ali Reza Motavalli posed the question of extracting individual zeros from these 
 \iv{3} E. W. Weisstein, \href{https://mathworld.wolfram.com/RiemannZetaFunctionZeros.html}{\emph{Riemann Zeta Function Zeros}}, MathWorld.
 \iv{4} S. D. Miller, \href{https://arxiv.org/abs/math/0112196}{\emph{The highest-lowest zero and other applications of positivity}}, arXiv:math/0112196.
 \iv{5} A. R. Motavalli, \emph{Computability of zeta zeros from sparse ratios of zeta values}, \releaseZ, 2026.
+\iv{6} D. Platt and T. Trudgian, \href{https://arxiv.org/pdf/2004.09765#page=2}{\emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}}, arXiv:2004.09765 (2020), Theorem~1.
 \end{zrefs}
 \end{document}

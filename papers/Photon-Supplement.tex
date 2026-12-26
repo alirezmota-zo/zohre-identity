@@ -1,10 +1,12 @@
 % Compile twice with XeLaTeX. Text and mathematics use Latin Modern.
 \documentclass[10pt,letterpaper,twoside,leqno]{amsart}
 \usepackage{fontspec,unicode-math,booktabs,xcolor}
-\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
-\setmathfont{Latin Modern Math}
-\setmonofont{Latin Modern Mono}
-\newfontfamily\sigfont{DejaVu Sans}
+% Load TeX Live font files even when the fonts are absent from the OS.
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]{lmroman10-regular.otf}
+\setmathfont{latinmodern-math.otf}
+\setmonofont{lmmono10-regular.otf}
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\sigfont{DejaVu Sans}}{\newfontfamily\sigfont[BoldFont=DejaVuSans-Bold.ttf]{DejaVuSans.ttf}}
 \colorlet{marine}{black}
 \usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
 \usepackage[unicode,pdfencoding=auto]{hyperref}
@@ -33,7 +35,9 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.3.0\par
+ {\fontsize{10}{13}\selectfont Independent researcher\par
+ \itshape For Zohre\par}
+ {\fontsize{9}{12}\selectfont Revised 26 December 2026\par}
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -73,8 +77,10 @@
 \newcommand{\wgt}{\omega}
 \newcommand{\cut}{\lambda}
 \newcommand{\ttm}[1]{{\fontsize{9.0}{12}\selectfont\ttfamily #1}}
+% The Latin Modern Math font lacks the reverse-solidus operator U+29F5.
+\AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
 \begin{document}
-\frontmatterZ{This supplement gives the analytic details of the evaluation for the Maxwell field and the estimates for the projection of zeros. Sections S1–S11 prove the identities and inequalities. Sections S12–S15 give numerical certificates. Sections S16–S18 identify the external proof and the checks used in the height formula. Appendices A1–A4 print the formal statements and their hypotheses. References follow the numbering in the \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon.pdf}{main paper}.}
+\frontmatterZ{This supplement gives the analytic details of the evaluation for the Maxwell field and the estimates for the projection of zeros. Sections S1–S11 prove the identities and inequalities. Sections S12–S15 give numerical certificates. Sections S16–S18 identify the external proof and the checks used in the height formula. Appendices A1–A4 print the formal statements and their hypotheses. References follow the numbering in the original \href{https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon.pdf}{main paper}. For the corrected finite-exception hypothesis in Theorem~2 see the \href{https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/Photon.pdf}{revised main paper}.}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S\arabic{equation}}
 
@@ -693,14 +699,14 @@ The supplied \href{https://github.com/alirezmota-zo/zohre-identity/releases/down
 
 \Tnote{Adversarial cases} The recorded controls reject a missing entry, a duplicate, transposed entries, a point outside the range and an ordinate perturbed by $10^{-130}$. The script also checks 35 displaced points with their reflections, seven boundary and seven centre-line cases, 180 variable-shift cases, 320 checks of both refined bounds at 460 decimal digits and the failure example in S9. These are regression tests. The proof for the full continuum is in §§4–6 of the note.
 
-\Tnote{Formal deduction} Run \code{bash check-lean.sh --fresh} after fetching the specified imports. The first 19 roots and the seven new roots are printed in the appendix. The compiler output also expands the claim used for the link, including its hypotheses. The archived namespace is retained for reproducibility.
+\Tnote{Formal deduction} Run \code{bash check-lean.sh --fresh} after fetching the specified imports. The first 19 roots and the seven additional roots are printed in the appendix. The compiler output also expands the claim used for the link, including its hypotheses. The archived namespace is retained for reproducibility.
 
 \Tnote{External theorem} The source manifest can be checked by \code{bash check-source.sh}. After compiling the six modules, run \code{bash rebuild-link.sh} to reconstruct the local suffix from source. Run \code{bash check-relocation.sh} and then \code{bash check-linked.sh} to verify the application against the pinned external export. The scripts check the decoded digests in S16.
 
 \subsection*{Interpretation of the tests}
 The inverse estimate is weak at high ordinates. The numerical count is valuable even after Corollary 4 because that corollary states neither the number of zeros through 300 nor their simplicity. The count addresses both. The two finite error estimates are independent of the external all-height calculation.
 
-\fine{Checks use the local software and the public source records identified in S16. The linked check relies on the checker, its inputs and the mathematical definitions. None of these checks supplies a finding of historical priority.}
+\fine{Checks use the local software and the public source records identified in S16. The linked check relies on the checker, its inputs and the mathematical definitions.}
 
 \renewcommand{\theHsection}{A\arabic{section}}\setcounter{section}{0}\renewcommand{\thesection}{A\arabic{section}}
 
@@ -807,7 +813,7 @@ The inverse estimate is weak at high ordinates. The numerical count is valuable 
 \endgroup
 \fine{The algebraic lower coefficient is named \code{Zohre.Sharp.coeff}. Projection in the formalisation is defined through the product \code{Zohre.P}. The printed comparison theorem has the stated real nonnegativity hypothesis.}
 \clearpage\section{The seven beta results and their domains}
-\fine{The new statements identify the continued function, keep the occurrence indices and state the reduction. Domain definitions below them come from Lean. The underlying character is defined from $\mathrm{ZMod}.\chi_4$ by extension of scalars to $\mathbb C$.}
+\fine{These statements identify the continued function, keep the occurrence indices and state the reduction. Domain definitions below them come from Lean. The underlying character is defined from $\mathrm{ZMod}.\chi_4$ by extension of scalars to $\mathbb C$.}
 \begingroup\sigfont\fontsize{8.1}{10.6}\selectfont\setlength{\parskip}{0pt}\raggedright
 \par\vspace{5pt}
 \noindent\hangindent=8.0pt\hangafter=1\hspace*{0.0pt}{\bfseries\color{marine}Zohre.Beta.mathlib\_beta} : Zohre.Beta.IsBeta (DirichletCharacter.LFunction Zohre.Beta.χ)\par
@@ -890,4 +896,7 @@ The inverse estimate is weak at high ordinates. The numerical count is valuable 
 \subsection*{The last application}
 The formal object applied in S17 has type \code{AllDirichlet} after unfolding the external proposition. There is no all-height assumption left to supply in \code{Result}. The displayed implication for the temperature product still requires the analytic inputs listed on this page.
 \fine{\textbf{Record.} \code{logs/statements.txt} contains the machine-readable signatures. The six source modules define all quantities. \code{logs/linked.log} records the checked application.}
+\section*{Contributions}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+\par\smallskip\noindent\textit{AI assistance.} OpenAI ChatGPT assisted with the derivations, drafting, verification programs and computational checks for the accompanying paper. OpenAI Codex assisted with the editorial revision of 26 December 2026.
 \end{document}

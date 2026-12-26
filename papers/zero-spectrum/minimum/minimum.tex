@@ -22,8 +22,8 @@
 \newtheorem{lemma}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \title{The minimum of the Voros coefficients\\[3pt]\large A local estimate, an arithmetic input and a converse}
-\author{Ali Reza Motavalli\thanks{Independent researcher. The author posed the research question. OpenAI's Codex developed the arguments, wrote the draft and code, and assisted with the checks. This preprint has not been peer reviewed.}}
-\date{22 December 2026\quad $\cdot$\quad Preprint v1}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,7 +52,7 @@ Using the two arithmetic inputs in Section~\ref{arith}, one has
 Eventual nonnegativity of the $\Lamb_n$ implies the Riemann hypothesis (RH).
 \end{thm}
 
-Sections 2--4 give a local estimate independent of any all-height zero-location result. Section~\ref{arith} supplies the required local control. Section~\ref{conv} proves the converse using only classical facts. The imported prime estimate is a deep intermediate theorem, already sufficient with the twist theorem to prove RH by the established argument. This route does not constitute an independent solution of RH. We make no priority claim.
+Sections 2--4 give a local estimate independent of any all-height zero-location result. Section~\ref{arith} supplies the required local control. Section~\ref{conv} proves the converse using only classical facts. The imported prime estimate is a deep intermediate theorem, already sufficient with the twist theorem to prove RH by the established argument. This route does not constitute an independent solution of RH.
 
 \newpage
 \section{Moving the endpoints of the phase integrals}
@@ -333,9 +333,13 @@ The pair estimate allows cancellation between consecutive coefficients. At $\sig
 
 For a fixed $n$, Proposition~\ref{moment} uses only one twist parameter and one weighted integral of the positive part. Yet the boxes used for all $n$ have heights $2n\to\infty$ and widths $d_n\to0$. Their joint zero restrictions already imply RH without any coefficient argument. Thus the proof of positivity here is a consequence of prior deep arithmetic theorems. An independent proof through the signs would need another source of control. The \href{https://math.mit.edu/~drew/shortgrh/}{external verification report} covers the earlier Lean development. We checked the cited statements in that source without rebuilding it. The deductions here have no formal verification.
 
+\paragraph{Contributions.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI's Codex developed the arguments, wrote the draft and code, and assisted with the checks. This preprint has not been peer reviewed.
+
 \begin{thebibliography}{9}\small
 \bibitem{V} A. Voros, \href{https://arxiv.org/pdf/1703.02844v3}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics} 29 (2020), 452--469. See Section 3.4 of the corrected preprint.
-\bibitem{M} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25511689}{Triangle products and the full positivity criterion of Voros}, preprint, 2026. The present interpolation proof pairs the kernels before integration.
+\bibitem{M} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/zero-spectrum/spectrum.pdf}{Triangle products and the full positivity criterion of Voros}, preprint, 2026. The present interpolation proof pairs the kernels before integration.
 \bibitem{A} L. Alp\"oge with Claude, \href{https://alpo.ge/remark.pdf}{announcement and formal proof}, 20 November 2026. See the \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean FRO and Mathlib Initiative statement}.
 \bibitem{S} L. Sernau and collaborators, \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{shortened Lean proof}, commit 72fead10. See also \href{https://math.mit.edu/~drew/shortgrh/}{A. Sutherland's verification report} and \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{M. Rubinstein's outline}, Sections 2--4 and 10.
 \bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
@@ -406,5 +410,3 @@ For $b=1/64,3/64,1/10$ respectively the costs $50.3B(e^{c-mu}-e^{c-mv})/m$ are b
 If a single zero with $\beta=1/2+\delta>1/2$ were allowed above $H$, its contribution to $E(y)$ would be $2(e^{\delta L_H(y)}-1)/(\gamma^2 L_H(y))$. Since $L_H(y)=y+O_H(1)$ at infinity, that one contribution would eventually exceed any linear function of $y$. This explains why the density argument alone stops at a finite range.
 
 \end{document}
-
-

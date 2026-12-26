@@ -29,7 +29,9 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries\papertitle\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 14, 2026\quad\textperiodcentered\quad v1.2.0\par
+ {\fontsize{10}{13}\selectfont Independent researcher\par
+ \itshape For Zohre\par}
+ {\fontsize{9}{12}\selectfont Revised 26 December 2026\par}
  \endgroup
  \vspace{17.13pt}
  \begingroup\fontsize{9}{11}\selectfont
@@ -57,8 +59,8 @@
 \newcommand{\releaseZ}{\href{https://github.com/alirezmota-zo/zohre-identity/tree/v1.2.0}{v1.2.0}}
 \newenvironment{zrefs}{%
  \section*{References}
- \begingroup\fontsize{9}{11}\selectfont
- \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+ \begingroup\fontsize{9}{10}\selectfont
+ \setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}
 }{\par\endgroup}
 \newcommand{\iv}[1]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}\ignorespaces}
 \begin{document}
@@ -312,7 +314,8 @@ For an implementation, compare a rational approximation of each trial with \(k+1
 Choulli [5] studies coefficient recovery for Dirichlet series in a heat equation problem. Voros [6] studies shifted sums over the zeros. Kawalec's recurrences [7] use previous ordinates to find the next one. Here the rank enters a polynomial threshold directly. The size estimates in \S\S~1.4 and 2.3 explain the cost of doing so.
 
 
-\subsection{Contributions} Ali Reza Motavalli posed the problem of recovering a zero from its rank and takes responsibility for this paper. OpenAI's ChatGPT devised the interpolation and rank test, proved the bounds and wrote the two Lean modules. This revision used Codex (GPT-6) on 14 December 2026.
+\subsection{Contributions} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. He posed the rank-recovery problem and takes responsibility for this paper.
+\par\smallskip\noindent\textit{AI assistance.} OpenAI's ChatGPT devised the interpolation and rank test, proved the bounds and wrote the two Lean modules. Codex (GPT-6) assisted with the revision of 14 December 2026. OpenAI Codex assisted with the editorial revision of 26 December 2026.
 
 \begin{zrefs}
 \iv{1} A. R. Motavalli, \emph{The Zohre Identity}, \releaseZ, Theorem 4.1, 2026.
@@ -321,11 +324,11 @@ Choulli [5] studies coefficient recovery for Dirichlet series in a heat equation
 \iv{4} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.8.E2}{formula 5.8.2}.
 \iv{5} M. Choulli, \href{https://www.rivmat.unipr.it/vols/2016-7-2/choulli.html}{\emph{Various stability estimates for the problem of determining an initial heat distribution from a single measurement}}, Riv. Mat. Univ. Parma \textbf{7} (2016), 279--307.
 \iv{6} A. Voros, \href{https://www.numdam.org/article/AIF_2003__53_3_665_0.pdf}{\emph{Zeta functions for the Riemann zeros}}, Ann. Inst. Fourier \textbf{53} (2003), 665--699.
-\iv{7} A. Kawalec, \href{https://arxiv.org/abs/2012.06581}{\emph{Analytical recurrence formulas for non-trivial zeros of the Riemann zeta function}}, arXiv:2012.06581.
+\iv{7} A. Kawalec, \href{https://arxiv.org/abs/2012.06581}{\emph{Analytical recurrence formulas for non-trivial zeros of the Riemann zeta function}}, arXiv:\allowbreak 2012.06581.
 \iv{8} Lean FRO and Mathlib Initiative, \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{\emph{Lean verification of the Riemann hypothesis}}, 21 November 2026.
 \iv{9} T. M. Apostol, \emph{Introduction to Analytic Number Theory}, Springer, 1976, Theorem 11.3.
 \iv{10} A. R. Motavalli, \emph{The first two zeta zeros from twenty products}, \releaseZ, Theorem 1.1, 2026.
-\iv{11} A. Ferré Moragues, \href{https://math.osu.edu/sites/math.osu.edu/files/What\%20is\%202018\%20Muntz\%20Szasz\%20Theorem.pdf}{\emph{What is the M\"untz--Sz\'asz theorem?}}
+\iv{11} A. Ferr\'{e} Moragues, \href{https://math.osu.edu/sites/math.osu.edu/files/What\%20is\%202018\%20Muntz\%20Szasz\%20Theorem.pdf}{\emph{What is the M\"untz--Sz\'asz theorem?}}
 \end{zrefs}
 \newpage
 \section*{Appendix A. The Lean statements}

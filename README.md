@@ -1,22 +1,26 @@
 # The Zohre Identity
 
-**Ali Reza Motavalli** · [v1.4.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · 15 December 2026
+**Ali Reza Motavalli** · Independent researcher · [Historical volume v1.4.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · 15 December 2026
 
 [Collected papers and proofs](Zohre-Papers-v1.4.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Zohre-Verification-v1.4.0.zip) · [Arithmetic tensor geometry](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0)
 
+**Revision of 26 December 2026.** All thirteen individual PDFs carry the revised byline, dedication and contribution statement. The eight later preprints link to their manuscripts and sources here. The collected volume remains the 15 December edition. The twenty-product intervals below are conditional on RH. For independent verification of a finite range of zeros on the critical line see [Platt and Trudgian, Theorem 1](https://arxiv.org/pdf/2004.09765).
+
+The proof supplement uses DejaVu Sans for the displayed Lean signatures. Install the font or put DejaVuSans.ttf and DejaVuSans-Bold.ttf beside its TeX source for an offline build.
+
 ## Triangle products and the Riemann zeros
 
-Seven AI-assisted preprints, 22 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
+Seven AI-assisted preprints, 22 December 2026, revised 26 December 2026. These papers await independent review. The minimum theorem uses earlier arithmetic results that already imply the Riemann hypothesis (RH).
 
-| Preprint | Scope | Zenodo |
+| Preprint | Scope | Source |
 | --- | --- | --- |
-| [Triangle products and the full positivity criterion of Voros](papers/zero-spectrum/spectrum.pdf) | A proposed proof of Voros’s all-index criterion, an unconditional positivity bound through coefficient index $10^{30}$ and recovery of zeros from exact rational data. | [10.5281/zenodo.25511689](https://doi.org/10.5281/zenodo.25511689) |
-| [When sparse triangle products fail to determine the zeta spectrum](papers/zero-spectrum/ambiguity.pdf) | A sharp sampling condition for a class of entire functions. The construction at the Riemann Xi function assumes RH. The abstract counterexample is unconditional. | [10.5281/zenodo.25511769](https://doi.org/10.5281/zenodo.25511769) |
-| [The minimum of the Voros coefficients](papers/zero-spectrum/minimum/minimum.pdf) | The first coefficient is the unique minimum. An exact criterion recovers the supremum of the horizontal distances of the zeros from the critical line. A separate finite argument covers indices through $10^{59}$. | [10.5281/zenodo.25512291](https://doi.org/10.5281/zenodo.25512291) |
-| [Consecutive Voros coefficients and the Riemann zeros](papers/zero-spectrum/consecutive/voros.pdf) | A mean-square form of Voros’s second prediction under RH and a converse from series convergence. The pointwise limit remains open. | [10.5281/zenodo.25522639](https://doi.org/10.5281/zenodo.25522639) |
-| [Small values of rational Bernoulli products and the Riemann zeros](papers/zero-spectrum/bernoulli/bernoulli.pdf) | A typical exponent outside a set of finite reciprocal sum and a two-sided rational criterion for RH. | [10.5281/zenodo.25522672](https://doi.org/10.5281/zenodo.25522672) |
-| [Pointwise smoothing and dyadic moments of Voros coefficients](papers/zero-spectrum/smoothing/smoothing.pdf) | An unconditional three-term asymptotic, sharp dyadic moment bounds under RH and a sparse sampling theorem. Convergence of the original two-term average remains open. | [10.5281/zenodo.25544700](https://doi.org/10.5281/zenodo.25544700) |
-| [Limits of pair-correlation estimates for consecutive Voros coefficients](papers/zero-spectrum/limits/limits.pdf) | Two comparison spectra satisfy strong pair estimates while the scaled Voros error fails to tend to zero. A separate displacement theorem and a sufficient test identify the scope of the obstruction. The question for zeta remains open. | [10.5281/zenodo.25544734](https://doi.org/10.5281/zenodo.25544734) |
+| [Triangle products and the full positivity criterion of Voros](papers/zero-spectrum/spectrum.pdf) | A proposed proof of Voros’s all-index criterion, an unconditional positivity bound through coefficient index $10^{30}$ and recovery of zeros from exact rational data. | [TeX](papers/zero-spectrum/spectrum.tex) |
+| [When sparse triangle products fail to determine the zeta spectrum](papers/zero-spectrum/ambiguity.pdf) | A sharp sampling condition for a class of entire functions. The construction at the Riemann Xi function assumes RH. The abstract counterexample is unconditional. | [TeX](papers/zero-spectrum/ambiguity.tex) |
+| [The minimum of the Voros coefficients](papers/zero-spectrum/minimum/minimum.pdf) | Using two arithmetic results from the shortened Alpöge development, the first coefficient is the unique minimum. An exact criterion recovers the supremum of the horizontal distances of the zeros from the critical line. A separate finite argument covers indices through $10^{59}$. | [TeX](papers/zero-spectrum/minimum/minimum.tex) |
+| [Consecutive Voros coefficients and the Riemann zeros](papers/zero-spectrum/consecutive/voros.pdf) | A mean-square form of Voros’s second prediction under RH and a converse from series convergence. The pointwise limit remains open. | [TeX](papers/zero-spectrum/consecutive/voros.tex) |
+| [Small values of rational Bernoulli products and the Riemann zeros](papers/zero-spectrum/bernoulli/bernoulli.pdf) | A typical exponent outside a set of finite reciprocal sum and a two-sided rational criterion for RH. | [TeX](papers/zero-spectrum/bernoulli/bernoulli.tex) |
+| [Pointwise smoothing and dyadic moments of Voros coefficients](papers/zero-spectrum/smoothing/smoothing.pdf) | Three-term smoothing is unconditional. Sharp dyadic moments assume RH for fixed finite p. The paper also gives a sparse sampling theorem. Convergence of the original two-term average remains open. | [TeX](papers/zero-spectrum/smoothing/smoothing.tex) |
+| [Limits of pair-correlation estimates for consecutive Voros coefficients](papers/zero-spectrum/limits/limits.pdf) | Two comparison spectra satisfy strong pair estimates while the scaled Voros error fails to tend to zero. A separate displacement theorem and a sufficient test identify the scope of the obstruction. The question for zeta remains open. | [TeX](papers/zero-spectrum/limits/limits.tex) |
 
 [Sources and reproduction instructions](papers/zero-spectrum) · [Internal proof audit](papers/zero-spectrum/AUDIT.md) · [Integer certificate](papers/zero-spectrum/positivity.py) · [Second calculation](papers/zero-spectrum/crosscheck.py)
 
@@ -57,9 +61,9 @@ The odd squares $1,25,49$ are equally spaced. In the paired product for $X=2\xi$
 
 For a phone, save the [revised HTML file](Zohre-Reader-v1.4.0.html) and open it in a browser with MathML support. All text and formulas are embedded.
 
-### Identity paper v1.2.1 (16 December 2026, not yet a tagged release)
+### The identity paper and the triangle extension
 
-[The Zohre identity and Pythagorean triples](papers/Zohre-Triangles.pdf) (22 December 2026, [DOI 10.5281/zenodo.25510840](https://doi.org/10.5281/zenodo.25510840)) extends the single-ratio classification to finite products of adjacent zeta ratios with nonnegative exponents. With the signed-root convention of Appendix A, formal cancellation is possible exactly when the hypotenuse exceeds the selected leg by more than one. The five reduced families have differences 2, 3, 5, 6 and 8. [LaTeX source](papers/Zohre-Triangles.tex) · [Exact checks](anc/check_triangles.py) (run `python3 anc/check_triangles.py` with Python 3.9 or later).
+[The Zohre identity and Pythagorean triples](papers/Zohre-Triangles.pdf) (revision of 26 December 2026) extends the single-ratio classification to finite products of adjacent zeta ratios with nonnegative exponents. With the signed-root convention of Appendix A, formal cancellation is possible exactly when the hypotenuse exceeds the selected leg by more than one. The five reduced families have differences 2, 3, 5, 6 and 8. [LaTeX source](papers/Zohre-Triangles.tex) · [Exact checks](anc/check_triangles.py) (run `python3 anc/check_triangles.py` with Python 3.9 or later).
 
 [Appendix A](papers/Identity.pdf) gives a geometric proof of the two-family classification. Each progression of squares is a right triangle, and the weight of the zero product is minus the hypotenuse-leg defect. Cancellation fixes the defect at 2 or 3. The rows are then Plato's family of Pythagorean triples and three times Pythagoras' family. [pythagorean.py](anc/pythagorean.py) checks the enumeration with the standard library ([output](anc/pythagorean_out.txt)). [Zohre/Geometry.lean](lean/Zohre/Geometry.lean) formalises the appendix against the definitions of the families module, ending in `Zohre.Geometry.classify_geometric`. It was written without a Lean toolchain and has not yet been compiled. It is not imported by `Zohre` or `Audit`. To check it, run `lake build +Zohre.Geometry` and then `lake env lean GeometryAudit.lean` in `lean`. The collected PDF and the mobile edition still contain v1.2.0 of this paper.
 
@@ -181,3 +185,9 @@ pdflatex -halt-on-error Identity.tex
 Ali Reza Motavalli conceived the identity project, posed the question of recovering individual zeros and takes responsibility for the first three papers. OpenAI's ChatGPT found and proved the identity, devised the reconstruction and numerical arguments, and wrote the local Lean code and scripts. For the fourth paper, Motavalli asked for a connection to physics. ChatGPT assisted with the derivations, writing, code and checks. Each paper describes its own contributions. These are working papers. The AI-assisted review was not journal peer review.
 
 Cite the relevant paper by title, author, year and version using the [BibTeX entries](CITATION.bib). The [citation metadata](CITATION.cff) also identifies the software collection.
+
+## Revision record
+
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.

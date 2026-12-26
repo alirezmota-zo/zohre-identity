@@ -1,10 +1,10 @@
 # Pointwise smoothing and dyadic moments of Voros coefficients
 
-Ali Reza Motavalli · Independent researcher · v1 · 22 December 2026
+Ali Reza Motavalli · Independent researcher · Revised 26 December 2026
 
-An unconditional three-term asymptotic, sharp dyadic moment bounds under RH and a sparse sampling theorem. Convergence of the original two-term average remains open.
+Three-term smoothing is unconditional. Sharp dyadic moments assume RH for fixed finite p. The paper also gives a sparse sampling theorem. Convergence of the original two-term average remains open.
 
-[Paper and supplement on Zenodo](https://doi.org/10.5281/zenodo.25544700) · [Repository directory](https://github.com/alirezmota-zo/zohre-identity/tree/main/papers/zero-spectrum/smoothing) · [Internal proof audit](AUDIT.md) · [LaTeX source](smoothing.tex)
+[Paper](smoothing.pdf) · [Repository directory](https://github.com/alirezmota-zo/zohre-identity/tree/main/papers/zero-spectrum/smoothing) · [Internal proof audit](AUDIT.md) · [LaTeX source](smoothing.tex)
 
 ## Reproduction
 

@@ -1,8 +1,12 @@
 # A sharp projection bound for compensated products
 
-**Ali Reza Motavalli** · Revised 15 December 2026 · Mathematical physics and analytic number theory
+**Ali Reza Motavalli** · Independent researcher · Revised 26 December 2026 · Mathematical physics and analytic number theory
 
 [Paper](../papers/Photon.pdf) · [Supplement](../papers/Photon-Supplement.pdf) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Photon-Verification-v1.4.0.zip) · [Archived v1.3.0 code and proofs](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.3.0/Photon-Verification-v1.3.0.zip) · [Original publication](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.3.0)
+
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+The paper and proof supplement include the earlier AI disclosures. OpenAI Codex assisted with this editorial revision. The versioned archives above retain the original files.
 
 ## The projection bound
 

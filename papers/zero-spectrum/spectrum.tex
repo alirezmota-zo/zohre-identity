@@ -22,8 +22,8 @@
 \newcommand{\Z}{\mathcal Z}
 \title{Triangle products and the full positivity criterion of Voros\\
 \large Recovering the Riemann zeros from rational data}
-\author{Ali Reza Motavalli\thanks{Independent researcher. The author posed the research question. OpenAI's Codex developed the arguments, drafted the text and wrote and checked the code. Codex also assisted with proof verification. This preprint has not been peer reviewed.}}
-\date{22 December 2026\quad $\cdot$\quad Preprint v1}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -379,9 +379,13 @@ $n$ & lower & upper\\
 \end{center}
 The second computation, \texttt{crosscheck.py}, uses Bernoulli numbers, decimal logarithms and the closed binomial weights of Voros. All 512 intervals overlap their corresponding certificate intervals. A separate diagnostic, \texttt{check.py}, multiplies the interpolation matrices over the rationals through order 32 and compares two evaluations of the triangle input. The floating-point round trips are diagnostics only. The weights in \eqref{kernel} grow exponentially. No claim of stable recovery from bounded precision follows from Theorem~\ref{recover}.
 
-\begin{thebibliography}{9}\small
+\paragraph{Contributions.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI's Codex developed the arguments, drafted the text and wrote and checked the code. Codex also assisted with proof verification. This preprint has not been peer reviewed.
+
+\enlargethispage{0.8\baselineskip}\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{V} A. Voros, \href{https://doi.org/10.1080/10586458.2018.1482480}{Discretized Keiper/Li approach to the Riemann hypothesis}, \emph{Experimental Mathematics}. Equation and section numbers refer to \href{https://arxiv.org/abs/1703.02844}{arXiv:1703.02844}.
-\bibitem{Z} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/54ad02b7b45431ff6f2b1622c292366be0256cdb/papers/Identity.pdf}{The Zohre Identity}, Appendix A, and \href{https://doi.org/10.5281/zenodo.25510840}{The Zohre identity and Pythagorean triples}, 2026.
+\bibitem{Z} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/54ad02b7b45431ff6f2b1622c292366be0256cdb/papers/Identity.pdf}{The Zohre Identity}, Appendix A, and \href{https://github.com/alirezmota-zo/zohre-identity/blob/df784f4d9213f68562272ef65774986aba4e3128/papers/Zohre-Triangles.pdf}{The Zohre identity and Pythagorean triples}, 2026.
 \bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
 \bibitem{D} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/4.36}{4.36}, \href{https://dlmf.nist.gov/5.9}{5.9} and \href{https://dlmf.nist.gov/5.11}{5.11}.
 \bibitem{HSW} E. Hasanalizade, Q. Shen and P.-J. Wong, \href{https://arxiv.org/abs/2107.06506}{Counting zeros of the Riemann zeta function}, \emph{J. Number Theory} \textbf{235} (2022), 219--241.

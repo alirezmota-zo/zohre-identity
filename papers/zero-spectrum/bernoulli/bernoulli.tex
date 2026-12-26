@@ -25,8 +25,8 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Bernoulli num
 \DeclareMathSizes{10}{10}{7}{6}
 \raggedbottom
 \title{Small values of rational Bernoulli products\\and the Riemann zeros}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,6 +57,8 @@ Since an alternating binomial sum of order $n$ annihilates affine functions,
  \log S_n=\sum_{k=0}^n(-1)^k\binom nk\log \xi(2k+2).
 \]
 Voros \cite[Section 3.1, Eqs.~(24)--(26)]{V} already uses finite differences of $\log(2\xi)$ at positive even arguments, with weights chosen for a discretization of the Keiper--Li coefficients. Here the weights are ordinary binomial coefficients. We study the frequency of unusually small values of this particular difference.
+
+Flajolet and Vepstas \cite{FV} study finite differences of $\zeta$ itself. Here we take differences of the logarithm of the completed function and sample at square indices.
 
 Throughout, $\rho=\beta+i\gamma$ runs over the nontrivial zeros of $\zeta$, with both signs of the ordinate and with multiplicity unless specified. Set $\theta=\sup_\rho\beta$. The functional equation gives $1/2\le\theta\le1$ and identifies $\theta=1/2$ with the Riemann hypothesis (RH). All logarithms of positive numbers are natural.
 
@@ -405,12 +407,15 @@ $m$ & $m^2$ & Interval for $Q_m$ & $m$ & $m^2$ & Interval for $Q_m$\\
 The record in \texttt{check.txt} concerns only these finite tests and the rational constants in the strict margin. The control of exceptional sets in Theorem~\ref{typical} is analytic and does not use the computation.
 
 \paragraph{Status.}
-This manuscript is a research preprint. The author posed the research question. \mbox{OpenAI Codex} developed the arguments, wrote the manuscript and code, and assisted with the checks. The proposed contributions are the quantitative small-value estimate, the treatment of close zeros in the averaged determinant and the sparse two-sided criterion. Priority has not been established. The analytic proofs have not been formally verified, and the manuscript has not been peer reviewed.
+This manuscript is a research preprint. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. \mbox{OpenAI Codex} developed the arguments, wrote the manuscript and code, and assisted with the checks. The paper treats the quantitative small-value estimate, the treatment of close zeros in the averaged determinant and the sparse two-sided criterion. The analytic proofs have not been formally verified, and the manuscript has not been peer reviewed.
 
 \begin{thebibliography}{99}\small
 \bibitem{V} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann Hypothesis, \arxiv{2204.01036}, Section 3.
 \bibitem{D} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.6.E2}{Eq.~25.6.2} (Euler's formula) and \href{https://dlmf.nist.gov/5.11}{Section 5.11} (Stirling estimates).
 \bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
 \bibitem{I} A. E. Ingham, \href{https://doi.org/10.1093/qmath/os-11.1.201}{On the estimation of $N(\sigma,T)$}, \emph{Quart. J. Math. Oxford Ser.} \textbf{11} (1940), 201--202. See also S. Chourasiya and A. Simoni\v c, An explicit form of Ingham's zero density estimate, \arxiv{2507.15184}.
+\bibitem{FV} P. Flajolet and L. Vepstas, \href{https://arxiv.org/abs/math/0611332}{On differences of zeta values}, arXiv:math/0611332 (2006, revised 2007).
 \end{thebibliography}
 \end{document}
