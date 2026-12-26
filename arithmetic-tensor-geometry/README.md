@@ -14,6 +14,8 @@ The archive contains the 15 December edition of this directory, including the or
 
 ## The diagonal precision window
 
+[Polynomial interpolation in the diagonal addendum](formal/2026-12-27/interpolation/README.md) · 27 December 2026 · Lean proofs of the one-stage decoder, composition with a short inner code and degree bounds under specified residue hypotheses.
+
 [Theorem 5.1 of the addendum](paper/Precision-Cost-Addendum.pdf) and Theorem 1.1 of the Chinese remainder paper give one precision window. The Chinese remainder proof uses a smaller explicit constant. The original Lean verification follows the Chinese remainder construction.
 
 [A Chinese remainder proof of the diagonal precision bound](paper/Theorem-5.1-CRT.pdf) · [LaTeX](paper/Theorem-5.1-CRT.tex) · [Lean](Upper/Theorem51.lean)
