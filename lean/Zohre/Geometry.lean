@@ -11,10 +11,10 @@ the parabola `u^2 = k*(2*v + k)`. The final theorem re-proves
 `Zohre.Families.classify` along this route. The two converse directions are
 the substitution lemmas `first_relation` and `second_relation`.
 
-Status: this module was written without access to a Lean toolchain and had
-not been compiled when it was committed. It is not imported by `Zohre` or
-`Audit`, so the verified build is unaffected. Build it with
-`lake build +Zohre.Geometry`, then run `lake env lean GeometryAudit.lean`.
+This optional module is independent of the main proof build. It uses the
+same progression and relation predicates as the algebraic argument.
+Build it with `lake build +Zohre.Geometry`, then run
+`lake env lean GeometryAudit.lean`.
 -/
 namespace Zohre.Geometry
 
@@ -83,7 +83,7 @@ theorem parabola (h : Progression a b c n) :
     legU a c ^ 2 = defect a b c * (2 * legV a c + defect a b c) := by
   have he := h.eqn
   unfold square at he
-  unfold legU legV defect hyp
+  unfold defect hyp legU legV
   nlinarith [he]
 
 /-! ## Lemma A.3: cancellation fixes the defect -/
@@ -106,7 +106,7 @@ theorem zeta_even {e : ℤ} (h : Progression a b c n) (he : n % 2 = 0)
   have hpos : 0 < e := by
     have hd := relation_defect r
     have hk := defect_pos h
-    rw [pw, if_pos he, mul_one] at hd
+    rw [pw, ite_eq_left he, mul_one] at hd
     linarith
   have hb : b = n + 1 := by
     by_contra hb
@@ -133,12 +133,12 @@ theorem zeta_odd {e : ℤ} (h : Progression a b c n) (ho : n % 2 = 1)
   have hpos : 0 < e := by
     have hd := relation_defect r
     have hk := defect_pos h
-    rw [pw, if_neg hne] at hd
+    rw [pw, ite_eq_right hne] at hd
     linarith
   have he1 : 1 ≤ e := by omega
   have hend : n = a ∨ n = c := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     rw [symbol_ne (Ne.symm hcon.1), symbol_ne (Ne.symm hcon.2)] at hq
     linarith [symbol_nonneg (s := b) (k := n)]
   refine ⟨?_, hend⟩
@@ -162,10 +162,10 @@ theorem cancel_defect {e : ℤ} (h : Progression a b c n) (r : Relation a b c n 
   have hd := relation_defect r
   by_cases he : n % 2 = 0
   · obtain ⟨he2, -⟩ := zeta_even h he r
-    rw [pw, if_pos he, he2] at hd
+    rw [pw, ite_eq_left he, he2] at hd
     exact Or.inl ⟨he, he2, by linarith⟩
   · obtain ⟨he1, -⟩ := zeta_odd h (by omega) r
-    rw [pw, if_neg he, he1] at hd
+    rw [pw, ite_eq_right he, he1] at hd
     exact Or.inr ⟨by omega, he1, by linarith⟩
 
 /-- Pythagoras' own family has defect one and never cancels. -/
@@ -249,12 +249,12 @@ theorem classify_geometric (h : Progression a b c n) (e : ℤ) :
     have hd := relation_defect rel
     by_cases he : n % 2 = 0
     · obtain ⟨he2, hb⟩ := zeta_even h he rel
-      rw [pw, if_pos he, he2] at hd
+      rw [pw, ite_eq_left he, he2] at hd
       obtain ⟨r, hr, ha, hb', hc⟩ := defect_two h (by linarith)
       exact Or.inl ⟨he2, r, hr, ha, hb', hc, by linarith⟩
     · have ho : n % 2 = 1 := by omega
       obtain ⟨he1, hend⟩ := zeta_odd h ho rel
-      rw [pw, if_neg he, he1] at hd
+      rw [pw, ite_eq_right he, he1] at hd
       obtain ⟨j, hj, ha, hb, hc⟩ := defect_three h (by linarith)
       exact Or.inr ⟨he1, j, hj, ha, hb, hc, hend, ho⟩
   · rintro (⟨rfl, hf⟩ | ⟨rfl, hs⟩)
