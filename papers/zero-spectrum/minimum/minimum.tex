@@ -195,7 +195,7 @@ Fix $q=18480$. For primes $p\equiv9239\bmod q$ write $\chi_p(m)=(m/p)$, the Lege
  \Lambda_{\rm vM}(m)(1-\chi_p(m))
  \left(\frac1m-\frac1y\right)-\frac{\log y}{\varphi(q)}-c_p .
 \]
-Take $c_p$ as in the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean\#L54}{definition of the prime remainder} in \cite{S}. Its value is computed below directly from the logarithmic derivatives. The \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L233}{limit $R_p(y)\to0$} also follows by partial summation from the fixed-modulus prime number theorem with error $O_{pq}(y/\log^2 y)$.
+Take $c_p$ as in the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean\#L56-L66}{definition of the prime remainder} in \cite{S}. Its value is computed below directly from the logarithmic derivatives. The \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L233}{limit $R_p(y)\to0$} also follows by partial summation from the fixed-modulus prime number theorem with error $O_{pq}(y/\log^2 y)$.
 
 \begin{prop}\label{moment}
 For fixed $n\ge3$ put $\alpha=1/2+d_n$, $H=2n$. It suffices for the conclusion of Lemma~\ref{box} that for one such prime $p$ both conditions below hold.
