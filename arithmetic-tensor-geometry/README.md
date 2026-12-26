@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry
 
-**Ali Reza Motavalli** · Independent researcher · Revised 26 December 2026
+**Ali Reza Motavalli** · Independent researcher · Manuscripts revised 26–27 December 2026
 
 [Additional Lean proofs](formal/2026-12-27/README.md) · 27 December 2026 · Finite specialization, conditional optimal network costs and the Section 4 Smith bounds for three product models.
 
@@ -27,7 +27,7 @@ $$
 \qquad A_k=k+2(2k+4)(k-1).
 $$
 
-This is a constant-factor window for fixed $k$. At $M=N$ the minimum is exactly zero. The Lean theorem `Discovery.Upper.theorem_5_1` proves attainment, both estimates with denominators cleared and the associated budget bounds. The endpoint is `Discovery.Upper.endpoint`. The declaration `real_window` uses the larger constant of the curve argument.
+This is a constant-factor window for fixed $k$. At $M=N$ the minimum is exactly zero. The Lean theorem `Discovery.Upper.theorem_5_1` proves attainment, both estimates with denominators cleared and the associated budget bounds. The endpoint is `Discovery.Upper.endpoint`. The declaration `real_window` deduces the inequality with the larger constant of the curve argument from the Chinese remainder bound.
 
 ## Other papers
 
@@ -51,9 +51,11 @@ The paper bounds the Frobenius norm of the error relative to the norm of the dia
 
 ### The precision cost of a diagonal tensor
 
-[Addendum](paper/Precision-Cost-Addendum.pdf) · [LaTeX](paper/Precision-Cost-Addendum.tex)
+[Addendum](paper/Precision-Cost-Addendum.pdf) · [LaTeX](paper/Precision-Cost-Addendum.tex) · 15 December 2026, revised 26 and 27 December 2026
 
-The addendum uses an entrywise model, gives its two-label construction directly and derives the feasible boundary sequence from the Chinese remainder paper. Its interpolation and curve constructions remain written proofs. Section 6 maps each formal result to the current source.
+[OpenAI, Theorem 2.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L514) uses a relative Frobenius error and a minor of the perturbed identity. The addendum uses an entrywise bound and a minor of the error itself. Its matrix construction applies [OpenAI’s rank-one example following Theorem 6.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1483-L1511) to blocks of labels. For $k=2$ and $N/2\le M<N$, [the exact threshold](Discovery/Breakpoint.lean#L92-L100) is $b_{\min}=q+2n$. At $M=N$, $b_{\min}=0$.
+
+The [interpolation supplement](formal/2026-12-27/interpolation/MonicStages.lean#L32-L84) assumes a monic polynomial of degree $t>0$ and a suitable residue map. Composition requires a correct inner code of input degree at most $B$ with $dB<t$. The supplement proves the conditional decoder identities and degree bounds. The construction of the residue data, choice of layer sizes, integer lifts, Laurent estimates, group assembly and resulting precision bound in Theorem 4.1 remain written arguments. The curve argument gives another proof of the same window as the Chinese remainder paper. Section 6 distinguishes these proofs from the formal results.
 
 ## Reproduction
 

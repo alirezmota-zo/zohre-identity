@@ -1,19 +1,19 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Addendum}
+\renewcommand{\versionline}{Addendum, 15 December 2026\quad$\cdot$\quad Revised 26 and 27 December 2026}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \begin{document}
-\paper{The precision cost of a diagonal tensor}{How much precision can replace shared wires? With $2^n$ labels, fewer products than labels and a pointwise error bound, the minimum combined budget is $n+\log_2(1+n/q)+O_k(1)$ for modulus $2^q$. A minor of the error gives the lower bound. The companion Chinese remainder proof gives an elementary upper bound and a Lean proof of the resulting window for the minimum.
-\par Here we derive finite thresholds and show that the two limiting budget rates alone cannot decide feasibility. We also give a polynomial encoding and an independent written argument for the upper bound by interpolation on curves.}
+\paper{The precision cost of a diagonal tensor}{How much precision can replace shared wires? With $2^n$ labels, fewer products than labels and a pointwise error bound, the minimum combined budget is $n+\log_2(1+n/q)+O_k(1)$ for modulus $2^q$. A minor of the error gives the lower bound.
+\par We derive finite thresholds and show that limiting budget rates alone cannot decide feasibility. Theorem~5.1 here and Theorem~1.1 of the companion paper give the same precision window. We prove the upper bound by interpolation on curves. The companion Chinese remainder proof gives a smaller explicit constant and is formalized in Lean.}
 
 \section{The finite obstruction}
-Let $k=d+1\ge2$, $n,q\ge1$, $N=2^n$, $h=q+kn$ and $M\ge1$ be integers. Write $\delta(x,y)=1$ when $x_1=\cdots=x_d=y$ and zero otherwise, with labels in $\{1,\ldots,N\}$. We seek the least integer $\bmin\ge0$ for which rational tables give
+Let $k=d+1\ge2$, $n,q\ge1$, $N=2^n$, $h=q+kn$ and $M\ge1$ be integers. Write $\delta(x,y)=1$ when $x_1=\cdots=x_d=y$ and zero otherwise, with labels in $\{1,\ldots,N\}$. Let $\bmin$ be the least integer $b\ge0$ for which rational tables give
 \begin{equation}\label{eq:model}
  \delta=Z+G+E,\qquad Z(x,y)=\sum_{t=1}^M v_t(y)\prod_{i=1}^d u_t(x_i),
 \end{equation}
-where $2^bZ$ is integral, $G$ is a multiple of $2^q$ and $|E|\le2^{-h}$ entrywise. These conditions imply $\|E\|_F^2/N\le2^{-(k+1)n}$ by summing over $N^k$ entries. The converse need not hold. The results here require the entrywise bound. Coefficient heights are unrestricted. Write $\log=\log_2$ and $\Bmin=\log M+\log(1+\bmin/q)$.
+where $2^b Z$ is integral, $G$ takes values in $2^q\ZZ$ and $|E|\le2^{-h}$ entrywise. The grid condition applies to the sum $Z$. Coefficient heights are unrestricted. Summing over $N^k$ entries gives $\|E\|_F^2/N\le2^{-(k+1)n}$. This norm bound alone need not imply the entrywise bound. Write $\log=\log_2$ and $\Bmin=\log M+\log(1+\bmin/q)$.
 
 \begin{theorem}[Finite converse]\label{t:lower}
 For every feasible representation with $M<N$,
@@ -32,7 +32,7 @@ Expand $\det F$ by rows using $E=A-Z$. A term with more than $M$ rows from $Z$ v
 Taking logarithms proves \eqref{eq:lower}.
 \end{proof}
 
-OpenAI's fixed-cut proof \cite{openai} takes a minor of $I-E$. Here the pointwise tolerance allows us to take a minor of $E$ itself. The argument needs no external cut bound. Its formal version uses the shared first-site table of \eqref{eq:model}.
+OpenAI's fixed-cut argument \cite[Theorem~2.1]{openai} uses a relative Frobenius bound and a minor of $I-E_0$ on a selected identity block. Both arguments count grid rows in the determinant expansion. Here the entrywise hypothesis lets us estimate a minor of $E$ directly. The Lean proof uses the shared table in \eqref{eq:model}.
 
 \newpage
 \section{Consequences at finite precision}
@@ -44,7 +44,7 @@ If $b<h$, then $2^b E$ is integral and has magnitude less than one. Thus $E=0$ a
 For the upper bound partition the labels into pairs. Within each pair number them $0,1$ and use the product $2^{h(\sum_i x_i-dy)}$, extending its factors by zero outside the pair. Its exponent vanishes exactly on equal labels. Positive powers are multiples of $2^q$, and negative powers lie between $2^{-dh}$ and $2^{-h}$. Mixed pairs give zero. Pad by zero products to reach $M$. For matrices the two endpoints agree.
 
 \subsection{Two sites}
-OpenAI \cite{openai} gives the matrix $L^{i-j}$ in arbitrary size $2^m$. Take $L=2^{q+2n}$, restrict to consecutive labels within each block and extend both factors by zero outside it. Entries strictly below the diagonal are divisible by $2^q$ and those strictly above it have magnitude at most $2^{-q-2n}$.
+OpenAI \cite[after Theorem~6.1]{openai} gives the rank-one matrix $L^{i-j}$ of order $2^m$ and computes its denominator cost. We use $L=2^{q+2n}$ on each block of consecutive labels, extending both factors by zero outside the block. Entries below the diagonal are divisible by $2^q$ and those above have magnitude at most $2^{-q-2n}$.
 \begin{proposition}\label{t:matrix}
 For $k=2$, every $n,q\ge1$ and every $M\ge1$, feasibility follows from
 \begin{equation}
@@ -58,7 +58,7 @@ For $M=2^r<N$ this and Theorem~\ref{t:lower} yield
 \begin{equation}
  (2^{n-r}-1)(q+\tfrac32 n)\le\bmin\le(2^{n-r}-1)(q+2n).
 \end{equation}
-The corresponding upper and lower estimates of $\Bmin$ differ by less than $\log(4/3)<0.416$ bits. The exact threshold for $N/2\le M<N$ is $q+2n$.
+The corresponding estimates of $\Bmin$ differ by less than $\log(4/3)<0.416$ bits. For $k=2$ and $N/2\le M<N$, \S2.1 gives $\bmin=q+2n$. At $M=N$, the indicator construction gives $\bmin=0$.
 
 \subsection{Every point of the boundary}
 Fix $0\le\rho\le1$ and put $r=\min(\lfloor\rho n\rfloor,n-1)$, $M=2^r$. For any sequence of positive integer exponents $q$, set $A_k=k+2(2k+4)(k-1)$ and take
@@ -95,7 +95,7 @@ The Lagrange basis $L_i(X)$ takes value one at $\alpha_i$ and zero at the other 
 \begin{equation}\label{eq:width}
  w=d(t-1)+1,\quad X=z^w,\quad T=z,\quad m=(J-1)w+t .
 \end{equation}
-In any product of $d$ such polynomials the $T$-degree is less than $w$. Thus $z^{aw+c}$ uniquely recovers $X^aT^c$ for $0\le c<w$. This is Kronecker substitution \cite{kronecker}. Undo it linearly, reduce coefficients modulo $F$, evaluate at $\alpha_y$ and take the constant coordinate in $T$. This functional gives \eqref{eq:decode} with $J=L$. In particular
+In any product of $d$ such polynomials the $T$-degree is less than $w$. Thus $z^{aw+c}$ uniquely recovers $X^aT^c$ for $0\le c<w$. This is Kronecker substitution. See Harvey \cite[\S2.1, Proposition~1]{harvey} for two factors and FLINT \cite{kronecker} for integer packing. Undo it linearly, reduce coefficients modulo $F$, evaluate at $\alpha_y$ and take the constant coordinate in $T$. This functional gives \eqref{eq:decode} with $J=L$. In particular
 \begin{equation}\label{eq:degrees}
  D+1=(d(J-1)+1)(d(t-1)+1)\le d^2Jt .
 \end{equation}
@@ -127,15 +127,15 @@ By \eqref{eq:degrees}, $D+1\le d^2Jn\le2d^2Ln/s=O_k(L\ell)$. Thus $\log m,\log(D
 \begin{equation}\label{eq:excess}
  \Bmin-n\ge\log\!\left(1+(1-M/N)(k-\tfrac12)n/q\right).
 \end{equation}
-Since $M\ceil{N/M}\le N+M$, the upper excess at fixed $q$ is at most $\log n+\log\log(2n)+O_{k,q}(1)$. Equation~\eqref{eq:excess} gives the matching leading term.
+Since $M\ceil{N/M}\le N+M$, the upper excess at fixed $q$ is at most $\log n+\log\log(2n)+O_{k,q}(1)$. The assumption $M\le N/2$ gives $1-M/N\ge1/2$ in \eqref{eq:excess}, yielding the matching leading term.
 \end{proof}
 
 \subsection{Limits of this estimate}
 The gap for this interpolation method is at most $\log\log(2n)+O_{k,q}(1)$ bits. The elementary construction in \cite{crt} removes that gap up to a constant. The exact integer breakpoint for arbitrary higher order remains undetermined by these estimates. With $M=1$ the denominator still grows at least exponentially in $n$. An upper bound on allowed precision need not be the bit length of every individual coefficient.
-
+\par\medskip\noindent\emph{Formal scope.} The \href{https://github.com/alirezmota-zo/zohre-identity/blob/869af119f63a5fe9c193c3a1cb78b09aca7a4c54/arithmetic-tensor-geometry/formal/2026-12-27/interpolation/MonicStages.lean#L32-L84}{Lean supplement} proves the one-stage decoder, the two-stage composition and the degree bounds. Over a nonzero commutative ring $R$ with $2^q=0$, supply a monic $f$ of degree $t>0$ and a surjective ring map $R[T]/(f)\to K$ onto a finite field with kernel contained in $(2)$ and $J\le |K|$. For composition, supply a correct inner code of input degree at most $B_{\rm in}$ with $D_{\rm in}=dB_{\rm in}<t$. The supplement also allows restriction by an injection into the available slots.
 \newpage
 \section{A constant gap from curves}
-The Chinese remainder proof \cite{crt} gives the following window with the constant $A_k$ of \S2.3. The proof below uses the tower bounds in \cite{rmfe} and the lifting results in \cite{lift}, with a larger constant $\widetilde A_k$.
+This is the precision window of \cite[Theorem~1.1]{crt}. Its Chinese remainder proof gives $A_k$ from \S2.3. The following curve proof uses a larger constant $\widetilde A_k$.
 
 \begin{theorem}\label{t:uniform}
 For fixed $k\ge2$, all $n,q\ge1$ and $1\le M<N$,
@@ -149,7 +149,7 @@ Here $\widetilde A_k$ is independent of $n,q,M$. At $M=N$ the minimum precision 
 \begin{proof}
 For the lower bound, $b\ge h$ gives $bM\ge M(q+n)$. Equation~\eqref{eq:lower} gives $bM\ge(N-M)(q+n)$. Add the two inequalities.
 
-\emph{The curve.} Let $L=\lceil N/M\rceil\ge2$ and $t=\ceil{\log(L+1)}$. The first tower in \cite[p.~19, (1)]{rmfe} over $\mathbb F_4$ gives a smooth projective curve with at least $1+2^t\ge L+2$ rational points and genus $g\le2^t<2(L+1)$. Choose $L$ evaluation points and two further points $P,Q$. Lift the curve and these points over the Witt vectors of $\mathbb F_4$ and reduce modulo $2^q$ \cite[Theorem~36 and Proposition~37]{lift}. This gives a smooth curve over $S=R[T]/(T^2+T+1)$ with disjoint sections. Use the same letters for the lifts.
+\emph{The curve.} Let $L=\lceil N/M\rceil\ge2$ and $t=\ceil{\log(L+1)}$. The first tower in \cite[p.~19, (1)]{rmfe} over $\mathbb F_4$ gives a smooth projective curve with at least $1+2^t\ge L+2$ rational points and genus $g\le2^t<2(L+1)$. Choose $L$ evaluation points and two further points $P,Q$. Over the complete Witt ring of $\mathbb F_4$, use \cite[Theorem~32]{lift} for the formal lift, \cite[Theorem~36]{lift} for algebraization and \cite[Proposition~37]{lift} for the points. Reduce modulo $2^q$. This gives a smooth curve over $S=R[T]/(T^2+T+1)$ with disjoint sections. Use the same letters for the lifts.
 
 \emph{Interpolation.} Put $a=L+2g-1$, $A=aP$ and $J=da+1$. The spaces of sections of $\mathcal O(A)$ and $\mathcal O(dA)$ are free $S$-modules reducing to the corresponding spaces on the special fibre. Indeed, the two degrees exceed $2g-2$, so the first cohomology vanishes on that fibre. At each successive reduction modulo $2^j$, the kernel sheaf is the special-fibre line bundle. Its vanishing first cohomology gives surjectivity on sections. Lifting a basis gives generators by Nakayama's lemma, and additivity of length gives freeness.
 
@@ -170,7 +170,7 @@ Since $2^t\le 2L$, we have $a\le5L$ and $D+1\le C L$ with $C=5d^2(d+1)+d+1$. As 
 \newpage
 \section{Verification and scope}
 \subsection{Lean coverage}
-The companion sources use Lean 4.28.0. The table gives declaration names under \code{Discovery}, with module prefixes abbreviated. The file \code{Audit.lean} lists the declarations checked by \code{verify-binary.sh}. The entrywise model is \code{Alphabet.Wireless}, with $d=k-1$.
+The table lists declarations in \code{Discovery} checked by \code{Audit.lean} with Lean 4.28.0. The model is \code{Alphabet.Wireless}, with $d=k-1$.
 
 \begin{center}
 \footnotesize
@@ -179,7 +179,7 @@ The companion sources use Lean 4.28.0. The table gives declaration names under \
 Claim & Lean entry point\\
 \midrule
 Theorem~\ref{t:lower} for \eqref{eq:model} & \code{Review.finite\_converse}, \code{Review.strict\_budget}\\
-Thresholds in \S2.1 & \code{Breakpoint.below}, \code{Breakpoint.pairs}\\
+Thresholds in \S2.1 and \S2.2 & \code{Breakpoint.below}, \code{Breakpoint.pairs}, \code{Breakpoint.matrix\_iff}\\
 Proposition~\ref{t:matrix} & \code{Review.matrix\_schedule}\\
 Infeasibility of $b_-$ & \code{Review.exact\_budget\_fails}\\
 Upper bound used for $b_+$ & \code{Upper.minimum\_upper}\\
@@ -189,25 +189,25 @@ Minimum, window and endpoint & \code{Upper.theorem\_5\_1}, \code{Upper.endpoint}
 \end{tabular}
 \end{center}
 
-The proof of Theorem~\ref{t:uniform} in Lean uses the Chinese remainder construction. The declaration \code{Upper.safe\_le\_paper} compares $A_k$ with $\widetilde A_k$. The last step for $b_+$ in \S2.3 uses monotonicity of the grid. The limiting calculation, the interpolation arguments in Sections 3 and 4 and the curve argument in \S5 are written proofs.
+Lean proves Theorem~\ref{t:uniform} by Chinese remainders. The lemma \code{Upper.safe\_le\_paper} gives $A_k\le\widetilde A_k$. The separate decoder proofs \code{monic\_one} and \code{monic\_two} have the hypotheses in \S4. The residue-field construction, layer sizes, integer lifts, Laurent estimates and group assembly in \S\S3--4 remain written arguments, as do the precision bound in Theorem~\ref{t:width}, the limiting arguments, the grid enlargement in \S2.3 and the curve proof in \S5.
 
 \subsection{Finite checks}
-The script \code{check\_interpolation.py} checks all 75,144 entries in eight small instances using integers. For example, $(n,k,q,M)=(4,4,2,6)$ gives $D=69$, $H=43$ and $b=2967$. The script \code{check\_two\_layers.py} tests the composition in \S4 on 2,843 representative tuples. Both scripts exploit sparse input supports when bounding $W$. These checks test the formulas on examples. The hypotheses of \code{packed\_wireless} still require the coefficient expansion, its central congruence and its mass bound.
+The script \code{check\_interpolation.py} checks 75,144 entries in eight instances. For $(n,k,q,M)=(4,4,2,6)$ it gives $D=69$, $H=43$ and $b=2967$. The script \code{check\_two\_layers.py} tests 2,843 representative tuples. Both exploit sparse supports in bounding $W$. The lemma \code{packed\_wireless} assumes a coefficient expansion with the required exponent, mass and congruence bounds.
 
 \subsection{Scope of exponent constructions}
-OpenAI's matrix example follows its high-precision theorem \cite{openai}. To use the product in \S2.1 on a larger alphabet of integers, the equation $\sum_i x_i=dy$ must force all $x_i=y$. For $k\ge3$ this excludes every nonconstant three-term progression. Its two endpoints and $d-2$ copies of its midpoint would violate the condition. The density bounds of Bloom and Sisask \cite{bs} and Raghavan \cite{rag} therefore constrain this choice of alphabet. The polynomial encoding in \S3 uses no such condition.
+To use the product in \S2.1 on a larger alphabet of integers, the equation $\sum_i x_i=dy$ must force all $x_i=y$. For $k\ge3$ this excludes every nonconstant three-term progression. Its two endpoints and $d-2$ copies of its midpoint would violate the condition. The density bounds of Bloom and Sisask \cite{bs} and Raghavan \cite{rag} therefore constrain this choice of alphabet. The polynomial encoding in \S3 uses no such condition.
 
 \section*{Contributions}
 The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
-
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. Astra (OpenAI Codex) edited and typeset the revisions and assisted with the Lean supplement and reference checks.
 \begin{thebibliography}{9}
-\bibitem{openai} OpenAI, \href{https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, December 2026, Theorem 2.1 and discussion after Theorem 6.1.
-\bibitem{crt} A. R. Motavalli, \emph{A Chinese remainder proof of the diagonal precision bound}, companion paper, Theorem~1.1 and \S3, \code{Theorem-5.1-CRT.pdf}.
-\bibitem{rmfe} D. Escudero, C. Hong, H. Liu, C. Xing and C. Yuan, \href{https://opencryptology.org/2023/173.pdf}{\emph{Degree-$D$ reverse multiplication-friendly embeddings: constructions and applications}}, ePrint 2023/173, pp.~16--21.
-\bibitem{lift} R. Cramer, M. Rambaud and C. Xing, \href{https://opencryptology.org/2019/832.pdf}{\emph{Asymptotically-good arithmetic secret sharing over $\ZZ/p^\ell\ZZ$ with strong multiplication and its applications to efficient MPC}}, ePrint 2019/832, Appendix F, p.~48.
-\bibitem{kronecker} FLINT, \href{https://fredrikj.net/fdoc/html/algorithms/polynomials/kronecker.html}{\emph{Kronecker substitution}}, polynomial algorithms.
+\bibitem{openai} OpenAI, \emph{Arithmetic tensor geometry}, 9 December 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L514}{Theorem~2.1} and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1483-L1511}{example after Theorem~6.1}.
+\bibitem{crt} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/869af119f63a5fe9c193c3a1cb78b09aca7a4c54/arithmetic-tensor-geometry/paper/Theorem-5.1-CRT.tex#L22-L29}{\emph{A Chinese remainder proof of the diagonal precision bound}}, Theorem~1.1 and \S3.
+\bibitem{rmfe} D. Escudero, C. Hong, H. Liu, C. Xing and C. Yuan, \href{https://eprint.iacr.org/2023/173.pdf#page=19}{\emph{Degree-$D$ reverse multiplication-friendly embeddings: constructions and applications}}, ePrint 2023/173, pp.~16--21.
+\bibitem{lift} R. Cramer, M. Rambaud and C. Xing, \href{https://ir.cwi.nl/pub/31116/31116.pdf#page=45}{\emph{Asymptotically-good arithmetic secret sharing over $\ZZ/p^\ell\ZZ$ with strong multiplication and its applications to efficient MPC}}, ePrint 2019/832, Appendix E.1, p.~45, and \href{https://ir.cwi.nl/pub/31116/31116.pdf#page=48}{Appendix F, pp.~48--49}.
+\bibitem{harvey} D. Harvey, \href{https://arxiv.org/pdf/0712.4046#page=3}{\emph{Faster polynomial multiplication via multipoint Kronecker substitution}}, arXiv:0712.4046.
+\bibitem{kronecker} FLINT, \href{https://flintlib.org/doc/algorithms/polynomials/kronecker.html}{\emph{Kronecker substitution}}, polynomial algorithms.
 \bibitem{bs} T. Bloom and O. Sisask, \href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}, Theorem 1.
 \bibitem{rag} R. Raghavan, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}, Theorem 1.4.
 \end{thebibliography}
