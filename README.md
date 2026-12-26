@@ -4,6 +4,8 @@
 
 [Collected papers and proofs](Zohre-Papers-v1.4.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/v1.4.0/Zohre-Verification-v1.4.0.zip) · [Arithmetic tensor geometry](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0)
 
+[Additional Lean proofs](formal/2026-12-27/README.md) · 27 December 2026 · Reconstruction from unbounded ratio indices, divergent triangle sampling and estimates for Voros coefficients. The supplement lists the analytic inputs for each result.
+
 **Revision of 26 December 2026.** All thirteen individual PDFs carry the revised byline, dedication and contribution statement. The eight later preprints link to their manuscripts and sources here. The collected volume remains the 15 December edition. The twenty-product intervals below are conditional on RH. For independent verification of a finite range of zeros on the critical line see [Platt and Trudgian, Theorem 1](https://arxiv.org/pdf/2004.09765).
 
 The proof supplement uses DejaVu Sans for the displayed Lean signatures. Install the font or put DejaVuSans.ttf and DejaVuSans-Bold.ttf beside its TeX source for an offline build.
