@@ -197,3 +197,7 @@ Cite the relevant paper by title, author, year and version using the [BibTeX ent
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
 OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
