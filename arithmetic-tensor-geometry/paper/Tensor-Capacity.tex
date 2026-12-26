@@ -1,22 +1,21 @@
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[expansion=false]{microtype}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage{float}
-\usepackage{amsthm,bm,booktabs,color,array}
-\ifdefined\newcounteralias
-  \newcommand{\sharedtheorem}[2]{\newtheorem{#1}[theorem]{#2}}
-\else
-  \usepackage{aliascnt}
-  \newcommand{\sharedtheorem}[2]{%
-    \newaliascnt{#1}{theorem}%
-    \newtheorem{#1}[#1]{#2}%
-    \aliascntresetthe{#1}}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}\ifdefined\XeTeXversion\renewcommand{\encodingdefault}{TU}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmss}{m}{n}{<->"[lmsans10-regular]:mapping=tex-text;"}{}
+
+\DeclareMathSizes{8.5}{10}{7}{5}
+\DeclareMathSizes{9}{10}{7}{5}
 \fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+
+\usepackage{amsthm,booktabs,color}
+\newcommand{\sharedtheorem}[2]{\newtheorem{#1}[theorem]{#2}}
 \usepackage[hidelinks]{hyperref}
-\usepackage[depth=3]{bookmark}
+
 \hypersetup{pdftitle={How many bits can a low-rank tensor carry?}}
 \newtheorem{theorem}{Theorem}[section]
 \sharedtheorem{proposition}{Proposition}
@@ -28,9 +27,9 @@
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
 \title[How many bits can a low-rank tensor carry?]{\large How many bits can a low-rank tensor carry?}
-\author{Ali Reza Motavalli MBBS MA MSc MHPE}
-\date{Revised December 15, 2026}
-\hypersetup{pdfauthor={Ali Reza Motavalli MBBS MA MSc MHPE}}
+\author{Ali Reza Motavalli}
+\date{Revised 26 December 2026}
+\hypersetup{pdfauthor={Ali Reza Motavalli}}
 %
 \makeatletter
 %
@@ -42,7 +41,9 @@
 \renewcommand{\@setauthors}{%
   \begingroup\centering
   \large\authors\par
-  \vskip 4pt\normalfont\normalsize\editiondate\par
+  \normalfont\small Independent researcher\par
+  \vskip 3pt{\itshape For Zohre\par}
+  \vskip 3pt\footnotesize\editiondate\par
   \endgroup}
 \makeatother
 \theoremstyle{definition}
@@ -444,7 +445,7 @@ The expected centre count is at most $4N^s/(rm)$. For a uniform tuple each prefi
 \]
 For $N=3$ this is $24+144e^{-4/3}<64$. Otherwise $\theta\ge2/5$ and $32+144e^{-8/5}<64$.
 \end{proof}
-Over $\Ftwo$ with $N=2$ the products are elementary conjunctions. This gives at most $32\cdot2^s/s$ terms. Section~\ref{sec:related} gives the known asymptotic comparison. The ring proof makes the factors available over $\ZZ$ and $\Q$ without extension of scalars.
+Over $\Ftwo$ with $N=2$ the products are elementary conjunctions. This gives at most $32\cdot2^s/s$ terms. Section~\ref{sec:related} compares this count with bounds for exclusive-or sums of products. The ring proof makes the factors available over $\ZZ$ and $\Q$ without extension of scalars.
 
 \section{Interpolation in descending order}\label{sec:inter}
 For a long address, dedicating sites to storing its digits leaves too few sites for the target bits. We use the same sites for both tasks. A further difficulty arises when $k$ is large compared with $w$ and $K$. Independent rounding at every site can accumulate $k$ errors. Solving for the sum of the digits lets us round once per output.
@@ -876,7 +877,9 @@ Over the complex numbers a domination bound for generic rank appears in Catalisa
 Can the factor $\ellk$ in \eqref{eq:main} and \eqref{eq:agcost} be removed? Can one produce explicit binary tensors whose required cost has the same order as the random lower bound? Can a single product attain the $P/k$ precision scale of Corollary~\ref{cor:twelve} for every target? More effective constants would also determine when the upper bound for shattering improves on the elementary estimates in moderate dimensions.
 
 \section*{Contributions}
-Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript.
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
 
 \begin{thebibliography}{99}\fontsize{8.5}{10.1}\selectfont
 \bibitem{afr} N. Alon, P. Frankl and V. R\"odl, \emph{Geometrical realization of set systems and probabilistic communication complexity}, FOCS 1985, 277--280.

@@ -1,7 +1,14 @@
 \documentclass[11pt,letterpaper,twoside,leqno]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,booktabs,tikz,microtype}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}\ifdefined\XeTeXversion\renewcommand{\encodingdefault}{TU}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmss}{m}{n}{<->"[lmsans10-regular]:mapping=tex-text;"}{}
+
+\DeclareMathSizes{8.5}{10}{7}{5}
+\DeclareMathSizes{9}{10}{7}{5}
+\fi
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype}
 \usepackage[letterpaper,left=1.125in,right=1.125in,top=1.075in,bottom=1.075in,headheight=9pt,headsep=16pt,footskip=12pt]{geometry}
 \usepackage[hypertexnames=false,hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
 \renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
@@ -31,7 +38,7 @@
 \newcommand{\code}[1]{\textsf{#1}}
 \newcommand{\byline}{Ali Reza Motavalli}
 \newcommand{\subjectline}{Arithmetic tensor geometry}
-\newcommand{\versionline}{December 14, 2026\quad\textperiodcentered\quad Lean 4.28}
+\newcommand{\versionline}{December 14, 2026\quad$\cdot$\quad Lean 4.28}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -63,8 +70,11 @@
   {\centering\large\bfseries #1\par}%
   \vspace{2.3pt}%
   {\centering\large\byline\par}%
-  \vspace{4pt}%
-  {\centering\versionline\par}%
+  {\centering\small Independent researcher\par}%
+  \vspace{3pt}%
+  {\centering\small\itshape For Zohre\par}%
+  \vspace{3pt}%
+  {\centering\footnotesize\versionline\par}%
   \vspace{17.15pt}%
   \begingroup\footnotesize\leftskip=3pc\rightskip=3pc\parindent=12pt
   \noindent\textsc{Abstract.}\enspace #2\par\endgroup

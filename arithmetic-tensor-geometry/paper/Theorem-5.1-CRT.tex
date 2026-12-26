@@ -1,5 +1,5 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised December 15, 2026\quad\textperiodcentered\quad Lean 4.28.0}
+\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Lean 4.28.0}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
 \begin{document}
@@ -114,5 +114,10 @@ Exact endpoint & \code{endpoint}\\
 \end{tabular}
 \end{center}
 
-For $C=5(k-1)^2k+k$, the lemma \code{safe\_le\_paper} compares $A_k$ with $2Ck(2+\lceil\log C\rceil)$ from the addendum. This proof establishes the same numerical theorem by different means. The earlier argument using curves, lifting and local expansions is outside the formalization.
+For $C=5(k-1)^2k+k$, the lemma \code{safe\_le\_paper} compares $A_k$ with $2Ck(2+\lceil\log C\rceil)$ from the addendum. This proof establishes the same numerical theorem by different means. The formalization does not cover the curve argument with lifting and local expansions.
+\section*{Contributions}
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
+
 \end{document}

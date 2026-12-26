@@ -1,5 +1,5 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised December 15, 2026\quad\textperiodcentered\quad Addendum}
+\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Addendum}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
@@ -135,7 +135,7 @@ The gap for this interpolation method is at most $\log\log(2n)+O_{k,q}(1)$ bits.
 
 \newpage
 \section{A constant gap from curves}
-The Chinese remainder proof \cite{crt} gives the following window with the constant $A_k$ of \S2.3. Here we give a second proof, using the tower bounds in \cite{rmfe} and the lifting results in \cite{lift}, with a larger constant $\widetilde A_k$.
+The Chinese remainder proof \cite{crt} gives the following window with the constant $A_k$ of \S2.3. The proof below uses the tower bounds in \cite{rmfe} and the lifting results in \cite{lift}, with a larger constant $\widetilde A_k$.
 
 \begin{theorem}\label{t:uniform}
 For fixed $k\ge2$, all $n,q\ge1$ and $1\le M<N$,
@@ -196,6 +196,11 @@ The script \code{check\_interpolation.py} checks all 75,144 entries in eight sma
 
 \subsection{Scope of exponent constructions}
 OpenAI's matrix example follows its high-precision theorem \cite{openai}. To use the product in \S2.1 on a larger alphabet of integers, the equation $\sum_i x_i=dy$ must force all $x_i=y$. For $k\ge3$ this excludes every nonconstant three-term progression. Its two endpoints and $d-2$ copies of its midpoint would violate the condition. The density bounds of Bloom and Sisask \cite{bs} and Raghavan \cite{rag} therefore constrain this choice of alphabet. The polynomial encoding in \S3 uses no such condition.
+
+\section*{Contributions}
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
 
 \begin{thebibliography}{9}
 \bibitem{openai} OpenAI, \href{https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, December 2026, Theorem 2.1 and discussion after Theorem 6.1.

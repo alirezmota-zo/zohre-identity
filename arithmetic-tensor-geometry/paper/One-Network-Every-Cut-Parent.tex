@@ -1,5 +1,5 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised December 15, 2026\quad\textperiodcentered\quad Lean 4.28.0}
+\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Lean 4.28.0}
 \begin{document}
 \paper{One network must carry every cut}{We study the cost of sharing a single label among the vertices of a weighted graph by a sum of tensor networks. We allow two simultaneous errors, one small in Euclidean norm and one divisible by a power of two. A partition-rank estimate forces a single summand to carry a prescribed capacity across every nontrivial cut.
 
@@ -9,17 +9,26 @@ For an $n$-bit label and relative tolerance $2^{-n}\le\ep_n\le100^{-k}$, we dete
 Place a terminal at each point of a $6\times6$ square grid with unit spacing. All 36 terminals must receive the same $n$-bit label. A wire pays its length times the number of bits it carries. We may sum different tensor networks, with a separate linear map at each terminal. We allow both a small Euclidean error and an arbitrarily large error divisible by a power of two.
 
 \begin{center}
-\begin{tikzpicture}[scale=.69]
-\foreach \x in {0,...,5}{\draw[black!20] (\x,0)--(\x,5) (0,\x)--(5,\x);
-\draw[black!20] (10+\x,0)--(10+\x,5) (10,\x)--(15,\x);}
-\draw[line width=1.1pt,black] (0,0) rectangle (5,5);
-\draw[line width=1.1pt,black] (10,0)--(15,0)--(15,1)--(11,1)--(11,2)--(15,2)--(15,3)--(11,3)--(11,4)--(15,4)--(15,5)--(10,5)--cycle;
-\foreach \x in {0,...,5}{\foreach \y in {0,...,5}{
-\fill[black] (\x,\y) circle(1.65pt);
-\fill[black] (10+\x,\y) circle(1.65pt);}}
-\node[font=\small] at (2.5,-.75) {Half the perimeter \quad 10};
-\node[font=\small] at (12.5,-.75) {Optimal cost per bit \quad 18};
-\end{tikzpicture}
+\setlength{\unitlength}{0.69cm}
+\begin{picture}(15,6.5)(0,-1.17)
+{\color[gray]{0.80}\linethickness{.4pt}
+\multiput(0,0)(1,0){6}{\line(0,1){5}}
+\multiput(0,0)(0,1){6}{\line(1,0){5}}
+\multiput(10,0)(1,0){6}{\line(0,1){5}}
+\multiput(10,0)(0,1){6}{\line(1,0){5}}}
+\linethickness{1.1pt}
+\put(0,0){\line(0,1){5}}\put(5,0){\line(0,1){5}}
+\put(0,0){\line(1,0){5}}\put(0,5){\line(1,0){5}}
+\put(10,0){\line(0,1){5}}
+\put(10,0){\line(1,0){5}}\put(10,5){\line(1,0){5}}
+\multiput(11,1)(0,1){4}{\line(1,0){4}}
+\multiput(15,0)(0,2){3}{\line(0,1){1}}
+\multiput(11,1)(0,2){2}{\line(0,1){1}}
+\multiput(0,0)(0,1){6}{\multiput(0,0)(1,0){6}{\makebox(0,0){$\bullet$}}}
+\multiput(10,0)(0,1){6}{\multiput(0,0)(1,0){6}{\makebox(0,0){$\bullet$}}}
+\put(2.5,-.75){\makebox(0,0){\small Half the perimeter \quad 10}}
+\put(12.5,-.75){\makebox(0,0){\small Optimal cost per bit \quad 18}}
+\end{picture}
 \end{center}
 The planar lower bound in OpenAI's \emph{Arithmetic tensor geometry}~\cite{oai} depends only on the four outer sides. Here the interior terminals change the answer. On an even $h\times h$ grid the exact asymptotic cost is $h^2/2$ per bit in the regime of subexponentially many summands and $b/q\to0$, whereas the half-perimeter is $2(h-1)$. Here $b$ and $q$ denote the denominator and divisibility exponents defined below. The ratio is unbounded as the grid grows.
 
@@ -293,6 +302,11 @@ The theorem permits arbitrary local linear maps. Its cost measures the largest w
 The Lean formalisation verifies the grid optima, selection from a locally distinguished fibre and the arithmetic blocks. The theorems \code{Discovery.Main.bounds} and \code{Discovery.Main.rate} depend on four inputs. \code{MinorInput} supplies the matrix estimates. \code{ContractionInput} supplies the conditional sampling and tensor restriction step. In \code{Step.restrict}, the bound $N\le4N'$ from \code{choose\_pair} permits the energy rescaling. \code{Specialize} supplies descent to a simple finite extension of $\Q$.
 
 Finally, \code{CopyComparison} assumes that a supplied feasible cost $C$ satisfies $C\le\tau\log r+D\sqrt{1+\log r}$ for each admissible alphabet and its required copy size $r$, with $D$ fixed. The written proof gives this comparison for the minimum by constructing networks. Lean does not derive the comparison from feasibility alone.
+
+\newpage\section*{Contributions}
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
 
 \begin{thebibliography}{9}
 \bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}{\emph{Arithmetic tensor geometry}}, 11 December 2026 edition, released 12 December. See \emph{A rank bound with two errors} and \emph{Lower bound at high precision}.

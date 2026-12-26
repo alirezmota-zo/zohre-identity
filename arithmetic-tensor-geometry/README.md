@@ -1,14 +1,18 @@
 # Arithmetic tensor geometry
 
-**Ali Reza Motavalli MBBS MA MSc MHPE** · [tensor-v1.0.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · 15 December 2026
+**Ali Reza Motavalli** · Independent researcher · Revised 26 December 2026
 
-[Collected papers](Tensor-Papers-v1.0.0.pdf) · [Individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/Tensor-Verification-v1.0.0.zip) · [Download checksums](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SHA256SUMS) · [Zohre papers](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0)
+Historical edition · [tensor-v1.0.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · 15 December 2026
 
-The archive contains this entire directory, including the LaTeX sources, proof files, test scripts and transcripts. The [source manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SOURCE-SHA256SUMS) covers its contents. To rebuild the release assets from the root of a clean Git checkout of this tag, run `python3 release/package.py arithmetic-tensor-geometry dist`.
+[Original collected papers](Tensor-Papers-v1.0.0.pdf) · [Original individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/Tensor-Verification-v1.0.0.zip) · [Download checksums](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SHA256SUMS) · [Zohre papers](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0)
 
-## A Chinese remainder proof of the diagonal precision bound
+The archive contains the 15 December edition of this directory, including the original LaTeX sources, proof files, test scripts and transcripts. The individual manuscripts below carry revised author and contribution lines and a dedication. The archived collection, Lean sources and original receipts are unchanged. The [source manifest](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SOURCE-SHA256SUMS) covers its contents. To rebuild the release assets from the root of a clean Git checkout of this tag, run `python3 release/package.py arithmetic-tensor-geometry dist`.
 
-[Paper](paper/Theorem-5.1-CRT.pdf) · [LaTeX](paper/Theorem-5.1-CRT.tex) · [Lean](Upper/Theorem51.lean)
+## The diagonal precision window
+
+[Theorem 5.1 of the addendum](paper/Precision-Cost-Addendum.pdf) and Theorem 1.1 of the Chinese remainder paper give one precision window. The Chinese remainder proof uses a smaller explicit constant. The original Lean verification follows the Chinese remainder construction.
+
+[A Chinese remainder proof of the diagonal precision bound](paper/Theorem-5.1-CRT.pdf) · [LaTeX](paper/Theorem-5.1-CRT.tex) · [Lean](Upper/Theorem51.lean)
 
 For an order-$k$ diagonal tensor on $N=2^n$ labels, with $1\le M<N$ products and entrywise error at most $2^{-(q+kn)}$, the minimum grid precision satisfies
 
@@ -66,4 +70,6 @@ Compile from `paper/` with pdfLaTeX, repeating until references resolve. The net
 
 ## Contributions
 
-Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscripts.
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.** ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscripts. OpenAI Codex edited and typeset this revision.

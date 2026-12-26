@@ -1,22 +1,21 @@
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[expansion=false]{microtype}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage{float}
-\usepackage{amsthm,mathrsfs,bm,booktabs,color,array}
-\ifdefined\newcounteralias
-  \newcommand{\sharedtheorem}[2]{\newtheorem{#1}[theorem]{#2}}
-\else
-  \usepackage{aliascnt}
-  \newcommand{\sharedtheorem}[2]{%
-    \newaliascnt{#1}{theorem}%
-    \newtheorem{#1}[#1]{#2}%
-    \aliascntresetthe{#1}}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}\ifdefined\XeTeXversion\renewcommand{\encodingdefault}{TU}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmss}{m}{n}{<->"[lmsans10-regular]:mapping=tex-text;"}{}
+
+\DeclareMathSizes{8.5}{10}{7}{5}
+\DeclareMathSizes{9}{10}{7}{5}
 \fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+
+\usepackage{amsthm,booktabs,color}
+\newcommand{\sharedtheorem}[2]{\newtheorem{#1}[theorem]{#2}}
 \usepackage[hidelinks]{hyperref}
-\usepackage[depth=3]{bookmark}
+
 \hypersetup{pdftitle={The precision cost of binary incidence tensors}}
 \newtheorem{theorem}{Theorem}[section]
 \sharedtheorem{proposition}{Proposition}
@@ -28,9 +27,9 @@
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
 \title[The precision cost of binary incidence tensors]{\large The precision cost of binary incidence tensors}
-\author{Ali Reza Motavalli MBBS MA MSc MHPE}
-\date{Revised December 15, 2026}
-\hypersetup{pdfauthor={Ali Reza Motavalli MBBS MA MSc MHPE}}
+\author{Ali Reza Motavalli}
+\date{Revised 26 December 2026}
+\hypersetup{pdfauthor={Ali Reza Motavalli}}
 %
 \makeatletter
 %
@@ -42,7 +41,9 @@
 \renewcommand{\@setauthors}{%
   \begingroup\centering
   \large\authors\par
-  \vskip 4pt\normalfont\normalsize\editiondate\par
+  \normalfont\small Independent researcher\par
+  \vskip 3pt{\itshape For Zohre\par}
+  \vskip 3pt\footnotesize\editiondate\par
   \endgroup}
 \makeatother
 \theoremstyle{definition}
@@ -81,6 +82,9 @@
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{B_{\min}}
 \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\ifdefined\XeTeXversion
+\AtBeginDocument{\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}}
+\fi
 \begin{document}
 \begin{abstract}
 A binary matrix specifies a family of sets. We study the tensor that records whether the first $k-1$ inputs all belong to the set selected by the last input. We approximate this tensor modulo $2^q$ by a sum of products whose first $k-1$ factors share one table.
@@ -403,7 +407,9 @@ A nonzero coefficient of $y_J$ with $2$-adic valuation $e<q$ first appears modul
 In particular the count in Theorem~\ref{th:dot} is the minimum number of module generators. A monomial of degree $j>d$ starts to count at $q=j-d+1$. For the truncated family of Section~7, restriction to the selected columns keeps just the corresponding weighted monomials.
 
 \section*{Contributions}
-Ali Reza Motavalli conceived the research programme. ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript.
+The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
 
 \begin{thebibliography}{9}
 \bibitem{csx} D.~B. Chandler, P. Sin and Q. Xiang, \href{https://arxiv.org/pdf/math/0312506\#page=22}{\emph{The invariant factors of the incidence matrices of points and subspaces in $\mathrm{PG}(n,q)$ and $\mathrm{AG}(n,q)$}}, Trans. Amer. Math. Soc. \textbf{358} (2006), 3537--3559. See arXiv:math/0312506, Section~8.
