@@ -4,6 +4,8 @@
 
 [Additional Lean proofs](formal/2026-12-27/README.md) · 27 December 2026 · Finite specialization, conditional optimal network costs and the Section 4 Smith bounds for three product models.
 
+[Twelve-product representation](formal/2026-12-27/capacity/README.md) · 27 December 2026 · Binary incidence and the twelve-product covering corollary for integer moduli.
+
 Historical edition · [tensor-v1.0.0](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · 15 December 2026
 
 [Original collected papers](Tensor-Papers-v1.0.0.pdf) · [Original individual PDFs](https://github.com/alirezmota-zo/zohre-identity/releases/tag/tensor-v1.0.0) · [Verification archive](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/Tensor-Verification-v1.0.0.zip) · [Download checksums](https://github.com/alirezmota-zo/zohre-identity/releases/download/tensor-v1.0.0/SHA256SUMS) · [Zohre papers](https://github.com/alirezmota-zo/zohre-identity/releases/tag/v1.4.0)
