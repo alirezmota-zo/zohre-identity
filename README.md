@@ -8,6 +8,8 @@
 
 [Two-ordinate interval argument](formal/2026-12-27/ordinates/README.md) · 27 December 2026 · Convex mass bound and conditional deductions from the two interval tables.
 
+[Bernoulli products and a common exceptional set](formal/2026-12-27/bernoulli/README.md) · 27 December 2026 · Both logarithmic limits from the stated analytic bounds.
+
 **Revision of 26 December 2026.** All thirteen individual PDFs carry the revised byline, dedication and contribution statement. The eight later preprints link to their manuscripts and sources here. The collected volume remains the 15 December edition. The twenty-product intervals below are conditional on RH. For independent verification of a finite range of zeros on the critical line see [Platt and Trudgian, Theorem 1](https://arxiv.org/pdf/2004.09765).
 
 The proof supplement uses DejaVu Sans for the displayed Lean signatures. Install the font or put DejaVuSans.ttf and DejaVuSans-Bold.ttf beside its TeX source for an offline build.
