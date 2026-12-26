@@ -26,7 +26,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Riemann zeta function, Bernoulli num
 \raggedbottom
 \title{Small values of rational Bernoulli products\\and the Riemann zeros}
 \author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
-\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 27 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,9 +56,9 @@ Since an alternating binomial sum of order $n$ annihilates affine functions,
 \[
  \log S_n=\sum_{k=0}^n(-1)^k\binom nk\log \xi(2k+2).
 \]
-Voros \cite[Section 3.1, Eqs.~(24)--(26)]{V} already uses finite differences of $\log(2\xi)$ at positive even arguments, with weights chosen for a discretization of the Keiper--Li coefficients. Here the weights are ordinary binomial coefficients. We study the frequency of unusually small values of this particular difference.
+Voros uses weighted differences of $\log(2\xi)$ at positive even integers to discretize the Keiper--Li coefficients \cite[Section 2.1, (32), (36)--(37)]{V0}, \cite[Section 3.1, (24)--(26)]{V}.
 
-Flajolet and Vepstas \cite{FV} study finite differences of $\zeta$ itself. Here we take differences of the logarithm of the completed function and sample at square indices.
+Flajolet and Vepstas \cite[(1)--(2), Theorem~1]{FV} study the Newton coefficients of $\zeta(s)-1/(s-1)$. They also prove that the Riemann hypothesis is equivalent to $|d_n|=O_\eps(n^{1/2+\eps})$ for every $\eps>0$, where $d_n=\sum_{k=2}^n(-1)^k\binom nk/\zeta(k)$ \cite[pp.~14--15, (51), Theorem~3]{FV}. Here ordinary binomial weights act on $\log\xi(2k+2)$. We count small values at $n=m^2$ and use two rational comparisons for the sparse tests.
 
 Throughout, $\rho=\beta+i\gamma$ runs over the nontrivial zeros of $\zeta$, with both signs of the ordinate and with multiplicity unless specified. Set $\theta=\sup_\rho\beta$. The functional equation gives $1/2\le\theta\le1$ and identifies $\theta=1/2$ with the Riemann hypothesis (RH). All logarithms of positive numbers are natural.
 
@@ -294,7 +294,7 @@ Choose one attained ordinate $\gamma_0$. Average the limit on the real interval 
 
 \section{Counting small values at logarithms of integers}\label{sec:count}
 \begin{lemma}\label{count}
-Suppose $f$ is holomorphic on a neighborhood of $|z-x|\le10u$ with $x$ real and $u>0$, has modulus at most one there, and $|f(z_*)|\ge e^{-H}$ at some $|z_*-x|\le u$, where $H\ge1$. Among real points of $[x-u,x+u]$ separated by at least $1/J$, the number $K$ satisfying $|f(t)|\le e^{-Y}$, for $Y>0$, obeys
+Suppose $f$ is holomorphic on a neighborhood of $|z-x|\le10u$ with $x$ real and $u>0$, has modulus at most one there, and $|f(z_*)|\ge e^{-H}$ at some $|z_*-x|\le u$, where $H\ge1$. Fix $J>0$. Among real points of $[x-u,x+u]$ separated by at least $1/J$, the number $K$ satisfying $|f(t)|\le e^{-Y}$, for $Y>0$, obeys
 \[
  K\ll H+Ju\exp(-cY/H)
 \]
@@ -406,16 +406,21 @@ $m$ & $m^2$ & Interval for $Q_m$ & $m$ & $m^2$ & Interval for $Q_m$\\
 \end{center}
 The record in \texttt{check.txt} concerns only these finite tests and the rational constants in the strict margin. The control of exceptional sets in Theorem~\ref{typical} is analytic and does not use the computation.
 
+\paragraph{Scope of the Lean supplement.}
+For two real sequences and a common exponent $d$, \href{https://github.com/alirezmota-zo/zohre-identity/blob/30d2b1f51420fbd75641a2b9f61197050a6cdc26/formal/2026-12-27/bernoulli/Typical.lean\#L77-L102}{\texttt{BernoulliTests.typical\_both}} assumes the upper and exceptional-count bounds in \eqref{mainbounds} with $d$ in place of $\theta-2$. The decay exponent may depend on the sequence and on $\eps$. Lean checks the deduction of one exceptional set of finite reciprocal sum and both logarithmic limits. The analytic bounds for the products, the stronger count when $\theta$ is attained and Theorem~\ref{criteria} remain written proofs.
+
 \paragraph{Status.}
 This manuscript is a research preprint. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. \mbox{OpenAI Codex} developed the arguments, wrote the manuscript and code, and assisted with the checks. The paper treats the quantitative small-value estimate, the treatment of close zeros in the averaged determinant and the sparse two-sided criterion. The analytic proofs have not been formally verified, and the manuscript has not been peer reviewed.
+\noindent\emph{AI assistance.} OpenAI Codex developed the arguments, wrote the manuscript and code, and assisted with the checks. Astra (OpenAI Codex) assisted with the Lean supplement, citation review, editing and typesetting. The manuscript has not been peer reviewed.
 
+\newpage
 \begin{thebibliography}{99}\small
-\bibitem{V} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann Hypothesis, \arxiv{2204.01036}, Section 3.
+\bibitem{V0} A. Voros, Discretized Keiper/Li approach to the Riemann Hypothesis, \arxiv{1703.02844v3}, Section 2.1.
+\bibitem{V} A. Voros, From asymptotic to closed forms for the Keiper/Li approach to the Riemann Hypothesis, \arxiv{2204.01036v2}, Section 3.
 \bibitem{D} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.6.E2}{Eq.~25.6.2} (Euler's formula) and \href{https://dlmf.nist.gov/5.11}{Section 5.11} (Stirling estimates).
 \bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters II and IX.
 \bibitem{I} A. E. Ingham, \href{https://doi.org/10.1093/qmath/os-11.1.201}{On the estimation of $N(\sigma,T)$}, \emph{Quart. J. Math. Oxford Ser.} \textbf{11} (1940), 201--202. See also S. Chourasiya and A. Simoni\v c, An explicit form of Ingham's zero density estimate, \arxiv{2507.15184}.
-\bibitem{FV} P. Flajolet and L. Vepstas, \href{https://arxiv.org/abs/math/0611332}{On differences of zeta values}, arXiv:math/0611332 (2006, revised 2007).
+\bibitem{FV} P. Flajolet and L. Vepstas, On differences of zeta values, \arxiv{math/0611332v2} (2006, revised 2007).
 \end{thebibliography}
 \end{document}
