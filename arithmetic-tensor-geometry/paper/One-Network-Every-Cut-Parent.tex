@@ -1,5 +1,24 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Lean 4.28.0}
+\renewcommand{\versionline}{Revised 27 December 2026}
+\renewcommand{\paper}[2]{%
+  \gdef\papertitle{#1}%
+  \hypersetup{pdftitle={#1},pdfauthor={\byline},pdfsubject={\subjectline}}%
+  \thispagestyle{paperfirst}%
+  \begin{center}
+  {\Large\bfseries #1\par}\medskip
+  {\large\byline\textsuperscript{*}\par}\smallskip
+  {\small\itshape For Zohre\par}\smallskip
+  {\small\versionline\par}
+  \end{center}%
+  \begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnotetext[1]{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}%
+  \endgroup
+  \begin{center}\small\bfseries Abstract\end{center}
+  \begingroup\small\leftskip=2pc\rightskip=2pc\noindent #2\par\endgroup
+  \medskip
+  \begingroup\small \noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author conceived the research programme. OpenAI ChatGPT carried out the mathematical investigation, developed the proofs and wrote the original manuscript. OpenAI Codex assisted with the reference checks, editing and typesetting.\par\medskip\endgroup
+}
+\ifdefined\XeTeXversion\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}\fi
 \begin{document}
 \paper{One network must carry every cut}{We study the cost of sharing a single label among the vertices of a weighted graph by a sum of tensor networks. We allow two simultaneous errors, one small in Euclidean norm and one divisible by a power of two. A partition-rank estimate forces a single summand to carry a prescribed capacity across every nontrivial cut.
 
@@ -221,6 +240,11 @@ Set $m=\min(M,N)$, $P=\lceil N/m\rceil$ and $h=q+kn$. We may split the labels in
 \[
  B=\min\left(N^2,1+\left\lfloor\frac{b}{(k-1)h}\right\rfloor\right).
 \]
+For $k\ge3$ we use Alon's extension of Behrend's construction
+\cite[Lemma~3.1, (2)]{alon}, \cite{behrend}. Take $r=k-1$ and $m=B$
+in Alon's notation and translate the set by $-1$. We recall the argument
+to track the dependence on $k$. For $k=2$ the whole alphabet works.
+
 There is a set $A\subseteq\{0,\ldots,B-1\}$ of size $g$ with
 \begin{equation}\label{eq:size}
  \log g\ge\log B-O_k(\sqrt{1+\log B})
@@ -229,7 +253,7 @@ and, for every $a_1,\ldots,a_k\in A$,
 \begin{equation}\label{eq:average}
  a_1+\cdots+a_{k-1}=(k-1)a_k\ \Longrightarrow\ a_1=\cdots=a_k.
 \end{equation}
-For large $B$, use $t=\lfloor\sqrt{\log B}\rfloor$ digits in base $kD$, $D=\lfloor B^{1/t}/k\rfloor$, with digits from $0$ to $D-1$. A common squared digit norm contains at least $D^t/(1+tD^2)$ strings. There are no carries in the displayed equation. Equality in the convexity inequality for squared Euclidean norm forces identical strings. For bounded $B$ take $A=\{0\}$.
+For $k\ge3$ and large $B$, use $t=\lfloor\sqrt{\log B}\rfloor$ digits in base $kD$, $D=\lfloor B^{1/t}/k\rfloor$, with digits from $0$ to $D-1$. A common squared digit norm contains at least $D^t/(1+tD^2)$ strings. There are no carries in the displayed equation. Equality in the convexity inequality for squared Euclidean norm forces identical strings. For bounded $B$ take $A=\{0\}$.
 
 \subsection{A rank-one tensor}
 OpenAI~\cite{oai} gives the rank-one matrix $A_{ij}=L^{i-j}$ just after the theorem \emph{Lower bound at high precision}. For $k=2$ we use this matrix with $L=2^h$. For higher orders we use the average-free condition~\eqref{eq:average} to isolate the diagonal.
@@ -240,6 +264,7 @@ On $A^k$ take the simple tensor
  \label{eq:product}
 \end{equation}
 It is a product of one scalar function per site and requires no wires. The most negative exponent has magnitude at most $b$. Exponent zero occurs exactly on the diagonal. Positive exponents are at least $q$, so cancel those entries with $G$. Negative exponents give entries at most $2^{-h}$, so cancel them with $E$.
+For $k\ge3$ and $A=\{0,1\}$ with $B\ge2$, \eqref{eq:product} is the binary product displayed by Pullagurla \cite[Theorem~1a(1)]{binary}. Set his exponent to $h$ and move the exceptional factor $(1,2^{-(k-1)h})$ to the last site. The larger alphabets use \eqref{eq:average}.
 
 Set $r=\lceil P/g\rceil$. For each block, take the tensor product of~\eqref{eq:product} and the exact $D_r$ from Lemma~\ref{lem:copy}. Project the $rg$ labels to the required block size by deleting the same surplus labels at every site, and embed in the global label set. The $m$ summands have disjoint supports. Every retained diagonal entry is one, and the error satisfies
 \[
@@ -299,18 +324,16 @@ Each grid is fixed before $n$ tends to infinity, with $\rho=\sigma=0$. Ratios ar
 \subsection{Scope and proof status}
 The theorem permits arbitrary local linear maps. Its cost measures the largest wire network in an algebraic sum. Physical broadcast, finite-precision implementation and running time lie outside this model. A product of labels with different terminal sets is a separate problem.
 
-The Lean formalisation verifies the grid optima, selection from a locally distinguished fibre and the arithmetic blocks. The theorems \code{Discovery.Main.bounds} and \code{Discovery.Main.rate} depend on four inputs. \code{MinorInput} supplies the matrix estimates. \code{ContractionInput} supplies the conditional sampling and tensor restriction step. In \code{Step.restrict}, the bound $N\le4N'$ from \code{choose\_pair} permits the energy rescaling. \code{Specialize} supplies descent to a simple finite extension of $\Q$.
+The Lean 4.28.0 formalisation verifies the grid optima, selection from a locally distinguished fibre and the arithmetic blocks. The theorems \code{Discovery.Main.bounds} and \code{Discovery.Main.rate} depend on four inputs. \code{MinorInput} supplies the matrix estimates. \code{ContractionInput} supplies the conditional sampling and tensor restriction step. In \code{Step.restrict}, the bound $N\le4N'$ from \code{choose\_pair} permits the energy rescaling. \code{Specialize} supplies descent to a simple finite extension of $\Q$.
 
 Finally, \code{CopyComparison} assumes that a supplied feasible cost $C$ satisfies $C\le\tau\log r+D\sqrt{1+\log r}$ for each admissible alphabet and its required copy size $r$, with $D$ fixed. The written proof gives this comparison for the minimum by constructing networks. Lean does not derive the comparison from feasibility alone.
 
-\newpage\section*{Contributions}
-The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
-
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\raggedright
 \bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}{\emph{Arithmetic tensor geometry}}, 11 December 2026 edition, released 12 December. See \emph{A rank bound with two errors} and \emph{Lower bound at high precision}.
 \bibitem{vc} P. Vrana and M. Christandl, \href{https://arxiv.org/abs/1603.03964}{\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}}, Theorems 1 and 3, \mbox{arXiv:1603.03964}.
 \bibitem{cy} Q. Chen and K. Ye, \href{https://arxiv.org/abs/2605.04859}{\emph{Geometry of multilinear varieties over infinite fields and its applications}}, \S4, \mbox{arXiv:2605.04859}.
+\bibitem{alon} N. Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/testsubproc.pdf#page=4}{\emph{Testing subgraphs in large graphs}}, Proc. 42nd IEEE Symposium on Foundations of Computer Science (2001), Lemma~3.1, (2).
+\bibitem{behrend} F. A. Behrend, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/}{\emph{On sets of integers which contain no three terms in arithmetical progression}}, Proc. Natl. Acad. Sci. USA \textbf{32} (1946), 331--332.
+\bibitem{binary} A. R. Pullagurla, \href{https://zenodo.org/records/25181257/files/two-error-ordinary-tensor-rank.pdf#page=4}{\emph{Two-error ordinary tensor rank of $D_h(n)$ and $\langle 2,2,2\rangle$}}, Zenodo 25181257, 14 December 2026, Theorem~1a(1), p.~4.
 \end{thebibliography}
 \end{document}

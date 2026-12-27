@@ -1,9 +1,28 @@
 \input{common.tex}
-\renewcommand{\versionline}{Addendum, 15 December 2026\quad$\cdot$\quad Revised 26 and 27 December 2026}
+\renewcommand{\versionline}{Addendum of 15 December 2026\quad$\cdot$\quad Revised 27 December 2026}
+\renewcommand{\paper}[2]{%
+  \gdef\papertitle{#1}%
+  \hypersetup{pdftitle={#1},pdfauthor={\byline},pdfsubject={\subjectline}}%
+  \thispagestyle{paperfirst}%
+  \begin{center}
+  {\Large\bfseries #1\par}\medskip
+  {\large\byline\textsuperscript{*}\par}\smallskip
+  {\small\itshape For Zohre\par}\smallskip
+  {\small\versionline\par}
+  \end{center}%
+  \begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnotetext[1]{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}%
+  \endgroup
+  \begin{center}\small\bfseries Abstract\end{center}
+  \begingroup\small\leftskip=2pc\rightskip=2pc\noindent #2\par\endgroup
+  \medskip
+  \begingroup\small \noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author conceived the research programme. OpenAI ChatGPT carried out the mathematical investigation, developed the proofs and wrote the original manuscript. OpenAI Codex assisted with the Lean supplement, reference checks, comparison with Zhan, editing and typesetting.\par\medskip\endgroup
+}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\ifdefined\XeTeXversion\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}\fi\DeclareMathSizes{10}{10}{8}{6}
 \begin{document}
 \paper{The precision cost of a diagonal tensor}{How much precision can replace shared wires? With $2^n$ labels, fewer products than labels and a pointwise error bound, the minimum combined budget is $n+\log_2(1+n/q)+O_k(1)$ for modulus $2^q$. A minor of the error gives the lower bound.
 \par We derive finite thresholds and show that limiting budget rates alone cannot decide feasibility. Theorem~5.1 here and Theorem~1.1 of the companion paper give the same precision window. We prove the upper bound by interpolation on curves. The companion Chinese remainder proof gives a smaller explicit constant and is formalized in Lean.}
@@ -32,9 +51,8 @@ Expand $\det F$ by rows using $E=A-Z$. A term with more than $M$ rows from $Z$ v
 Taking logarithms proves \eqref{eq:lower}.
 \end{proof}
 
-OpenAI's fixed-cut argument \cite[Theorem~2.1]{openai} uses a relative Frobenius bound and a minor of $I-E_0$ on a selected identity block. Both arguments count grid rows in the determinant expansion. Here the entrywise hypothesis lets us estimate a minor of $E$ directly. The Lean proof uses the shared table in \eqref{eq:model}.
+OpenAI's fixed-cut argument \cite[Theorem~2.1]{openai} uses a relative Frobenius bound and a minor of $I-E_0$ on a selected identity block. Both arguments count grid rows in the determinant expansion. Here the entrywise hypothesis lets us estimate a minor of $E$ directly. The Lean proof uses the shared table in \eqref{eq:model}. The comparison in \S2.3 explains how earlier cut bounds also imply the strict budget for $k\ge3$.
 
-\newpage
 \section{Consequences at finite precision}
 \subsection{Below the first grid spacing}
 If $b<h$, then $2^b E$ is integral and has magnitude less than one. Thus $E=0$ and the identity slice forces $M\ge N$. Conversely $N$ indicator products give an exact representation at $b=0$. For any $k$ and $N/2\le M<N$ we have
@@ -43,8 +61,14 @@ If $b<h$, then $2^b E$ is integral and has magnitude less than one. Thus $E=0$ a
 \end{equation}
 For the upper bound partition the labels into pairs. Within each pair number them $0,1$ and use the product $2^{h(\sum_i x_i-dy)}$, extending its factors by zero outside the pair. Its exponent vanishes exactly on equal labels. Positive powers are multiples of $2^q$, and negative powers lie between $2^{-dh}$ and $2^{-h}$. Mixed pairs give zero. Pad by zero products to reach $M$. For matrices the two endpoints agree.
 
+For $k\ge3$ this product on a pair is precisely the construction in Pullagurla \cite[Theorem~1a(1)]{binary}. Set his exponent to $h$ and move $(1,2^{-(k-1)h})$ to the last site, leaving $k-1$ copies of $(1,2^h)$. Divisibility by $2^h$ suffices for $2^q$. We use the displayed factors alone. His optimality statement in that part concerns signed powers of two.
+
+For $N=2$, $M=1$ and $k\ge3$, Pullagurla \cite[Theorem~7, (10)]{composite} gives a stronger lower bound. Indeed $b\ge h\ge1$, and $Z$ has rank one since $Z=0$ cannot approximate a diagonal one modulo $2^q$ within $2^{-h}$. With $e=\|E\|_\infty\le2^{-h}<1/2$, his inequality gives
+$2^{q-b}\le e(1+2e)<2^{1-h}$.
+Thus $b\ge q+h$ by integrality. Zhan \cite[\S8]{zhan} also records this obstruction.
+
 \subsection{Two sites}
-OpenAI \cite[after Theorem~6.1]{openai} gives the rank-one matrix $L^{i-j}$ of order $2^m$ and computes its denominator cost. We use $L=2^{q+2n}$ on each block of consecutive labels, extending both factors by zero outside the block. Entries below the diagonal are divisible by $2^q$ and those above have magnitude at most $2^{-q-2n}$.
+OpenAI \cite[after Theorem~6.1]{openai} gives the matrix $L^{i-j}$ of order $2^m$ and computes its denominator cost. Nilsson \cite[\S5]{nilsson} uses disjoint equal chains, transposed relative to this convention. Feng \cite[\S15.3]{feng} allows a shorter final block for an identity of size $d^2$ in his notation. The formula works for any size. Use modulus $L=2^{q+2n}$ in the chains and internal exponent $q+2n$ in Feng's blocks. Extend both factors by zero outside each block of consecutive labels. Entries below the diagonal are divisible by $2^q$ and those above have magnitude at most $2^{-q-2n}$.
 \begin{proposition}\label{t:matrix}
 For $k=2$, every $n,q\ge1$ and every $M\ge1$, feasibility follows from
 \begin{equation}
@@ -60,7 +84,15 @@ For $M=2^r<N$ this and Theorem~\ref{t:lower} yield
 \end{equation}
 The corresponding estimates of $\Bmin$ differ by less than $\log(4/3)<0.416$ bits. For $k=2$ and $N/2\le M<N$, \S2.1 gives $\bmin=q+2n$. At $M=N$, the indicator construction gives $\bmin=0$.
 
+For $N/2\le M<N$, the equality construction in Nilsson \cite[Theorem~9]{nilsson} also attains the matrix upper endpoint. In his squared Frobenius loss problem set $m=N$, $R=M$, denominator $a=2^{q+2n}$ and modulus $2^q$ dividing $a$. Use $N-M\le M$ disjoint pairs and $2M-N$ singletons. Each pair has one off-diagonal unit in $aE$. Thus $\|E\|_\infty=1/a$. The grid argument in \S2.1 gives the matching lower bound.
+
 \subsection{Every point of the boundary}
+For $k\ge3$ and $M<N$, the strict budget also follows from Pullagurla \cite[\S3.2 and Theorem~6]{flatten}. Put $\eta=q/(q+b)$. Here
+$\varepsilon=\|E\|_F/\sqrt N\le2^{-q-(k+1)n/2}\le1/(2N)$.
+On any cut the constant-label rows and columns give a target block $I_N$. Its error $E_0$ has Frobenius norm at most $\varepsilon\sqrt N<1$. Thus $I_N-E_0$ is invertible and the arithmetic--geometric mean inequality on squared singular values gives $|\det(I_N-E_0)|\le(1+\varepsilon)^N<2$. If the corresponding block of $Z$ has rank $r$, expansion by rows of $Z+G$ gives a determinant in $2^{q(N-r)-br}\ZZ$. Hence $r\ge\eta N$. This uses only the upper tolerance in the lower-bound argument.
+
+Every full flattening has rank at most $M$. Equality $M=\eta N$ would saturate a cut, forcing rank at least $N$ on another cut by that theorem, a contradiction. Hence $M(1+b/q)>N$. Zhan \cite[\S8]{zhan} treats $M=1$, and Pullagurla \cite[Theorem~1b(1)]{binary} treats the equality case $M=N-1$. At $k=2$ there is no second cut. The stronger finite estimate \eqref{eq:lower} uses the error minor \eqref{eq:minor}.
+
 Fix $0\le\rho\le1$ and put $r=\min(\lfloor\rho n\rfloor,n-1)$, $M=2^r$. For any sequence of positive integer exponents $q$, set $A_k=k+2(2k+4)(k-1)$ and take
 \begin{align}
  b_-&=q(2^{n-r}-1),&
@@ -70,7 +102,6 @@ For $b_-$ the combined budget is exactly $n$, so Theorem~\ref{t:lower} excludes 
 
 For $b_-$ the precision budget $\log(1+b_-/q)$ is $n-r$. For $b_+$ it lies between $n-r$ and $n-r+\log(1+A_k(1+n))$, since $q\ge1$. Thus $(\log M,\log(1+b_\pm/q))/n\to(\rho,1-\rho)$ in both cases, with opposite feasibility at every point of the segment.
 
-\newpage
 \section{Polynomials in place of single powers}
 Put $L=\lceil N/M\rceil$, $R=\ZZ/2^q\ZZ$. Work in one group of at most $L$ labels. We will need polynomials $P_i(z)\in R[z]$ of degree at most $m-1$ and $R$-linear maps $\lambda_y$ on polynomials of degree at most $D=d(m-1)$ such that
 \begin{equation}\label{eq:decode}
@@ -100,7 +131,6 @@ In any product of $d$ such polynomials the $T$-degree is less than $w$. Thus $z^
  D+1=(d(J-1)+1)(d(t-1)+1)\le d^2Jt .
 \end{equation}
 
-\newpage
 \section{An upper bound by two interpolations}
 \begin{theorem}\label{t:width}
 Fix $k\ge2$. Uniformly for $1\le M\le N/2$ and $q\ge1$, there is a constant $C_k$ depending only on $k$ such that
@@ -133,7 +163,6 @@ Since $M\ceil{N/M}\le N+M$, the upper excess at fixed $q$ is at most $\log n+\lo
 \subsection{Limits of this estimate}
 The gap for this interpolation method is at most $\log\log(2n)+O_{k,q}(1)$ bits. The elementary construction in \cite{crt} removes that gap up to a constant. The exact integer breakpoint for arbitrary higher order remains undetermined by these estimates. With $M=1$ the denominator still grows at least exponentially in $n$. An upper bound on allowed precision need not be the bit length of every individual coefficient.
 \par\medskip\noindent\emph{Formal scope.} The \href{https://github.com/alirezmota-zo/zohre-identity/blob/869af119f63a5fe9c193c3a1cb78b09aca7a4c54/arithmetic-tensor-geometry/formal/2026-12-27/interpolation/MonicStages.lean#L32-L84}{Lean supplement} proves the one-stage decoder, the two-stage composition and the degree bounds. Over a nonzero commutative ring $R$ with $2^q=0$, supply a monic $f$ of degree $t>0$ and a surjective ring map $R[T]/(f)\to K$ onto a finite field with kernel contained in $(2)$ and $J\le |K|$. For composition, supply a correct inner code of input degree at most $B_{\rm in}$ with $D_{\rm in}=dB_{\rm in}<t$. The supplement also allows restriction by an injection into the available slots.
-\newpage
 \section{A constant gap from curves}
 This is the precision window of \cite[Theorem~1.1]{crt}. Its Chinese remainder proof gives $A_k$ from \S2.3. The following curve proof uses a larger constant $\widetilde A_k$.
 
@@ -167,7 +196,33 @@ Taking logarithms proves \eqref{eq:constant}.
 \subsection{An explicit constant}
 Since $2^t\le 2L$, we have $a\le5L$ and $D+1\le C L$ with $C=5d^2(d+1)+d+1$. As $L\le N$, equation (3.2) gives $H\le h+k(q+n+\ceil{\log C})$. One may therefore take $\widetilde A_k=2Ck(2+\ceil{\log C})$.
 
-\newpage
+\subsection{Comparison with symmetric blocks}
+Zhan's single-block construction \cite[Theorem~5.1 and Remark~5.3]{zhan}
+also gives the order of the upper bound in \eqref{eq:geom}.
+Here is the conversion from relative Frobenius error to our entrywise tolerance.
+For $1\le M<N$ put $K=\lceil N/M\rceil$ and choose
+\[
+ J=\left\lceil(2^{k+1}-1)\sqrt K\,2^h\right\rceil,\qquad
+ H=15K^2J,\qquad B=\lceil\log(1800K^2JH^k)\rceil .
+\]
+Then $2\le K\le N$ and $J\ge K$. At grid exponent
+$b=(K-1)q+KB$, Zhan gives an integer vector $v$ and integer $a$
+such that, modulo an entrywise multiple of $2^q$, the product
+$2^{-b}a v^{\otimes k}$ approximates the $K$-label diagonal.
+Its absolute Frobenius error is at most
+\[
+ \sqrt K\big((1+1/J)^{k+1}-1\big)
+ \le \sqrt K\,(2^{k+1}-1)/J\le 2^{-h}.
+\]
+This bounds each entry. Pad to $MK$ labels, use one product per disjoint
+block with zero extension, and restrict to the original labels. At most
+one block contributes at any entry. Absorb the scalar in the final factor
+to retain the common table at the first $k-1$ sites. Since
+$\log J=O_k(q+n)$ and $K\le2N/M$, this uses
+$b=O_k((N/M)(q+n))$. The argument includes $N/2<M<N$, when $K=2$.
+The finite converse and the constants in the curve and residue constructions
+are established separately. This comparison is a written deduction.
+
 \section{Verification and scope}
 \subsection{Lean coverage}
 The table lists declarations in \code{Discovery} checked by \code{Audit.lean} with Lean 4.28.0. The model is \code{Alphabet.Wireless}, with $d=k-1$.
@@ -179,7 +234,7 @@ The table lists declarations in \code{Discovery} checked by \code{Audit.lean} wi
 Claim & Lean entry point\\
 \midrule
 Theorem~\ref{t:lower} for \eqref{eq:model} & \code{Review.finite\_converse}, \code{Review.strict\_budget}\\
-Thresholds in \S2.1 and \S2.2 & \code{Breakpoint.below}, \code{Breakpoint.pairs}, \code{Breakpoint.matrix\_iff}\\
+Grid, pair and matrix bounds & \code{Breakpoint.below}, \code{Breakpoint.pairs}, \code{Breakpoint.matrix\_iff}\\
 Proposition~\ref{t:matrix} & \code{Review.matrix\_schedule}\\
 Infeasibility of $b_-$ & \code{Review.exact\_budget\_fails}\\
 Upper bound used for $b_+$ & \code{Upper.minimum\_upper}\\
@@ -189,7 +244,7 @@ Minimum, window and endpoint & \code{Upper.theorem\_5\_1}, \code{Upper.endpoint}
 \end{tabular}
 \end{center}
 
-Lean proves Theorem~\ref{t:uniform} by Chinese remainders. The lemma \code{Upper.safe\_le\_paper} gives $A_k\le\widetilde A_k$. The separate decoder proofs \code{monic\_one} and \code{monic\_two} have the hypotheses in \S4. The residue-field construction, layer sizes, integer lifts, Laurent estimates and group assembly in \S\S3--4 remain written arguments, as do the precision bound in Theorem~\ref{t:width}, the limiting arguments, the grid enlargement in \S2.3 and the curve proof in \S5.
+Lean proves Theorem~\ref{t:uniform} by Chinese remainders. The lemma \code{Upper.safe\_le\_paper} gives $A_k\le\widetilde A_k$. The separate decoder proofs \code{monic\_one} and \code{monic\_two} have the hypotheses in \S4. The residue-field construction, layer sizes, integer lifts, Laurent estimates and group assembly in \S\S3--4 remain written arguments, as do the precision bound in Theorem~\ref{t:width}, the limiting arguments, the grid enlargement in \S2.3 and the curve proof in \S5. The extension to different local tables and the comparisons with prior bounds, including the deduction $b\ge q+h$ for two labels at rank one and the conversion of Zhan's estimate, are written arguments.
 
 \subsection{Finite checks}
 The script \code{check\_interpolation.py} checks 75,144 entries in eight instances. For $(n,k,q,M)=(4,4,2,6)$ it gives $D=69$, $H=43$ and $b=2967$. The script \code{check\_two\_layers.py} tests 2,843 representative tuples. Both exploit sparse supports in bounding $W$. The lemma \code{packed\_wireless} assumes a coefficient expansion with the required exponent, mass and congruence bounds.
@@ -197,18 +252,20 @@ The script \code{check\_interpolation.py} checks 75,144 entries in eight instanc
 \subsection{Scope of exponent constructions}
 To use the product in \S2.1 on a larger alphabet of integers, the equation $\sum_i x_i=dy$ must force all $x_i=y$. For $k\ge3$ this excludes every nonconstant three-term progression. Its two endpoints and $d-2$ copies of its midpoint would violate the condition. The density bounds of Bloom and Sisask \cite{bs} and Raghavan \cite{rag} therefore constrain this choice of alphabet. The polynomial encoding in \S3 uses no such condition.
 
-\section*{Contributions}
-The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. Astra (OpenAI Codex) edited and typeset the revisions and assisted with the Lean supplement and reference checks.
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{openai} OpenAI, \emph{Arithmetic tensor geometry}, 9 December 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L514}{Theorem~2.1} and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1483-L1511}{example after Theorem~6.1}.
-\bibitem{crt} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/869af119f63a5fe9c193c3a1cb78b09aca7a4c54/arithmetic-tensor-geometry/paper/Theorem-5.1-CRT.tex#L22-L29}{\emph{A Chinese remainder proof of the diagonal precision bound}}, Theorem~1.1 and \S3.
+\bibitem{crt} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/267f43a8c3df6a28fee8fa30307413cf5e1ca5c7/arithmetic-tensor-geometry/paper/Theorem-5.1-CRT.tex#L22-L29}{\emph{A Chinese remainder proof of the diagonal precision bound}}, Theorem~1.1 and \S3.
 \bibitem{rmfe} D. Escudero, C. Hong, H. Liu, C. Xing and C. Yuan, \href{https://eprint.iacr.org/2023/173.pdf#page=19}{\emph{Degree-$D$ reverse multiplication-friendly embeddings: constructions and applications}}, ePrint 2023/173, pp.~16--21.
 \bibitem{lift} R. Cramer, M. Rambaud and C. Xing, \href{https://ir.cwi.nl/pub/31116/31116.pdf#page=45}{\emph{Asymptotically-good arithmetic secret sharing over $\ZZ/p^\ell\ZZ$ with strong multiplication and its applications to efficient MPC}}, ePrint 2019/832, Appendix E.1, p.~45, and \href{https://ir.cwi.nl/pub/31116/31116.pdf#page=48}{Appendix F, pp.~48--49}.
 \bibitem{harvey} D. Harvey, \href{https://arxiv.org/pdf/0712.4046#page=3}{\emph{Faster polynomial multiplication via multipoint Kronecker substitution}}, arXiv:0712.4046.
 \bibitem{kronecker} FLINT, \href{https://flintlib.org/doc/algorithms/polynomials/kronecker.html}{\emph{Kronecker substitution}}, polynomial algorithms.
 \bibitem{bs} T. Bloom and O. Sisask, \href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}, Theorem 1.
 \bibitem{rag} R. Raghavan, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}, Theorem 1.4.
+\bibitem{zhan} Z. Zhan, \href{https://hexagonmath.org/pdf/2612.02380v1#page=8}{\emph{Low-rank approximation of diagonal tensors modulo powers of two}}, Hexagon 2612.02380v1, 15 December 2026, Theorem~5.1 and \href{https://hexagonmath.org/pdf/2612.02380v1#page=9}{Remark~5.3}, pp.~8--9, and \href{https://hexagonmath.org/pdf/2612.02380v1#page=11}{\S8}, pp.~11--12.
+\bibitem{binary} A. R. Pullagurla, \href{https://zenodo.org/records/25181257/files/two-error-ordinary-tensor-rank.pdf#page=4}{\emph{Two-error ordinary tensor rank of $D_h(n)$ and $\langle 2,2,2\rangle$}}, Zenodo 25181257, 14 December 2026, Theorems~1a(1) and 1b(1), p.~4.
+\bibitem{composite} A. R. Pullagurla, \href{https://zenodo.org/records/25188615/files/simultaneous-two-error-cuts-composite.pdf#page=7}{\emph{Simultaneous composite two-error tensor cuts via cyclotomic companion factorization and exact beyond-flattening tensor and slice rank bounds}}, Zenodo 25188615, 14 December 2026, Theorem~7, pp.~7--8.
+\bibitem{nilsson} W. Nilsson, \emph{Rank with unrestricted divisible errors}, Research Note~04, \href{https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-13/blob/5d2521771bb4a36ae4b5aceb680910d4787dc94b/notes/rectangles.tex#L319-L331}{\S5, p.~5} and \href{https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-13/blob/5d2521771bb4a36ae4b5aceb680910d4787dc94b/notes/rectangles.tex#L414-L457}{Theorem~9, pp.~6--7}.
+\bibitem{feng} P. Feng, \href{https://arxiv.org/pdf/2612.21913v1#page=106}{\emph{Arithmetic tensor geometry and the cost of sharing information}}, arXiv:2612.21913v1, \S15.3, p.~106.
+\bibitem{flatten} A. R. Pullagurla, \href{https://zenodo.org/records/25135691/files/two-error-flattening-rank.pdf#page=3}{\emph{The minimum flattening rank under a small error and a 2-adically divisible error}}, Zenodo 25135691, 13 December 2026, Theorem~6, p.~3, and \href{https://zenodo.org/records/25135691/files/two-error-flattening-rank.pdf#page=4}{\S3.2, p.~4}.
 \end{thebibliography}
 \end{document}

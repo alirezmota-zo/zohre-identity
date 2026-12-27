@@ -1,9 +1,28 @@
 \input{common.tex}
-\renewcommand{\versionline}{Revised 26 December 2026\quad$\cdot$\quad Lean 4.28.0}
+\renewcommand{\versionline}{Revised 27 December 2026}
+\renewcommand{\paper}[2]{%
+  \gdef\papertitle{#1}%
+  \hypersetup{pdftitle={#1},pdfauthor={\byline},pdfsubject={\subjectline}}%
+  \thispagestyle{paperfirst}%
+  \begin{center}
+  {\Large\bfseries #1\par}\medskip
+  {\large\byline\textsuperscript{*}\par}\smallskip
+  {\small\itshape For Zohre\par}\smallskip
+  {\small\versionline\par}
+  \end{center}%
+  \begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnotetext[1]{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}%
+  \endgroup
+  \begin{center}\small\bfseries Abstract\end{center}
+  \begingroup\small\leftskip=2pc\rightskip=2pc\noindent #2\par\endgroup
+  \medskip
+  \begingroup\small \noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author conceived the research programme. OpenAI ChatGPT carried out the mathematical investigation, developed the proofs and wrote the original manuscript. OpenAI Codex assisted with the reference checks, comparison with Zhan, editing and typesetting.\par\medskip\endgroup
+}
 \newcommand{\bmin}{b_{\min}}
 \newcommand{\Bmin}{\mathcal B_{\min}}
+\ifdefined\XeTeXversion\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}\fi
 \begin{document}
-\paper{A Chinese remainder proof of the diagonal precision bound}{With $M<2^n$ products and an entrywise error bound, the least feasible precision for an order-$k$ diagonal tensor is $\Theta_k((2^n/M)(q+n))$ bits. At $M=2^n$ the minimum is zero. A product of local integers tests equality modulo a prime chosen by the final input. Rounding one rational converts the test into the required real and divisibility errors. This proves Theorem 5.1 of \emph{The precision cost of a diagonal tensor} with a smaller explicit constant.}
+\paper{A Chinese remainder proof of the diagonal precision bound}{With $M<2^n$ products and an entrywise error bound, the least feasible precision for an order-$k$ diagonal tensor is $\Theta_k((2^n/M)(q+n))$ bits. At $M=2^n$ the minimum is zero. A product of local integers tests equality modulo a prime chosen by the final input. Rounding one rational converts the test into the required real and divisibility errors. This gives the precision window of the companion paper with a smaller explicit constant than its curve construction.}
 
 \section{The precision window}
 Fix integers $k\ge2$, $n,q\ge1$, $N=2^n$, $d=k-1$ and $1\le M\le N$. Put $h=q+kn$. For $x=(x_1,\ldots,x_d)$ and $y$ with labels in $\{1,\ldots,N\}$, let $\delta(x,y)$ be one if every $x_i=y$ and zero otherwise. We call a nonnegative integer $b$ feasible if there are rational local tables and error tensors such that
@@ -28,6 +47,19 @@ For $1\le M<N$ the minimum exists and satisfies
 At $M=N$ one has $\bmin=0$ and $\Bmin=n$.
 \end{theorem}
 
+Theorem~\ref{th:main} gives the same precision window as
+\cite[Theorem~5.1]{curve}. An alternative upper bound of the same order
+follows from Zhan \cite[Theorem~5.1 and Remark~5.3]{zhan}.
+For $1\le M<N$, put $K=\lceil N/M\rceil$ and
+$J=\lceil(2^{k+1}-1)\sqrt K\,2^h\rceil\ge K$.
+At precision $O_k(K(q+n))$ his relative Frobenius error on a block
+of size $K$ is at most $(2^{k+1}-1)/J$. Multiplication by $\sqrt K$
+bounds the absolute error by $2^{-h}$, hence also each entry.
+Pad to $MK$ labels, extend the disjoint blocks by zero and restrict back
+to $N$ labels, placing each scalar on the final site.
+The residue argument below gives the displayed $A_k$ directly.
+The comparison with Zhan is a written deduction.
+
 \subsection{The lower bound}
 On the slice $x_1=\cdots=x_d=i$, $y=j$, the integral matrix $I-G$ has odd determinant. Since $Z$ has rank at most $M$, the matrix $E=I-G-Z$ has rank $r\ge N-M$. Take a nonsingular $r$-minor $F$ of $E$. Expanding by rows, any term with more than $M$ rows from $Z$ vanishes. Thus $2^{bM}\det F$ is a nonzero integer. Hadamard's inequality gives
 \[
@@ -35,7 +67,6 @@ On the slice $x_1=\cdots=x_d=i$, $y=j$, the integral matrix $I-G$ has odd determ
 \]
 Consequently $bM\ge(N-M)(q+n)$. Also $b<h$ would make the integral tensor $2^bE$ strictly smaller than one in magnitude, so $E=0$ and $M\ge N$. Therefore $bM\ge M(q+n)$ for $M<N$. Adding the bounds gives the left side of \eqref{eq:window}.
 
-\newpage
 \section{Encoding equality by residues}
 Choose the following integers, keeping the last-site precision independent of the labels.
 \begin{equation}\label{eq:choice}
@@ -75,7 +106,6 @@ Then $pc=2^qT$, $0\le1-c\le2^q/p\le2^{-h-1}$ and $0\le c-v_y\le2^{-b}$. Substitu
 \end{equation}
 The two terms in $E$ are nonnegative and each costs at most $2^{-h-1}$, since $U\le2^w$ and $b=h+1+w$. Thus $E\le2^{-h}$. The integer $U$ preserves the dyadic grid. The same $v_y$ works for every tuple of first-site inputs.
 
-\newpage
 \section{From a block to the minimum}
 \begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
 Inject the $N$ labels into $M$ groups with $L$ slots each. Use the construction of \S2 on the slot indices, multiplying each local table by the indicator of the group of its summand. If all inputs occupy the same group, a single term remains and equality of slots is equality of labels. If the groups differ, all terms and the target vanish. This produces a feasible $b$ for every permitted choice of parameters.
@@ -93,10 +123,10 @@ Taking logarithms proves \eqref{eq:log}. At $M=N$ one indicator product per labe
 \end{proof}
 
 \subsection{An exact check}
-For $n=2$, $k=3$, $q=1$ and $M=2$, each group has two slots. We have $h=7$, $t=10$, $s=21$, $w=84$ and $b=92$. The program \code{examples.py} checks \eqref{eq:key} at every entry using integers scaled by $2^b$. This precision suffices but need not be optimal. Indeed, numbering each pair by $0,1$, the product $2^{7(x_1+x_2-2y)}$ already works at $b=14$. Within a pair only equal labels give exponent zero. Every other entry is divisible by two or at most $2^{-7}$. Extend each factor by zero outside the pair.
+For $n=2$, $k=3$, $q=1$ and $M=2$, each group has two slots. Thus $h=7$, $t=10$, $s=21$, $w=84$ and $b=92$. The program \code{examples.py} checks \eqref{eq:key} entrywise with integers scaled by $2^{92}$. A separate $14$-bit solution uses Pullagurla's product \cite[Theorem~1a(1)]{binary} at exponent $7$, with $(1,2^{-14})$ last. On each pair labelled $0,1$ it gives $2^{7(x_1+x_2-2y)}$. Only equal labels give exponent zero. Other entries are multiples of $2^7$ or at most $2^{-7}$. Extend the factors by zero outside the pair.
 
 \subsection{Formal statement}
-In Lean, \mbox{\code{Discovery.Alphabet.Wireless}} imposes the entrywise bound and its squared norm consequence. The table lists declarations in \code{Discovery.Upper}. Inequalities over natural numbers are written with the positive factor $M$ cleared.
+In Lean 4.28.0, \mbox{\code{Discovery.Alphabet.Wireless}} imposes the entrywise bound and its squared norm consequence. The table lists declarations in \code{Discovery.Upper}. Inequalities over natural numbers are written with the positive factor $M$ cleared.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -114,10 +144,10 @@ Exact endpoint & \code{endpoint}\\
 \end{tabular}
 \end{center}
 
-For $C=5(k-1)^2k+k$, the lemma \code{safe\_le\_paper} compares $A_k$ with $2Ck(2+\lceil\log C\rceil)$ from the addendum. This proof establishes the same numerical theorem by different means. The formalization does not cover the curve argument with lifting and local expansions.
-\section*{Contributions}
-The author conceived the research programme. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-\noindent\emph{AI assistance.} ChatGPT (OpenAI) carried out the mathematical investigation, developed the proofs and wrote the manuscript. OpenAI Codex edited and typeset this revision.
-
+For $C=5(k-1)^2k+k$, the lemma \code{safe\_le\_paper} compares $A_k$ with $2Ck(2+\lceil\log C\rceil)$ from the addendum. The curve proof, the deduction from Zhan and the binary comparison remain written arguments.
+\begin{thebibliography}{9}
+\bibitem{curve} A. R. Motavalli, \href{https://github.com/alirezmota-zo/zohre-identity/blob/267f43a8c3df6a28fee8fa30307413cf5e1ca5c7/arithmetic-tensor-geometry/paper/Precision-Cost-Addendum.tex#L137-L146}{\emph{The precision cost of a diagonal tensor}}, addendum of 15 December 2026, revised 27 December 2026, Theorem~5.1.
+\bibitem{zhan} Z. Zhan, \href{https://hexagonmath.org/pdf/2612.02380v1#page=8}{\emph{Low-rank approximation of diagonal tensors modulo powers of two}}, Hexagon 2612.02380v1, 15 December 2026, Theorem~5.1 and \href{https://hexagonmath.org/pdf/2612.02380v1#page=9}{Remark~5.3}, pp.~8--9.
+\bibitem{binary} A. R. Pullagurla, \href{https://zenodo.org/records/25181257/files/two-error-ordinary-tensor-rank.pdf#page=4}{\emph{Two-error ordinary tensor rank of $D_h(n)$ and $\langle 2,2,2\rangle$}}, Zenodo 25181257, 14 December 2026, Theorem~1a(1), p.~4.
+\end{thebibliography}
 \end{document}
